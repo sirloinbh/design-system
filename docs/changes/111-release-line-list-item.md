@@ -14,5 +14,5 @@ Release: none
 
 ## Verification
 
-- `node scripts/release-plan.mjs`: see the PR.
-- `npm run check`: see the PR.
+- `node scripts/release-plan.mjs`: bump minor, next 1.2.0, records #104, #106, #109 (minor), #111.
+- `npm run check`: passes (Tests 410 passed | 3 skipped; Storybook build completed).
