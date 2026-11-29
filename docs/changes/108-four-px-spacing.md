@@ -19,4 +19,5 @@ The user chose to fix every half-step padding, margin and gap in `src/`, not onl
 
 ## Verification
 
-- `npm run check`.
+- `npm run check`: passes (Tests 412 passed | 3 skipped; Storybook build completed).
+- Showcase baselines rewritten in the pinned Playwright container: 92 images of Badge, Card, GoalLevels, Textarea with limit, ListToolbar, MonthCalendar, Heatmap, StatCard and the forms pattern; no other image changed.
