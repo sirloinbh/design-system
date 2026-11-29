@@ -611,6 +611,72 @@ The message names the shared icon to import instead.
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `has-focus-visible:ring-[3px] ring-ring/50`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading, selected none
 - Differs from the spec: none; it copies the outline Button look by hand rather than reusing `Button` (inconsistent with BackupSection's export button only if tokens drift).
 
+## LevelStatusBadge
+
+- Source: `src/components/goal-level/level-status.tsx` (helpers: level-format.ts `statusText`, `levelName`, `levelPeriod`, `daysLeftText`)
+- Size: inline; one or two `Badge`s
+- Padding / gap: `gap-1` between the status and the Late badge
+- Radius / border: from `Badge`
+- Text: from `Badge` (`text-caption`)
+- Icon size: none
+- States: over `default`, met `success`, partial `warning`, missed `destructive`, no result `outline` "Not recorded", late adds an `outline` "Late"
+- Differs from the spec: none
+
+## LevelLadder
+
+- Source: `src/components/goal-level/level-ladder.tsx`
+- Size: width fills container; one row per level
+- Padding / gap: list `gap-2`; row `p-3 gap-x-3 gap-y-1`, `grid-cols-[4rem_1fr]`, `sm:grid-cols-[4rem_1fr_auto]`
+- Radius / border: row `rounded-lg border`; current row `border-primary bg-accent`
+- Text: level `text-title`; target `text-body-sm` with `font-medium`; period `text-meta text-muted-foreground`
+- Icon size: none
+- States: current (`aria-current="step"`, sr-only "(current level)"); each row has the id `lv<n>` and `scroll-mt-20` for anchor links
+- Differs from the spec: none
+
+## LevelCard
+
+- Source: `src/components/goal-level/level-card.tsx`
+- Size: width fills container; from `Card`
+- Padding / gap: `Card` with `gap-4`; content `gap-4`; linked goals `gap-1`
+- Radius / border: from `Card`
+- Text: title `text-title` (`h2` default, `headingLevel`); description `text-body-sm text-muted-foreground`; linked goal links `text-body-sm text-primary`, kind `text-caption`
+- Icon size: none
+- States: no result (indeterminate `ProgressBar`, "No result yet", "Not recorded"); the bar is capped at 100 % and its value text gives the real rate; link focus `ring-[3px] ring-ring/50`, `min-h-10` / `pointer-coarse:min-h-12`, `cursor-pointer`
+- Differs from the spec: none
+
+## LevelResultEntry
+
+- Source: `src/components/goal-level/level-result-entry.tsx`
+- Size: width fills container
+- Padding / gap: form `gap-4`; field groups `gap-2`; actions `gap-3`
+- Radius / border: from `NumberInput`, `DateField`, `Button`
+- Text: field caption `text-body-sm font-medium`; preview `text-body-sm text-muted-foreground` (`aria-live="polite"`); errors from `FieldError`
+- Icon size: from `NumberInput` and `DateField`
+- States: invalid value or date (`aria-invalid` and `aria-describedby` to the message), busy (submit disabled), preview badge once a number is typed
+- Differs from the spec: none
+
+## RevisionHistory
+
+- Source: `src/components/goal-level/revision-history.tsx`
+- Size: width fills container
+- Padding / gap: section `gap-3`; list `gap-2`; item `p-3 gap-1`
+- Radius / border: item `rounded-lg border`
+- Text: heading `text-title`; item title `text-body-sm font-medium`; date `text-meta text-muted-foreground`; old value `del` muted, new value `ins` without underline; reason `text-caption text-muted-foreground`
+- Icon size: none
+- States: empty ("No changes yet"); with `onReplan` an outline `Button`, disabled while `busy`
+- Differs from the spec: none
+
+## SubGoalList
+
+- Source: `src/components/goal-level/sub-goal-list.tsx`
+- Size: width fills container
+- Padding / gap: groups `gap-4`; group `gap-1`; item `py-2 gap-x-3 gap-y-1`; measured line `pl-7 gap-2`
+- Radius / border: items divided by `divide-y`
+- Text: group title `text-body-sm font-medium`; count `text-meta`; item label from `Label`; done items `text-muted-foreground line-through`
+- Icon size: from `Checkbox`
+- States: done, not done, read-only (checkbox disabled without `onToggle`), empty group ("No sub-goals yet."); item row `min-h-10` / `pointer-coarse:min-h-12`
+- Differs from the spec: none
+
 ## AiShell
 
 - Source: `src/components/layout/ai-shell.tsx` (helpers ToolCall, ChatPanel, AiShellPanel)
