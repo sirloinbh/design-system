@@ -4,18 +4,18 @@ The exact spec of every UI element the kit exports (with the icon map from #70),
 
 Rules the spec holds every element to ([guidelines](guidelines.md), `AGENTS.project.md`):
 
-| Rule                    | Value                                                                                                                                                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Control height          | 40px on a pointer screen, 48px on touch (`pointer-coarse:`); a small visual control (checkbox, switch, icon) keeps a 44px press area on every screen                                                            |
-| Text size               | 12px minimum; sizes come from the type scale tokens (`text-body` 16, `text-body-sm` 14, `text-caption` 14 muted, `text-meta` 12 muted, `h1` to `h4`), never a raw `text-sm`, `text-xs`, `text-lg` or pixel size |
-| Cursor                  | `cursor-pointer` on every control that acts on click; `cursor-not-allowed` on a disabled one                                                                                                                    |
-| Focus                   | Visible ring `ring-[3px] ring-ring/50`, never removed, the same strength on every control                                                                                                                       |
-| Invalid                 | `border-destructive` plus `ring-destructive/20`, announced with `aria-invalid`                                                                                                                                  |
-| Disabled                | `opacity-50`                                                                                                                                                                                                    |
-| Colors, spacing, radius | Tokens from `@sirloinbh/design-tokens` only: no color codes, no `text-white`, no `bg-black/50`, no arbitrary radius or width                                                                                    |
-| Spacing steps           | 4px steps (`1` = 4px); half steps such as `px-3.5` are not used                                                                                                                                                 |
-| Radius                  | `--radius` is 10px: `rounded-sm` 6, `rounded-md` 8 (controls, fields, menus), `rounded-lg` 10 (dialog, sheet, drawer), `rounded-xl` 14 (card, empty state), `rounded-full` (chips, avatars, switch)             |
-| Motion                  | Every animation turns off under `motion-reduce:`                                                                                                                                                                |
+| Rule                    | Value                                                                                                                                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Control height          | 40px on a pointer screen, 48px on touch (`pointer-coarse:`); a small visual control (checkbox, switch, icon) keeps a 44px press area on every screen                                                                                               |
+| Text size               | 12px minimum; sizes come from the type scale tokens (`text-body` 16, `text-body-sm` 14, `text-caption` 14 muted, `text-meta` 12 muted, `h1` to `h4`), never a raw `text-sm`, `text-xs`, `text-lg` or pixel size                                    |
+| Cursor                  | `cursor-pointer` on every control that acts on click; `cursor-not-allowed` on a disabled one                                                                                                                                                       |
+| Focus                   | Visible ring `ring-[3px] ring-ring/50`, never removed, the same strength on every control                                                                                                                                                          |
+| Invalid                 | `border-destructive` plus `ring-destructive/20`, announced with `aria-invalid`                                                                                                                                                                     |
+| Disabled                | `opacity-50`                                                                                                                                                                                                                                       |
+| Colors, spacing, radius | Tokens from `@sirloinbh/design-tokens` only: no color codes, no `text-white`, no `bg-black/50`, no arbitrary radius or width                                                                                                                       |
+| Spacing steps           | 4px steps (`1` = 4px); half steps such as `px-3.5` are not used for padding, margin or gap (#108); positions and sizes such as the `Switch` thumb offset `translate-x-0.5`, its press area `after:-inset-3.5` or a `size-3.5` icon are not spacing |
+| Radius                  | `--radius` is 10px: `rounded-sm` 6, `rounded-md` 8 (controls, fields, menus), `rounded-lg` 10 (dialog, sheet, drawer), `rounded-xl` 14 (card, empty state), `rounded-full` (chips, avatars, switch)                                                |
+| Motion                  | Every animation turns off under `motion-reduce:`                                                                                                                                                                                                   |
 
 How to read a section: "pointer" is the default screen, "touch" is `pointer-coarse:`; 1 Tailwind unit is 4px; "inherited" names the component the value comes from. States not listed are not styled.
 
@@ -25,17 +25,17 @@ Shared field look (Input, Textarea, NativeSelect, `src/components/ui/input-style
 
 The page-level parts every app shares: page padding, gaps, content width, top bar and sidebar.
 
-| Item                                                                  | Mobile (<768px)                                                                                                        | md (>=768px)                                                            | lg (>=1024px)  | Where                                                                                                                                                                                                                                                                                                                   |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Page padding (`--page-x`, left/right)                                 | 16px (1rem)                                                                                                            | 24px (1.5rem)                                                           | 32px (2rem)    | `main`: `px-[max(var(--page-x),env(safe-area-inset-left))]` (app-shell.tsx:143); footer `px-[var(--page-x)]` (app-shell.tsx:147, no safe-area max)                                                                                                                                                                      |
-| Page padding (top/bottom)                                             | `py-6` 24px                                                                                                            | 24px                                                                    | 24px           | `main`, app-shell.tsx:143 (fixed, not a token)                                                                                                                                                                                                                                                                          |
-| Section gap (`--section-gap`)                                         | 24px                                                                                                                   | 32px                                                                    | 32px           | token only; AppShell does not use it, pages apply it                                                                                                                                                                                                                                                                    |
-| Card grid / stack gap (`--stack-gap`, "between cards and form items") | 12px                                                                                                                   | 16px                                                                    | 16px           | token only (design-tokens.md:59); no component applies it                                                                                                                                                                                                                                                               |
-| Form field gap                                                        | no token of its own: `--stack-gap` per docs (12/16px)                                                                  |                                                                         |                | Code: `gap-1.5` (6px) label-to-control inside a field (list-toolbar.tsx:73,115); `gap-3` (12px) between fields in a toolbar (list-toolbar.tsx:67,71); `gap-2` (8px) between controls in a row (backup-section.tsx:89, period-nav.tsx:44); `Card` `gap-6` 24px (ui/card.tsx:9); `Dialog` `gap-4` 16px (ui/dialog.tsx:62) |
-| Content max width (`--content-max`)                                   | 100%                                                                                                                   | 48rem = 768px                                                           | 72rem = 1152px | `main`: `mx-auto w-full max-w-[var(--content-max)]` (app-shell.tsx:143). It limits only the body column to the right of the sidebar, not the viewport                                                                                                                                                                   |
-| Top bar height                                                        | `h-14` 56px + `env(safe-area-inset-top)`                                                                               | same                                                                    | same           | header inner row `h-14` (app-shell.tsx:89); header is `sticky top-0 border-b pt-[env(safe-area-inset-top)]` (line 88)                                                                                                                                                                                                   |
+| Item                                                                  | Mobile (<768px)                                                                                                        | md (>=768px)                                                            | lg (>=1024px)  | Where                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page padding (`--page-x`, left/right)                                 | 16px (1rem)                                                                                                            | 24px (1.5rem)                                                           | 32px (2rem)    | `main`: `px-[max(var(--page-x),env(safe-area-inset-left))]` (app-shell.tsx:143); footer `px-[var(--page-x)]` (app-shell.tsx:147, no safe-area max)                                                                                                                                                                    |
+| Page padding (top/bottom)                                             | `py-6` 24px                                                                                                            | 24px                                                                    | 24px           | `main`, app-shell.tsx:143 (fixed, not a token)                                                                                                                                                                                                                                                                        |
+| Section gap (`--section-gap`)                                         | 24px                                                                                                                   | 32px                                                                    | 32px           | token only; AppShell does not use it, pages apply it                                                                                                                                                                                                                                                                  |
+| Card grid / stack gap (`--stack-gap`, "between cards and form items") | 12px                                                                                                                   | 16px                                                                    | 16px           | token only (design-tokens.md:59); no component applies it                                                                                                                                                                                                                                                             |
+| Form field gap                                                        | no token of its own: `--stack-gap` per docs (12/16px)                                                                  |                                                                         |                | Code: `gap-2` (8px) label-to-control inside a field (list-toolbar.tsx:73,115); `gap-3` (12px) between fields in a toolbar (list-toolbar.tsx:67,71); `gap-2` (8px) between controls in a row (backup-section.tsx:89, period-nav.tsx:44); `Card` `gap-6` 24px (ui/card.tsx:9); `Dialog` `gap-4` 16px (ui/dialog.tsx:62) |
+| Content max width (`--content-max`)                                   | 100%                                                                                                                   | 48rem = 768px                                                           | 72rem = 1152px | `main`: `mx-auto w-full max-w-[var(--content-max)]` (app-shell.tsx:143). It limits only the body column to the right of the sidebar, not the viewport                                                                                                                                                                 |
+| Top bar height                                                        | `h-14` 56px + `env(safe-area-inset-top)`                                                                               | same                                                                    | same           | header inner row `h-14` (app-shell.tsx:89); header is `sticky top-0 border-b pt-[env(safe-area-inset-top)]` (line 88)                                                                                                                                                                                                 |
 | Top bar side padding                                                  | `pl/pr max(safe-area, var(--page-x))` = 16px                                                                           | 24px, 32px from lg (same as the body)                                   | 32px           |
-| Sidebar width                                                         | hidden; Sheet menu `w-72` = 288px (app-shell.tsx:96)                                                                   | 15rem = 240px (`md:grid-cols-[15rem_minmax(0,1fr)]`, app-shell.tsx:133) | 240px          | `aside` is `sticky top-[calc(3.5rem+env(safe-area-inset-top))] h-[calc(100dvh-3.5rem-env(safe-area-inset-top))]` with `border-r bg-sidebar` (line 134); docs/layout.md:28 says 240px, matches                                                                                                                           |
+| Sidebar width                                                         | hidden; Sheet menu `w-72` = 288px (app-shell.tsx:96)                                                                   | 15rem = 240px (`md:grid-cols-[15rem_minmax(0,1fr)]`, app-shell.tsx:133) | 240px          | `aside` is `sticky top-[calc(3.5rem+env(safe-area-inset-top))] h-[calc(100dvh-3.5rem-env(safe-area-inset-top))]` with `border-r bg-sidebar` (line 134); docs/layout.md:28 says 240px, matches                                                                                                                         |
 | Menu item                                                             | `min-h-10` 40px pointer, `pointer-coarse:min-h-12` 48px; `px-3 gap-3 rounded-md text-body-sm`; list `gap-1 p-2`        |                                                                         |                |
 | Footer                                                                | `border-t pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] text-caption`, side padding `max(--page-x, safe-area-left)` |                                                                         |                |
 
@@ -137,8 +137,8 @@ The message names the shared icon to import instead.
 ## Badge
 
 - Source: `src/components/ui/badge.tsx` (also exports `badgeVariants`)
-- Size: no fixed height; about 26px (line 20px + `py-0.5` + 2px border); `w-fit`, `whitespace-nowrap`
-- Padding / gap: `px-2 py-0.5` (8px / 2px), `gap-1` (4px)
+- Size: no fixed height; about 30px (line 20px + `py-1` + 2px border); `w-fit`, `whitespace-nowrap`
+- Padding / gap: `px-2 py-1` (8px / 4px), `gap-1` (4px)
 - Radius / border: `rounded-md border` (border-transparent except `outline`)
 - Text: `text-caption font-medium` (14px)
 - Icon size: `[&>svg]:size-3` (12px)
@@ -150,7 +150,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/button.tsx` (also exports `buttonVariants`)
 - Size: default `h-10` 40px / touch `min-h-12` 48px; sm `h-10` 40px / touch `min-h-12` 48px; lg `h-12` 48px / 48px; icon `size-10` 40px / touch `size-12` 48px. Width by content (`shrink-0`, `whitespace-nowrap`); icon is square.
-- Padding / gap: default `px-4 py-2` (16/8), with only an svg child `px-3` (12); sm `px-3` (12), `gap-1.5` (6), svg-only `px-2.5` (10); lg `px-6` (24), svg-only `px-4` (16); base `gap-2` (8)
+- Padding / gap: default `px-4 py-2` (16/8), with only an svg child `px-3` (12); sm `px-3` (12) also with only an svg child, `gap-2` (8, base); lg `px-6` (24), svg-only `px-4` (16); base `gap-2` (8)
 - Radius / border: `rounded-md`; `outline` variant `border border-input`; no border otherwise
 - Text: `text-body-sm font-medium` (14px)
 - Icon size: `size-4` (16px) unless the svg sets its own `size-*`
@@ -163,7 +163,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/card.tsx` (parts: CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter)
 - Size: Card height by content, full width (flex-col); parts have no size
-- Padding / gap: Card `py-6` (24) with `gap-6` (24); CardHeader `px-6` (24), `gap-1.5` (6), `[.border-b]:pb-6` (24); CardContent `px-6`; CardFooter `px-6`, `[.border-t]:pt-6`; CardAction none (grid placement)
+- Padding / gap: Card `py-6` (24) with `gap-6` (24); CardHeader `px-6` (24), `gap-2` (8), `[.border-b]:pb-6` (24); CardContent `px-6`; CardFooter `px-6`, `[.border-t]:pt-6`; CardAction none (grid placement)
 - Radius / border: `rounded-xl border` (14px), `shadow-sm`
 - Text: Card `text-card-foreground`; CardTitle `text-title` (16px, 18px from md; renders `h3` by default, `asHeading` h2/h3/h4); CardDescription `text-body-sm text-muted-foreground`
 - Icon size: none
@@ -187,7 +187,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/combobox.tsx`
 - Size: the field is an Input (40px / touch 48px, full width, see Input); the list is `absolute inset-x-0` (field width), `max-h-72` (288px) scrolling; option rows `min-h-10` (40px) on pointer, `pointer-coarse:min-h-12` (48px) on touch
-- Padding / gap: list `p-1` (4), `mt-1` (4); option `px-2 py-1.5` (8 / 6); group label `px-2 py-1.5`; empty message `px-3 py-2` (12 / 8)
+- Padding / gap: list `p-1` (4), `mt-1` (4); option `px-2 py-2` (8 / 8); group label `px-2 py-2`; empty message `px-3 py-2` (12 / 8)
 - Radius / border: list `rounded-md border`, `shadow-md`; option `rounded-sm`; empty message `rounded-md border shadow-md`
 - Text: field as Input (`text-body md:text-body-sm md:pointer-coarse:text-body`); option `text-body-sm` (14px); group label `text-caption font-medium text-muted-foreground`; empty message `text-body-sm text-muted-foreground`
 - Icon size: none
@@ -244,7 +244,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/date-stepper.tsx`
 - Size: a `<p>` by content, full width
-- Padding / gap: `mt-4 mb-5` (16 / 20); note `ml-2.5` (10)
+- Padding / gap: `mt-4 mb-4` (16 / 16); note `ml-2` (8)
 - Radius / border: none
 - Text: `text-meta text-foreground` (12px); note `text-muted-foreground`
 - Icon size: none
@@ -266,7 +266,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/drawer.tsx` (parts: DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription)
 - Size: bottom panel `inset-x-0 bottom-0`, full width, `max-h-[80dvh]`, `mt-24` (96px); grab handle `h-2 w-24` (8 x 96px); close button `size-10` (40px) / touch `size-12` (48px)
-- Padding / gap: handle `mt-4` (16); header `p-4` (16), `gap-1.5` (6); footer `p-4`, `gap-2` (8), `mt-auto`; content `pb-[env(safe-area-inset-bottom)]`; close `top-3 right-3`
+- Padding / gap: handle `mt-4` (16); header `p-4` (16), `gap-2` (8); footer `p-4`, `gap-2` (8), `mt-auto`; content `pb-[env(safe-area-inset-bottom)]`; close `top-3 right-3`
 - Radius / border: `rounded-t-lg border-t` (10px top); handle `rounded-full`; close `rounded-sm`
 - Text: DrawerTitle `font-semibold text-foreground` (no size); DrawerDescription `text-body-sm text-muted-foreground`; header `text-center sm:text-left`
 - Icon size: close X 16px
@@ -278,7 +278,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/dropdown-menu.tsx` (parts: DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel, DropdownMenuSeparator)
 - Size: content `min-w-[8rem]` (128px), `max-h` = available height, scrolling; item `min-h-10` (40px), `pointer-coarse:min-h-12` (48px) on touch; separator `h-px`
-- Padding / gap: content `p-1` (4), `sideOffset` 4; item `px-2 py-1.5` (8 / 6), `gap-2` (8); checkbox and radio items `pl-8` (32), indicator `left-2` in a `size-3.5` box; label `px-2 py-1.5`; separator `-mx-1 my-1`
+- Padding / gap: content `p-1` (4), `sideOffset` 4; item `px-2 py-2` (8 / 8), `gap-2` (8); checkbox and radio items `pl-8` (32), indicator `left-2` in a `size-3.5` box; label `px-2 py-2`; separator `-mx-1 my-1`
 - Radius / border: content `rounded-md border`, `shadow-md`; item `rounded-sm`
 - Text: item `text-body-sm`; label `text-caption font-medium text-muted-foreground`
 - Icon size: item svg `size-4` (16px); check `size-4`; radio dot `size-2` (8px)
@@ -385,7 +385,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/select.tsx` (parts: SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectLabel, SelectItem, SelectSeparator)
 - Size: trigger `data-[size=default]:h-10` (40px) / `data-[size=sm]:h-10` (40px), both `pointer-coarse:min-h-12` (48px), `w-fit`; item `min-h-10` (40px) on pointer, `pointer-coarse:min-h-12` (48px); content `min-w-[8rem]` (128px), at least the trigger width in popper mode
-- Padding / gap: trigger `px-3 py-2` (12 / 8), `gap-2` (8); content viewport `p-1` (4); item `py-1.5 pr-8 pl-2`, `gap-2`; label `px-2 py-1.5`; separator `-mx-1 my-1`, `h-px`
+- Padding / gap: trigger `px-3 py-2` (12 / 8), `gap-2` (8); content viewport `p-1` (4); item `py-2 pr-8 pl-2`, `gap-2`; label `px-2 py-2`; separator `-mx-1 my-1`, `h-px`
 - Radius / border: trigger `rounded-md border border-input`, `shadow-xs`; content `rounded-md border`, `shadow-md`; item `rounded-sm`
 - Text: trigger, item `text-body-sm` (14px); label `text-caption text-muted-foreground`
 - Icon size: trigger chevron `size-4` `opacity-50`; item check `size-4`; scroll buttons `size-4`
@@ -409,7 +409,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/sheet.tsx` (parts: SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription)
 - Size: left/right `h-full w-3/4`, from sm `sm:max-w-sm` (384px); top/bottom `h-auto` full width; close button `size-10` (40px) / touch `size-12` (48px)
-- Padding / gap: content `gap-4` (16), safe-area padding top/bottom; header `p-4` (16), `gap-1.5` (6); footer `p-4`, `gap-2`, `mt-auto`; close `right-3`, `top-3` (bottom side) or `top-[calc(env(safe-area-inset-top)+0.75rem)]`
+- Padding / gap: content `gap-4` (16), safe-area padding top/bottom; header `p-4` (16), `gap-2` (8); footer `p-4`, `gap-2`, `mt-auto`; close `right-3`, `top-3` (bottom side) or `top-[calc(env(safe-area-inset-top)+0.75rem)]`
 - Radius / border: no radius; `border-l` / `border-r` / `border-b` / `border-t` by side; `shadow-lg`; close `rounded-sm`
 - Text: SheetTitle `font-semibold text-foreground` (no size); SheetDescription `text-body-sm text-muted-foreground`
 - Icon size: close X 16px
@@ -454,7 +454,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/stat-card.tsx`
 - Size: a Card (full width of its grid cell), height by content
-- Padding / gap: `p-4` (16), from xl `xl:p-5` (20), `gap-3` (12); icon box `p-1.5` (6); unit `ml-1.5` (6); label row `gap-2`
+- Padding / gap: `p-4` (16), from xl `xl:p-5` (20), `gap-3` (12); icon box `p-2` (8); unit `ml-2` (8); label row `gap-2`
 - Radius / border: Card `rounded-xl border` (14px), `shadow-none`; icon box `rounded-md` (8px)
 - Text: label `text-caption text-muted-foreground`; value `text-stat` (24px, 30px from md); unit `text-caption tracking-normal text-muted-foreground`; foot `text-meta text-muted-foreground`
 - Icon size: not set (caller passes the icon; no size class on the wrapper)
@@ -477,7 +477,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/ui/textarea.tsx`
 - Size: `min-h-20` (80px) / touch `pointer-coarse:min-h-24` (96px), `field-sizing-content` (grows with text); `w-full`
-- Padding / gap: `px-3 py-2` (12 / 8); with `limit` the wrapper is `grid gap-1.5` (6) with the counter below
+- Padding / gap: `px-3 py-2` (12 / 8); with `limit` the wrapper is `grid gap-2` (8) with the counter below
 - Radius / border: `rounded-md border border-input`, `shadow-xs`
 - Text: `text-base md:text-body-sm` (fieldClasses); counter `text-caption text-muted-foreground`, over the limit `font-medium text-destructive` with " · N over the limit"
 - Icon size: none
@@ -759,7 +759,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/list-toolbar/list-toolbar.tsx` (helper: list-query.ts)
 - Size: Input `h-10` 40 / `min-h-12` 48; NativeSelect `h-10` / `min-h-12`; Reset Button default 40 / 48; search field `sm:min-w-56` (224px) `sm:flex-1`; select `sm:w-44` (176px); full width on mobile
-- Padding / gap: form `gap-3` (12px); row `gap-3`; label-to-control `gap-1.5` (6px); count `min-h-5` (20px)
+- Padding / gap: form `gap-3` (12px); row `gap-3`; label-to-control `gap-2` (8px); count `min-h-5` (20px)
 - Radius / border: inherited from Input, NativeSelect, outline Button
 - Text: labels `text-body-sm font-medium`; count `text-body-sm text-muted-foreground`
 - Icon size: NativeSelect chevron `size-4` 16px (inherited)
@@ -803,7 +803,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/markdown/markdown.tsx` (parser: parse.ts; syntax: markdown.md)
 - Size: width fills container; `break-words`
-- Padding / gap: block `gap-3` (12px); list `gap-1 pl-6`; quote `pl-4`; code block `p-3`; inline code `px-1 py-0.5`; heading `mt-2 first:mt-0`
+- Padding / gap: block `gap-3` (12px); list `gap-1 pl-6`; quote `pl-4`; code block `p-3`; inline code `px-1` (no vertical padding); heading `mt-2 first:mt-0`
 - Radius / border: quote `border-l-4 border-border`; code block `rounded-md bg-muted`; inline code `rounded-sm bg-muted`; rule `border-border`
 - Text: container `text-body` (16px); code `font-mono text-body-sm`; quote `text-muted-foreground`; strong `font-semibold`; headings h2-h4 use the global heading styles (h2 20/24px, h3 18/20, h4 16/18; `headingStart` stops at h4)
 - Icon size: none
@@ -815,7 +815,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/month-calendar/heatmap.tsx` (helper: heatmap-bands.ts)
 - Size: cell `size-3.5` 14px (not interactive); weekday row `h-3.5`; month label row `h-5` 20px; grid `w-max`, scrolls sideways in a focusable region
-- Padding / gap: figure `gap-2`; grid `gap-2`; cells `gap-0.5` (2px); weekday column `pt-5 gap-0.5`; legend `gap-x-3 gap-y-1`, item `gap-1`
+- Padding / gap: figure `gap-2`; grid `gap-2`; cells `gap-1` (4px); weekday column `pt-5 gap-1`; legend `gap-x-3 gap-y-1`, item `gap-1`
 - Radius / border: cell `rounded-sm`; region `rounded-md`
 - Text: caption `text-body-sm font-medium`; weekday, month and legend `text-meta text-muted-foreground` (12px)
 - Icon size: none (14px squares)
@@ -826,7 +826,7 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/month-calendar/month-calendar.tsx`
 - Size: day cell `min-h-11` 44px / `pointer-coarse:min-h-12` 48px, `w-full` (7 columns, `table-fixed`); month buttons ghost `icon` 40 / 48
-- Padding / gap: root `gap-2`; cell `py-1 gap-0.5`; `td` `p-0.5`; header `pb-1`
+- Padding / gap: root `gap-2`; cell `py-1 gap-1`; `td` `p-1`; header `pb-1`
 - Radius / border: cell `rounded-md`; today `ring-1 ring-ring`
 - Text: day `text-body-sm`, number `tabular-nums`; month title `text-body-sm font-semibold`; weekday head `text-caption font-medium text-muted-foreground`
 - Icon size: ChevronLeft/Right `size-4` 16px (Button default)
@@ -848,9 +848,9 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/period-nav/period-nav.tsx` (helper: periods.ts)
 - Size: DateStepper icon buttons 40 / 48 and date field `w-52` (208px, ui/date-stepper.tsx:48); Today Button default 40 / 48 (outline)
-- Padding / gap: root `flex-col`; row `gap-2`; range line `mt-4 mb-5` (16px / 20px); note `ml-2.5` (10px)
+- Padding / gap: root `flex-col`; row `gap-2`; range line `mt-4 mb-4` (16px); note `ml-2` (8px)
 - Radius / border: inherited
-- Text: range line `text-xs text-foreground` (12px); note `text-muted-foreground`
+- Text: range line `text-meta text-foreground` (12px); note `text-muted-foreground`
 - Icon size: inherited from DateStepper (Button svg 16px)
 - States: Today `disabled` when `date === today` -> `opacity-50 cursor-not-allowed`; others inherited
 - Differs from the spec: none.
@@ -931,7 +931,7 @@ The kit now follows the spec except for the places below. Everything else that t
 
 | Where                                    | Difference                                                                           | Why it is open                                                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `Badge` as a link                        | The press area is about 26px tall                                                    | `overflow-hidden` clips an enlarged hit area; a link badge needs a different shape, not a class                   |
+| `Badge` as a link                        | The press area is about 30px tall                                                    | `overflow-hidden` clips an enlarged hit area; a link badge needs a different shape, not a class                   |
 | `Button`, `NumberInput`, `ConfirmDialog` | `aria-disabled:pointer-events-none` hides the `cursor-not-allowed` look              | Removing it lets a click reach an `aria-disabled` button; the handlers rely on it                                 |
 | `DropdownMenuItem` disabled              | `pointer-events-none` hides the `cursor-not-allowed` look                            | Same reason; Radix sets it                                                                                        |
 | `Toaster`                                | Font size, radius and button sizes come from the sonner package                      | Not controlled here; check against the 12px and 40px rules when sonner is updated                                 |
@@ -957,6 +957,20 @@ The user confirmed these on 2026-11-28 (option A) and #69 applied them.
 | 12  | StatCard value                                                                      | 24px, 30px from xl                             | `text-stat`: 24px, 30px from md (type tokens switch at md) |
 
 New tokens in `@sirloinbh/design-tokens`: colors `destructive-foreground` and `overlay`; text styles `text-stat` and `text-title`. A `--control-height` token was not added: the 40px and 48px heights stay as `h-10` and `pointer-coarse:min-h-12`. No new package.
+
+The user confirmed these on 2026-11-29 and #108 applied them: every half-step padding, margin and gap rounds up to the next 4px step, except inline code, which drops its 2px.
+
+| #   | Change                                                            | Before                    | Now                                 |
+| --- | ----------------------------------------------------------------- | ------------------------- | ----------------------------------- |
+| 13  | Label to control in ListToolbar, Textarea to its counter          | `gap-1.5` 6px             | `gap-2` 8px                         |
+| 14  | Heatmap cell gap and weekday column gap                           | `gap-0.5` 2px             | `gap-1` 4px (the grid is wider)     |
+| 15  | MonthCalendar day cell: inner gap, `td` padding                   | `gap-0.5`, `p-0.5` 2px    | `gap-1`, `p-1` 4px                  |
+| 16  | Markdown inline code vertical padding                             | `py-0.5` 2px              | none                                |
+| 17  | Badge vertical padding (height)                                   | `py-0.5` 2px (about 26px) | `py-1` 4px (about 30px)             |
+| 18  | Button `sm` gap and svg-only side padding                         | `gap-1.5` 6px, `px-2.5`   | `gap-2` 8px, `px-3` 12px            |
+| 19  | CardHeader, DrawerHeader, SheetHeader gap                         | `gap-1.5` 6px             | `gap-2` 8px                         |
+| 20  | Menu, select and combobox rows and group labels, vertical padding | `py-1.5` 6px              | `py-2` 8px (group labels 36px tall) |
+| 21  | StatCard icon box padding and unit margin                         | `p-1.5`, `ml-1.5` 6px     | `p-2`, `ml-2` 8px                   |
 
 # Coverage check
 
