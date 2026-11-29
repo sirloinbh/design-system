@@ -1,7 +1,8 @@
 # #104 Let a menu item be current on several paths
 
 - Issue: [sirloinbh/design-system#104](https://github.com/sirloinbh/design-system/issues/104)
-  Release: minor
+
+Release: minor
 
 ## Changes — 2026-11-29
 
