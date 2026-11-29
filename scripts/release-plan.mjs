@@ -11,9 +11,12 @@ export const BUMPS = ['none', 'patch', 'minor', 'major'];
 export const FIRST_VERSION = '1.0.0';
 const VERSION = /^\d+\.\d+\.\d+$/;
 
-/** The bump a change record asks for; a record without a Release line counts as patch. */
+/**
+ * The bump a change record asks for; a record without a Release line counts as patch. The line may be a list item
+ * (`- Release: minor`) and may end with a note (`Release: none (documentation only)`) (#111).
+ */
 export function parseBump(text) {
-  const match = text.match(/^Release:\s*(major|minor|patch|none)\s*$/im);
+  const match = text.match(/^(?:[-*]\s+)?Release:\s*(major|minor|patch|none)\b/im);
   return match ? match[1].toLowerCase() : 'patch';
 }
 

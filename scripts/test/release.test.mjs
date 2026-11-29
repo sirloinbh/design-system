@@ -15,6 +15,10 @@ test('a change record asks for a bump with a Release line, and counts as patch w
   assert.equal(parseBump('# x\n\nRelease: minor\n'), 'minor');
   assert.equal(parseBump('# x\nrelease: NONE\n'), 'none');
   assert.equal(parseBump('# x\n\nno line\n'), 'patch');
+  assert.equal(parseBump('# x\n\n- Issue: #1\n- Release: minor\n'), 'minor', 'a list item counts (#111)');
+  assert.equal(parseBump('# x\n\n- Release: none (documentation only)\n'), 'none', 'a trailing note is allowed');
+  assert.equal(parseBump('# x\n\nRelease: minority\n'), 'patch', 'the level must be a whole word');
+  assert.equal(parseBump('# x\n\nThe Release: major line is described here\n'), 'patch', 'only a line that starts with it');
   assert.equal(highestBump(['patch', 'major', 'minor']), 'major');
   assert.equal(highestBump([]), 'none');
 });

@@ -4,12 +4,14 @@ One section per release of this repository (the package `@sirloinbh/design-token
 
 ## 1.2.0
 
-A menu item in `AppShell` can be the current page on several paths. App changes: none needed (minor). Apps receive `NavItem.activePaths`, an optional list of extra paths (and everything below them) on which the item is marked as the current page; items without it behave as before. The first user is one "Profile" menu item that covers five areas with their own addresses.
+A menu item in `AppShell` can be the current page on several paths, and the kit has the Level menu components. App changes: none needed (minor). Apps receive `NavItem.activePaths`, an optional list of extra paths (and everything below them) on which the item is marked as the current page; items without it behave as before. The first user is one "Profile" menu item that covers five areas with their own addresses. Apps also receive `src/components/goal-level/` (`LevelLadder`, `LevelCard`, `LevelResultEntry`, `RevisionHistory`, `SubGoalList`, `LevelStatusBadge`) for the Level menu of project-standards ADR-0032; no app uses them until its Level menu is built (project-standards#1257).
 
 Changes:
 
 - #104 Let a menu item be current on several paths (minor; docs/changes/104-navitem-active-paths.md)
 - #106 Release v1.2.0: CHANGELOG section (none; docs/changes/106-release-1-2-0.md)
+- #109 Add the Level menu components (minor; docs/changes/109-goal-level-components.md)
+- #111 Read list-style Release lines and list #109 in the 1.2.0 notes (none; docs/changes/111-release-line-list-item.md)
 
 ## 1.1.0
 
