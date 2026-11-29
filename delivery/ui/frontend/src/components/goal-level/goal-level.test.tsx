@@ -97,6 +97,7 @@ test('the level card shows the target, the real rate in words, a capped bar, the
   const link = screen.getByRole('link', { name: /Body fat Lv1/ });
   expect(link).toHaveAttribute('href', 'https://health.example.com/level#lv1');
   expect(link).toHaveTextContent('Related');
+  expect(screen.getByRole('heading', { level: 3, name: 'Linked goals' })).toBeInTheDocument();
 });
 
 test('the level card without a result has an indeterminate bar and no linked goals section', () => {

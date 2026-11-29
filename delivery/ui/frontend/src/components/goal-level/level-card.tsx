@@ -47,6 +47,7 @@ export function LevelCard({
 }) {
   const known = typeof rate === 'number' && Number.isFinite(rate);
   const percent = known ? Math.round(rate * 100) : null;
+  const SubHeading = headingLevel === 'h2' ? 'h3' : 'h4';
   return (
     <Card data-slot="level-card" className={cn('gap-4', className)}>
       <CardHeader>
@@ -77,7 +78,7 @@ export function LevelCard({
         />
         {links.length > 0 && (
           <section aria-label="Linked goals" className="flex flex-col gap-1">
-            <h3 className="text-caption text-muted-foreground">Linked goals</h3>
+            <SubHeading className="text-caption text-muted-foreground">Linked goals</SubHeading>
             <ul className="flex flex-col">
               {links.map((link) => (
                 <li key={link.href}>
