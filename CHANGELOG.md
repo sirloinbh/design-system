@@ -2,6 +2,15 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.2.0
+
+A menu item in `AppShell` can be the current page on several paths. App changes: none needed (minor). Apps receive `NavItem.activePaths`, an optional list of extra paths (and everything below them) on which the item is marked as the current page; items without it behave as before. The first user is one "Profile" menu item that covers five areas with their own addresses.
+
+Changes:
+
+- #104 Let a menu item be current on several paths (minor; docs/changes/104-navitem-active-paths.md)
+- #106 Release v1.2.0: CHANGELOG section (none; docs/changes/106-release-1-2-0.md)
+
 ## 1.1.0
 
 The top bar shows the app's icon instead of its name, and the kit follows the new UI spec. App changes: none needed (minor). Apps receive the icon in the top bar (the registry `icon` value, rendered into `lib/apps.ts` since project-standards#1213), the spec alignment (40px controls, 44px press areas, 16px page padding, new `destructive-foreground`, `overlay`, `text-stat` and `text-title` tokens), the top bar search text, and new helpers: `formatCurrency`, month helpers, a `DescriptionList`, and hooks for returning focus, copying text and filter state in the URL. This section covers main since v1.0.1; v1.0.2 was cut from `release/1.0.x`, so its #91 is already in the section below.
