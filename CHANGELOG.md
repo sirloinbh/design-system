@@ -2,6 +2,15 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.2.1
+
+Kit spacing follows the 4px steps of the UI spec. App changes: none needed (patch). Apps receive the components with every half-step padding, margin and gap rounded up to the next 4px step: `ListToolbar`, `MonthCalendar`, `Heatmap`, `StatCard`, `Badge` (about 30px tall, was 26px), `Button` `sm`, the card, drawer and sheet headers, menu, select and combobox rows, and the `Textarea` counter. `Markdown` inline code drops its 2px vertical padding.
+
+Changes:
+
+- #108 Use 4px spacing steps in every kit component (patch; docs/changes/108-four-px-spacing.md)
+- #114 Release v1.2.1: CHANGELOG section (none; docs/changes/114-release-1-2-1.md)
+
 ## 1.2.0
 
 A menu item in `AppShell` can be the current page on several paths, and the kit has the Level menu components. App changes: none needed (minor). Apps receive `NavItem.activePaths`, an optional list of extra paths (and everything below them) on which the item is marked as the current page; items without it behave as before. The first user is one "Profile" menu item that covers five areas with their own addresses. Apps also receive `src/components/goal-level/` (`LevelLadder`, `LevelCard`, `LevelResultEntry`, `RevisionHistory`, `SubGoalList`, `LevelStatusBadge`) for the Level menu of project-standards ADR-0032; no app uses them until its Level menu is built (project-standards#1257).
