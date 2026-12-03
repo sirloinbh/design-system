@@ -107,7 +107,7 @@ function AppShell({
         Skip to main content
       </a>
       <header className="sticky top-0 z-[var(--z-sticky)] border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="flex h-14 items-center gap-2 pr-[max(env(safe-area-inset-right),var(--page-x))] pl-[max(env(safe-area-inset-left),var(--page-x))]">
+        <div className="flex h-14 items-center gap-1 min-[360px]:gap-2 pr-[max(env(safe-area-inset-right),var(--page-x))] pl-[max(env(safe-area-inset-left),var(--page-x))]">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -128,7 +128,7 @@ function AppShell({
             to="/"
             aria-label={appName}
             title={appName}
-            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center pointer-coarse:min-h-12 pointer-coarse:min-w-12 rounded-md px-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center pointer-coarse:min-h-12 pointer-coarse:min-w-12 max-[359px]:min-w-0 rounded-md px-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <CurrentAppIcon className={ICON_SIZE.feature} aria-hidden />
           </Link>
