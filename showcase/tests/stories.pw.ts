@@ -99,3 +99,24 @@ for (const entry of entries) {
     }
   }
 }
+
+// The shell's top bar fits a 320px phone: no sideways scroll (#178).
+test('layout-appshell--default has no horizontal overflow at 320px on a touch screen', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 800 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+  await page.goto('/iframe.html?id=layout-appshell--default&viewMode=story');
+  await page.waitForSelector('body.sb-show-main');
+  await page.waitForLoadState('networkidle');
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  await context.close();
+});
