@@ -2,6 +2,16 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.2.2
+
+The `AppShell` top bar fits a 320px phone. App changes: none needed (patch). Below 360px the items of the top bar sit 4px apart and the logo link may shrink to its icon, so a page no longer scrolls sideways at 320px.
+
+Changes:
+
+- #175 Commit the sync snapshot to the project-standards pin PR (none; docs/changes/175-pin-pr-snapshot.md)
+- #178 AppShell top bar fits 320px (patch; docs/changes/178-appshell-320px.md)
+- #180 Release v1.2.2: CHANGELOG section (none; docs/changes/180-release-1-2-2.md)
+
 ## 1.2.1
 
 Kit spacing follows the 4px steps of the UI spec. App changes: none needed (patch). Apps receive the components with every half-step padding, margin and gap rounded up to the next 4px step: `ListToolbar`, `MonthCalendar`, `Heatmap`, `StatCard`, `Badge` (about 30px tall, was 26px), `Button` `sm`, the card, drawer and sheet headers, menu, select and combobox rows, and the `Textarea` counter. `Markdown` inline code drops its 2px vertical padding.
