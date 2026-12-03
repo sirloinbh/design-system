@@ -17,7 +17,7 @@ Each change record (`docs/changes/<issue>-<slug>.md`) may carry one line `Releas
 
 1. Open a release PR: run `node scripts/release-plan.mjs`, paste the draft as the newest `## <version>` section of `CHANGELOG.md`, and name the app changes a **major** release needs under it. `npm run check` and review as usual.
 2. After the merge, the user pushes the tag `v<version>` on the merge commit (user step, like the package tags).
-3. `release.yml` checks the tag against the newest CHANGELOG version, creates the Release, and opens or updates the PR `chore/design-system-<version>` in project-standards that raises `versions.json` `design-system` to that version and commit.
+3. `release.yml` checks the tag against the newest CHANGELOG version, creates the Release, and opens or updates the PR `chore/design-system-<version>` in project-standards that raises `versions.json` `design-system` to that version and commit. When the release changes the files the apps receive, `scripts/update-pin-snapshot.mjs` then commits the regenerated `scripts/test/fixtures/sync-snapshot.json` to that branch as a second commit, so `check` passes without a manual commit (#175); review that file list in the PR.
 4. project-standards reviews that PR (and checks the release against every app, #1178). After the merge its sync opens a PR in each app, in wave order (ADR-0029).
 
 A major release is merged in project-standards only together with the app changes it needs.

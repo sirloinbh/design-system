@@ -133,3 +133,21 @@ test('an installation token is requested for project-standards only', async () =
   await assert.rejects(installationToken({ appId: '', privateKey, fetchImpl }), /PIN_APP_ID/);
   await assert.rejects(installationToken({ appId: '1', privateKey: 'nope', fetchImpl }), /PEM/);
 });
+
+test('the regenerated sync snapshot is committed to the pin branch only when it changed (#1248)', async () => {
+  const { pushSnapshot, SNAPSHOT } = await import('../update-pin-snapshot.mjs');
+  const calls = [];
+  const request = async (method, url, body) => {
+    calls.push({ method, url, body });
+    return method === 'GET' ? { content: Buffer.from('old\n').toString('base64'), sha: 'blob1' } : null;
+  };
+  assert.equal(await pushSnapshot({ request, version: '1.3.0', text: 'old\n' }), false);
+  assert.equal(calls.length, 1, 'an unchanged snapshot makes no commit');
+  assert.equal(await pushSnapshot({ request, version: '1.3.0', text: 'new\n' }), true);
+  const put = calls.find((c) => c.method === 'PUT');
+  assert.match(put.url, new RegExp(`${SNAPSHOT}$`));
+  assert.equal(put.body.branch, 'chore/design-system-1.3.0');
+  assert.equal(put.body.sha, 'blob1');
+  assert.equal(Buffer.from(put.body.content, 'base64').toString('utf8'), 'new\n');
+  assert.match(put.body.message, /sync snapshot for design-system v1\.3\.0/);
+});

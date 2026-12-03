@@ -32,6 +32,7 @@ ${notes}
 
 ## Verification
 - \`npm run check\` runs in this PR. Before merging, check the release against every app (#1178).
+- If the release changes the files the apps receive, a second commit \`test: update the sync snapshot\` holds the regenerated \`scripts/test/fixtures/sync-snapshot.json\`: review that file list.
 
 ## Check before merging
 - [ ] A major release lists app changes in its notes; merge only together with them.
