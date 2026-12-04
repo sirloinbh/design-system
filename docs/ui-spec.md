@@ -858,7 +858,7 @@ The message names the shared icon to import instead.
 
 ## TagInput
 
-- Source: `src/components/multi-select/tag-input.tsx (chip: src/components/multi-select/tag-chip.tsx, `TagChip`)`
+- Source: `src/components/multi-select/tag-input.tsx`
 - Size: field is the shared Input (40 / 48); chip `min-h-8` 32px, remove button `size-8` 32px / `pointer-coarse:size-10` 40px
 - Padding / gap: root and chip row `gap-2`; chip `pl-3 pr-1`, `gap-1`
 - Radius / border: chip `rounded-full border border-input bg-muted`
@@ -866,6 +866,17 @@ The message names the shared icon to import instead.
 - Icon size: remove icon `size-4` 16px
 - States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; field disabled at the tag limit; invalid/loading none
 - Differs from the spec: none.
+
+## TagChip
+
+- Source: `src/components/multi-select/tag-chip.tsx`
+- Size: chip `min-h-8` 32px; remove button `size-8` 32px / `pointer-coarse:size-10` 40px
+- Padding / gap: `pl-3 pr-1`, `gap-1`
+- Radius / border: `rounded-full border border-input bg-muted`
+- Text: `text-body-sm`, label `break-all`
+- Icon size: `size-4` 16px
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; invalid/loading none
+- Differs from the spec: the remove button is 32px on a pointer screen, below the 40px control size, because it sits inside a 32px chip; touch screens get 40px.
 
 ## AppSwitcher
 

@@ -78,5 +78,5 @@ test('chosen values show as chips with their own remove buttons', () => {
 test('text that matches nothing shows the empty message in a status region', () => {
   render(<Harness />);
   fireEvent.change(field(), { target: { value: 'zzz' } });
-  expect(screen.getByRole('status')).toHaveTextContent('No matches');
+  expect(screen.getByText('No matches')).toHaveAttribute('role', 'status');
 });
