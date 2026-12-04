@@ -834,6 +834,17 @@ The message names the shared icon to import instead.
 - States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
+## KpiCard
+
+- Source: `src/components/kpi-card/kpi-card.tsx` (helper `src/components/kpi-card/sparkline.tsx`: `Sparkline`)
+- Size: card width by its container; sparkline `h-7` 28px, full width
+- Padding / gap: card `p-4` (`xl:p-5`), `gap-3`; change `gap-1`
+- Radius / border: inherited from Card (`shadow-none`)
+- Text: label `text-caption`; value `text-stat`; unit `text-caption`; change `text-meta font-medium`; note `text-meta`
+- Icon size: the passed icon in a `p-2` chip, as in StatCard; sparkline last point radius 2
+- States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
