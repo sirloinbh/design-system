@@ -850,7 +850,7 @@ The message names the shared icon to import instead.
 - Source: `src/components/command-palette/command-palette.tsx`
 - Size: Dialog content, full screen under 640px, `sm:top-[20%]` above; field `h-10` 40px / `pointer-coarse:h-12` 48px; option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-[60dvh]`
 - Padding / gap: option `px-3 py-1`; group `gap-1`; list `gap-3`
-- Radius / border: field box `rounded-md border`; option `rounded-md`; shortcut `rounded-sm border`
+- Radius / border: field box `rounded-md border`; option `rounded-md`; shortcut `rounded-sm border bg-background`
 - Text: option `text-body-sm`; group label `text-caption font-medium text-muted-foreground`; shortcut `text-caption`
 - Icon size: search icon `size-4` 16px
 - States: active option `bg-accent text-accent-foreground`; focus stays in the field (`ring-[3px] ring-ring/50` on the box); empty text; disabled/invalid/loading none
@@ -861,7 +861,7 @@ The message names the shared icon to import instead.
 - Source: `src/components/command-palette/shortcuts-modal.tsx`
 - Size: Dialog content; list `max-h-[60dvh]`
 - Padding / gap: groups `gap-4`; rows `gap-1`; row `gap-3`
-- Radius / border: key `rounded-sm border bg-muted`
+- Radius / border: key `rounded-sm border bg-background`
 - Text: row `text-body-sm`; group title `text-caption font-medium text-muted-foreground`; key `text-caption`
 - Icon size: close button inherited from Dialog
 - States: none beyond Dialog; disabled/invalid/loading none

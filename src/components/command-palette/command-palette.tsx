@@ -158,7 +158,7 @@ function CommandPalette({
                 >
                   <span>{command.label}</span>
                   {command.shortcut ? (
-                    <kbd className="shrink-0 rounded-sm border bg-muted px-1 font-sans text-caption text-foreground">
+                    <kbd className="shrink-0 rounded-sm border bg-background px-1 font-sans text-caption text-foreground">
                       {command.shortcut}
                     </kbd>
                   ) : null}
