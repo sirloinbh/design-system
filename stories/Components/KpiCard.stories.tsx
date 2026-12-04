@@ -48,6 +48,7 @@ export const NoLine: Story = {
 };
 
 export const SparklineOnly: Story = {
+  args: { label: 'Trend', value: '' },
   render: () => (
     <div className="w-40">
       <Sparkline values={[3, 5, 4, 7, 6, 9]} label="Rising" />
