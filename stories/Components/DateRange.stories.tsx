@@ -8,6 +8,37 @@ import { QuickDateChips } from '../../src/components/ui/quick-date-chips';
 // A fixed "today" keeps the screenshots the same every day.
 const today = '2026-12-04';
 
+function RangeDemo({
+  initial,
+  presets,
+}: {
+  initial: { from: string; to: string };
+  presets?: boolean;
+}) {
+  const [value, setValue] = useState(initial);
+  return (
+    <DateRangeField
+      label="Period"
+      value={value}
+      onValueChange={setValue}
+      today={today}
+      presets={presets}
+    />
+  );
+}
+
+function ChipsDemo() {
+  const [value, setValue] = useState({ from: '2026-12-04', to: '2026-12-04' });
+  return <QuickDateChips today={today} value={value} onPick={setValue} />;
+}
+
+function MonthDemo() {
+  const [value, setValue] = useState('2026-11');
+  return (
+    <MonthField label="Month" value={value} onValueChange={setValue} today={today} max="2026-12" />
+  );
+}
+
 const meta = {
   title: 'Components/Date range and month',
   decorators: [
@@ -24,39 +55,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Range: Story = {
-  render: () => {
-    const [value, setValue] = useState({ from: '2026-11-01', to: '2026-11-30' });
-    return (
-      <DateRangeField label="Period" value={value} onValueChange={setValue} today={today} presets />
-    );
-  },
+  render: () => <RangeDemo initial={{ from: '2026-11-01', to: '2026-11-30' }} presets />,
 };
 
 export const RangeInvalid: Story = {
-  render: () => {
-    const [value, setValue] = useState({ from: '2026-11-20', to: '2026-11-05' });
-    return <DateRangeField label="Period" value={value} onValueChange={setValue} today={today} />;
-  },
+  render: () => <RangeDemo initial={{ from: '2026-11-20', to: '2026-11-05' }} />,
 };
 
-export const Chips: Story = {
-  render: () => {
-    const [value, setValue] = useState({ from: '2026-12-04', to: '2026-12-04' });
-    return <QuickDateChips today={today} value={value} onPick={setValue} />;
-  },
-};
+export const Chips: Story = { render: () => <ChipsDemo /> };
 
-export const Month: Story = {
-  render: () => {
-    const [value, setValue] = useState('2026-11');
-    return (
-      <MonthField
-        label="Month"
-        value={value}
-        onValueChange={setValue}
-        today={today}
-        max="2026-12"
-      />
-    );
-  },
-};
+export const Month: Story = { render: () => <MonthDemo /> };
