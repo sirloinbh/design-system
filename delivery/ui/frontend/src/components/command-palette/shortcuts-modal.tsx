@@ -35,7 +35,7 @@ function ShortcutsModal({
                   >
                     <dt>{shortcut.label}</dt>
                     <dd>
-                      <kbd className="rounded-sm border bg-muted px-1 font-sans text-caption">
+                      <kbd className="rounded-sm border bg-background px-1 font-sans text-caption">
                         {shortcut.keys}
                       </kbd>
                     </dd>
