@@ -80,8 +80,8 @@ export const ICON_MEANINGS = [
   { name: 'MoreIcon', icon: 'Ellipsis', alternates: ['EllipsisVertical', 'MoreHorizontal'] },
   {
     name: 'BackToTopIcon',
-    icon: 'ArrowUp',
-    alternates: ['ChevronUp', 'ArrowUpToLine', 'CircleArrowUp'],
+    icon: 'ArrowUpToLine',
+    alternates: ['CircleArrowUp', 'MoveUp'],
   },
   { name: 'AppSwitcherIcon', icon: 'LayoutGrid', alternates: ['Grid', 'Grid3x3'] },
   {

@@ -75,7 +75,7 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 | Home                          | `HomeIcon`                                        | `Home`                   | `House`                                        |
 | Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`                    |
 | More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                             |
-| Back to the top of the page   | `BackToTopIcon`                                   | `ArrowUp`                | `ChevronUp`, `ArrowUpToLine`                   |
+| Back to the top of the page   | `BackToTopIcon`                                   | `ArrowUpToLine`          | `CircleArrowUp`, `MoveUp`                      |
 | Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                              |
 | Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`                  |
 | Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`                    |
@@ -859,7 +859,7 @@ The message names the shared icon to import instead.
 
 ## ScrollShadows
 
-- Source: `src/components/scroll-aids/scroll-shadows.tsx (helper scroll-edges.ts: `hiddenEdges`)`
+- Source: `src/components/scroll-aids/scroll-shadows.tsx` (helper scroll-edges.ts: `hiddenEdges`)
 - Size: fills its container (`h-full w-full`); shadow strips `h-4` / `w-4` 16px
 - Padding / gap: none
 - Radius / border: area `rounded-sm`
