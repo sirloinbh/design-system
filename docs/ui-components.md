@@ -145,6 +145,18 @@ When a failure replaces the content, use a screen from `src/components/error-scr
 
 Say what failed in the `title` ("Entries could not be loaded", not "Error"). Leave `onRetry` out when trying again cannot help. A signed-out person goes to the sign-in screen, not to `PermissionDenied`. The icons are `ErrorIcon`, `OfflineIcon`, `NotFoundIcon` and `LockedIcon` in `src/lib/icons.ts`.
 
+## Empty screens after an action (#140)
+
+The first empty state of a list stays `EmptyState` ("No entries yet" with an add button). The three variants below are for a list that was empty because of something the person just did. They live in `src/components/empty-states/`, follow the UI Pattern Atlas patterns [No Results](https://uipatternatlas.com/), No Filter Results and Emptied State, and are announced politely (`role="status"`). The Atlas map ([docs/atlas-map.md](atlas-map.md)) skips `all-caught-up`, so there is no such component: use `EmptyState` with a plain title.
+
+| Situation                                   | What to use                                                                                            | Next step it offers                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| A search found nothing                      | `NoResults query={query} onClear={clear}`: "No results for “bench”" (words over 40 characters are cut) | Clear search                                                |
+| Filters left nothing                        | `NoFilterResults subject="workouts" onReset={reset}`                                                   | Reset filters                                               |
+| The person removed or cleared the last item | `EmptiedState subject="workouts" onUndo={undo}`: "All workouts removed"                                | Undo (leave `onUndo` out when the removal cannot be undone) |
+
+They carry a title and one button, no explanatory text (screen text rule). Pick by cause: search words, then `NoResults`; filters, then `NoFilterResults`; both, then `NoResults` with the words and `onClear` clearing both. `headingLevel` follows the page, as in `EmptyState`.
+
 ## Search
 
 `AppShell` has a "Search this app" button in the top bar (#58). It opens `SearchDialog` (built on `Dialog`), also with `Ctrl+K` / `Cmd+K` and `/`. Pass `pages` (`{ title, path, keywords? }`) for pages outside the menu and `searchContent(query, signal)` for the app's own content (`SearchResult`: `title`, `href`, `kind`, `snippet?`). Menus are always searched. Content search is debounced, aborts the previous request and uses `LoadingRegion` and `LoadFailed`. Keyboard and screen reader behavior: the input is a combobox named "Search this app" over a listbox, the arrows move, `Enter` opens, `Esc` closes, and the result count is announced. Details: [layout.md](layout.md).
