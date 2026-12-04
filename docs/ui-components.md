@@ -2,8 +2,6 @@
 
 These are the shadcn/ui base components all 8 apps use in the same form (#123, [ADR-0001](adr/0001-shadcn-ui-icons-emoji.md)). The source is `templates/ui/`, and it is synced as centrally managed files to each app's `frontend/src/components/ui/`. Screen rules follow the [design system](design-system.md).
 
-Which UI Pattern Atlas patterns the kit has, will build or skips is in the [Atlas map](atlas-map.md).
-
 ## List
 
 | File                                 | Exports                                                                                                                                                                                                                            | Note                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |

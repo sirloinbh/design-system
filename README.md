@@ -32,6 +32,7 @@ Showcase (Storybook, #1179): not set up yet. Release process: not set up yet (ve
 - [docs/design-system.md](docs/design-system.md): the screen rules every app follows.
 - [docs/layout.md](docs/layout.md): the common app shell, menu order and responsive rules.
 - [docs/ui-components.md](docs/ui-components.md): the shared component list, touch targets, cursor, pick-instead-of-type rules.
+- [docs/atlas-map.md](docs/atlas-map.md): every UI Pattern Atlas pattern with a decision (have, build or skip) and the card that builds it.
 - [docs/design-tokens.md](docs/design-tokens.md): the token values.
 - [docs/screen-text-check.md](docs/screen-text-check.md): English-only screen text.
 - [docs/adr/](docs/adr/): UI decisions moved from project-standards (ADR-0001 to ADR-0004). Later decisions are numbered from ADR-0005.
