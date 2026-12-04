@@ -845,6 +845,28 @@ The message names the shared icon to import instead.
 - States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
 
+## MultiSelect
+
+- Source: `src/components/multi-select/multi-select.tsx`
+- Size: field is the shared Input (40 / 48); option `min-h-10` 40px / `pointer-coarse:min-h-12` 48px; list `max-h-72`
+- Padding / gap: root `gap-2`; option `px-2 py-2`; list `p-1`
+- Radius / border: list `rounded-md border`; option `rounded-sm`
+- Text: `text-body-sm`
+- Icon size: check mark `size-4` 16px
+- States: option hover and active `bg-accent text-accent-foreground`; selected shows a check and `aria-selected`; list `hidden` when closed or empty; empty text in a status region; disabled inherited from Input; invalid/loading none
+- Differs from the spec: none.
+
+## TagInput
+
+- Source: `src/components/multi-select/tag-input.tsx (chip: src/components/multi-select/tag-chip.tsx, `TagChip`)`
+- Size: field is the shared Input (40 / 48); chip `min-h-8` 32px, remove button `size-8` 32px / `pointer-coarse:size-10` 40px
+- Padding / gap: root and chip row `gap-2`; chip `pl-3 pr-1`, `gap-1`
+- Radius / border: chip `rounded-full border border-input bg-muted`
+- Text: `text-body-sm`
+- Icon size: remove icon `size-4` 16px
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; field disabled at the tag limit; invalid/loading none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`

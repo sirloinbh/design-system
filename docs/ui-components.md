@@ -262,6 +262,21 @@ Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card)
 - Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
 - Charts with axes, tooltips and tables are the `chart` module, not this.
 
+## Choosing and tagging
+
+Atlas patterns: [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox), [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [segmented-control](https://ui-pattern-atlas.pages.dev/patterns/segmented-control) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                           | Component                       | Behaviour                                                                                     |
+| ---------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- |
+| One of 2 to 5 views or modes                   | `SegmentedControl`              | Always exactly one chosen                                                                     |
+| One value, with suggestions, free text allowed | `Combobox`                      | Filtered list; any typed value is accepted                                                    |
+| Several values from a fixed list               | `MultiSelect` (`multi-select/`) | Chosen values show as removable chips; the list stays open while you pick; only listed values |
+| Several free-form words                        | `TagInput` (`multi-select/`)    | Enter or comma adds a chip; Backspace removes the last; duplicates and blanks are skipped     |
+| 2 to 5 on/off choices                          | `ToggleChips`                   | No list needed                                                                                |
+
+- Each chip's remove button is named "Remove <value>". Both inputs are named by `aria-label` or a `label`; `MultiSelect` also needs a `listLabel` for its list.
+- Enter in either field never submits the form around it.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
