@@ -74,6 +74,7 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 | Day log (the daily record)    | `DayLogIcon`                                      | `NotebookPen`            | `NotebookText`, `ClipboardList`       |
 | Home                          | `HomeIcon`                                        | `Home`                   | `House`                               |
 | Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`           |
+| More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                    |
 | Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                     |
 | Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`         |
 | Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`           |
@@ -710,6 +711,39 @@ The message names the shared icon to import instead.
 - Text: menu item `text-body-sm`, active `font-medium`; footer `text-caption text-muted-foreground`; skip link inherited
 - Icon size: menu item icon `size-4` 16px; app icon `size-6` 24px; top bar icon buttons svg `size-4` (Button default)
 - States: menu item default `text-body-sm`; hover `bg-sidebar-accent text-sidebar-accent-foreground`; active (current page) `bg-sidebar-accent font-medium text-sidebar-accent-foreground`; focus `ring-[3px] ring-sidebar-ring/50`; header `bg-background/95` (`/80` with backdrop-filter); skip link visible on focus `bg-primary text-primary-foreground`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## BottomTabBar
+
+- Source: `src/components/layout/bottom-tab-bar.tsx`
+- Size: tab `min-h-14` 56px, width `flex-1`; at most 5 tabs (more: 4 and a "More" button)
+- Padding / gap: tab `px-1`, icon over label `gap-1`; bar adds the bottom, left and right safe-area insets
+- Radius / border: bar `border-t`; no radius
+- Text: `text-caption`, label `truncate`
+- Icon size: `ICON_SIZE.menu` 16px
+- States: default `text-muted-foreground`; hover `text-foreground`; current `aria-current="page"` `font-medium text-primary`; focus `ring-[3px] ring-ring/50` inset; disabled/invalid/loading none
+- Differs from the spec: none. Tabs are 56px, above the 48px touch target.
+
+## NavigationRail
+
+- Source: `src/components/layout/navigation-rail.tsx`
+- Size: rail `w-20` 80px; item `min-h-14` 56px; icon pill `h-8 w-12`
+- Padding / gap: list `p-2 gap-1`; item `px-1 py-2 gap-1`
+- Radius / border: item `rounded-md`; icon pill `rounded-full`
+- Text: `text-caption`, label `truncate`
+- Icon size: `ICON_SIZE.menu` 16px
+- States: default `text-muted-foreground`; hover `text-foreground`, pill `bg-sidebar-accent/60`; current `aria-current="page"` `font-medium`, pill `bg-sidebar-accent`; focus `ring-[3px] ring-sidebar-ring/50`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SafeArea
+
+- Source: `src/components/layout/safe-area.tsx`
+- Size: none (a div)
+- Padding / gap: `pt/pr/pb/pl-[env(safe-area-inset-*)]` for the named edges only
+- Radius / border: none
+- Text: inherited
+- Icon size: none
+- States: none; insets are 0 without `viewport-fit=cover`
 - Differs from the spec: none.
 
 ## AppSwitcher
