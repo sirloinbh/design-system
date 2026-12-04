@@ -1125,7 +1125,7 @@ The message names the shared icon to import instead.
 - Use: the same choice as RadioGroup, shown as a card with a short description, for options that need a sentence each (a plan, a delivery method). The whole card is the press area.
 - Size: card `min-h-12` (48px), width fills the group
 - Padding / gap: `p-4`, `gap-3`
-- Radius / border: `rounded-md border border-border`; chosen `border-primary bg-primary/5`
+- Radius / border: `rounded-md border border-border`; chosen `border-primary` with a 1px primary ring (no tint, so the muted description keeps its contrast)
 - Text: as RadioGroup
 - Icon size: as RadioGroup
 - States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled muted text
