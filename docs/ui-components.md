@@ -157,6 +157,19 @@ The first empty state of a list stays `EmptyState` ("No entries yet" with an add
 
 They carry a title and one button, no explanatory text (screen text rule). Pick by cause: search words, then `NoResults`; filters, then `NoFilterResults`; both, then `NoResults` with the words and `onClear` clearing both. `headingLevel` follows the page, as in `EmptyState`.
 
+## Form errors (#138)
+
+Two pieces in `src/components/form-errors/`, on top of `FieldError` and `invalidProps`. They follow the UI Pattern Atlas patterns Inline Validation and Error Summary. The Atlas map ([docs/atlas-map.md](atlas-map.md)) skips Shake on Error: the message is the signal, not the motion.
+
+| Situation                                                  | What to use                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A field should say what is wrong once the person leaves it | `useInlineValidation({ name, value, validate })`: the message shows after the first blur, then follows the value and clears when it is fixed. Spread `fieldProps` onto the control and render `<FieldError name={name}>{error}</FieldError>` |
+| The form was submitted with errors                         | `ErrorSummary errors={[{ name, label, message }]} focusKey={attempts}`: a heading and one link per error. It takes focus, so a screen reader reads it, and each link moves focus to its field                                                |
+
+`validate` returns the message or `undefined`. On submit call `check()` of each field: it shows the message and returns whether the value is valid, so the same message appears inline and in the summary. Pass the number of submit attempts as `focusKey`, so a second failed submit takes focus again. `reset()` forgets that the field was visited, for a saved or cleared form.
+
+Rules: do not validate while the person is typing the first time (that flags "Enter a name" on the first letter); say what to do ("Enter a number above zero"), not what is wrong ("Invalid"); the summary only lists, so every line must also be visible at its field. Fields that are marked with `invalidProps` are found by the summary links through `aria-describedby`, so no extra ids are needed.
+
 ## Search
 
 `AppShell` has a "Search this app" button in the top bar (#58). It opens `SearchDialog` (built on `Dialog`), also with `Ctrl+K` / `Cmd+K` and `/`. Pass `pages` (`{ title, path, keywords? }`) for pages outside the menu and `searchContent(query, signal)` for the app's own content (`SearchResult`: `title`, `href`, `kind`, `snippet?`). Menus are always searched. Content search is debounced, aborts the previous request and uses `LoadingRegion` and `LoadFailed`. Keyboard and screen reader behavior: the input is a combobox named "Search this app" over a listbox, the arrows move, `Enter` opens, `Esc` closes, and the result count is announced. Details: [layout.md](layout.md).
