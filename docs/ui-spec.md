@@ -1107,6 +1107,42 @@ The message names the shared icon to import instead.
 - States: as Input; `aria-invalid` and `aria-describedby` pass through; the unit is added to the accessible description; the prefix is decoration (`aria-hidden`)
 - Differs from the spec: none. Numeric keypad on phones (`inputmode` numeric, or decimal with `decimals`).
 
+## RadioGroup
+
+- Source: `src/components/ui/radio-group.tsx` (exports RadioGroup, RadioGroupItem, RadioOption, RadioCard)
+- Use: pick one of 2 to 5 visible options that people compare. More options: NativeSelect or Select; options that change the view of a list: SegmentedControl. Arrow keys move the choice; name the group with `aria-label`.
+- Size: the circle is 16px with a 44px press area (`after:-inset-[15px]`); RadioOption text `text-body-sm`
+- Padding / gap: group `gap-3`; option `gap-3`; label and description `gap-1`
+- Radius / border: circle `rounded-full border border-input`; checked `border-primary` with a 8px primary dot (`RadioDotIcon`)
+- Text: label `font-medium`; description `text-muted-foreground`
+- Icon size: dot `size-2` (8px) inside the circle
+- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled `opacity-50` with `cursor-not-allowed`, `aria-invalid`
+- Differs from the spec: none.
+
+## RadioCard
+
+- Source: `src/components/ui/radio-group.tsx`
+- Use: the same choice as RadioGroup, shown as a card with a short description, for options that need a sentence each (a plan, a delivery method). The whole card is the press area.
+- Size: card `min-h-12` (48px), width fills the group
+- Padding / gap: `p-4`, `gap-3`
+- Radius / border: `rounded-md border border-border`; chosen `border-primary bg-primary/5`
+- Text: as RadioGroup
+- Icon size: as RadioGroup
+- States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled `opacity-50`
+- Differs from the spec: none.
+
+## Slider
+
+- Source: `src/components/ui/slider.tsx`
+- Use: an approximate value on a scale. One value is a slider; two values are a range slider whose thumbs cannot cross. When the exact number matters use NumberInput or MaskedInput. The value is also shown as text beside the label.
+- Size: track `h-1.5` (6px) in a 20px high row; thumbs `size-5` (20px) with a 44px press area (`after:-inset-3`)
+- Padding / gap: field `gap-2`
+- Radius / border: track and range `rounded-full`; thumb `rounded-full border border-primary bg-background`
+- Text: label `font-medium`; the value `tabular-nums text-muted-foreground` in an `output`
+- Icon size: none
+- States: focus ring on the thumb; disabled `opacity-50`; keys: arrows (1 step), Page Up and Page Down (10 steps), Home and End. Thumbs are named `<label>` or `<label> minimum` and `<label> maximum`, with `aria-valuetext` from `format`.
+- Differs from the spec: none.
+
 ## ToggleChips
 
 - Source: `src/components/toggle-chips/toggle-chips.tsx`
