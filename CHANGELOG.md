@@ -4,16 +4,18 @@ One section per release of this repository (the package `@sirloinbh/design-token
 
 ## 1.3.0
 
-The kit gets a full set of charts and a data table. App changes: none needed (minor). v1.2.2 was never tagged, so this release also carries its fixes: the `AppShell` top bar fits a 320px phone (#178) and a button that is disabled while it is busy gives focus back when the action ends (#182).
+The kit gets a full set of charts, a data table and mobile navigation bars. App changes: none needed (minor). v1.2.2 was never tagged, so this release also carries its fixes: the `AppShell` top bar fits a 320px phone (#178) and a button that is disabled while it is busy gives focus back when the action ends (#182).
 
 New components:
 
 - `LineChart`, `AreaChart`, `BarChart` and `StackedBarChart`: several series with a legend, a fixed or non-zero axis (`min`, `max`), gaps, a range `band`, status colours with notes, a pointer tooltip and an optional visible table (`showTable`). `data` and `valueLabel` still work. The value above each bar is gone from `BarChart`; the tooltip and the table carry the values (#155).
 - `DataTable` and `Pagination`: header sort buttons with `aria-sort`, a filter box, a Columns list, paging and an optional card layout on phones (#148).
+- `BottomTabBar`, `NavigationRail` and `SafeArea`, a `MoreIcon`, and an opt-in `AppShell` prop `navigation="adaptive"`: tab bar under 768px, rail from 768px, sidebar from 1280px. The default `AppShell` is unchanged (#131).
 
 Changes:
 
 - #128 Map every UI Pattern Atlas pattern to the kit (none; docs/changes/128-atlas-map.md)
+- #131 Bottom tab bar, navigation rail and safe area (minor; docs/changes/131-nav-bars.md)
 - #148 Data table with sorting, filtering, column visibility and pagination (minor; docs/changes/148-data-table.md)
 - #155 Line, area, bar and stacked bar charts (minor; docs/changes/155-charts.md)
 - #191 Release v1.3.0: CHANGELOG (none; docs/changes/191-release-1-3-0.md)
