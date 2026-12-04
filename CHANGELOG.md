@@ -4,13 +4,15 @@ One section per release of this repository (the package `@sirloinbh/design-token
 
 ## 1.2.2
 
-The `AppShell` top bar fits a 320px phone. App changes: none needed (patch). Below 360px the items of the top bar sit 4px apart and the logo link may shrink to its icon, so a page no longer scrolls sideways at 320px.
+The `AppShell` top bar fits a 320px phone. App changes: none needed (patch). Below 360px the items of the top bar sit 4px apart and the logo link may shrink to its icon, so a page no longer scrolls sideways at 320px. A button that is disabled while it is busy gives focus back when the action ends, so keyboard users do not lose their place (#182).
 
 Changes:
 
 - #175 Commit the sync snapshot to the project-standards pin PR (none; docs/changes/175-pin-pr-snapshot.md)
 - #178 AppShell top bar fits 320px (patch; docs/changes/178-appshell-320px.md)
 - #180 Release v1.2.2: CHANGELOG section (none; docs/changes/180-release-1-2-2.md)
+- #182 Give focus back after a busy action when the button is disabled while busy (patch; docs/changes/182-busy-focus.md)
+- #184 Add the busy-button focus fix to the 1.2.2 CHANGELOG (none; docs/changes/184-changelog-busy-focus.md)
 
 ## 1.2.1
 
