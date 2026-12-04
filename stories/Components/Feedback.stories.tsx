@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { InboxIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
+import {
+  EmptiedState,
+  NoFilterResults,
+  NoResults,
+} from '../../src/components/empty-states/empty-states';
 import { AlertBanner } from '../../src/components/ui/alert-banner';
 import { Button } from '../../src/components/ui/button';
 import { EmptyState } from '../../src/components/ui/empty-state';
@@ -84,4 +89,19 @@ export const Toast: Story = {
       <Button onClick={() => toast('Session saved')}>Show a toast</Button>
     </>
   ),
+};
+
+export const NoResultsStory: Story = {
+  name: 'NoResults',
+  render: () => <NoResults query="bench press" onClear={() => {}} />,
+};
+
+export const NoFilterResultsStory: Story = {
+  name: 'NoFilterResults',
+  render: () => <NoFilterResults subject="workouts" onReset={() => {}} />,
+};
+
+export const EmptiedStateStory: Story = {
+  name: 'EmptiedState',
+  render: () => <EmptiedState subject="workouts" onUndo={() => {}} />,
 };
