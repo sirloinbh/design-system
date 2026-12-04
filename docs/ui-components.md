@@ -208,6 +208,20 @@ Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bot
 - Each bar is a navigation landmark named by `label`, its links carry `aria-current="page"`, and every item is at least 56px tall (touch targets, below).
 - Use `NavTabs` for the sections of one page and `SegmentedControl` for a view switch; these bars are for the app's own top-level places.
 
+## Details and edit panels
+
+Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/bottom-sheet), [drawer](https://ui-pattern-atlas.pages.dev/patterns/drawer) and [swipe-to-dismiss](https://ui-pattern-atlas.pages.dev/patterns/swipe-to-dismiss) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                           | Behaviour                                                                                                                |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| A detail or edit view over the page | `AdaptivePanel` (`adaptive-panel/`) | Under 768px a bottom sheet (drag down by its handle to close, swipe to dismiss); from 768px a drawer from the right edge |
+| A confirmation or short form        | `ResponsiveModal`                   | Centered dialog from 640px, bottom sheet or full screen below                                                            |
+| A bottom sheet only, any width      | `Drawer` (`ui/drawer`)              | The draggable bottom panel the panel is built on                                                                         |
+| A side panel only (menus)           | `Sheet` (`ui/sheet`)                | Slides from any edge                                                                                                     |
+
+- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside.
+- Pick it for content people read or edit at length; pick `ResponsiveModal` for decisions.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
