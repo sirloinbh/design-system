@@ -823,6 +823,17 @@ The message names the shared icon to import instead.
 - States: none; insets are 0 without `viewport-fit=cover`
 - Differs from the spec: none.
 
+## AdaptivePanel
+
+- Source: `src/components/adaptive-panel/adaptive-panel.tsx`
+- Size: bottom sheet `max-h-[80dvh]` (Drawer); drawer from the right edge (Sheet default width)
+- Padding / gap: body `px-4` with its own scroll; header and footer inherited
+- Radius / border: inherited from Drawer (`rounded-t-lg`) and Sheet
+- Text: inherited (title, description)
+- Icon size: close button inherited (16px)
+- States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
+- Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
