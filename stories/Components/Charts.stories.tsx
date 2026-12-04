@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { BarChart, ChartBoundary, LineChart } from '../../src/components/chart/chart';
+import {
+  AreaChart,
+  BarChart,
+  ChartBoundary,
+  LineChart,
+  StackedBarChart,
+} from '../../src/components/chart/chart';
 
 const week = [
   { label: 'Mon', value: 30 },
@@ -16,6 +22,14 @@ const meta = {
   title: 'Components/Charts',
   component: BarChart,
   args: { title: 'Minutes per day', valueLabel: 'Minutes', data: week },
+  // The story canvas centres and shrink-wraps its content; a chart needs a width to draw in.
+  decorators: [
+    (Story) => (
+      <div className="w-[36rem] max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BarChart>;
 
 export default meta;
@@ -25,6 +39,75 @@ type Story = StoryObj<typeof meta>;
 export const Bars: Story = {};
 
 export const Line: Story = { render: (args) => <LineChart {...args} title="Weight (kg)" /> };
+
+const money = [
+  {
+    name: 'Income',
+    data: [
+      { label: 'Jan', value: 3200 },
+      { label: 'Feb', value: 3400 },
+      { label: 'Mar', value: 3100 },
+      { label: 'Apr', value: 3600 },
+    ],
+  },
+  {
+    name: 'Expense',
+    data: [
+      { label: 'Jan', value: 2100 },
+      { label: 'Feb', value: 2500 },
+      { label: 'Mar', value: 2300 },
+      { label: 'Apr', value: 2200 },
+    ],
+  },
+];
+
+export const GroupedBars: Story = {
+  args: { title: 'Income and expense', data: undefined, series: money },
+};
+
+export const Stacked: Story = {
+  render: () => <StackedBarChart title="Spending by month" series={money} />,
+};
+
+export const Area: Story = {
+  render: (args) => <AreaChart {...args} title="Net worth" />,
+};
+
+export const FixedAxisWithGaps: Story = {
+  render: () => (
+    <LineChart
+      title="Routine completion"
+      min={0}
+      max={100}
+      format={(v) => `${v}%`}
+      data={[
+        { label: 'W1', value: 60 },
+        { label: 'W2', value: 80 },
+        { label: 'W3', value: null },
+        { label: 'W4', value: 70 },
+        { label: 'W5', value: 90 },
+      ]}
+    />
+  ),
+};
+
+export const RangeBandAndStatus: Story = {
+  render: () => (
+    <LineChart
+      title="Hemoglobin (g/dL)"
+      min={10}
+      max={18}
+      band={{ from: 12, to: 16, label: 'Reference range' }}
+      showTable
+      data={[
+        { label: 'Jan', value: 13.5 },
+        { label: 'Apr', value: 11.2, status: 'destructive', note: 'Below range' },
+        { label: 'Jul', value: 14.8 },
+        { label: 'Oct', value: 16.9, status: 'warning', note: 'Above range' },
+      ]}
+    />
+  ),
+};
 
 export const Empty: Story = { args: { data: [] } };
 
