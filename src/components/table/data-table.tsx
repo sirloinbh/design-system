@@ -107,6 +107,11 @@ function DataTable<Row>({
   initialSort = null,
   phone = 'scroll',
   emptyMessage = 'No rows match.',
+  selectable = false,
+  selected,
+  onSelectedChange,
+  rowLabel,
+  bulkActions,
   className,
 }: {
   /** Names the table; visible. */
@@ -126,12 +131,22 @@ function DataTable<Row>({
   phone?: 'scroll' | 'cards';
   /** Shown when the filter leaves no rows. */
   emptyMessage?: string;
+  /** Add a checkbox column. The header checkbox selects the rows of the current page. */
+  selectable?: boolean;
+  /** The keys (from `rowKey`) of the selected rows, to control the selection. Leave it out to let the table keep it. */
+  selected?: string[];
+  onSelectedChange?: (keys: string[]) => void;
+  /** Names a row for its checkbox ("Select <label>"). Default: the row key. */
+  rowLabel?: (row: Row) => string;
+  /** The actions of the bulk bar, shown while rows are selected. */
+  bulkActions?: (context: { selectedRows: Row[]; clear: () => void }) => ReactNode;
   className?: string;
 }) {
   const id = useId();
   const [sort, setSort] = useState<SortState>(initialSort);
   const [text, setText] = useState('');
   const [page, setPage] = useState(1);
+  const [ownSelection, setOwnSelection] = useState<string[]>([]);
   const [hidden, setHidden] = useState<Set<string>>(
     () => new Set(columns.filter((c) => c.defaultHidden).map((c) => c.id)),
   );
@@ -148,6 +163,27 @@ function DataTable<Row>({
   const sortable = columns.filter((c) => c.value);
   const toggleable = columns.filter((c, i) => i > 0 && !c.required);
   const cards = phone === 'cards';
+
+  // Selection is kept by row key, so it survives sorting, filtering and paging.
+  const keys = selected ?? ownSelection;
+  const chosen = new Set(keys);
+  const setKeys = (next: string[]) => {
+    if (selected === undefined) setOwnSelection(next);
+    onSelectedChange?.(next);
+  };
+  const pageKeys = shown.map(rowKey);
+  const pageAll = pageKeys.length > 0 && pageKeys.every((key) => chosen.has(key));
+  const pageSome = pageKeys.some((key) => chosen.has(key));
+  const toggleRow = (key: string, on: boolean) =>
+    setKeys(on ? [...keys, key] : keys.filter((k) => k !== key));
+  const togglePage = (on: boolean) =>
+    setKeys(
+      on
+        ? [...keys, ...pageKeys.filter((key) => !chosen.has(key))]
+        : keys.filter((key) => !pageKeys.includes(key)),
+    );
+  const selectedRows = rows.filter((row) => chosen.has(rowKey(row)));
+  const labelOf = (row: Row) => (rowLabel ? rowLabel(row) : rowKey(row));
 
   const sortValue = sort ? `${sort.id}:${sort.direction}` : '';
   const total = rows.length;
@@ -237,6 +273,34 @@ function DataTable<Row>({
       <p role="status" className="text-caption text-muted-foreground">
         {sorted.length === total ? `${total} rows` : `${sorted.length} of ${total} rows`}
       </p>
+      {selectable && keys.length > 0 ? (
+        <div
+          role="region"
+          aria-label="Bulk actions"
+          data-slot="data-table-bulk-bar"
+          className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-muted p-3"
+        >
+          <p role="status" className="text-body-sm font-medium">
+            {keys.length} selected
+          </p>
+          {pageAll && sorted.length > pageKeys.length && keys.length < sorted.length ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setKeys([...new Set([...keys, ...sorted.map(rowKey)])])}
+            >
+              Select all {sorted.length} rows
+            </Button>
+          ) : null}
+          <Button type="button" variant="ghost" size="sm" onClick={() => setKeys([])}>
+            Clear selection
+          </Button>
+          <div className="ml-auto flex flex-wrap gap-2">
+            {bulkActions?.({ selectedRows, clear: () => setKeys([]) })}
+          </div>
+        </div>
+      ) : null}
       {sorted.length === 0 ? (
         <p className="rounded-md border border-border p-4 text-body-sm text-muted-foreground">
           {emptyMessage}
@@ -248,6 +312,15 @@ function DataTable<Row>({
               <TableCaption>{caption}</TableCaption>
               <TableHeader>
                 <TableRow>
+                  {selectable ? (
+                    <TableHead className="w-12">
+                      <Checkbox
+                        aria-label="Select all rows on this page"
+                        checked={pageAll ? true : pageSome ? 'indeterminate' : false}
+                        onCheckedChange={(on) => togglePage(on === true)}
+                      />
+                    </TableHead>
+                  ) : null}
                   {visible.map((c) => {
                     const active = sort?.id === c.id ? sort : null;
                     return (
@@ -288,7 +361,20 @@ function DataTable<Row>({
               </TableHeader>
               <TableBody>
                 {shown.map((row) => (
-                  <TableRow key={rowKey(row)}>
+                  <TableRow
+                    key={rowKey(row)}
+                    data-state={chosen.has(rowKey(row)) ? 'selected' : undefined}
+                    className="data-[state=selected]:bg-muted"
+                  >
+                    {selectable ? (
+                      <TableCell className="w-12">
+                        <Checkbox
+                          aria-label={`Select ${labelOf(row)}`}
+                          checked={chosen.has(rowKey(row))}
+                          onCheckedChange={(on) => toggleRow(rowKey(row), on === true)}
+                        />
+                      </TableCell>
+                    ) : null}
                     {visible.map((c, i) =>
                       i === 0 ? (
                         <TableHead
@@ -314,7 +400,20 @@ function DataTable<Row>({
           {cards ? (
             <ul aria-label={caption} className="flex flex-col gap-3 sm:hidden">
               {shown.map((row) => (
-                <li key={rowKey(row)} className="rounded-md border border-border p-3">
+                <li
+                  key={rowKey(row)}
+                  data-state={chosen.has(rowKey(row)) ? 'selected' : undefined}
+                  className="rounded-md border border-border p-3 data-[state=selected]:bg-muted"
+                >
+                  {selectable ? (
+                    <div className="mb-2 flex items-center gap-2">
+                      <Checkbox
+                        aria-label={`Select ${labelOf(row)}`}
+                        checked={chosen.has(rowKey(row))}
+                        onCheckedChange={(on) => toggleRow(rowKey(row), on === true)}
+                      />
+                    </div>
+                  ) : null}
                   <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-body-sm">
                     {visible.map((c) => (
                       <div key={c.id} className="col-span-2 grid grid-cols-subgrid">

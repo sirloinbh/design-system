@@ -1073,7 +1073,7 @@ The message names the shared icon to import instead.
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
-- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table.
+- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table. `selectable` adds a checkbox column: the header checkbox selects (and mixes) the rows of the current page, the selection is kept by `rowKey` across sorting, filtering and paging, and a bulk bar (`role="region"`, "N selected", Select all N rows, Clear selection, plus the `bulkActions` you pass) shows while rows are selected. Control it with `selected` and `onSelectedChange`.
 - Size: toolbar controls 40px (48px on touch); header sort buttons `min-h-10` (`pointer-coarse:min-h-12`); the table is the Table wrapper
 - Padding / gap: root `gap-3`; toolbar `gap-3`; cards `p-3` with `gap-3` between
 - Radius / border: as Table; cards `rounded-md border border-border`; the Columns list `rounded-md border bg-popover shadow-md`
