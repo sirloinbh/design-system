@@ -108,6 +108,21 @@ Components are synced only to apps whose `features.ui` is `true` in the registry
 
 A new project is registered with `features.ui: true` from the start. The scaffold's `package.json` includes the dependencies above.
 
+## Navigation bars
+
+Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bottom-tab-bar), [navigation-rail](https://ui-pattern-atlas.pages.dev/patterns/navigation-rail), [sidebar-navigation](https://ui-pattern-atlas.pages.dev/patterns/sidebar-navigation) and [safe-area](https://ui-pattern-atlas.pages.dev/patterns/safe-area) (the map is [atlas-map.md](atlas-map.md)). One menu list (`NavItem[]`) feeds all three bars, so they always mark the same page as current.
+
+| Screen width       | Component                    | Use it for                                                                                    |
+| ------------------ | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| Under 768px        | `BottomTabBar` (`layout/`)   | 3 to 5 top-level places you switch between often. With more, it shows 4 and a "More" tab.     |
+| 768px to 1280px    | `NavigationRail` (`layout/`) | The same places as icons with short labels in a narrow column.                                |
+| 1280px and up      | The shell sidebar            | The full menu with labels.                                                                    |
+| Any bar on an edge | `SafeArea` (`layout/`)       | Pads the named edges by the device inset (notch, home indicator); needs `viewport-fit=cover`. |
+
+- Turn the set on with `<AppShell navigation="adaptive">`. The default (`sidebar`) keeps the sidebar from 768px and the menu sheet below it. In `adaptive` the header menu button is hidden; the "More" tab opens the same menu sheet.
+- Each bar is a navigation landmark named by `label`, its links carry `aria-current="page"`, and every item is at least 56px tall (touch targets, below).
+- Use `NavTabs` for the sections of one page and `SegmentedControl` for a view switch; these bars are for the app's own top-level places.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
