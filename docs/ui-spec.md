@@ -845,38 +845,27 @@ The message names the shared icon to import instead.
 - States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
 
-## MultiSelect
+## CommandPalette
 
-- Source: `src/components/multi-select/multi-select.tsx`
-- Size: field is the shared Input (40 / 48); option `min-h-10` 40px / `pointer-coarse:min-h-12` 48px; list `max-h-72`
-- Padding / gap: root `gap-2`; option `px-2 py-2`; list `p-1`
-- Radius / border: list `rounded-md border`; option `rounded-sm`
-- Text: `text-body-sm`
-- Icon size: check mark `size-4` 16px
-- States: option hover and active `bg-accent text-accent-foreground`; selected shows a check and `aria-selected`; list `hidden` when closed or empty; empty text in a status region; disabled inherited from Input; invalid/loading none
+- Source: `src/components/command-palette/command-palette.tsx`
+- Size: Dialog content, full screen under 640px, `sm:top-[20%]` above; field `h-10` 40px / `pointer-coarse:h-12` 48px; option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-[60dvh]`
+- Padding / gap: option `px-3 py-1`; group `gap-1`; list `gap-3`
+- Radius / border: field box `rounded-md border`; option `rounded-md`; shortcut `rounded-sm border bg-background`
+- Text: option `text-body-sm`; group label `text-caption font-medium text-muted-foreground`; shortcut `text-caption`
+- Icon size: search icon `size-4` 16px
+- States: active option `bg-accent text-accent-foreground`; focus stays in the field (`ring-[3px] ring-ring/50` on the box); empty text; disabled/invalid/loading none
 - Differs from the spec: none.
 
-## TagInput
+## ShortcutsModal
 
-- Source: `src/components/multi-select/tag-input.tsx`
-- Size: field is the shared Input (40 / 48); chip `min-h-8` 32px, remove button `size-8` 32px / `pointer-coarse:size-10` 40px
-- Padding / gap: root and chip row `gap-2`; chip `pl-3 pr-1`, `gap-1`
-- Radius / border: chip `rounded-full border border-input bg-muted`
-- Text: `text-body-sm`
-- Icon size: remove icon `size-4` 16px
-- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; field disabled at the tag limit; invalid/loading none
+- Source: `src/components/command-palette/shortcuts-modal.tsx`
+- Size: Dialog content; list `max-h-[60dvh]`
+- Padding / gap: groups `gap-4`; rows `gap-1`; row `gap-3`
+- Radius / border: key `rounded-sm border bg-background`
+- Text: row `text-body-sm`; group title `text-caption font-medium text-muted-foreground`; key `text-caption`
+- Icon size: close button inherited from Dialog
+- States: none beyond Dialog; disabled/invalid/loading none
 - Differs from the spec: none.
-
-## TagChip
-
-- Source: `src/components/multi-select/tag-chip.tsx`
-- Size: chip `min-h-8` 32px; remove button `size-8` 32px / `pointer-coarse:size-10` 40px
-- Padding / gap: `pl-3 pr-1`, `gap-1`
-- Radius / border: `rounded-full border border-input bg-muted`
-- Text: `text-body-sm`, label `break-all`
-- Icon size: `size-4` 16px
-- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; invalid/loading none
-- Differs from the spec: the remove button is 32px on a pointer screen, below the 40px control size, because it sits inside a 32px chip; touch screens get 40px.
 
 ## AppSwitcher
 
@@ -1106,7 +1095,7 @@ The message names the shared icon to import instead.
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
-- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table.
+- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table. `selectable` adds a checkbox column: the header checkbox selects (and mixes) the rows of the current page, the selection is kept by `rowKey` across sorting, filtering and paging, and a bulk bar (`role="region"`, "N selected", Select all N rows, Clear selection, plus the `bulkActions` you pass) shows while rows are selected. Control it with `selected` and `onSelectedChange`.
 - Size: toolbar controls 40px (48px on touch); header sort buttons `min-h-10` (`pointer-coarse:min-h-12`); the table is the Table wrapper
 - Padding / gap: root `gap-3`; toolbar `gap-3`; cards `p-3` with `gap-3` between
 - Radius / border: as Table; cards `rounded-md border border-border`; the Columns list `rounded-md border bg-popover shadow-md`
@@ -1172,6 +1161,42 @@ The message names the shared icon to import instead.
 - Icon size: none
 - States: as Input; `aria-invalid` and `aria-describedby` pass through; the unit is added to the accessible description; the prefix is decoration (`aria-hidden`)
 - Differs from the spec: none. Numeric keypad on phones (`inputmode` numeric, or decimal with `decimals`).
+
+## RadioGroup
+
+- Source: `src/components/ui/radio-group.tsx` (exports RadioGroup, RadioGroupItem, RadioOption, RadioCard)
+- Use: pick one of 2 to 5 visible options that people compare. More options: NativeSelect or Select; options that change the view of a list: SegmentedControl. Arrow keys move the choice; name the group with `aria-label`.
+- Size: the circle is 16px with a 44px press area (`after:-inset-[15px]`); RadioOption text `text-body-sm`
+- Padding / gap: group `gap-3`; option `gap-3`; label and description `gap-1`
+- Radius / border: circle `rounded-full border border-input`; checked `border-primary` with a 8px primary dot (`RadioDotIcon`)
+- Text: label `font-medium`; description `text-muted-foreground`
+- Icon size: dot `size-2` (8px) inside the circle
+- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled muted text with `cursor-not-allowed` (the circle `opacity-50`), `aria-invalid`
+- Differs from the spec: none.
+
+## RadioCard
+
+- Source: `src/components/ui/radio-group.tsx`
+- Use: the same choice as RadioGroup, shown as a card with a short description, for options that need a sentence each (a plan, a delivery method). The whole card is the press area.
+- Size: card `min-h-12` (48px), width fills the group
+- Padding / gap: `p-4`, `gap-3`
+- Radius / border: `rounded-md border border-border`; chosen `border-primary` with a 1px primary ring (no tint, so the muted description keeps its contrast)
+- Text: as RadioGroup
+- Icon size: as RadioGroup
+- States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled muted text
+- Differs from the spec: none.
+
+## Slider
+
+- Source: `src/components/ui/slider.tsx`
+- Use: an approximate value on a scale. One value is a slider; two values are a range slider whose thumbs cannot cross. When the exact number matters use NumberInput or MaskedInput. The value is also shown as text beside the label.
+- Size: track `h-1.5` (6px) in a 20px high row; thumbs `size-5` (20px) with a 44px press area (`after:-inset-3`)
+- Padding / gap: field `gap-2`
+- Radius / border: track and range `rounded-full`; thumb `rounded-full border border-primary bg-background`
+- Text: label `font-medium`; the value `tabular-nums text-muted-foreground` in an `output`
+- Icon size: none
+- States: focus ring on the thumb; disabled `opacity-50`; keys: arrows (1 step), Page Up and Page Down (10 steps), Home and End. Thumbs are named `<label>` or `<label> minimum` and `<label> maximum`, with `aria-valuetext` from `format`.
+- Differs from the spec: none.
 
 ## ToggleChips
 
