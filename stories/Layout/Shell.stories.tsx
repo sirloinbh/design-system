@@ -116,3 +116,35 @@ export const Search: Story = {
     </AppShell>
   ),
 };
+
+export const AdaptiveNavigation: Story = {
+  name: 'Adaptive navigation',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'navigation="adaptive": a bottom tab bar under 768px (6 pages, so it shows 4 and a More tab that opens the full menu), a navigation rail from 768px, and the sidebar from 1280px.',
+      },
+    },
+  },
+  render: () => (
+    <AppShell
+      appName="Workout memo"
+      nav={NAV}
+      navigation="adaptive"
+      actions={
+        <>
+          <AppSwitcher />
+          <ThemeToggle />
+        </>
+      }
+    >
+      <main id="main" className="px-(--page-x) py-6">
+        <PageHeader
+          title="Day log"
+          description="Resize the window: the menu is a bottom bar, a rail or a sidebar."
+        />
+      </main>
+    </AppShell>
+  ),
+};
