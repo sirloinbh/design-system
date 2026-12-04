@@ -72,6 +72,29 @@ While loading, feature screens do not leave a blank screen or only text ("Loadin
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
+### Delayed spinner and optimistic updates (#139)
+
+Both live in `src/components/load-state/`. They follow the UI Pattern Atlas patterns [Delayed Spinner](https://uipatternatlas.com/) and Optimistic UI; the Atlas map ([docs/atlas-map.md](atlas-map.md)) keeps `skeleton` and `spinner` as they are and skips the top loading bar, because a skeleton and a spinner are enough.
+
+| Situation                                                            | What to use                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A short wait that is usually fast (a refetch, a search as you type)  | `DelayedSpinner active={loading}`: nothing shows for the first 300 ms, then the spinner shows for at least 500 ms, and its space is reserved so the page does not jump. `useDelayed(active, { delayMs, minMs })` gives the same as a boolean |
+| The first load of a screen                                           | A skeleton (`LoadingRegion`, `SkeletonList`), not a delayed spinner                                                                                                                                                                          |
+| A switch, a check, a reorder or a delete whose result is almost sure | `useOptimistic(serverValue)`: `run(next, save)` shows `next` at once and returns `true` or `false`                                                                                                                                           |
+
+`useOptimistic` rules: the screen goes back to the server value only when the newest `run` fails (an older failure arriving late does nothing), a new server value replaces the shown one, and `pending` is true while any save runs. On `false`, tell the person with a toast that offers a retry; do not fail silently. Do not use it for actions that cannot be undone (payments, sending a message) or that need the server's answer to show anything (a new row with a server id).
+
+```tsx
+const done = useOptimistic(entry.done);
+<Switch
+  checked={done.value}
+  onCheckedChange={async (next) => {
+    if (!(await done.run(next, () => saveEntry({ ...entry, done: next }))))
+      toast.error('Could not save. Try again.');
+  }}
+/>;
+```
+
 ## Search
 
 `AppShell` has a "Search this app" button in the top bar (#58). It opens `SearchDialog` (built on `Dialog`), also with `Ctrl+K` / `Cmd+K` and `/`. Pass `pages` (`{ title, path, keywords? }`) for pages outside the menu and `searchContent(query, signal)` for the app's own content (`SearchResult`: `title`, `href`, `kind`, `snippet?`). Menus are always searched. Content search is debounced, aborts the previous request and uses `LoadingRegion` and `LoadFailed`. Keyboard and screen reader behavior: the input is a combobox named "Search this app" over a listbox, the arrows move, `Enter` opens, `Esc` closes, and the result count is announced. Details: [layout.md](layout.md).
