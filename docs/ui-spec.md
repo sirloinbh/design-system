@@ -1070,6 +1070,30 @@ The message names the shared icon to import instead.
 - States: wrapper focus `ring-[3px] ring-ring/50`; sticky first column `sticky left-0 bg-card` (`bg-muted` in thead); hover/selected none (rows not interactive)
 - Differs from the spec: none. Row hover is not styled; if rows become clickable they must meet 40/48 heights.
 
+## BulletChart
+
+- Source: `src/components/chart/goal-chart.tsx`
+- Use: progress toward one target (savings, a budget): a bar for the value, a line for the target, optional quality bands behind it. It is a `role="meter"` named by the label, with the value (and the band it falls in) spoken. The bands are also listed as text below.
+- Size: track `h-6` (24px), bar `h-2`, target line `w-0.5`; width fills the parent
+- Padding / gap: `gap-1`; label row `gap-3`
+- Radius / border: track `rounded-sm`; bar `rounded-full`; bands split by a `border-background` line
+- Text: label and value `text-body-sm` (value `text-muted-foreground tabular-nums`); band list `text-caption`
+- Icon size: none
+- States: `tone` primary, success, warning or destructive colours the bar; a value past the scale is clamped; no motion
+- Differs from the spec: none.
+
+## Gauge
+
+- Source: `src/components/chart/goal-chart.tsx`
+- Use: one number against a scale (goal completion, a score), when a half circle reads faster than a bar. Same meter semantics as BulletChart; an optional `target` is a tick across the arc. A progress ring is not built: the Gauge and ProgressBar cover it.
+- Size: width fills the parent up to `max-w-60` (240px); the arc is 10 units thick in a 120 by 66 view box
+- Padding / gap: `gap-1` between the arc and the caption
+- Radius / border: round line caps; track `stroke-accent`, value `stroke-primary` (or the tone)
+- Text: value `text-title font-semibold tabular-nums` in the middle; caption `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: zero draws only the track; a value past the scale is clamped; no motion
+- Differs from the spec: none.
+
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
