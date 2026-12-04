@@ -512,27 +512,39 @@ The message names the shared icon to import instead.
 
 ## BarChart
 
-- Source: `src/components/chart/chart.tsx` (shares ChartFrame, ChartTable, helpers in chart-data.ts)
-- Size: plot `h-44` 176px; width fills container; bars `flex-1 min-w-0`; bar height up to 85% of plot (chart.tsx:112)
-- Padding / gap: figure `gap-2` (8px); bars `gap-1` (4px); label row `mt-1 gap-1`
-- Radius / border: bar `rounded-t-sm bg-primary`; axis `border-b border-border`
-- Text: caption `text-body-sm font-medium`; value above bar and label under bar `text-meta text-muted-foreground` (12px) truncated; empty text `text-body-sm text-muted-foreground`
+- Source: `src/components/chart/chart.tsx` (shares ChartFrame, Plot, ChartTable, helpers in chart-data.ts)
+- Use: compare values across labels; several `series` sit side by side in each column. `min` and `max` fix the axis; a `band` shades a range; a point `status` colours its bar and its `note` goes into the tooltip and the table.
+- Size: plot `h-44` 176px; width fills container; each column `flex-1 min-w-0`
+- Padding / gap: figure `gap-2` (8px); bars `gap-1`; label row `mt-1`
+- Radius / border: bar `rounded-t-sm`; axis `border-b border-l border-border`
+- Text: caption `text-body-sm font-medium`; axis ticks, labels, legend and tooltip `text-meta` (12px); empty text `text-body-sm text-muted-foreground`
 - Icon size: none
-- States: default only; hover shows native `title="label: value"`; other states none (not interactive, `aria-hidden`, data is in the `sr-only` ChartTable)
-- Differs from the spec: none (12px floor holds via text-meta). Note: `Label` header text in ChartTable is hard-coded English `Label` (chart.tsx:29).
+- States: default; pointer hover or touch shows the tooltip with the label and every series value (`aria-hidden`; the data is in the `sr-only` ChartTable, or in a visible disclosure with `showTable`)
+- Differs from the spec: none (12px floor holds via text-meta). Series differ by colour, dash and marker shape. Note: the `Label` header text in ChartTable is English.
+
+## StackedBarChart
+
+- Source: `src/components/chart/chart.tsx`
+- Use: parts of a total per label; the axis is sized to the totals; the tooltip adds the total. Values must not be negative.
+- Size, text, states: as BarChart; segments are `w-full` up to `max-w-16`
+- Differs from the spec: none.
 
 ## LineChart
 
 - Source: `src/components/chart/chart.tsx`
-- Size: plot `h-44` 176px; y-axis column auto width; x-label row `ml-10` (40px offset, hard-coded)
-- Padding / gap: figure `gap-2`; plot row `gap-2`; plot `mx-2`; label row `mt-1 ml-10 gap-1`
-- Radius / border: plot `border-b border-l border-border`; dots `rounded-full`
-- Text: caption `text-body-sm font-medium`; axis and first/last labels `text-meta text-muted-foreground` (12px)
-- Icon size: dot `size-2.5` 10px; line `strokeWidth 2` `stroke-primary`
-- States: none (decorative `aria-hidden`; native `title` on dots)
-- Differs from the spec:
-  - chart.tsx:175 `ml-10` offset assumes the y-axis column is about 40px wide; it is not tied to the real width (inconsistent alignment risk), not a rule break.
-  - chart.tsx:169 dot `size-2.5` (10px) with a `title` tooltip is not keyboard reachable; acceptable because the table carries the data.
+- Use: change over time; several series, a gap (`value: null`) breaks the line, `min`/`max` fix the axis (for example 0 to 100 for a percentage), `band` shades a reference range, `status` colours a marker.
+- Size: plot `h-44` 176px; the value axis is its own grid column, so labels stay aligned to the plot
+- Padding / gap: figure `gap-2`; grid `gap-x-2`; label row `mt-1`
+- Radius / border: plot `border-b border-l border-border`; markers `size-2.5` (10px) with a per-series shape; line `strokeWidth 2`, dash per series
+- Text: as BarChart
+- States: as BarChart
+- Differs from the spec: markers are not keyboard reachable; acceptable because the table carries the data.
+
+## AreaChart
+
+- Source: `src/components/chart/chart.tsx`
+- Use: a LineChart with the area under each line tinted; for a total over time (net worth). Same props and states as LineChart.
+- Differs from the spec: none.
 
 ## ChartTable
 
@@ -963,8 +975,8 @@ The user confirmed these on 2026-11-29 and #108 applied them: every half-step pa
 | #   | Change                                                            | Before                    | Now                                 |
 | --- | ----------------------------------------------------------------- | ------------------------- | ----------------------------------- |
 | 13  | Label to control in ListToolbar, Textarea to its counter          | `gap-1.5` 6px             | `gap-2` 8px                         |
-| 14  | Heatmap cell gap and weekday column gap                           | `gap-0.5` 2px             | `gap-1` 4px (the grid is wider)     |
-| 15  | MonthCalendar day cell: inner gap, `td` padding                   | `gap-0.5`, `p-0.5` 2px    | `gap-1`, `p-1` 4px                  |
+| 14  | Heatmap cell gap and weekday column gap                           | `gap-1` 2px               | `gap-1` 4px (the grid is wider)     |
+| 15  | MonthCalendar day cell: inner gap, `td` padding                   | `gap-1`, `p-0.5` 2px      | `gap-1`, `p-1` 4px                  |
 | 16  | Markdown inline code vertical padding                             | `py-0.5` 2px              | none                                |
 | 17  | Badge vertical padding (height)                                   | `py-0.5` 2px (about 26px) | `py-1` 4px (about 30px)             |
 | 18  | Button `sm` gap and svg-only side padding                         | `gap-1.5` 6px, `px-2.5`   | `gap-2` 8px, `px-3` 12px            |
