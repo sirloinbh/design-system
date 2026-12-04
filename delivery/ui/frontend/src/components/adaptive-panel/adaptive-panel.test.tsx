@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 function screenWidth(wide: boolean) {
-  window.matchMedia = ((query: string) => ({
+  window.matchMedia = (query: string) => ({
     matches: wide,
     media: query,
     onchange: null,
@@ -19,7 +19,7 @@ function screenWidth(wide: boolean) {
     addListener: () => {},
     removeListener: () => {},
     dispatchEvent: () => false,
-  }));
+  });
 }
 
 function panel(onOpenChange?: (open: boolean) => void) {
