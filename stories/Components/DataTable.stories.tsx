@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Button } from '../../src/components/ui/button';
 import { type Column, DataTable, Pagination } from '../../src/components/table/data-table';
+import { Button } from '../../src/components/ui/button';
 
 type Row = { id: string; item: string; category: string; amount: number; date: string };
 
