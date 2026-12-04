@@ -22,6 +22,14 @@ const meta = {
   title: 'Components/Charts',
   component: BarChart,
   args: { title: 'Minutes per day', valueLabel: 'Minutes', data: week },
+  // The story canvas centres and shrink-wraps its content; a chart needs a width to draw in.
+  decorators: [
+    (Story) => (
+      <div className="w-[36rem] max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BarChart>;
 
 export default meta;
