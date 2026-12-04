@@ -7,6 +7,7 @@ export {
   LayoutGrid as AppSwitcherIcon,
   Bot as AssistantIcon,
   ArrowLeft as BackIcon,
+  ArrowUp as BackToTopIcon,
   DatabaseBackup as BackupIcon,
   Calendar as CalendarIcon,
   X as CloseIcon,
