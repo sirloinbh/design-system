@@ -845,6 +845,17 @@ The message names the shared icon to import instead.
 - States: invalid/error banner (inherited); loading via RetryButton `pending`
 - Differs from the spec: none in this file.
 
+## DelayedSpinner
+
+- Source: `src/components/load-state/load-state.tsx` (timing in `use-delayed.ts`; uses `ui/spinner.tsx`)
+- Size: a reserved square of the spinner size, `size-4` / `size-6` / `size-8` (16 / 24 / 32px), `inline-flex shrink-0`, so nothing moves when it appears
+- Padding / gap: none
+- Radius / border: none
+- Text: none visible (the spinner label is `aria-label`, default "Loading")
+- Icon size: Spinner `sm` 16px, `md` 24px, `lg` 32px
+- States: hidden for the first 300 ms of a wait; then a Spinner (`role="status"`, `animate-spin motion-reduce:animate-none`) for at least 500 ms; `delayMs` and `minMs` can be set
+- Differs from the spec: none.
+
 ## Markdown
 
 - Source: `src/components/markdown/markdown.tsx` (parser: parse.ts; syntax: markdown.md)
