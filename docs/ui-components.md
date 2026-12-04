@@ -264,6 +264,20 @@ Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card)
 - Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
 - Charts with axes, tooltips and tables are the `chart` module, not this.
 
+## Command palette and shortcuts
+
+Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/command-palette) and [keyboard-shortcuts-modal](https://ui-pattern-atlas.pages.dev/patterns/keyboard-shortcuts-modal) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                                | Component                               | Behaviour                                                                                                                |
+| --------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Run an action or jump to a screen from the keyboard | `CommandPalette` (`command-palette/`)   | A dialog with a filtered list of the app's `commands` (label, keywords, group, shortcut, `onSelect`); arrows, Enter, Esc |
+| Find pages and content                              | `SearchDialog` (Ctrl+K)                 | Unchanged; the palette does not search content                                                                           |
+| See the shortcuts                                   | `ShortcutsModal`                        | Groups of keys and actions, opened with "?"                                                                              |
+| Open them                                           | `usePaletteShortcut`, `useShortcutsKey` | Ctrl or Cmd + Shift + P (Ctrl+K too with `{ plainK: true }`, for an app with no search); "?" outside a field             |
+
+- Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
+- Command labels are short English phrases that start with a verb or "Go to".
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
