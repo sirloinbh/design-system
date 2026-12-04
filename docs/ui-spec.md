@@ -288,6 +288,33 @@ The message names the shared icon to import instead.
   - Disabled item has `pointer-events-none` only, no `cursor-not-allowed` (dropdown-menu.tsx:42).
   - DropdownMenuTrigger has no styling of its own; the caller supplies a Button (dropdown-menu.tsx:13).
 
+## NoResults
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `SearchIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "No results for “words”" or "No results"; no description
+- States: static; the Clear search button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
+
+## NoFilterResults
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `FilterIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "No {subject} match these filters"; no description
+- States: static; the Reset filters button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
+
+## EmptiedState
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `EmptyIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "All {subject} removed"; no description
+- States: static; the Undo button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
+
 ## EmptyState
 
 - Source: `src/components/ui/empty-state.tsx`
