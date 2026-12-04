@@ -42,7 +42,7 @@ function RadioOption({
   return (
     <label
       data-slot="radio-option"
-      className={cn('flex items-start gap-3 text-body-sm has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50', className)}
+      className={cn('flex items-start gap-3 text-body-sm has-[:disabled]:cursor-not-allowed has-[:disabled]:text-muted-foreground', className)}
     >
       <RadioGroupItem className="mt-1" {...props} />
       <span className="flex flex-col gap-1">
@@ -64,7 +64,7 @@ function RadioCard({
     <label
       data-slot="radio-card"
       className={cn(
-        'flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-border p-4 text-body-sm transition-colors hover:bg-accent has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5',
+        'flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-border p-4 text-body-sm transition-colors hover:bg-accent has-[:disabled]:cursor-not-allowed has-[:disabled]:text-muted-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5',
         className,
       )}
     >

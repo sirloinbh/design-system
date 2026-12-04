@@ -1116,7 +1116,7 @@ The message names the shared icon to import instead.
 - Radius / border: circle `rounded-full border border-input`; checked `border-primary` with a 8px primary dot (`RadioDotIcon`)
 - Text: label `font-medium`; description `text-muted-foreground`
 - Icon size: dot `size-2` (8px) inside the circle
-- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled `opacity-50` with `cursor-not-allowed`, `aria-invalid`
+- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled muted text with `cursor-not-allowed` (the circle `opacity-50`), `aria-invalid`
 - Differs from the spec: none.
 
 ## RadioCard
@@ -1128,7 +1128,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-border`; chosen `border-primary bg-primary/5`
 - Text: as RadioGroup
 - Icon size: as RadioGroup
-- States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled `opacity-50`
+- States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled muted text
 - Differs from the spec: none.
 
 ## Slider
