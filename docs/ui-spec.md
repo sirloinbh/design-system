@@ -993,6 +993,42 @@ The message names the shared icon to import instead.
 - States: Previous disabled on page 1, Next on the last page
 - Differs from the spec: none.
 
+## QuickDateChips
+
+- Source: `src/components/ui/quick-date-chips.tsx` (range helpers in `date-range.ts`)
+- Use: one-tap dates and periods: Today, Yesterday, Last 7 days, This month, Last month. A chip for a single day passes the same day as `from` and `to`.
+- Size: `Button` `sm` 40px (48px on touch); width by content, wraps
+- Padding / gap: `gap-2`
+- Radius / border: as Button (`outline`; `default` when it equals the value)
+- Text: Button `text-body-sm font-medium`
+- Icon size: none
+- States: pressed (`aria-pressed`, filled) while the value equals the chip; disabled when the range does not fit `min`/`max`; group named by `label`
+- Differs from the spec: none.
+
+## DateRangeField
+
+- Source: `src/components/ui/date-range-field.tsx`
+- Use: a period with a start and an end date; optional quick chips (`presets`). Built from two DateFields, so see DateField for the fields.
+- Size: two fields side by side from 640px, stacked below; each field 40px (48px on touch)
+- Padding / gap: `gap-2`; legend `mb-2`
+- Radius / border: as Input
+- Text: legend `text-body-sm font-medium`; problem text `text-caption font-semibold text-destructive`
+- Icon size: Button icon `size-4` (calendar), from DateField
+- States: an end before the start shows the problem in a `role="alert"` paragraph and sets `aria-invalid` and `aria-describedby` on the end field; each calendar stops at the other end
+- Differs from the spec: none.
+
+## MonthField
+
+- Source: `src/components/ui/month-field.tsx`
+- Use: a month as `YYYY-MM` for monthly summaries and statements: a text field plus a popover with a year header and 12 months.
+- Size: row as DateField; month buttons `sm` 40px (48px on touch) in `grid-cols-3 gap-1`; year buttons `icon` 40px (48px)
+- Padding / gap: popover `p-3`; header `mb-2`; footer `mt-2`
+- Radius / border: popover `rounded-md border bg-popover shadow-md`
+- Text: year `text-body-sm font-medium`; months are Buttons; the full month name is the accessible name
+- Icon size: Button icon `size-4` (calendar, previous, next)
+- States: selected month `aria-pressed`; this month `aria-current="date"` and underlined; months and years outside `min`/`max` disabled; Clear hidden when `required`
+- Differs from the spec: none. The month grid is a group of buttons, not a roving-tabindex grid.
+
 ## ToggleChips
 
 - Source: `src/components/toggle-chips/toggle-chips.tsx`
