@@ -159,6 +159,19 @@ The first empty state of a list stays `EmptyState` ("No entries yet" with an add
 
 They carry a title and one button, no explanatory text (screen text rule). Pick by cause: search words, then `NoResults`; filters, then `NoFilterResults`; both, then `NoResults` with the words and `onClear` clearing both. `headingLevel` follows the page, as in `EmptyState`.
 
+## Form errors (#138)
+
+Two pieces in `src/components/form-errors/`, on top of `FieldError` and `invalidProps`. They follow the UI Pattern Atlas patterns Inline Validation and Error Summary. The Atlas map ([docs/atlas-map.md](atlas-map.md)) skips Shake on Error: the message is the signal, not the motion.
+
+| Situation                                                  | What to use                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A field should say what is wrong once the person leaves it | `useInlineValidation({ name, value, validate })`: the message shows after the first blur, then follows the value and clears when it is fixed. Spread `fieldProps` onto the control and render `<FieldError name={name}>{error}</FieldError>` |
+| The form was submitted with errors                         | `ErrorSummary errors={[{ name, label, message }]} focusKey={attempts}`: a heading and one link per error. It takes focus, so a screen reader reads it, and each link moves focus to its field                                                |
+
+`validate` returns the message or `undefined`. On submit call `check()` of each field: it shows the message and returns whether the value is valid, so the same message appears inline and in the summary. Pass the number of submit attempts as `focusKey`, so a second failed submit takes focus again. `reset()` forgets that the field was visited, for a saved or cleared form.
+
+Rules: do not validate while the person is typing the first time (that flags "Enter a name" on the first letter); say what to do ("Enter a number above zero"), not what is wrong ("Invalid"); the summary only lists, so every line must also be visible at its field. Fields that are marked with `invalidProps` are found by the summary links through `aria-describedby`, so no extra ids are needed.
+
 ## Search
 
 `AppShell` has a "Search this app" button in the top bar (#58). It opens `SearchDialog` (built on `Dialog`), also with `Ctrl+K` / `Cmd+K` and `/`. Pass `pages` (`{ title, path, keywords? }`) for pages outside the menu and `searchContent(query, signal)` for the app's own content (`SearchResult`: `title`, `href`, `kind`, `snippet?`). Menus are always searched. Content search is debounced, aborts the previous request and uses `LoadingRegion` and `LoadFailed`. Keyboard and screen reader behavior: the input is a combobox named "Search this app" over a listbox, the arrows move, `Enter` opens, `Esc` closes, and the result count is announced. Details: [layout.md](layout.md).
@@ -209,6 +222,20 @@ Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bot
 - Turn the set on with `<AppShell navigation="adaptive">`. The default (`sidebar`) keeps the sidebar from 768px and the menu sheet below it. In `adaptive` the header menu button is hidden; the "More" tab opens the same menu sheet.
 - Each bar is a navigation landmark named by `label`, its links carry `aria-current="page"`, and every item is at least 56px tall (touch targets, below).
 - Use `NavTabs` for the sections of one page and `SegmentedControl` for a view switch; these bars are for the app's own top-level places.
+
+## Details and edit panels
+
+Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/bottom-sheet), [drawer](https://ui-pattern-atlas.pages.dev/patterns/drawer) and [swipe-to-dismiss](https://ui-pattern-atlas.pages.dev/patterns/swipe-to-dismiss) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                           | Behaviour                                                                                                                |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| A detail or edit view over the page | `AdaptivePanel` (`adaptive-panel/`) | Under 768px a bottom sheet (drag down by its handle to close, swipe to dismiss); from 768px a drawer from the right edge |
+| A confirmation or short form        | `ResponsiveModal`                   | Centered dialog from 640px, bottom sheet or full screen below                                                            |
+| A bottom sheet only, any width      | `Drawer` (`ui/drawer`)              | The draggable bottom panel the panel is built on                                                                         |
+| A side panel only (menus)           | `Sheet` (`ui/sheet`)                | Slides from any edge                                                                                                     |
+
+- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside.
+- Pick it for content people read or edit at length; pick `ResponsiveModal` for decisions.
 
 ## Touch targets
 
