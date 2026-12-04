@@ -1,5 +1,7 @@
 # #155 Line, area, bar and stacked bar charts
 
+Release: minor
+
 The kit charts cover what the apps need so that they can drop their own: money-ledger (recharts), plan-routine (own SVG) and health-log (lab trend).
 
 ## Change
