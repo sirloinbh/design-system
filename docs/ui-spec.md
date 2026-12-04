@@ -366,6 +366,17 @@ The message names the shared icon to import instead.
 - Differs from the spec:
   - `description` is an explanatory text slot that the screen text rule asks to remove (docs/guidelines.md:36 names PageHeader and card descriptions; empty-state.tsx:36).
 
+## ErrorSummary
+
+- Source: `src/components/form-errors/error-summary.tsx` (field logic in `use-inline-validation.ts`)
+- Size: width fills; height by content; each link line `min-h-10` (40px), `pointer-coarse:min-h-12` (48px)
+- Padding / gap: `px-4 py-3`; list `mt-1`
+- Radius / border: `rounded-md border border-l-4 border-destructive/40 border-l-destructive bg-destructive/10` (as `AlertBanner`)
+- Text: `text-body-sm` in the foreground colour (destructive text on its tint is under the 4.5:1 AA minimum); heading `font-semibold` (`h2` default, `headingLevel` h2/h3/h4); links underlined
+- Icon size: none
+- States: not shown without errors; takes keyboard focus when it appears and when `focusKey` changes (`tabIndex=-1`, focus ring `ring-[3px] ring-ring/50`); link focus ring; hover none
+- Differs from the spec: none.
+
 ## FieldError
 
 - Source: `src/components/ui/field.tsx`
