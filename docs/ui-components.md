@@ -262,6 +262,19 @@ Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card)
 - Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
 - Charts with axes, tooltips and tables are the `chart` module, not this.
 
+## Long pages and scroll areas
+
+Atlas patterns: [sticky-action-bar](https://ui-pattern-atlas.pages.dev/patterns/sticky-action-bar), [scroll-shadows](https://ui-pattern-atlas.pages.dev/patterns/scroll-shadows) and [back-to-top](https://ui-pattern-atlas.pages.dev/patterns/back-to-top) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                            | Component                          | Behaviour                                                                                                                       |
+| ----------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Save and Cancel of a long form stay reachable   | `StickyActionBar` (`scroll-aids/`) | Sticks to the bottom of its scroll area, keeps the bottom safe area; buttons stack on a phone with the primary first            |
+| A list, table or tab row with its own scrolling | `ScrollShadows`                    | A soft shadow on the edge where more content is hidden; a focusable, named region (`label`); `direction` vertical or horizontal |
+| A long page                                     | `BackToTop`                        | Appears after 400px, scrolls up (instantly with reduced motion), then focus moves to `#main`                                    |
+
+- Under the app shell's bottom tab bar, give `StickyActionBar` `className="bottom-14"` and `BackToTop` `className="bottom-20"`.
+- The shadows are decoration: hidden from screen readers and never take clicks.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).

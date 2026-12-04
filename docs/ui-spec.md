@@ -75,6 +75,7 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 | Home                          | `HomeIcon`                                        | `Home`                   | `House`                                        |
 | Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`                    |
 | More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                             |
+| Back to the top of the page   | `BackToTopIcon`                                   | `ArrowUp`                | `ChevronUp`, `ArrowUpToLine`                   |
 | Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                              |
 | Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`                  |
 | Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`                    |
@@ -843,6 +844,39 @@ The message names the shared icon to import instead.
 - Text: label `text-caption`; value `text-stat`; unit `text-caption`; change `text-meta font-medium`; note `text-meta`
 - Icon size: the passed icon in a `p-2` chip, as in StatCard; sparkline last point radius 2
 - States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
+- Differs from the spec: none.
+
+## StickyActionBar
+
+- Source: `src/components/scroll-aids/sticky-action-bar.tsx`
+- Size: buttons keep their own 40 / 48; bar height by content
+- Padding / gap: `px-[var(--page-x)] pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]`, `gap-2`
+- Radius / border: `border-t`; no radius
+- Text: inherited
+- Icon size: inherited
+- States: `sticky bottom-0` above content (`--z-sticky`); buttons stacked (`flex-col-reverse`) under 640px, in a row right-aligned from `sm`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ScrollShadows
+
+- Source: `src/components/scroll-aids/scroll-shadows.tsx (helper scroll-edges.ts: `hiddenEdges`)`
+- Size: fills its container (`h-full w-full`); shadow strips `h-4` / `w-4` 16px
+- Padding / gap: none
+- Radius / border: area `rounded-sm`
+- Text: inherited
+- Icon size: none
+- States: shadow opacity 0 or 100 by scroll position (`transition-opacity`, none with reduced motion); focus `ring-[3px] ring-ring/50`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## BackToTop
+
+- Source: `src/components/scroll-aids/back-to-top.tsx`
+- Size: ghost-outline `icon` Button 40 / 48
+- Padding / gap: fixed `right-4 bottom-[calc(env(safe-area-inset-bottom)+1rem)]`
+- Radius / border: inherited from Button; `shadow-md`
+- Text: none (name by `aria-label`)
+- Icon size: `BackToTopIcon` 16px
+- States: hidden until scrolled past the threshold; hover, focus inherited; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## AppSwitcher
