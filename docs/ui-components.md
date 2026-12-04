@@ -132,6 +132,19 @@ const done = useOptimistic(entry.done);
 />;
 ```
 
+## Failure screens (#141)
+
+When a failure replaces the content, use a screen from `src/components/error-screens/`. They follow the UI Pattern Atlas patterns Error State, Offline State, 404 Page and Permission Denied, and each carries an icon, a title and one next step, no explanatory text. `AlertBanner` (already in the kit, Atlas `alert-banner`) stays the notice that sits next to content that still works, and `LoadFailed` the failed load inside one block.
+
+| Situation                                            | What to use                                                                         | Announced                  | Next step                                      |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------- |
+| A load or action failed and there is nothing to show | `ErrorState title="Entries could not be loaded" onRetry={retry} pending={retrying}` | at once (`role="alert"`)   | Try again (keeps keyboard focus while it runs) |
+| No connection                                        | `OfflineState onRetry={check}`                                                      | politely (`role="status"`) | Try again                                      |
+| The address leads nowhere                            | `NotFoundPage homeHref="/"`, or `onGoHome` with a router                            | politely                   | Go to home                                     |
+| Signed in but not allowed                            | `PermissionDenied onBack={back}`, or `action` for another way out                   | politely                   | Go back                                        |
+
+Say what failed in the `title` ("Entries could not be loaded", not "Error"). Leave `onRetry` out when trying again cannot help. A signed-out person goes to the sign-in screen, not to `PermissionDenied`. The icons are `ErrorIcon`, `OfflineIcon`, `NotFoundIcon` and `LockedIcon` in `src/lib/icons.ts`.
+
 ## Empty screens after an action (#140)
 
 The first empty state of a list stays `EmptyState` ("No entries yet" with an add button). The three variants below are for a list that was empty because of something the person just did. They live in `src/components/empty-states/`, follow the UI Pattern Atlas patterns [No Results](https://uipatternatlas.com/), No Filter Results and Emptied State, and are announced politely (`role="status"`). The Atlas map ([docs/atlas-map.md](atlas-map.md)) skips `all-caught-up`, so there is no such component: use `EmptyState` with a plain title.
