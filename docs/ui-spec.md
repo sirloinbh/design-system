@@ -1018,6 +1018,18 @@ The message names the shared icon to import instead.
 - States: selected month `aria-pressed`; this month `aria-current="date"` and underlined; months and years outside `min`/`max` disabled; Clear hidden when `required`
 - Differs from the spec: none. The month grid is a group of buttons, not a roving-tabindex grid.
 
+## MaskedInput
+
+- Source: `src/components/ui/masked-input.tsx` (text helpers in `input-mask.ts`)
+- Use: an amount, weight or distance typed as digits that shows thousands separators and a unit while you type. The kept value is plain text (`1250000`, `72.5`). Use NumberInput when the value is stepped with − and + buttons.
+- Size: as Input: 40px (48px on touch), width fills its container
+- Padding / gap: Input padding; `pl-8` with a prefix and `pr-14` with a unit so the text never runs under them
+- Radius / border: as Input
+- Text: `tabular-nums`; prefix and unit `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: as Input; `aria-invalid` and `aria-describedby` pass through; the unit is added to the accessible description; the prefix is decoration (`aria-hidden`)
+- Differs from the spec: none. Numeric keypad on phones (`inputmode` numeric, or decimal with `decimals`).
+
 ## ToggleChips
 
 - Source: `src/components/toggle-chips/toggle-chips.tsx`
