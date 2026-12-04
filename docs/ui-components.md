@@ -250,6 +250,20 @@ Atlas patterns: [toast](https://ui-pattern-atlas.pages.dev/patterns/toast), [und
 - A toast confirms what already happened. Use `AlertBanner` for something that must stay on screen and a dialog for a decision.
 - Messages are short English sentences. The toaster is a named notification region, and the percentage is plain text, so screen readers hear it.
 
+## KPI cards
+
+Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card) and [sparkline](https://ui-pattern-atlas.pages.dev/patterns/sparkline) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                            | Component                   | Use it for                                                                         |
+| ------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| A number with a note            | `StatCard` (`ui/stat-card`) | A plain summary figure                                                             |
+| A number whose movement matters | `KpiCard` (`kpi-card/`)     | Value, unit, change (`text`, `direction`, `tone`) and a sparkline of recent values |
+| Just the trend line             | `Sparkline` (`kpi-card/`)   | A line with no axes beside a number                                                |
+
+- The change shows an arrow and a spoken word (Up, Down, No change), and `tone` (`good`, `bad`, `neutral`) only colors it, so color is never the only signal. A falling weight can be `good`.
+- Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
+- Charts with axes, tooltips and tables are the `chart` module, not this.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
