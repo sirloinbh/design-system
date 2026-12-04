@@ -235,6 +235,19 @@ Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/botto
 - `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside.
 - Pick it for content people read or edit at length; pick `ResponsiveModal` for decisions.
 
+## Toasts
+
+Atlas patterns: [toast](https://ui-pattern-atlas.pages.dev/patterns/toast), [undo](https://ui-pattern-atlas.pages.dev/patterns/undo) and [progress-toast](https://ui-pattern-atlas.pages.dev/patterns/progress-toast) (the map is [atlas-map.md](atlas-map.md)). Mount `Toaster` (`ui/sonner`) once; these helpers (`toasts/toasts.ts`) wrap it.
+
+| Moment                                    | Helper                                         | Behaviour                                                                                                   |
+| ----------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| A save or other quick success             | `toastSaved(message)`                          | A success toast that closes by itself                                                                       |
+| A delete or a change that can be reverted | `toastWithUndo({ message, onUndo, onExpire })` | "Undo" for 6 seconds; `onExpire` runs when it goes away without an undo, so make the change permanent there |
+| A long job (export, import, sync)         | `toastProgress(message)`                       | One toast with a percentage; call `update(percent)`, then `done(message)` or `fail(message)`                |
+
+- A toast confirms what already happened. Use `AlertBanner` for something that must stay on screen and a dialog for a decision.
+- Messages are short English sentences. The toaster is a named notification region, and the percentage is plain text, so screen readers hear it.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
