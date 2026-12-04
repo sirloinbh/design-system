@@ -27,7 +27,7 @@ test('it shows the grouped value and keeps the raw one', () => {
 
 test('pasted text with a currency sign or a unit keeps only the number', () => {
   render(<Harness />);
-  type('₩1,200 원');
+  type('₩1,200 KRW');
   expect(screen.getByTestId('raw')).toHaveTextContent('1200');
   expect(field()).toHaveValue('1,200');
 });

@@ -4,7 +4,7 @@ import { caretFor, rawNumber, significantBefore, toDisplay, toRaw } from './inpu
 
 test('toRaw keeps digits and drops separators, units and signs by default', () => {
   expect(toRaw('1,234,567')).toBe('1234567');
-  expect(toRaw('₩ 1,200 원')).toBe('1200');
+  expect(toRaw('₩ 1,200 KRW')).toBe('1200');
   expect(toRaw('12 500 kg')).toBe('12500');
   expect(toRaw('-5')).toBe('5');
   expect(toRaw('')).toBe('');
