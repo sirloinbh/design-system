@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 69, build 114, skip 262.
+- **Totals.** have 73, build 110, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -328,15 +328,15 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `segmented-control` | Segmented Control | have     | ui/segmented-control        | In the kit                             |
 | `switch`            | Switch            | have     | ui/switch                   | In the kit                             |
 | `checkbox`          | Checkbox          | have     | ui/checkbox                 | In the kit                             |
-| `radio-group`       | Radio Group       | build    | #186                        | No radio group in the kit; new card    |
+| `radio-group`       | Radio Group       | have     | ui/radio-group              | One of a few visible options           |
 | `select`            | Select            | have     | ui/select, ui/native-select | In the kit                             |
 | `combobox`          | Combobox          | have     | ui/combobox                 | In the kit                             |
 | `filter-chip`       | Filter Chip       | have     | toggle-chips                | In the kit                             |
 | `multi-select`      | Multi-select      | build    | #144                        | Combobox with several values           |
-| `slider`            | Slider            | build    | #186                        | No slider in the kit; new card         |
-| `range-slider`      | Range Slider      | build    | #186                        | Same new card as the slider            |
+| `slider`            | Slider            | have     | ui/slider                   | A value on a scale                     |
+| `range-slider`      | Range Slider      | have     | ui/slider                   | Two values                             |
 | `listbox`           | Listbox           | skip     | -                           | Specialised selection no app needs now |
-| `radio-card`        | Radio Card        | build    | #186                        | Same new card as the radio group       |
+| `radio-card`        | Radio Card        | have     | ui/radio-group (RadioCard)  | An option as a card                    |
 | `cascader`          | Cascader          | skip     | -                           | Specialised selection no app needs now |
 | `transfer-list`     | Transfer List     | skip     | -                           | Specialised selection no app needs now |
 
