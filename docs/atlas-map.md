@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 62, build 121, skip 262.
+- **Totals.** have 69, build 114, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -306,18 +306,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `fare-calendar`       | Fare Calendar       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `stay-availability`   | Stay Availability   | skip     | -                              | Booking, design or niche input the apps do not have |
 | `time-zone-converter` | Time Zone Converter | skip     | -                              | Booking, design or niche input the apps do not have |
-| `date-picker`         | Date Picker         | build    | #142                           | Calendar popup                                      |
+| `date-picker`         | Date Picker         | have     | ui/date-field                  | Calendar popup                                      |
 | `file-upload`         | File Upload         | build    | #147                           | file-field has no queue                             |
-| `date-range-picker`   | Date Range Picker   | build    | #142                           | Periods                                             |
-| `time-picker`         | Time Picker         | build    | #143                           | Times                                               |
+| `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field            | Periods                                             |
+| `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)      | Times                                               |
 | `calendar`            | Calendar            | have     | month-calendar                 | In the kit                                          |
 | `image-cropper`       | Image Cropper       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `color-picker`        | Color Picker        | skip     | -                              | Booking, design or niche input the apps do not have |
 | `signature-pad`       | Signature Pad       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `date-input`          | Date Input          | have     | ui/date-field, ui/date-stepper | In the kit                                          |
-| `quick-date-chips`    | Quick Date Chips    | build    | #142                           | Today, Yesterday                                    |
+| `quick-date-chips`    | Quick Date Chips    | have     | ui/quick-date-chips            | Today, Yesterday                                    |
 | `time-slots`          | Time Slots          | skip     | -                              | Booking, design or niche input the apps do not have |
-| `month-picker`        | Month Picker        | build    | #142                           | period-nav has arrows only                          |
+| `month-picker`        | Month Picker        | have     | ui/month-field                 | Year header and 12 months                           |
 | `wheel-picker`        | Wheel Picker        | skip     | -                              | Booking, design or niche input the apps do not have |
 | `recurrence-picker`   | Recurrence Picker   | build    | #146                           | Repeating schedules                                 |
 
@@ -351,8 +351,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `search-field`       | Search Field                | have     | ui/input, search/search-dialog | In the kit                                           |
 | `otp-input`          | OTP Input                   | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `textarea`           | Textarea                    | have     | ui/textarea                    | In the kit                                           |
-| `number-stepper`     | Number Stepper              | build    | #143                           | number-input has no stepper buttons                  |
-| `input-mask`         | Input Mask                  | build    | #143                           | Money and unit                                       |
+| `number-stepper`     | Number Stepper              | have     | ui/number-input                | Minus and plus buttons                               |
+| `input-mask`         | Input Mask                  | have     | ui/masked-input                | Money and unit                                       |
 | `tag-input`          | Tag Input                   | build    | #144                           | Tags                                                 |
 | `multi-step-form`    | Multi-step Form             | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `floating-label`     | Floating Label              | skip     | -                              | Specialised input; auth inputs belong to shared-auth |

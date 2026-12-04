@@ -1,5 +1,7 @@
 # #148 Data table with sorting, filtering, column visibility and pagination
 
+Release: minor
+
 The kit gets `DataTable` and `Pagination` on top of `Table`, for screens that look rows up or compare them.
 
 ## Change

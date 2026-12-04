@@ -51,44 +51,48 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 
 ## Icon by meaning
 
-| Meaning                       | Export                                            | Lucide icon              | Not this                              |
-| ----------------------------- | ------------------------------------------------- | ------------------------ | ------------------------------------- |
-| Add, create                   | `AddIcon`                                         | `Plus`                   | `CirclePlus`, `SquarePlus`            |
-| Remove one, decrease          | `RemoveIcon`                                      | `Minus`                  | `CircleMinus`, `SquareMinus`          |
-| Edit                          | `EditIcon`                                        | `Pencil`                 | `Pen`, `PenLine`, `SquarePen`, `Edit` |
-| Delete                        | `DeleteIcon`                                      | `Trash2`                 | `Trash`, `Eraser`                     |
-| Save                          | `SaveIcon`                                        | `Save`                   | `SaveAll`                             |
-| Close, dismiss                | `CloseIcon`                                       | `X`                      | `XCircle`, `CircleX`                  |
-| Confirm, selected             | `ConfirmIcon`                                     | `Check`                  | `CheckCheck`                          |
-| Back to the previous screen   | `BackIcon`                                        | `ArrowLeft`              | `MoveLeft`, `Undo2`                   |
-| Previous item or period       | `PreviousIcon`                                    | `ChevronLeft`            | `ChevronsLeft`                        |
-| Next item or period           | `NextIcon`                                        | `ChevronRight`           | `ChevronsRight`                       |
-| Expand, open a list           | `ExpandIcon`                                      | `ChevronDown`            | `ArrowDown`, `ChevronsDown`           |
-| Collapse                      | `CollapseIcon`                                    | `ChevronUp`              | `ArrowUp`, `ChevronsUp`               |
-| Search                        | `SearchIcon`                                      | `Search`                 | `ScanSearch`, `TextSearch`            |
-| Filter                        | `FilterIcon`                                      | `ListFilter`             | `Filter`, `Funnel`                    |
-| Sort                          | `SortIcon`                                        | `ArrowUpDown`            | `ArrowDownUp`, `ListOrdered`          |
-| Settings                      | `SettingsIcon`                                    | `Settings2`              | `Settings`, `Cog`, `Wrench`           |
-| Dashboard                     | `DashboardIcon`                                   | `LayoutDashboard`        | `Gauge`, `BarChart3`                  |
-| Calendar, date                | `CalendarIcon`                                    | `Calendar`               | `CalendarDays`                        |
-| Day log (the daily record)    | `DayLogIcon`                                      | `NotebookPen`            | `NotebookText`, `ClipboardList`       |
-| Home                          | `HomeIcon`                                        | `Home`                   | `House`                               |
-| Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`           |
-| More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                    |
-| Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                     |
-| Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`         |
-| Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`           |
-| Backup                        | `BackupIcon`                                      | `DatabaseBackup`         | `HardDriveDownload`                   |
-| Sign out                      | `SignOutIcon`                                     | `LogOut`                 | `DoorOpen`, `Power`                   |
-| Opens in a new tab            | `ExternalLinkIcon`                                | `ExternalLink`           | `ArrowUpRight`                        |
-| Loading                       | `LoadingIcon`                                     | `LoaderCircle`           | `Loader`, `Loader2`, `RefreshCw`      |
-| Try again                     | `RetryIcon`                                       | `RotateCcw`              | `RotateCw`, `RefreshCcw`              |
-| AI assistant                  | `AssistantIcon`                                   | `Bot`                    | `Sparkles`, `MessageCircle`           |
-| Send a message                | `SendIcon`                                        | `Send`                   | `SendHorizontal`                      |
-| Nothing here yet (empty)      | `EmptyIcon`                                       | `Inbox`                  | `PackageOpen`, `FolderOpen`           |
-| Time                          | `TimeIcon`                                        | `Clock`                  | `Clock3`, `Timer`                     |
-| Light, dark, system mode      | `LightModeIcon`, `DarkModeIcon`, `SystemModeIcon` | `Sun`, `Moon`, `Monitor` | `SunMedium`, `MoonStar`, `Laptop`     |
-| Selected dot in a radio group | `RadioDotIcon`                                    | `Circle`                 | `CircleDot`                           |
+| Meaning                       | Export                                            | Lucide icon              | Not this                                       |
+| ----------------------------- | ------------------------------------------------- | ------------------------ | ---------------------------------------------- |
+| Add, create                   | `AddIcon`                                         | `Plus`                   | `CirclePlus`, `SquarePlus`                     |
+| Remove one, decrease          | `RemoveIcon`                                      | `Minus`                  | `CircleMinus`, `SquareMinus`                   |
+| Edit                          | `EditIcon`                                        | `Pencil`                 | `Pen`, `PenLine`, `SquarePen`, `Edit`          |
+| Delete                        | `DeleteIcon`                                      | `Trash2`                 | `Trash`, `Eraser`                              |
+| Save                          | `SaveIcon`                                        | `Save`                   | `SaveAll`                                      |
+| Close, dismiss                | `CloseIcon`                                       | `X`                      | `XCircle`, `CircleX`                           |
+| Confirm, selected             | `ConfirmIcon`                                     | `Check`                  | `CheckCheck`                                   |
+| Back to the previous screen   | `BackIcon`                                        | `ArrowLeft`              | `MoveLeft`, `Undo2`                            |
+| Previous item or period       | `PreviousIcon`                                    | `ChevronLeft`            | `ChevronsLeft`                                 |
+| Next item or period           | `NextIcon`                                        | `ChevronRight`           | `ChevronsRight`                                |
+| Expand, open a list           | `ExpandIcon`                                      | `ChevronDown`            | `ArrowDown`, `ChevronsDown`                    |
+| Collapse                      | `CollapseIcon`                                    | `ChevronUp`              | `ArrowUp`, `ChevronsUp`                        |
+| Search                        | `SearchIcon`                                      | `Search`                 | `ScanSearch`, `TextSearch`                     |
+| Filter                        | `FilterIcon`                                      | `ListFilter`             | `Filter`, `Funnel`                             |
+| Sort                          | `SortIcon`                                        | `ArrowUpDown`            | `ArrowDownUp`, `ListOrdered`                   |
+| Settings                      | `SettingsIcon`                                    | `Settings2`              | `Settings`, `Cog`, `Wrench`                    |
+| Dashboard                     | `DashboardIcon`                                   | `LayoutDashboard`        | `Gauge`, `BarChart3`                           |
+| Calendar, date                | `CalendarIcon`                                    | `Calendar`               | `CalendarDays`                                 |
+| Day log (the daily record)    | `DayLogIcon`                                      | `NotebookPen`            | `NotebookText`, `ClipboardList`                |
+| Home                          | `HomeIcon`                                        | `Home`                   | `House`                                        |
+| Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`                    |
+| More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                             |
+| Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                              |
+| Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`                  |
+| Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`                    |
+| Backup                        | `BackupIcon`                                      | `DatabaseBackup`         | `HardDriveDownload`                            |
+| Sign out                      | `SignOutIcon`                                     | `LogOut`                 | `DoorOpen`, `Power`                            |
+| Opens in a new tab            | `ExternalLinkIcon`                                | `ExternalLink`           | `ArrowUpRight`                                 |
+| Loading                       | `LoadingIcon`                                     | `LoaderCircle`           | `Loader`, `Loader2`, `RefreshCw`               |
+| Try again                     | `RetryIcon`                                       | `RotateCcw`              | `RotateCw`, `RefreshCcw`                       |
+| AI assistant                  | `AssistantIcon`                                   | `Bot`                    | `Sparkles`, `MessageCircle`                    |
+| Send a message                | `SendIcon`                                        | `Send`                   | `SendHorizontal`                               |
+| Nothing here yet (empty)      | `EmptyIcon`                                       | `Inbox`                  | `PackageOpen`, `FolderOpen`                    |
+| Something failed              | `ErrorIcon`                                       | `TriangleAlert`          | `AlertTriangle`, `CircleAlert`, `OctagonAlert` |
+| No connection                 | `OfflineIcon`                                     | `WifiOff`                | `CloudOff`, `Unplug`                           |
+| Page not found                | `NotFoundIcon`                                    | `FileQuestionMark`       | `FileQuestion`, `FileSearch`, `SearchX`        |
+| No access, locked             | `LockedIcon`                                      | `Lock`                   | `LockKeyhole`, `ShieldAlert`, `Ban`            |
+| Time                          | `TimeIcon`                                        | `Clock`                  | `Clock3`, `Timer`                              |
+| Light, dark, system mode      | `LightModeIcon`, `DarkModeIcon`, `SystemModeIcon` | `Sun`, `Moon`, `Monitor` | `SunMedium`, `MoonStar`, `Laptop`              |
+| Selected dot in a radio group | `RadioDotIcon`                                    | `Circle`                 | `CircleDot`                                    |
 
 A new meaning is added to `icons.ts` and to this table together, and to `ICON_MEANINGS` in `src/lib/icon-rules.mjs`; a test keeps the three in step.
 
@@ -287,6 +291,68 @@ The message names the shared icon to import instead.
 - Differs from the spec:
   - Disabled item has `pointer-events-none` only, no `cursor-not-allowed` (dropdown-menu.tsx:42).
   - DropdownMenuTrigger has no styling of its own; the caller supplies a Button (dropdown-menu.tsx:13).
+
+## ErrorState
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `ErrorIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title default "Something went wrong"; no description
+- States: static; announced at once (`role="alert"`); retry is `RetryButton` (stays focusable while pending); the next-step button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`)
+- Differs from the spec: none.
+
+## OfflineState
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `OfflineIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "You are offline"; no description
+- States: static; announced politely (`role="status"`); retry is `RetryButton`; the next-step button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`)
+- Differs from the spec: none.
+
+## NotFoundPage
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `NotFoundIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "Page not found"; no description
+- States: static; announced politely (`role="status"`); the home link is an outline `Button asChild` around an `a`; the next-step button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`)
+- Differs from the spec: none.
+
+## PermissionDenied
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `LockedIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "You do not have access"; no description
+- States: static; announced politely (`role="status"`); one back button or a custom `action`; the next-step button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`)
+
+## NoResults
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `SearchIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "No results for “words”" or "No results"; no description
+- States: static; the Clear search button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
+
+## NoFilterResults
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `FilterIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "No {subject} match these filters"; no description
+- States: static; the Reset filters button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
+
+## EmptiedState
+
+- Source: `src/components/empty-states/empty-states.tsx` (built on `ui/empty-state.tsx`)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `EmptyIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "All {subject} removed"; no description
+- States: static; the Undo button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`); announced with `role="status"`
+- Differs from the spec: none.
 
 ## EmptyState
 
@@ -856,6 +922,17 @@ The message names the shared icon to import instead.
 - States: invalid/error banner (inherited); loading via RetryButton `pending`
 - Differs from the spec: none in this file.
 
+## DelayedSpinner
+
+- Source: `src/components/load-state/load-state.tsx` (timing in `use-delayed.ts`; uses `ui/spinner.tsx`)
+- Size: a reserved square of the spinner size, `size-4` / `size-6` / `size-8` (16 / 24 / 32px), `inline-flex shrink-0`, so nothing moves when it appears
+- Padding / gap: none
+- Radius / border: none
+- Text: none visible (the spinner label is `aria-label`, default "Loading")
+- Icon size: Spinner `sm` 16px, `md` 24px, `lg` 32px
+- States: hidden for the first 300 ms of a wait; then a Spinner (`role="status"`, `animate-spin motion-reduce:animate-none`) for at least 500 ms; `delayMs` and `minMs` can be set
+- Differs from the spec: none.
+
 ## Markdown
 
 - Source: `src/components/markdown/markdown.tsx` (parser: parse.ts; syntax: markdown.md)
@@ -992,6 +1069,54 @@ The message names the shared icon to import instead.
 - Icon size: `size-4` 16px (Previous and Next icons)
 - States: Previous disabled on page 1, Next on the last page
 - Differs from the spec: none.
+
+## QuickDateChips
+
+- Source: `src/components/ui/quick-date-chips.tsx` (range helpers in `date-range.ts`)
+- Use: one-tap dates and periods: Today, Yesterday, Last 7 days, This month, Last month. A chip for a single day passes the same day as `from` and `to`.
+- Size: `Button` `sm` 40px (48px on touch); width by content, wraps
+- Padding / gap: `gap-2`
+- Radius / border: as Button (`outline`; `default` when it equals the value)
+- Text: Button `text-body-sm font-medium`
+- Icon size: none
+- States: pressed (`aria-pressed`, filled) while the value equals the chip; disabled when the range does not fit `min`/`max`; group named by `label`
+- Differs from the spec: none.
+
+## DateRangeField
+
+- Source: `src/components/ui/date-range-field.tsx`
+- Use: a period with a start and an end date; optional quick chips (`presets`). Built from two DateFields, so see DateField for the fields.
+- Size: two fields side by side from 640px, stacked below; each field 40px (48px on touch)
+- Padding / gap: `gap-2`; legend `mb-2`
+- Radius / border: as Input
+- Text: legend `text-body-sm font-medium`; problem text `text-caption font-semibold text-destructive`
+- Icon size: Button icon `size-4` (calendar), from DateField
+- States: an end before the start shows the problem in a `role="alert"` paragraph and sets `aria-invalid` and `aria-describedby` on the end field; each calendar stops at the other end
+- Differs from the spec: none.
+
+## MonthField
+
+- Source: `src/components/ui/month-field.tsx`
+- Use: a month as `YYYY-MM` for monthly summaries and statements: a text field plus a popover with a year header and 12 months.
+- Size: row as DateField; month buttons `sm` 40px (48px on touch) in `grid-cols-3 gap-1`; year buttons `icon` 40px (48px)
+- Padding / gap: popover `p-3`; header `mb-2`; footer `mt-2`
+- Radius / border: popover `rounded-md border bg-popover shadow-md`
+- Text: year `text-body-sm font-medium`; months are Buttons; the full month name is the accessible name
+- Icon size: Button icon `size-4` (calendar, previous, next)
+- States: selected month `aria-pressed`; this month `aria-current="date"` and underlined; months and years outside `min`/`max` disabled; Clear hidden when `required`
+- Differs from the spec: none. The month grid is a group of buttons, not a roving-tabindex grid.
+
+## MaskedInput
+
+- Source: `src/components/ui/masked-input.tsx` (text helpers in `input-mask.ts`)
+- Use: an amount, weight or distance typed as digits that shows thousands separators and a unit while you type. The kept value is plain text (`1250000`, `72.5`). Use NumberInput when the value is stepped with − and + buttons.
+- Size: as Input: 40px (48px on touch), width fills its container
+- Padding / gap: Input padding; `pl-8` with a prefix and `pr-14` with a unit so the text never runs under them
+- Radius / border: as Input
+- Text: `tabular-nums`; prefix and unit `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: as Input; `aria-invalid` and `aria-describedby` pass through; the unit is added to the accessible description; the prefix is decoration (`aria-hidden`)
+- Differs from the spec: none. Numeric keypad on phones (`inputmode` numeric, or decimal with `decimals`).
 
 ## ToggleChips
 
