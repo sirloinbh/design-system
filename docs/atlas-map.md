@@ -309,7 +309,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `date-picker`         | Date Picker         | build    | #142                           | Calendar popup                                      |
 | `file-upload`         | File Upload         | build    | #147                           | file-field has no queue                             |
 | `date-range-picker`   | Date Range Picker   | build    | #142                           | Periods                                             |
-| `time-picker`         | Time Picker         | build    | #143                           | Times                                               |
+| `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)      | Times                                               |
 | `calendar`            | Calendar            | have     | month-calendar                 | In the kit                                          |
 | `image-cropper`       | Image Cropper       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `color-picker`        | Color Picker        | skip     | -                              | Booking, design or niche input the apps do not have |
@@ -351,8 +351,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `search-field`       | Search Field                | have     | ui/input, search/search-dialog | In the kit                                           |
 | `otp-input`          | OTP Input                   | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `textarea`           | Textarea                    | have     | ui/textarea                    | In the kit                                           |
-| `number-stepper`     | Number Stepper              | build    | #143                           | number-input has no stepper buttons                  |
-| `input-mask`         | Input Mask                  | build    | #143                           | Money and unit                                       |
+| `number-stepper`     | Number Stepper              | have     | ui/number-input                | Minus and plus buttons                               |
+| `input-mask`         | Input Mask                  | have     | ui/masked-input                | Money and unit                                       |
 | `tag-input`          | Tag Input                   | build    | #144                           | Tags                                                 |
 | `multi-step-form`    | Multi-step Form             | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `floating-label`     | Floating Label              | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
