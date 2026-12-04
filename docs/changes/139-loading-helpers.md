@@ -6,12 +6,12 @@ Apps built their own spinner timing and optimistic updates, or went without (UI 
 
 ## Changes
 
-| File | Change |
-|---|---|
-| `src/components/load-state/use-delayed.ts` | `useDelayed(active, { delayMs, minMs })`: shows after 300 ms, then stays at least 500 ms |
-| `src/components/load-state/load-state.tsx` | `DelayedSpinner`: the spinner on that timing, with its space reserved |
-| `src/components/load-state/use-optimistic.ts` | `useOptimistic(serverValue)`: `run(next, save)` shows `next` at once, rolls back only when the newest run fails |
-| tests, stories, `docs/ui-components.md`, `docs/ui-spec.md`, `delivery/` | Tests, two stories, the use guide, the spec entry, and the regenerated delivery folder |
+| File                                                                    | Change                                                                                                          |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/components/load-state/use-delayed.ts`                              | `useDelayed(active, { delayMs, minMs })`: shows after 300 ms, then stays at least 500 ms                        |
+| `src/components/load-state/load-state.tsx`                              | `DelayedSpinner`: the spinner on that timing, with its space reserved                                           |
+| `src/components/load-state/use-optimistic.ts`                           | `useOptimistic(serverValue)`: `run(next, save)` shows `next` at once, rolls back only when the newest run fails |
+| tests, stories, `docs/ui-components.md`, `docs/ui-spec.md`, `delivery/` | Tests, two stories, the use guide, the spec entry, and the regenerated delivery folder                          |
 
 ## Atlas map decisions kept
 
