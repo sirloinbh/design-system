@@ -926,6 +926,28 @@ The message names the shared icon to import instead.
 - States: wrapper focus `ring-[3px] ring-ring/50`; sticky first column `sticky left-0 bg-card` (`bg-muted` in thead); hover/selected none (rows not interactive)
 - Differs from the spec: none. Row hover is not styled; if rows become clickable they must meet 40/48 heights.
 
+## DataTable
+
+- Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
+- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table.
+- Size: toolbar controls 40px (48px on touch); header sort buttons `min-h-10` (`pointer-coarse:min-h-12`); the table is the Table wrapper
+- Padding / gap: root `gap-3`; toolbar `gap-3`; cards `p-3` with `gap-3` between
+- Radius / border: as Table; cards `rounded-md border border-border`; the Columns list `rounded-md border bg-popover shadow-md`
+- Text: `text-body-sm`; count `text-caption text-muted-foreground`; empty message `text-body-sm text-muted-foreground`
+- Icon size: `ICON_SIZE.inline` (16px, `size-4`): sort, search, filter
+- States: the sorted header shows its direction in `aria-sort` and a darker icon; the count is a `role="status"` live region; an empty result shows the empty message instead of the table
+- Differs from the spec: none. The Columns list is a `details` disclosure, not a menu, so it works without extra focus handling.
+
+## Pagination
+
+- Source: `src/components/table/data-table.tsx`
+- Use: Previous and Next with "Page X of Y"; DataTable uses it, and a screen with server-side paging can use it on its own.
+- Size: buttons `sm` 40px (48px on touch); `nav` with `aria-label="Pagination"`; the position text is `aria-live="polite"`
+- Padding / gap, text: `gap-2`, `text-body-sm`; the position is `text-muted-foreground`
+- Icon size: `size-4` 16px (Previous and Next icons)
+- States: Previous disabled on page 1, Next on the last page
+- Differs from the spec: none.
+
 ## ToggleChips
 
 - Source: `src/components/toggle-chips/toggle-chips.tsx`
