@@ -132,6 +132,19 @@ const done = useOptimistic(entry.done);
 />;
 ```
 
+## Failure screens (#141)
+
+When a failure replaces the content, use a screen from `src/components/error-screens/`. They follow the UI Pattern Atlas patterns Error State, Offline State, 404 Page and Permission Denied, and each carries an icon, a title and one next step, no explanatory text. `AlertBanner` (already in the kit, Atlas `alert-banner`) stays the notice that sits next to content that still works, and `LoadFailed` the failed load inside one block.
+
+| Situation                                            | What to use                                                                         | Announced                  | Next step                                      |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------- |
+| A load or action failed and there is nothing to show | `ErrorState title="Entries could not be loaded" onRetry={retry} pending={retrying}` | at once (`role="alert"`)   | Try again (keeps keyboard focus while it runs) |
+| No connection                                        | `OfflineState onRetry={check}`                                                      | politely (`role="status"`) | Try again                                      |
+| The address leads nowhere                            | `NotFoundPage homeHref="/"`, or `onGoHome` with a router                            | politely                   | Go to home                                     |
+| Signed in but not allowed                            | `PermissionDenied onBack={back}`, or `action` for another way out                   | politely                   | Go back                                        |
+
+Say what failed in the `title` ("Entries could not be loaded", not "Error"). Leave `onRetry` out when trying again cannot help. A signed-out person goes to the sign-in screen, not to `PermissionDenied`. The icons are `ErrorIcon`, `OfflineIcon`, `NotFoundIcon` and `LockedIcon` in `src/lib/icons.ts`.
+
 ## Search
 
 `AppShell` has a "Search this app" button in the top bar (#58). It opens `SearchDialog` (built on `Dialog`), also with `Ctrl+K` / `Cmd+K` and `/`. Pass `pages` (`{ title, path, keywords? }`) for pages outside the menu and `searchContent(query, signal)` for the app's own content (`SearchResult`: `title`, `href`, `kind`, `snippet?`). Menus are always searched. Content search is debounced, aborts the previous request and uses `LoadingRegion` and `LoadFailed`. Keyboard and screen reader behavior: the input is a combobox named "Search this app" over a listbox, the arrows move, `Enter` opens, `Esc` closes, and the result count is announced. Details: [layout.md](layout.md).
