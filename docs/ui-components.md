@@ -305,6 +305,31 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Choosing and tagging
+
+Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                             | Component          | Behaviour                                                                                                                          |
+| ------------------------------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| One value from a long list, or a typed new value | `Combobox`         | Known list plus the typed value                                                                                                    |
+| Several values from a fixed list                 | `MultiSelect`      | Removable chips and a filtered list-box that stays open while you pick; arrows, Enter, Escape, Backspace                           |
+| Free-form tags the person types                  | `TagInput`         | Enter or a comma adds a tag (pasted lists too); duplicates and blanks are skipped; `maxTags` limits it; Backspace removes the last |
+| 2 to 5 options, one at a time                    | `SegmentedControl` | Always exactly one chosen                                                                                                          |
+
+- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons.
+
+## Repeating schedules
+
+Atlas pattern: [recurrence-picker](https://ui-pattern-atlas.pages.dev/patterns/recurrence-picker) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                               | Component                                 | Behaviour                                                                                                                                                                       |
+| -------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repeat a routine, a reminder or a recurring record | `RecurrencePicker` (`recurrence-picker/`) | Never, Daily, Weekly (on chosen weekdays) or Monthly (on a day of the month), every 1 to 99 units; a sentence under the controls says the rule and is announced when it changes |
+| The rule as a value, and as words                  | `Recurrence`, `describeRecurrence`        | `{ frequency, interval, weekdays (0 = Sunday), monthDay }`; `NO_RECURRENCE` means "Does not repeat"; `normalizeRecurrence` keeps a rule valid                                   |
+
+- The value is controlled (`value`, `onValueChange`). The last weekday cannot be switched off; a month day of 29 to 31 reads "(the last day in shorter months)", so the app must run it that way.
+- The picker only edits the rule. Turning a rule into dates (the next occurrences) is the app's or the server's job.
+
 ## File uploads
 
 Atlas patterns: [file-upload](https://ui-pattern-atlas.pages.dev/patterns/file-upload) and [upload-queue](https://ui-pattern-atlas.pages.dev/patterns/upload-queue) (the map is [atlas-map.md](atlas-map.md); `image-cropper` stays a skip there).
