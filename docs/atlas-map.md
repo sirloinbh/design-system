@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 87, build 96, skip 262.
+- **Totals.** have 90, build 93, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -156,7 +156,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------- | ------------------ | -------- | --------------------- | -------------------------------------- |
 | `pull-to-refresh`    | Pull to Refresh    | build    | #151                  | Touch                                  |
 | `swipe-to-delete`    | Swipe to Delete    | build    | #151                  | Touch                                  |
-| `drag-and-drop`      | Drag and Drop      | build    | #152                  | Sortable list and kanban               |
+| `drag-and-drop`      | Drag and Drop      | have     | sortable/sortable     | Grip, pointer and keyboard             |
 | `long-press`         | Long Press         | build    | #151                  | Touch                                  |
 | `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                  | Part of the bottom sheet               |
 | `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                     | No screen needs this touch gesture now |
@@ -287,8 +287,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `selectable-table`  | Selectable Table   | have     | table/data-table (selectable) | Row selection                              |
 | `description-list`  | Description List   | have     | description-list              | In the kit                                 |
 | `timeline`          | Timeline           | build    | #150                          | History views                              |
-| `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
-| `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
+| `kanban-board`      | Kanban Board       | have     | sortable/sortable             | KanbanBoard, cross-column moves            |
+| `sortable-list`     | Sortable List      | have     | sortable/sortable             | SortableList, reorder                      |
 | `grouped-list`      | Grouped List       | build    | #150                          | Lists by day                               |
 | `virtualized-list`  | Virtualized List   | build    | #153                          | Long histories                             |
 | `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
