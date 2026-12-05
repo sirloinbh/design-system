@@ -682,6 +682,18 @@ The message names the shared icon to import instead.
 - States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
 - Differs from the spec: none.
 
+## InlineEdit (with AutosaveIndicator)
+
+- Source: `src/components/inline-edit/inline-edit.tsx`, `autosave-indicator.tsx`
+- Use: one simple field edited in place and saved without a Save button. The value reads as text on a button named "Edit <label>"; pressing it opens an Input. Enter or leaving the field saves, Escape restores the old value, and an unchanged value sends nothing. `validate` keeps the field open with a message (`role="alert"`, linked by `aria-describedby`). An async `onSave` shows Saving, then Saved; a failure keeps the field open with "Could not save" and Retry. Use a form for several fields that belong together.
+- Size: button and Input `min-h-10` (48px on touch); width fills the parent
+- Padding / gap: button `px-3 py-1`, `gap-2`; the parts stack with `gap-1`
+- Radius / border: button `rounded-md`; Input inherited
+- Text: value `text-body`, empty placeholder `text-muted-foreground`; indicator and message `text-caption`
+- Icon size: edit icon `size-4`; Spinner `sm` while saving (decorative)
+- States: hover `bg-accent`; focus `ring-[3px] ring-ring/50`; the field is disabled while saving; the indicator is a polite `role="status"` that is always in the page (idle is empty); error text uses `text-destructive`
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
