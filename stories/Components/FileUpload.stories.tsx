@@ -6,7 +6,9 @@ import type { UploadItem } from '../../src/components/file-upload/upload-files';
 import { UploadQueue } from '../../src/components/file-upload/upload-queue';
 
 const meta = {
-  title: 'Components/FileUpload',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-fileupload',
+  title: 'Components/Special input/FileUpload',
   decorators: [
     (Story) => (
       <div className="max-w-md">

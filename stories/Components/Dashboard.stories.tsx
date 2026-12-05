@@ -6,7 +6,9 @@ import { KpiCard } from '../../src/components/kpi-card/kpi-card';
 import { Card, CardContent, CardHeader, CardTitle } from '../../src/components/ui/card';
 
 const meta = {
-  title: 'Components/Dashboard',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-dashboard',
+  title: 'Components/Layout/Dashboard',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

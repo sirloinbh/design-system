@@ -20,7 +20,11 @@ import {
 import { Toaster } from '../../src/components/ui/sonner';
 import { Spinner } from '../../src/components/ui/spinner';
 
-const meta = { title: 'Components/Feedback', parameters: { layout: 'padded' } } satisfies Meta;
+const meta = {
+  id: 'components-feedback',
+  title: 'Components/Feedback/Feedback',
+  parameters: { layout: 'padded' },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

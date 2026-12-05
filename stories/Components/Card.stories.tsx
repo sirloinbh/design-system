@@ -11,7 +11,11 @@ import {
   CardTitle,
 } from '../../src/components/ui/card';
 
-const meta = { title: 'Components/Card', component: Card } satisfies Meta<typeof Card>;
+const meta = {
+  id: 'components-card',
+  title: 'Components/Cards and gallery/Card',
+  component: Card,
+} satisfies Meta<typeof Card>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -37,7 +37,9 @@ function Demo({ withContent }: { withContent?: boolean }) {
 }
 
 const meta = {
-  title: 'Components/MonthCalendar',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-monthcalendar',
+  title: 'Components/Special input/MonthCalendar',
   component: MonthCalendar,
   args: { month: '2026-11-01', onMonthChange: () => {} },
   decorators: [

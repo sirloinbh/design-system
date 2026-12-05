@@ -46,7 +46,9 @@ function RangeDemo() {
 }
 
 const meta = {
-  title: 'Components/Radio group and slider',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-radio-group-and-slider',
+  title: 'Components/Selection/Radio group and slider',
   decorators: [
     (Story) => (
       <div className="w-96 max-w-full">

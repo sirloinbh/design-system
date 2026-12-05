@@ -4,7 +4,9 @@ import { PullToRefresh } from '../../src/components/touch-actions/pull-to-refres
 import { SwipeToDelete } from '../../src/components/touch-actions/swipe-to-delete';
 
 const meta = {
-  title: 'Components/TouchActions',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-touchactions',
+  title: 'Components/Gesture/TouchActions',
   decorators: [
     (Story) => (
       <div className="max-w-md">

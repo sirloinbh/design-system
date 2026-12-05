@@ -8,7 +8,9 @@ import {
 } from '../../src/components/error-screens/error-screens';
 
 const meta = {
-  title: 'Components/ErrorScreens',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-errorscreens',
+  title: 'Components/Empty and error/ErrorScreens',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

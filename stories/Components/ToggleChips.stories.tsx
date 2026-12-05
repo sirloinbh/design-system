@@ -10,7 +10,9 @@ const options = [
 ];
 
 const meta = {
-  title: 'Components/ToggleChips',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-togglechips',
+  title: 'Components/Selection/ToggleChips',
   component: ToggleChips,
   args: { 'aria-label': 'Days', options },
 } satisfies Meta<typeof ToggleChips>;

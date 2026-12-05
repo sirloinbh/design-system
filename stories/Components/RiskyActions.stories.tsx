@@ -7,7 +7,9 @@ import { UnsavedChangesDialog } from '../../src/components/unsaved-changes/unsav
 import { useUnsavedChanges } from '../../src/components/unsaved-changes/use-unsaved-changes';
 
 const meta = {
-  title: 'Components/Risky actions',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-risky-actions',
+  title: 'Components/Risky actions and undo/Risky actions',
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 

@@ -5,7 +5,9 @@ import { NO_RECURRENCE, type Recurrence } from '../../src/components/recurrence-
 import { RecurrencePicker } from '../../src/components/recurrence-picker/recurrence-picker';
 
 const meta = {
-  title: 'Components/RecurrencePicker',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-recurrencepicker',
+  title: 'Components/Special input/RecurrencePicker',
   decorators: [
     (Story) => (
       <div className="max-w-sm">

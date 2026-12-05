@@ -9,7 +9,9 @@ function Controlled(args: ComponentProps<typeof ScoreField>) {
 }
 
 const meta = {
-  title: 'Components/ScoreField',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-scorefield',
+  title: 'Components/Special input/ScoreField',
   component: ScoreField,
   args: { label: 'Mood', value: 3, onChange: () => {}, lowLabel: 'Poor', highLabel: 'Great' },
   render: (args) => <Controlled {...args} />,

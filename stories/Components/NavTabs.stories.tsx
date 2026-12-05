@@ -4,7 +4,9 @@ import { MemoryRouter } from 'react-router';
 import { NavTabs } from '../../src/components/nav-tabs/nav-tabs';
 
 const meta = {
-  title: 'Components/NavTabs',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-navtabs',
+  title: 'Components/Navigation/NavTabs',
   component: NavTabs,
   args: {
     label: 'Categories',

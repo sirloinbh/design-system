@@ -17,7 +17,9 @@ const rows = [
 ];
 
 const meta = {
-  title: 'Components/Table',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-table',
+  title: 'Components/Lists and tables/Table',
   component: Table,
   args: { label: 'Monthly savings' },
 } satisfies Meta<typeof Table>;

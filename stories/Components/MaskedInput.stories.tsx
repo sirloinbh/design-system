@@ -20,7 +20,9 @@ function Demo({
 }
 
 const meta = {
-  title: 'Components/Masked input',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-masked-input',
+  title: 'Components/Text input/Masked input',
   decorators: [
     (Story) => (
       <div className="w-80 max-w-full">
