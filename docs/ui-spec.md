@@ -762,6 +762,17 @@ The message names the shared icon to import instead.
 - States: checkmark drawing or drawn (`data-state`); confetti inactive or flying; others none
 - Differs from the spec: none.
 
+## Achievements (Streak, AchievementBadge, CompletionStamp, CompletedText)
+
+- Source: `src/components/achievement/streak.tsx`, `src/components/achievement/achievement-badge.tsx`, `src/components/achievement/completion-stamp.tsx`, `src/components/achievement/completed-text.tsx`
+- Size: badge `min-h-11` 44px, icon circle `size-10`; streak week marks `size-3`; stamp by content
+- Padding / gap: badge `p-3 gap-3`; stamp `px-3 py-1`; streak `gap-1`, marks `gap-2`
+- Radius / border: badge `rounded-md border` (earned `border-solid border-success`, locked `border-dashed`); stamp `rounded-md border-2 border-success`; marks `rounded-full`
+- Text: streak `text-body font-semibold`, best `text-body-sm`; badge title `text-body-sm font-semibold`; stamp label `text-body-sm font-bold uppercase`, date `text-xs` (12px); completed text `text-muted-foreground line-through`
+- Icon size: flame `size-5` (`text-warning` when active), badge `size-5`; icons hidden from screen readers
+- States: streak active or none; badge earned or locked; task done or open; others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
