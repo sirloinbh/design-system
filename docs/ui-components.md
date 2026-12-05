@@ -304,7 +304,6 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
-<<<<<<< HEAD
 ## Settings list, theme switcher and notification settings
 
 Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
@@ -319,7 +318,7 @@ Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/sett
 - Pass `controlId` to a row that has a control, so the label is the control's accessible name and a tap on it reaches the control.
 - A switch applies at once; for a value saved with a form, use a field and a Save button instead.
 - On a phone the control wraps under the row text, so nothing scrolls sideways at 360px.
-=======
+
 ## Motion (#163)
 
 Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/page-transition), [expand-collapse-motion](https://ui-pattern-atlas.pages.dev/patterns/expand-collapse-motion), [stagger](https://ui-pattern-atlas.pages.dev/patterns/stagger), [fade](https://ui-pattern-atlas.pages.dev/patterns/fade), [slide](https://ui-pattern-atlas.pages.dev/patterns/slide), [spring](https://ui-pattern-atlas.pages.dev/patterns/spring) and [ease-in-out](https://ui-pattern-atlas.pages.dev/patterns/ease-in-out) (the map is [atlas-map.md](atlas-map.md)).
@@ -336,7 +335,6 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
->>>>>>> origin/main
 
 ## Touch targets
 
