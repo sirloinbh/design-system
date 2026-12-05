@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 133, build 54, skip 258.
+- **Totals.** have 135, build 52, skip 258.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -356,7 +356,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `tag-input`          | Tag Input                   | build    | #144                           | Tags                                                 |
 | `multi-step-form`    | Multi-step Form             | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `floating-label`     | Floating Label              | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
-| `inline-edit`        | Inline Edit                 | build    | #145                           | Edit in place                                        |
+| `inline-edit`        | Inline Edit                 | have     | inline-edit                    | Edit in place                                        |
 | `formatting-toolbar` | Floating Formatting Toolbar | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `helper-text`        | Helper Text                 | build    | #138                           | Field description                                    |
 | `required-mark`      | Required and Optional Marks | build    | #138                           | Field                                                |
@@ -612,7 +612,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `edit-conflict`      | Edit Conflict Resolution | build    | #174                                      | Conflict notice           |
 | `type-to-confirm`    | Type to Confirm          | have     | type-to-confirm                           | Destructive confirm       |
 | `trash`              | Trash                    | have     | trash                                     | Restore instead of delete |
-| `autosave-indicator` | Autosave Indicator       | build    | #145                                      | Inline edit               |
+| `autosave-indicator` | Autosave Indicator       | have     | inline-edit                               | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | have     | unsaved-changes                           | Leave guard               |
 | `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |
 | `version-history`    | Version History          | have     | revision-history; conflict notice in #174 | In the kit                |
