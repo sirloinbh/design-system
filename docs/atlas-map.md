@@ -405,8 +405,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `regenerate-response` | Regenerate Response | have     | ai-assist/regenerate-response | In the kit                |
 | `edit-prompt`         | Edit Prompt         | skip     | -                             | Beyond the AI shell cards |
 | `file-attachment`     | File Attachment     | skip     | -                             | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | build    | #165                          | AI shell                  |
-| `tool-approval`       | Tool Approval       | build    | #165                          | AI shell                  |
+| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps          | In the kit                |
+| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval        | In the kit                |
 | `canvas-split-view`   | Canvas Split View   | skip     | -                             | Beyond the AI shell cards |
 | `inline-ai`           | Inline AI           | skip     | -                             | Beyond the AI shell cards |
 | `voice-mode`          | Voice Mode          | skip     | -                             | Beyond the AI shell cards |
