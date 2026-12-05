@@ -956,6 +956,31 @@ The message names the shared icon to import instead.
 - States: none beyond Dialog; disabled/invalid/loading none
 - Differs from the spec: none.
 
+## SettingsGroup and SettingsRow
+
+- Source: `src/components/settings/settings-list.tsx`
+- Size: row `min-h-14` 56px; the text block `basis-48` and the control wrap under it on a phone
+- Padding / gap: row `px-4 py-3`, `gap-x-4 gap-y-2`; group `gap-2`
+- Radius / border: list `rounded-lg border bg-card`, rows `divide-y divide-border`
+- Text: group title `text-body font-medium`; description `text-body-sm text-muted-foreground`; row label `text-body-sm font-medium`; row description `text-caption text-muted-foreground`
+- Icon size: none
+- States: label `cursor-pointer` when it names a control; not interactive otherwise; disabled/invalid/loading belong to the control
+- Differs from the spec: none.
+
+## ThemeSwitcher
+
+- Source: `src/components/settings/theme-switcher.tsx`
+- Size: SegmentedControl, option `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap / radius / text / states: inherited from SegmentedControl
+- Differs from the spec: none.
+
+## NotificationSettings
+
+- Source: `src/components/settings/notification-settings.tsx`
+- Size: a SettingsGroup with a Switch per row (track 20px high, 44px press area)
+- States: switches `disabled` (opacity 50) without push permission or while a change is saved; the hint is the group description
+- Differs from the spec: none.
+
 ## MultiSelect
 
 - Source: `src/components/multi-select/multi-select.tsx`
