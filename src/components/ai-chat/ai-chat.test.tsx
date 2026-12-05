@@ -61,3 +61,8 @@ test('ChatInterface is a named log with sender names, a caret on the last answer
   rerender(<ChatInterface messages={[]} empty={<p>Ask a question</p>} />);
   expect(screen.getByText('Ask a question')).toBeInTheDocument();
 });
+
+test('the owner message keeps the readable text colour of its bubble', () => {
+  render(<ChatInterface messages={[{ id: 1, role: 'user', text: 'Hi' }]} />);
+  expect(screen.getByText('Hi')).toHaveClass('text-primary-foreground!');
+});

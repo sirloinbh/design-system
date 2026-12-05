@@ -84,6 +84,7 @@ function ChatInterface({
               {message.content ?? (
                 <StreamingText
                   text={message.text ?? ''}
+                  className={mine ? 'text-primary-foreground!' : undefined}
                   streaming={status === 'streaming' && !mine && index === last}
                 />
               )}
