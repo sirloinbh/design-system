@@ -472,6 +472,20 @@ Atlas patterns: [virtualized-list](https://ui-pattern-atlas.pages.dev/patterns/v
 - Rows of `VirtualizedList` must all have the same height. For rows of different height use `InfiniteScroll` and keep each page short.
 - Keep the total in view ("5,000 entries") near the list; do not hide the length.
 
+## Touch actions on lists
+
+Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/swipe-to-delete), [long-press](https://ui-pattern-atlas.pages.dev/patterns/long-press) and [pull-to-refresh](https://ui-pattern-atlas.pages.dev/patterns/pull-to-refresh) (the map is [atlas-map.md](atlas-map.md)). The parts live in `touch-actions/`. Each one is a shortcut for touch, never the only way: the same action stays reachable with a visible control.
+
+| Moment                     | Component                                            | Behaviour                                                                                                                                                |
+| -------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remove a row with a drag   | `SwipeToDelete` (`itemLabel`, `onDelete`)            | Drag left to show a Delete button (88px); past half keeps it open; the button is always in the page, named "Delete Lunch", and focusing it opens the row |
+| Extra actions on a row     | `useLongPress` (`onLongPress`, `delay`, `tolerance`) | Spread on the row; fires after 500ms of holding; moving more than 10px (a scroll) cancels it; the browser's touch callout is off                         |
+| Reload a list from the top | `PullToRefresh` (`onRefresh`)                        | Touch only, from the top of the scroll area; says "Pull to refresh", "Release to refresh" and "Refreshing"; a "Refresh" button appears on focus          |
+
+- After `SwipeToDelete` deletes, call `toastWithUndo` so a slip is cheap to undo.
+- A long press must have a visible twin (a "More" button on the row). The same goes for refresh: keep the "Refresh" button reachable by keyboard.
+- Dragging is horizontal only for `SwipeToDelete` (`touch-action: pan-y`), so the page keeps scrolling.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.

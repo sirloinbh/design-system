@@ -152,21 +152,21 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Gesture (`gesture`, 13)
 
-| Slug                 | Pattern            | Decision | Kit component or card | Reason                                 |
-| -------------------- | ------------------ | -------- | --------------------- | -------------------------------------- |
-| `pull-to-refresh`    | Pull to Refresh    | build    | #151                  | Touch                                  |
-| `swipe-to-delete`    | Swipe to Delete    | build    | #151                  | Touch                                  |
-| `drag-and-drop`      | Drag and Drop      | build    | #152                  | Sortable list and kanban               |
-| `long-press`         | Long Press         | build    | #151                  | Touch                                  |
-| `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                  | Part of the bottom sheet               |
-| `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                     | No screen needs this touch gesture now |
-| `swipe-navigation`   | Swipe Navigation   | skip     | -                     | No screen needs this touch gesture now |
-| `double-tap`         | Double Tap         | skip     | -                     | No screen needs this touch gesture now |
-| `tap`                | Tap                | skip     | -                     | No screen needs this touch gesture now |
-| `edge-swipe`         | Edge Swipe         | skip     | -                     | No screen needs this touch gesture now |
-| `momentum-scrolling` | Momentum Scrolling | skip     | -                     | No screen needs this touch gesture now |
-| `scroll-bounce`      | Scroll Bounce      | skip     | -                     | No screen needs this touch gesture now |
-| `slide-to-unlock`    | Slide to Unlock    | skip     | -                     | No screen needs this touch gesture now |
+| Slug                 | Pattern            | Decision | Kit component or card         | Reason                                 |
+| -------------------- | ------------------ | -------- | ----------------------------- | -------------------------------------- |
+| `pull-to-refresh`    | Pull to Refresh    | have     | touch-actions/pull-to-refresh | In the kit                             |
+| `swipe-to-delete`    | Swipe to Delete    | have     | touch-actions/swipe-to-delete | In the kit                             |
+| `drag-and-drop`      | Drag and Drop      | build    | #152                          | Sortable list and kanban               |
+| `long-press`         | Long Press         | have     | touch-actions/use-long-press  | In the kit                             |
+| `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                          | Part of the bottom sheet               |
+| `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                             | No screen needs this touch gesture now |
+| `swipe-navigation`   | Swipe Navigation   | skip     | -                             | No screen needs this touch gesture now |
+| `double-tap`         | Double Tap         | skip     | -                             | No screen needs this touch gesture now |
+| `tap`                | Tap                | skip     | -                             | No screen needs this touch gesture now |
+| `edge-swipe`         | Edge Swipe         | skip     | -                             | No screen needs this touch gesture now |
+| `momentum-scrolling` | Momentum Scrolling | skip     | -                             | No screen needs this touch gesture now |
+| `scroll-bounce`      | Scroll Bounce      | skip     | -                             | No screen needs this touch gesture now |
+| `slide-to-unlock`    | Slide to Unlock    | skip     | -                             | No screen needs this touch gesture now |
 
 ## Cursor effects (`cursor`, 9)
 

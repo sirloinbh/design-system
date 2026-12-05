@@ -1705,6 +1705,28 @@ The message names the shared icon to import instead.
 - States: more rows ("Load more"), loading (`aria-disabled`, "Loading", presses ignored), failed (an alert and "Try again"), finished (a status line "All N loaded"); focus ring and pointer cursor from Button
 - Differs from the spec: none.
 
+## SwipeToDelete
+
+- Source: `src/components/touch-actions/swipe-to-delete.tsx`
+- Size: the row's own height; the Delete button is 88px wide and as tall as the row (at least 44px with the row content)
+- Padding / gap: button icon and text `gap-2`; the row content sets its own padding
+- Radius / border: none (the list draws the borders)
+- Text: button `text-body-sm font-medium text-destructive-foreground` on `bg-destructive`
+- Icon size: 16px
+- States: the row slides by up to 88px (`translateX`, no transition while dragging or with reduced motion); a drag past half keeps it open; focusing the button opens it; pointer cursor and an inset focus ring on the button; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## PullToRefresh
+
+- Source: `src/components/touch-actions/pull-to-refresh.tsx`
+- Size: by its container; the status area grows with the pull (up to 96px) and is 32px while refreshing
+- Padding / gap: status icon and text `gap-2`
+- Radius / border: none
+- Text: status `text-caption text-muted-foreground`; the Refresh button `text-body-sm`
+- Icon size: 16px; spins only with `motion-safe` while refreshing
+- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch and pen only; the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.
