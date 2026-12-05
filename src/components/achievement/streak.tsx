@@ -34,7 +34,7 @@ function Streak({
       className={cn('grid gap-1', className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-body font-semibold">
+      <p className="flex items-center gap-2 text-body font-semibold">
         <FlameIcon
           aria-hidden="true"
           className={cn('size-5', safe > 0 ? 'text-warning' : 'text-muted-foreground')}
@@ -45,7 +45,7 @@ function Streak({
         ) : null}
       </p>
       {week && week.length > 0 ? (
-        <ul data-slot="streak-week" className="m-0 flex list-none gap-1.5 p-0">
+        <ul data-slot="streak-week" className="m-0 flex list-none gap-2 p-0">
           {week.map((done, i) => (
             <li
               key={i}
