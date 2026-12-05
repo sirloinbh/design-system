@@ -289,6 +289,20 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Clickable kit controls show a pointer cursor on hover (`cursor-pointer`): Button, NativeSelect, the Select trigger and items, dropdown menu items, SegmentedControl segments, Checkbox and Switch. Disabled Button, Select trigger, Checkbox and Switch show `cursor-not-allowed` (user decision, 2026-11-26, #1126).
 - It is set per component, not in the shared base CSS, because a utility class such as `cursor-default` beats a base rule and the design-tokens package would need a release.
 
+## AI chat
+
+Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/chat-interface), [streaming-text](https://ui-pattern-atlas.pages.dev/patterns/streaming-text), [thinking-indicator](https://ui-pattern-atlas.pages.dev/patterns/thinking-indicator) and [prompt-input](https://ui-pattern-atlas.pages.dev/patterns/prompt-input) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-chat/`; the top bar button and panel (`layout/ai-shell`) is one use of them.
+
+| Moment                                 | Component                                       | Behaviour                                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The list of messages                   | `ChatInterface` (`messages`, `status`, `empty`) | A named log that announces new messages politely; the owner on the right, the assistant on the left, both with a visible name; follows the newest text unless the reader scrolled up |
+| The assistant has the message, no text | `ThinkingIndicator`                             | A status region with the words "Thinking"; the dots pulse only when motion is allowed                                                                                                |
+| Text that arrives in pieces            | `StreamingText` (`text`, `streaming`)           | Pass the whole text so far; a caret follows it and the element is `aria-busy`, so a screen reader waits for the end                                                                  |
+| Where the owner types                  | `PromptInput` (`onSubmit`, `busy`, `onStop`)    | Enter sends, Shift+Enter adds a line, Enter during IME composing only confirms; while `busy` with `onStop` the button is "Stop"                                                      |
+
+- Use `ThinkingIndicator` until the first text arrives, then `status="streaming"`; do not show both.
+- A message can carry rich `content` and a `footer` (steps, feedback) instead of plain `text`.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.

@@ -392,25 +392,25 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## AI (`ai`, 17)
 
-| Slug                  | Pattern             | Decision | Kit component or card | Reason                    |
-| --------------------- | ------------------- | -------- | --------------------- | ------------------------- |
-| `chat-interface`      | Chat Interface      | build    | #164                  | AI shell                  |
-| `streaming-text`      | Streaming Text      | build    | #164                  | AI shell                  |
-| `prompt-input`        | Prompt Input        | have     | layout/ai-shell       | In the kit                |
-| `suggested-prompts`   | Suggested Prompts   | build    | #166                  | AI shell                  |
-| `thinking-indicator`  | Thinking Indicator  | build    | #164                  | AI shell                  |
-| `response-feedback`   | Response Feedback   | build    | #166                  | AI shell                  |
-| `citation`            | Citation            | skip     | -                     | Beyond the AI shell cards |
-| `model-picker`        | Model Picker        | skip     | -                     | Beyond the AI shell cards |
-| `regenerate-response` | Regenerate Response | build    | #166                  | AI shell                  |
-| `edit-prompt`         | Edit Prompt         | skip     | -                     | Beyond the AI shell cards |
-| `file-attachment`     | File Attachment     | skip     | -                     | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | build    | #165                  | AI shell                  |
-| `tool-approval`       | Tool Approval       | build    | #165                  | AI shell                  |
-| `canvas-split-view`   | Canvas Split View   | skip     | -                     | Beyond the AI shell cards |
-| `inline-ai`           | Inline AI           | skip     | -                     | Beyond the AI shell cards |
-| `voice-mode`          | Voice Mode          | skip     | -                     | Beyond the AI shell cards |
-| `context-pills`       | Context Pills       | build    | #166                  | AI shell                  |
+| Slug                  | Pattern             | Decision | Kit component or card      | Reason                    |
+| --------------------- | ------------------- | -------- | -------------------------- | ------------------------- |
+| `chat-interface`      | Chat Interface      | have     | ai-chat/chat-interface     | In the kit                |
+| `streaming-text`      | Streaming Text      | have     | ai-chat/streaming-text     | In the kit                |
+| `prompt-input`        | Prompt Input        | have     | ai-chat/prompt-input       | In the kit                |
+| `suggested-prompts`   | Suggested Prompts   | build    | #166                       | AI shell                  |
+| `thinking-indicator`  | Thinking Indicator  | have     | ai-chat/thinking-indicator | In the kit                |
+| `response-feedback`   | Response Feedback   | build    | #166                       | AI shell                  |
+| `citation`            | Citation            | skip     | -                          | Beyond the AI shell cards |
+| `model-picker`        | Model Picker        | skip     | -                          | Beyond the AI shell cards |
+| `regenerate-response` | Regenerate Response | build    | #166                       | AI shell                  |
+| `edit-prompt`         | Edit Prompt         | skip     | -                          | Beyond the AI shell cards |
+| `file-attachment`     | File Attachment     | skip     | -                          | Beyond the AI shell cards |
+| `agent-steps`         | Agent Steps         | build    | #165                       | AI shell                  |
+| `tool-approval`       | Tool Approval       | build    | #165                       | AI shell                  |
+| `canvas-split-view`   | Canvas Split View   | skip     | -                          | Beyond the AI shell cards |
+| `inline-ai`           | Inline AI           | skip     | -                          | Beyond the AI shell cards |
+| `voice-mode`          | Voice Mode          | skip     | -                          | Beyond the AI shell cards |
+| `context-pills`       | Context Pills       | build    | #166                       | AI shell                  |
 
 ## Completion and reward (`completion`, 9)
 
