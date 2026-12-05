@@ -1233,6 +1233,28 @@ The message names the shared icon to import instead.
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
 
+## AgentSteps
+
+- Source: `src/components/ai-agent/agent-steps.tsx`
+- Size: by its container
+- Padding / gap: steps `gap-2`; icon column 16px, then `gap-x-2`
+- Radius / border: none
+- Text: label `text-body-sm font-medium`; state `text-caption text-muted-foreground`; detail `text-body-sm text-muted-foreground`; summary `text-caption`
+- Icon size: 16px (`size-4`)
+- States: pending, running (spins only with `motion-safe`), done `text-success`, failed `text-destructive`, refused; every state is also in words; the summary is a polite status region; disabled/invalid none
+- Differs from the spec: none.
+
+## ToolApproval
+
+- Source: `src/components/ai-agent/tool-approval.tsx`
+- Size: by its container
+- Padding / gap: `p-3`, `gap-3`; change list `p-2`, `gap-x-3 gap-y-1`; buttons `gap-2`
+- Radius / border: `rounded-lg border`; `destructive` uses `border-destructive/50`; change list `rounded-md bg-muted/40`
+- Text: title `text-body-sm font-medium`; summary and changes `text-body-sm`; outcome `text-caption`
+- Icon size: none
+- States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow; `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.
