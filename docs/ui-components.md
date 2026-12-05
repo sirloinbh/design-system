@@ -305,6 +305,20 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Asking for notification permission
+
+Atlas patterns: [permission-priming](https://ui-pattern-atlas.pages.dev/patterns/permission-priming) and [permission-recovery](https://ui-pattern-atlas.pages.dev/patterns/permission-recovery) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                           | Behaviour                                                                                                       |
+| ----------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Explain why before the browser asks | `PermissionPriming` (`permission/`) | A card with the reason, short examples and "Turn on" / "Not now"; only "Turn on" lets the app call the browser  |
+| Help after the browser said "Block" | `PermissionRecovery`                | A card that says what stays off, lists the browser steps and has "Check again"                                  |
+| Read and request the permission     | `useNotificationPermission`         | `state` (`granted`, `default`, `denied`, `unsupported`), `refresh`, `request`; re-reads when the tab is focused |
+
+- Show the priming card when `state` is `default`, the recovery card when it is `denied`, and nothing for `granted` or `unsupported`.
+- Call `request()` only from the "Turn on" click, never on page load: a browser may block a prompt the owner did not ask for.
+- After "Not now", do not ask again in the same visit. The switches in `NotificationSettings` stay available as another way in.
+
 ## Choosing and tagging
 
 Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox) (the map is [atlas-map.md](atlas-map.md)).
