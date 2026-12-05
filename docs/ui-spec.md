@@ -1080,6 +1080,30 @@ The message names the shared icon to import instead.
 - States: none
 - Differs from the spec: none.
 
+## GroupedListGroup
+
+- Source: `src/components/list/grouped-list.tsx` (`GroupedList` is the column that stacks the groups, `gap-4`)
+- Use: records grouped by day or category. A named `section` with a heading that sticks to the top of the scroll area (`sticky top-0 z-10 bg-background`) while its rows pass under it, then a `List`. Heading level 2 to 4 (default h3), so a screen reader can jump between groups. An optional count sits beside the name.
+- Size: heading `py-2`; rows see ListItem
+- Padding / gap: heading `px-1`; the list sits flush under the heading
+- Radius / border: heading `border-b border-border`; the list has no top border or top radius
+- Text: heading `text-body-sm font-semibold`; count `font-normal text-muted-foreground tabular-nums`, written "(2)" after the name
+- Icon size: none
+- States: none
+- Differs from the spec: none. The sticky heading needs a scroll area above it (the page or a scrolling panel).
+
+## Timeline
+
+- Source: `src/components/list/timeline.tsx` (`Timeline` is an `ol`, `TimelineItem` is the entry)
+- Use: a history with a time, a title and optional detail, in the order the app passes. The dot and the line are decoration (`aria-hidden`); `tone` colours the dot (default, success, warning, destructive) and `status` says the same in words for a screen reader, spoken before the title.
+- Size: dot `size-3` (12px); line `w-px`; entries `pb-6` apart
+- Padding / gap: dot to text `gap-3`; title and time `gap-x-3`; detail `gap-1` below
+- Radius / border: dot `rounded-full`; line `bg-border`
+- Text: `text-body-sm`; title `font-medium`; time and detail `text-muted-foreground`, time `tabular-nums` in a `<time>`
+- Icon size: none
+- States: none (entries are not controls)
+- Differs from the spec: none.
+
 ## ListToolbar
 
 - Source: `src/components/list-toolbar/list-toolbar.tsx` (helper: list-query.ts)
