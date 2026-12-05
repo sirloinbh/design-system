@@ -429,6 +429,35 @@ Atlas patterns: [search-suggestions](https://ui-pattern-atlas.pages.dev/patterns
 - Use one `storageKey` per app and field, for example `money-ledger:search`. Do not store anything the owner would not want on a shared device.
 - Show suggestions while the field has text and recent searches while it is empty, never both.
 
+## Search filters, filter chips and sort
+
+Atlas patterns: [search-filters](https://ui-pattern-atlas.pages.dev/patterns/search-filters), [filter-chip](https://ui-pattern-atlas.pages.dev/patterns/filter-chip), [search-sort](https://ui-pattern-atlas.pages.dev/patterns/search-sort) and [no-filter-results](https://ui-pattern-atlas.pages.dev/patterns/no-filter-results) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-filter/`. `ListToolbar` is the select-based bar; use these when a list has a few short filters that read well as chips.
+
+| Moment                    | Component                                            | Behaviour                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Choose filters for a list | `SearchFilters` (`groups`, `onChange`, `onClearAll`) | One named group of toggle chips per filter; under them a named "Active filters" list with a removable chip for each filter that is on, and "Clear all" |
+| Show one applied filter   | `FilterChip` (`label`, `value`, `onRemove`)          | "Category: Food" with a remove button named "Remove filter Category: Food" and a 44px press area                                                       |
+| Order the list            | `SearchSort` (`options`, `value`, `onChange`)        | A labelled native select ("Sort by"); the page sorts its own rows                                                                                      |
+| Filters leave no row      | `NoFilterResults` (`empty-states`)                   | Names the empty list and offers "Reset filters"; call `onClearAll` there                                                                               |
+
+- The page owns the values and filters its own rows; keep them in the URL (`list-query.ts`) so the back button works.
+- Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
+- Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
+
+## AI chat
+
+Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/chat-interface), [streaming-text](https://ui-pattern-atlas.pages.dev/patterns/streaming-text), [thinking-indicator](https://ui-pattern-atlas.pages.dev/patterns/thinking-indicator) and [prompt-input](https://ui-pattern-atlas.pages.dev/patterns/prompt-input) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-chat/`; the top bar button and panel (`layout/ai-shell`) is one use of them.
+
+| Moment                                 | Component                                       | Behaviour                                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The list of messages                   | `ChatInterface` (`messages`, `status`, `empty`) | A named log that announces new messages politely; the owner on the right, the assistant on the left, both with a visible name; follows the newest text unless the reader scrolled up |
+| The assistant has the message, no text | `ThinkingIndicator`                             | A status region with the words "Thinking"; the dots pulse only when motion is allowed                                                                                                |
+| Text that arrives in pieces            | `StreamingText` (`text`, `streaming`)           | Pass the whole text so far; a caret follows it and the element is `aria-busy`, so a screen reader waits for the end                                                                  |
+| Where the owner types                  | `PromptInput` (`onSubmit`, `busy`, `onStop`)    | Enter sends, Shift+Enter adds a line, Enter during IME composing only confirms; while `busy` with `onStop` the button is "Stop"                                                      |
+
+- Use `ThinkingIndicator` until the first text arrives, then `status="streaming"`; do not show both.
+- A message can carry rich `content` and a `footer` (steps, feedback) instead of plain `text`.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
