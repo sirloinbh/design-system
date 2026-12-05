@@ -5,7 +5,9 @@ import { KpiCard } from '../../src/components/kpi-card/kpi-card';
 import { Sparkline } from '../../src/components/kpi-card/sparkline';
 
 const meta = {
-  title: 'Components/KpiCard',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-kpicard',
+  title: 'Components/Data visualization/KpiCard',
   component: KpiCard,
   decorators: [
     (Story) => (

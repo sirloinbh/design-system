@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BackupSection } from '../../src/components/backup-section/backup-section';
 
 const meta = {
-  title: 'Components/BackupSection',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-backupsection',
+  title: 'Components/Settings and permissions/BackupSection',
   component: BackupSection,
   args: {
     fileName: 'backup.json',

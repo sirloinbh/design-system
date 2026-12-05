@@ -5,7 +5,9 @@ import { MultiSelect } from '../../src/components/multi-select/multi-select';
 import { TagInput } from '../../src/components/multi-select/tag-input';
 
 const meta = {
-  title: 'Components/MultiSelect',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-multiselect',
+  title: 'Components/Selection/MultiSelect',
   decorators: [
     (Story) => (
       <div className="min-h-64 max-w-sm">

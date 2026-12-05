@@ -7,7 +7,11 @@ import { Button } from '../../src/components/ui/button';
 import { FieldError } from '../../src/components/ui/field';
 import { Input } from '../../src/components/ui/input';
 
-const meta = { title: 'Components/FormErrors', parameters: { layout: 'padded' } } satisfies Meta;
+const meta = {
+  id: 'components-formerrors',
+  title: 'Components/Text input/FormErrors',
+  parameters: { layout: 'padded' },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

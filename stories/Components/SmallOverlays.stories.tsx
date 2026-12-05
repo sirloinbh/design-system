@@ -13,7 +13,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../src/components/ui
 import { Tooltip, TooltipProvider } from '../../src/components/ui/tooltip';
 
 const meta = {
-  title: 'Components/SmallOverlays',
+  id: 'components-smalloverlays',
+  title: 'Components/Overlay/SmallOverlays',
   decorators: [
     (Story) => (
       <div className="flex min-h-48 items-start p-4">

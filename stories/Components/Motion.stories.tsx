@@ -7,7 +7,9 @@ import { Button } from '../../src/components/ui/button';
 
 // Motion on the shared tokens. The showcase screenshots disable animations, so they capture the settled state; try the buttons to see the motion.
 const meta = {
-  title: 'Components/Motion',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-motion',
+  title: 'Components/Motion/Motion',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

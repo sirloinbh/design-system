@@ -5,7 +5,9 @@ import { LoadMore } from '../../src/components/long-list/load-more';
 import { VirtualizedList } from '../../src/components/long-list/virtualized-list';
 
 const meta = {
-  title: 'Components/LongList',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-longlist',
+  title: 'Components/Lists and tables/LongList',
   decorators: [
     (Story) => (
       <div className="max-w-md">

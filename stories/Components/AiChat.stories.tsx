@@ -6,7 +6,9 @@ import { StreamingText } from '../../src/components/ai-chat/streaming-text';
 import { ThinkingIndicator } from '../../src/components/ai-chat/thinking-indicator';
 
 const meta = {
-  title: 'Components/AiChat',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-aichat',
+  title: 'Components/AI/AiChat',
   decorators: [
     (Story) => (
       <div className="max-w-lg">

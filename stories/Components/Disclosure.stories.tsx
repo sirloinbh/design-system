@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Disclosure } from '../../src/components/disclosure/disclosure';
 
 const meta = {
-  title: 'Components/Disclosure',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-disclosure',
+  title: 'Components/Disclosure/Disclosure',
   component: Disclosure,
   args: {
     summary: 'Advanced options',

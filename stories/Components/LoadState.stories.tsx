@@ -11,7 +11,9 @@ import { Button } from '../../src/components/ui/button';
 import { Switch } from '../../src/components/ui/switch';
 
 const meta = {
-  title: 'Components/LoadState',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-loadstate',
+  title: 'Components/Loading/LoadState',
   component: LoadingRegion,
   args: { label: 'Loading entries' },
   decorators: [

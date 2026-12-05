@@ -38,7 +38,9 @@ function Demo({
 }
 
 const meta = {
-  title: 'Components/ListToolbar',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-listtoolbar',
+  title: 'Components/Lists and tables/ListToolbar',
   component: ListToolbar,
   decorators: [
     (Story) => (

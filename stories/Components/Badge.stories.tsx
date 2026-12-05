@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '../../src/components/ui/badge';
 
 const meta = {
-  title: 'Components/Badge',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-badge',
+  title: 'Components/Indicators/Badge',
   component: Badge,
   args: { children: 'Active' },
   argTypes: {

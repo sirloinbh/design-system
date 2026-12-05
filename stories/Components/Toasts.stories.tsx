@@ -5,7 +5,9 @@ import { Button } from '../../src/components/ui/button';
 import { Toaster } from '../../src/components/ui/sonner';
 
 const meta = {
-  title: 'Components/Toasts',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-toasts',
+  title: 'Components/Feedback/Toasts',
   parameters: { layout: 'centered' },
   decorators: [
     (Story) => (

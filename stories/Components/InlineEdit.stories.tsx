@@ -4,7 +4,8 @@ import { AutosaveIndicator } from '../../src/components/inline-edit/autosave-ind
 import { InlineEdit } from '../../src/components/inline-edit/inline-edit';
 
 const meta = {
-  title: 'Components/Inline edit',
+  id: 'components-inline-edit',
+  title: 'Components/Text input/Inline edit',
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (

@@ -25,3 +25,7 @@ Without the container, `npm run showcase:test` runs the accessibility, text size
 ## Adding a story
 
 Add the story, run the container command, look at the new baselines, and commit them. The tests read every entry of the built Storybook `index.json`, so no test file changes.
+
+## Story titles and ids (#130)
+
+Component stories are titled `Components/<Atlas category>/<name>`, where the category is a heading of [atlas-map.md](atlas-map.md) (for example `Components/Overlay/ResponsiveModal`), so the showcase sidebar follows the Atlas. Give the default export an `id` of `components-<name>` (the name in lower case, words joined by `-`) next to the title. The id, not the title, names the screenshot baselines and the story links, so moving a story to another category changes nothing else. `scripts/test/story-categories.test.mjs` checks both rules. The page "Guidelines / Atlas coverage" renders the Atlas map: every pattern with its category, decision and the kit component or card behind it.

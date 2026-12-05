@@ -19,7 +19,9 @@ const rows: LevelRow[] = targets.map((t, level) => ({
 }));
 
 const meta = {
-  title: 'Components/GoalLevels',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-goallevels',
+  title: 'Components/Completion and reward/GoalLevels',
   component: LevelLadder,
   args: { label: 'Strength', rows, currentLevel: 2 },
 } satisfies Meta<typeof LevelLadder>;

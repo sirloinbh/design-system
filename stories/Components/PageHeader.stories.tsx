@@ -5,7 +5,9 @@ import { Button } from '../../src/components/ui/button';
 import { PageHeader } from '../../src/components/ui/page-header';
 
 const meta = {
-  title: 'Components/PageHeader',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-pageheader',
+  title: 'Components/Layout/PageHeader',
   component: PageHeader,
   args: {
     title: 'Week',

@@ -4,7 +4,8 @@ import { PermissionPriming } from '../../src/components/permission/permission-pr
 import { PermissionRecovery } from '../../src/components/permission/permission-recovery';
 
 const meta = {
-  title: 'Components/Permission',
+  id: 'components-permission',
+  title: 'Components/Settings and permissions/Permission',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

@@ -6,7 +6,8 @@ import { ShortcutsModal } from '../../src/components/command-palette/shortcuts-m
 import { Button } from '../../src/components/ui/button';
 
 const meta = {
-  title: 'Components/CommandPalette',
+  id: 'components-commandpalette',
+  title: 'Components/Overlay/CommandPalette',
   parameters: { layout: 'centered' },
 } satisfies Meta;
 

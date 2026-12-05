@@ -3,7 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { List, ListItem, ListItemActions } from '../../src/components/list/list';
 import { Button } from '../../src/components/ui/button';
 
-const meta = { title: 'Components/List', component: List } satisfies Meta<typeof List>;
+const meta = {
+  id: 'components-list',
+  title: 'Components/Lists and tables/List',
+  component: List,
+} satisfies Meta<typeof List>;
 
 export default meta;
 

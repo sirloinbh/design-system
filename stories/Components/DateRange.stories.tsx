@@ -40,7 +40,9 @@ function MonthDemo() {
 }
 
 const meta = {
-  title: 'Components/Date range and month',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-date-range-and-month',
+  title: 'Components/Special input/Date range and month',
   decorators: [
     (Story) => (
       <div className="w-[32rem] max-w-full">
