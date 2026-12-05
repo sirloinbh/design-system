@@ -681,6 +681,18 @@ The message names the shared icon to import instead.
 - States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
 - Differs from the spec: none.
 
+## TrashList
+
+- Source: `src/components/trash/trash.tsx` (exports TrashList; `trash-days.ts` has daysLeft and keptText; the backend side is in [trash-recipe.md](trash-recipe.md))
+- Use: the screen of deleted records that can still be restored. Each row has the label, how long it is still kept ("29 days left", "Last day"), Restore and Delete forever. Delete forever and the optional Empty trash (`onEmpty`) ask first with ConfirmDialog. An empty trash is an EmptyState with `role="status"`.
+- Size: List rows (44px, 48px on touch); buttons Button `sm`
+- Padding / gap: row `gap-3`; actions `gap-2`; Empty trash sits above the list with `mb-3`
+- Radius / border: inherited from List and Button
+- Text: label `text-body-sm` truncated, days left `text-caption text-muted-foreground`
+- Icon size: inherited from Button (icons are decorative; buttons carry the record name in `aria-label`)
+- States: a Restore that returns a promise blocks a second Restore until it settles; a rejection is logged and the row stays
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
