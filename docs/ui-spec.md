@@ -75,6 +75,7 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 | Home                          | `HomeIcon`                                        | `Home`                   | `House`                                        |
 | Open the menu                 | `MenuIcon`                                        | `Menu`                   | `AlignJustify`, `PanelLeft`                    |
 | More places (the "More" tab)  | `MoreIcon`                                        | `Ellipsis`               | `EllipsisVertical`                             |
+| Back to the top of the page   | `BackToTopIcon`                                   | `ArrowUpToLine`          | `CircleArrowUp`, `MoveUp`                      |
 | Switch app                    | `AppSwitcherIcon`                                 | `LayoutGrid`             | `Grid`, `Grid3x3`                              |
 | Download, export a file       | `DownloadIcon`                                    | `Download`               | `ArrowDownToLine`, `FileDown`                  |
 | Upload, import a file         | `UploadIcon`                                      | `Upload`                 | `ArrowUpFromLine`, `FileUp`                    |
@@ -657,6 +658,30 @@ The message names the shared icon to import instead.
 - States: closed when `item === null`; open otherwise; confirm failing keeps the dialog open (inherited)
 - Differs from the spec: none.
 
+## TypeToConfirm
+
+- Source: `src/components/type-to-confirm/type-to-confirm.tsx`
+- Use: a large action that cannot be undone (delete an account or every record). The person types the name first; the destructive button stays inert (`aria-disabled`) until the text matches `expected` exactly (case matters, spaces at either end do not). Enter in the field confirms once it matches. Use ConfirmDelete for smaller deletes, and prefer a trash with restore where the action can be undone.
+- Size: Dialog (`sm:max-w-lg`), field and buttons are the Input and Button defaults (40 / 48)
+- Padding / gap: form `gap-4`, label and field `gap-2`; footer `gap-2` (inherited)
+- Radius / border: inherited from Dialog and Input
+- Text: label `text-body-sm`, the expected text bold
+- Icon size: Spinner `sm` while the action runs
+- States: busy while `onConfirm` runs (dialog closes on resolve, stays open on reject); the typed text clears when the dialog closes; autocomplete, capitalisation and spell check are off
+- Differs from the spec: none.
+
+## UnsavedChangesDialog (with useUnsavedChanges)
+
+- Source: `src/components/unsaved-changes/unsaved-changes-dialog.tsx`, `use-unsaved-changes.ts`
+- Use: leave guard for a form with edits. While `dirty`, closing the tab or reloading shows the browser prompt, and `guard(leave)` opens the dialog instead of running `leave`. Keep editing comes first and has focus; Escape and a click outside keep editing. With `onSave` the dialog also offers Save. It knows no router: wrap the navigation in `guard`.
+- Size: Dialog, no close button; buttons Button default (40 / 48)
+- Padding / gap: inherited from Dialog; footer `gap-2`
+- Radius / border: inherited
+- Text: title only, no description
+- Icon size: Spinner `sm` on Save while it runs
+- States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
@@ -865,6 +890,92 @@ The message names the shared icon to import instead.
 - Text: heading `text-title`; description `text-body-sm text-muted-foreground`
 - Icon size: none
 - States: none; each section is a region named by its heading
+
+## StickyActionBar
+
+- Source: `src/components/scroll-aids/sticky-action-bar.tsx`
+- Size: buttons keep their own 40 / 48; bar height by content
+- Padding / gap: `px-[var(--page-x)] pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]`, `gap-2`
+- Radius / border: `border-t`; no radius
+- Text: inherited
+- Icon size: inherited
+- States: `sticky bottom-0` above content (`--z-sticky`); buttons stacked (`flex-col-reverse`) under 640px, in a row right-aligned from `sm`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ScrollShadows
+
+- Source: `src/components/scroll-aids/scroll-shadows.tsx` (helper scroll-edges.ts: `hiddenEdges`)
+- Size: fills its container (`h-full w-full`); shadow strips `h-4` / `w-4` 16px
+- Padding / gap: none
+- Radius / border: area `rounded-sm`
+- Text: inherited
+- Icon size: none
+- States: shadow opacity 0 or 100 by scroll position (`transition-opacity`, none with reduced motion); focus `ring-[3px] ring-ring/50`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## BackToTop
+
+- Source: `src/components/scroll-aids/back-to-top.tsx`
+- Size: ghost-outline `icon` Button 40 / 48
+- Padding / gap: fixed `right-4 bottom-[calc(env(safe-area-inset-bottom)+1rem)]`
+- Radius / border: inherited from Button; `shadow-md`
+- Text: none (name by `aria-label`)
+- Icon size: `BackToTopIcon` 16px
+- States: hidden until scrolled past the threshold; hover, focus inherited; disabled/invalid/loading none
+
+## CommandPalette
+
+- Source: `src/components/command-palette/command-palette.tsx`
+- Size: Dialog content, full screen under 640px, `sm:top-[20%]` above; field `h-10` 40px / `pointer-coarse:h-12` 48px; option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-[60dvh]`
+- Padding / gap: option `px-3 py-1`; group `gap-1`; list `gap-3`
+- Radius / border: field box `rounded-md border`; option `rounded-md`; shortcut `rounded-sm border bg-background`
+- Text: option `text-body-sm`; group label `text-caption font-medium text-muted-foreground`; shortcut `text-caption`
+- Icon size: search icon `size-4` 16px
+- States: active option `bg-accent text-accent-foreground`; focus stays in the field (`ring-[3px] ring-ring/50` on the box); empty text; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ShortcutsModal
+
+- Source: `src/components/command-palette/shortcuts-modal.tsx`
+- Size: Dialog content; list `max-h-[60dvh]`
+- Padding / gap: groups `gap-4`; rows `gap-1`; row `gap-3`
+- Radius / border: key `rounded-sm border bg-background`
+- Text: row `text-body-sm`; group title `text-caption font-medium text-muted-foreground`; key `text-caption`
+- Icon size: close button inherited from Dialog
+- States: none beyond Dialog; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## MultiSelect
+
+- Source: `src/components/multi-select/multi-select.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-72`
+- Padding / gap: root `gap-2`; chips `gap-2`; list `p-1`; option `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`; option `rounded-sm`
+- Text: option `text-body-sm`; empty message `text-body-sm text-muted-foreground`
+- Icon size: selected check `size-4` 16px
+- States: active option `bg-accent text-accent-foreground`; selected option shows the check and `aria-selected`; empty message; disabled follows Input; invalid/loading none
+- Differs from the spec: none.
+
+## TagChip
+
+- Source: `src/components/multi-select/tag-chip.tsx`
+- Size: `min-h-8` 32px; remove button `size-8` 32px
+- Padding / gap: `pr-1 pl-3`, `gap-1`
+- Radius / border: `rounded-full border border-input`, `bg-muted`
+- Text: `text-body-sm`, label `break-all`
+- Icon size: close icon `size-4` 16px
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `cursor-not-allowed` with reduced opacity; invalid/loading none
+- Differs from the spec: the remove target is 32px, smaller than the 44px touch minimum; the chip row is a secondary control next to a 40/48px field.
+
+## TagInput
+
+- Source: `src/components/multi-select/tag-input.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); chips as in TagChip
+- Padding / gap: root `gap-2`; chips `gap-2`
+- Radius / border: inherited from Input and TagChip
+- Text: inherited
+- Icon size: none (chips carry their own)
+- States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
 ## AppSwitcher
@@ -998,7 +1109,8 @@ The message names the shared icon to import instead.
 - Text: caption `text-body-sm font-medium`; weekday, month and legend `text-meta text-muted-foreground` (12px)
 - Icon size: none (14px squares)
 - States: shades `bg-accent` (0), `bg-primary/25`, `/50`, `/75`, `bg-primary` (top); region focus `ring-[3px] ring-ring/50`; others none
-- Differs from the spec: none (cells are `role="img"`, not controls). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning.
+- Pickable (`onSelect`, #156): days become `button`s (`aria-pressed` for `selected`, ring `ring-2 ring-foreground`), one tab stop (roving `tabindex`: the picked day, else the last day), arrows move by day and week, Home and End jump to the ends. The day under the pointer or focus is read out in a `text-body-sm` line under the grid (`data-slot="heatmap-readout"`). The scroll region is then not a tab stop.
+- Differs from the spec: none for the read-only grid (cells are `role="img"`). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning. Pickable days are 14px squares, below the 40/48 press size: the grid is dense on purpose (as in a contribution graph); use the MonthCalendar when days must be easy to hit by touch.
 
 ## MonthCalendar
 
@@ -1092,10 +1204,34 @@ The message names the shared icon to import instead.
 - States: wrapper focus `ring-[3px] ring-ring/50`; sticky first column `sticky left-0 bg-card` (`bg-muted` in thead); hover/selected none (rows not interactive)
 - Differs from the spec: none. Row hover is not styled; if rows become clickable they must meet 40/48 heights.
 
+## BulletChart
+
+- Source: `src/components/chart/goal-chart.tsx`
+- Use: progress toward one target (savings, a budget): a bar for the value, a line for the target, optional quality bands behind it. It is a `role="meter"` named by the label, with the value (and the band it falls in) spoken. The bands are also listed as text below.
+- Size: track `h-6` (24px), bar `h-2`, target line `w-0.5`; width fills the parent
+- Padding / gap: `gap-1`; label row `gap-3`
+- Radius / border: track `rounded-sm`; bar `rounded-full`; bands split by a `border-background` line
+- Text: label and value `text-body-sm` (value `text-muted-foreground tabular-nums`); band list `text-caption`
+- Icon size: none
+- States: `tone` primary, success, warning or destructive colours the bar; a value past the scale is clamped; no motion
+- Differs from the spec: none.
+
+## Gauge
+
+- Source: `src/components/chart/goal-chart.tsx`
+- Use: one number against a scale (goal completion, a score), when a half circle reads faster than a bar. Same meter semantics as BulletChart; an optional `target` is a tick across the arc. A progress ring is not built: the Gauge and ProgressBar cover it.
+- Size: width fills the parent up to `max-w-60` (240px); the arc is 10 units thick in a 120 by 66 view box
+- Padding / gap: `gap-1` between the arc and the caption
+- Radius / border: round line caps; track `stroke-accent`, value `stroke-primary` (or the tone)
+- Text: value `text-title font-semibold tabular-nums` in the middle; caption `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: zero draws only the track; a value past the scale is clamped; no motion
+- Differs from the spec: none.
+
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
-- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table.
+- Use: rows that people look up or compare. Sorting is a header button with `aria-sort`; the filter box searches every column that has a `value`; the Columns list hides columns (the first never); rows page client-side (`pageSize`, 0 for no paging); `phone="cards"` shows cards below 640px with a Sort by list. A table of a few fixed rows stays a plain Table. `selectable` adds a checkbox column: the header checkbox selects (and mixes) the rows of the current page, the selection is kept by `rowKey` across sorting, filtering and paging, and a bulk bar (`role="region"`, "N selected", Select all N rows, Clear selection, plus the `bulkActions` you pass) shows while rows are selected. Control it with `selected` and `onSelectedChange`.
 - Size: toolbar controls 40px (48px on touch); header sort buttons `min-h-10` (`pointer-coarse:min-h-12`); the table is the Table wrapper
 - Padding / gap: root `gap-3`; toolbar `gap-3`; cards `p-3` with `gap-3` between
 - Radius / border: as Table; cards `rounded-md border border-border`; the Columns list `rounded-md border bg-popover shadow-md`
@@ -1162,6 +1298,42 @@ The message names the shared icon to import instead.
 - States: as Input; `aria-invalid` and `aria-describedby` pass through; the unit is added to the accessible description; the prefix is decoration (`aria-hidden`)
 - Differs from the spec: none. Numeric keypad on phones (`inputmode` numeric, or decimal with `decimals`).
 
+## RadioGroup
+
+- Source: `src/components/ui/radio-group.tsx` (exports RadioGroup, RadioGroupItem, RadioOption, RadioCard)
+- Use: pick one of 2 to 5 visible options that people compare. More options: NativeSelect or Select; options that change the view of a list: SegmentedControl. Arrow keys move the choice; name the group with `aria-label`.
+- Size: the circle is 16px with a 44px press area (`after:-inset-[15px]`); RadioOption text `text-body-sm`
+- Padding / gap: group `gap-3`; option `gap-3`; label and description `gap-1`
+- Radius / border: circle `rounded-full border border-input`; checked `border-primary` with a 8px primary dot (`RadioDotIcon`)
+- Text: label `font-medium`; description `text-muted-foreground`
+- Icon size: dot `size-2` (8px) inside the circle
+- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled muted text with `cursor-not-allowed` (the circle `opacity-50`), `aria-invalid`
+- Differs from the spec: none.
+
+## RadioCard
+
+- Source: `src/components/ui/radio-group.tsx`
+- Use: the same choice as RadioGroup, shown as a card with a short description, for options that need a sentence each (a plan, a delivery method). The whole card is the press area.
+- Size: card `min-h-12` (48px), width fills the group
+- Padding / gap: `p-4`, `gap-3`
+- Radius / border: `rounded-md border border-border`; chosen `border-primary` with a 1px primary ring (no tint, so the muted description keeps its contrast)
+- Text: as RadioGroup
+- Icon size: as RadioGroup
+- States: hover `bg-accent`; focus ring on the card (`has-[:focus-visible]`); disabled muted text
+- Differs from the spec: none.
+
+## Slider
+
+- Source: `src/components/ui/slider.tsx`
+- Use: an approximate value on a scale. One value is a slider; two values are a range slider whose thumbs cannot cross. When the exact number matters use NumberInput or MaskedInput. The value is also shown as text beside the label.
+- Size: track `h-1.5` (6px) in a 20px high row; thumbs `size-5` (20px) with a 44px press area (`after:-inset-3`)
+- Padding / gap: field `gap-2`
+- Radius / border: track and range `rounded-full`; thumb `rounded-full border border-primary bg-background`
+- Text: label `font-medium`; the value `tabular-nums text-muted-foreground` in an `output`
+- Icon size: none
+- States: focus ring on the thumb; disabled `opacity-50`; keys: arrows (1 step), Page Up and Page Down (10 steps), Home and End. Thumbs are named `<label>` or `<label> minimum` and `<label> maximum`, with `aria-valuetext` from `format`.
+- Differs from the spec: none.
+
 ## ToggleChips
 
 - Source: `src/components/toggle-chips/toggle-chips.tsx`
@@ -1172,6 +1344,50 @@ The message names the shared icon to import instead.
 - Icon size: none
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
+
+## SuggestedPrompts
+
+- Source: `src/components/ai-assist/suggested-prompts.tsx`
+- Size: each button at least 40px tall (48px on touch), as wide as its text
+- Padding / gap: `px-4`; `gap-2`, wrapping
+- Radius / border: `rounded-full border border-input`
+- Text: `text-body-sm`
+- Icon size: none
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ContextPills
+
+- Source: `src/components/ai-assist/context-pills.tsx`
+- Size: a pill is about 28px tall; the remove button is 24px with a 44px press area (`after:-inset-2.5`)
+- Padding / gap: label `py-1 pl-3` (`pr-3` without a remove button); `gap-2`, wrapping
+- Radius / border: `rounded-full border bg-muted/40`
+- Text: `text-caption`
+- Icon size: the close icon 12px (`size-3`)
+- States: hover `bg-accent` on the remove button; focus ring; pointer cursor; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ResponseFeedback
+
+- Source: `src/components/ai-assist/response-feedback.tsx`
+- Size: two icon Buttons (40px, 48px on touch)
+- Padding / gap: `gap-1`
+- Radius / border: inherited from Button `ghost`
+- Text: none (the buttons are named by `aria-label`)
+- Icon size: 16px
+- States: `aria-pressed` on the chosen button with `bg-accent`; a second press clears it; focus ring and pointer cursor from Button; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RegenerateResponse
+
+- Source: `src/components/ai-assist/regenerate-response.tsx`
+- Size: Button `sm` (40px, 48px on touch)
+- Padding / gap: inherited from Button; icon and text `gap-2`
+- Radius / border: inherited from Button `ghost`
+- Text: `text-body-sm font-medium`
+- Icon size: 16px; spins only with `motion-safe` while busy
+- States: `busy` sets `aria-disabled`, changes the text to "Regenerating" and ignores presses; focus ring and pointer cursor from Button; disabled/invalid none
+- Differs from the spec: none.
 
 # Differences still open
 

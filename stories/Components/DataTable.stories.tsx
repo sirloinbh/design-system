@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { type Column, DataTable, Pagination } from '../../src/components/table/data-table';
+import { Button } from '../../src/components/ui/button';
 
 type Row = { id: string; item: string; category: string; amount: number; date: string };
 
@@ -51,6 +52,18 @@ export const SortedByAmount: Story = {
 };
 
 export const Cards: Story = { args: { phone: 'cards' } };
+
+export const Selectable: Story = {
+  args: {
+    selectable: true,
+    rowLabel: (r: Row) => r.item,
+    bulkActions: ({ clear }: { clear: () => void }) => (
+      <Button variant="destructive" size="sm" onClick={clear}>
+        Delete selected
+      </Button>
+    ),
+  },
+};
 
 export const NoTools: Story = {
   args: { filterable: false, columnToggle: false, pageSize: 0, rows: rows.slice(0, 5) },
