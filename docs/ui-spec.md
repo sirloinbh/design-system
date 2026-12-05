@@ -657,6 +657,30 @@ The message names the shared icon to import instead.
 - States: closed when `item === null`; open otherwise; confirm failing keeps the dialog open (inherited)
 - Differs from the spec: none.
 
+## TypeToConfirm
+
+- Source: `src/components/type-to-confirm/type-to-confirm.tsx`
+- Use: a large action that cannot be undone (delete an account or every record). The person types the name first; the destructive button stays inert (`aria-disabled`) until the text matches `expected` exactly (case matters, spaces at either end do not). Enter in the field confirms once it matches. Use ConfirmDelete for smaller deletes, and prefer a trash with restore where the action can be undone.
+- Size: Dialog (`sm:max-w-lg`), field and buttons are the Input and Button defaults (40 / 48)
+- Padding / gap: form `gap-4`, label and field `gap-2`; footer `gap-2` (inherited)
+- Radius / border: inherited from Dialog and Input
+- Text: label `text-body-sm`, the expected text bold
+- Icon size: Spinner `sm` while the action runs
+- States: busy while `onConfirm` runs (dialog closes on resolve, stays open on reject); the typed text clears when the dialog closes; autocomplete, capitalisation and spell check are off
+- Differs from the spec: none.
+
+## UnsavedChangesDialog (with useUnsavedChanges)
+
+- Source: `src/components/unsaved-changes/unsaved-changes-dialog.tsx`, `use-unsaved-changes.ts`
+- Use: leave guard for a form with edits. While `dirty`, closing the tab or reloading shows the browser prompt, and `guard(leave)` opens the dialog instead of running `leave`. Keep editing comes first and has focus; Escape and a click outside keep editing. With `onSave` the dialog also offers Save. It knows no router: wrap the navigation in `guard`.
+- Size: Dialog, no close button; buttons Button default (40 / 48)
+- Padding / gap: inherited from Dialog; footer `gap-2`
+- Radius / border: inherited
+- Text: title only, no description
+- Icon size: Spinner `sm` on Save while it runs
+- States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
@@ -1290,6 +1314,50 @@ The message names the shared icon to import instead.
 - Icon size: none
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
+
+## SuggestedPrompts
+
+- Source: `src/components/ai-assist/suggested-prompts.tsx`
+- Size: each button at least 40px tall (48px on touch), as wide as its text
+- Padding / gap: `px-4`; `gap-2`, wrapping
+- Radius / border: `rounded-full border border-input`
+- Text: `text-body-sm`
+- Icon size: none
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ContextPills
+
+- Source: `src/components/ai-assist/context-pills.tsx`
+- Size: a pill is about 28px tall; the remove button is 24px with a 44px press area (`after:-inset-2.5`)
+- Padding / gap: label `py-1 pl-3` (`pr-3` without a remove button); `gap-2`, wrapping
+- Radius / border: `rounded-full border bg-muted/40`
+- Text: `text-caption`
+- Icon size: the close icon 12px (`size-3`)
+- States: hover `bg-accent` on the remove button; focus ring; pointer cursor; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ResponseFeedback
+
+- Source: `src/components/ai-assist/response-feedback.tsx`
+- Size: two icon Buttons (40px, 48px on touch)
+- Padding / gap: `gap-1`
+- Radius / border: inherited from Button `ghost`
+- Text: none (the buttons are named by `aria-label`)
+- Icon size: 16px
+- States: `aria-pressed` on the chosen button with `bg-accent`; a second press clears it; focus ring and pointer cursor from Button; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RegenerateResponse
+
+- Source: `src/components/ai-assist/regenerate-response.tsx`
+- Size: Button `sm` (40px, 48px on touch)
+- Padding / gap: inherited from Button; icon and text `gap-2`
+- Radius / border: inherited from Button `ghost`
+- Text: `text-body-sm font-medium`
+- Icon size: 16px; spins only with `motion-safe` while busy
+- States: `busy` sets `aria-disabled`, changes the text to "Regenerating" and ignores presses; focus ring and pointer cursor from Button; disabled/invalid none
+- Differs from the spec: none.
 
 # Differences still open
 
