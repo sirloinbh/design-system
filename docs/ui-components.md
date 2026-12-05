@@ -264,6 +264,19 @@ Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card)
 - Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
 - Charts with axes, tooltips and tables are the `chart` module, not this.
 
+## Dashboard layouts
+
+Atlas patterns: [responsive-grid](https://ui-pattern-atlas.pages.dev/patterns/responsive-grid), [bento-grid](https://ui-pattern-atlas.pages.dev/patterns/bento-grid) and [dashboard-layout](https://ui-pattern-atlas.pages.dev/patterns/dashboard-layout) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                           | Component                                               | Behaviour                                                                                       |
+| ------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| A page of sections             | `DashboardLayout` and `DashboardSection` (`dashboard/`) | Sections stacked with the section gap; each is a region named by its heading (h2 by default)    |
+| Equal cards, such as KPI cards | `ResponsiveGrid`                                        | 1 column on a phone, 2 from 640px, 3 from 1024px, 4 from 1280px, up to `columns`                |
+| Cards of different weight      | `BentoGrid` with `BentoItem span`                       | 1, 2 and 4 columns; `wide`, `tall` or `large` spans apply from 640px and are ignored on a phone |
+
+- Markup order is reading and tab order: put the most important card first. Use at most 1 or 2 big cards.
+- The cards inside are `KpiCard`, `StatCard` or `Card`.
+
 ## Long pages and scroll areas
 
 Atlas patterns: [sticky-action-bar](https://ui-pattern-atlas.pages.dev/patterns/sticky-action-bar), [scroll-shadows](https://ui-pattern-atlas.pages.dev/patterns/scroll-shadows) and [back-to-top](https://ui-pattern-atlas.pages.dev/patterns/back-to-top) (the map is [atlas-map.md](atlas-map.md)).

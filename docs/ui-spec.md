@@ -870,6 +870,27 @@ The message names the shared icon to import instead.
 - States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
 
+## ResponsiveGrid
+
+- Source: `src/components/dashboard/grids.tsx`
+- Size: columns 1 / 2 (sm) / 3 (lg) / 4 (xl) by `columns`; also exports BentoGrid and BentoItem
+- Padding / gap: `gap-[var(--stack-gap)]` (12px, 16px from sm)
+- Radius / border: none
+- Text: none
+- Icon size: none
+- States: none; BentoGrid rows `auto-rows-[minmax(8rem,auto)]`, 1 / 2 / 4 columns, spans from sm
+- Differs from the spec: none.
+
+## DashboardLayout
+
+- Source: `src/components/dashboard/dashboard-layout.tsx`
+- Size: full width; also exports DashboardSection
+- Padding / gap: layout `gap-[var(--section-gap)]`; section `gap-[var(--stack-gap)]`; heading block `gap-1`
+- Radius / border: none
+- Text: heading `text-title`; description `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: none; each section is a region named by its heading
+
 ## StickyActionBar
 
 - Source: `src/components/scroll-aids/sticky-action-bar.tsx`
