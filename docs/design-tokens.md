@@ -118,7 +118,7 @@ The mobile size is the default, and from `md` (768px) up it grows to the size on
 ## Motion
 
 - Fast 150ms, normal 200ms, slow 300ms, easing `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Use fast for hover and focus, normal for menus and toasts, and slow for modals and drawers. Turn animations off under prefers-reduced-motion.
+- Use fast for hover and focus, normal for menus and toasts, and slow for modals and drawers. Entering content uses ease-out, leaving content ease-in, and a move between two places ease-in-out; spring is for a small pop that confirms an action. A list enters one item every stagger step, and a slide moves by distance. Turn animations off under prefers-reduced-motion.
 
 ## Loading indicators
 
