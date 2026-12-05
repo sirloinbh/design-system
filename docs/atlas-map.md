@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 80, build 103, skip 262.
+- **Totals.** have 87, build 96, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -118,19 +118,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | Slug                        | Pattern                   | Decision | Kit component or card | Reason                                       |
 | --------------------------- | ------------------------- | -------- | --------------------- | -------------------------------------------- |
 | `reduced-motion`            | Reduced Motion            | build    | #162                  | Rule and helper for every animated component |
-| `page-transition`           | Page Transition           | build    | #163                  | Motion tokens                                |
-| `expand-collapse-motion`    | Expand/Collapse Motion    | build    | #163                  | Motion tokens                                |
+| `page-transition`           | Page Transition           | have     | motion/reveal         | PageTransition, enter only                   |
+| `expand-collapse-motion`    | Expand/Collapse Motion    | have     | motion/collapse       | Collapse, 0fr to 1fr                         |
 | `micro-interaction`         | Micro-interaction         | skip     | -                     | Decorative motion without a task             |
 | `shake-on-error`            | Shake on Error            | skip     | -                     | Decorative; the error text is the signal     |
 | `shared-element-transition` | Shared Element Transition | skip     | -                     | Decorative motion without a task             |
 | `scroll-reveal`             | Scroll Reveal             | skip     | -                     | Decorative motion without a task             |
 | `parallax`                  | Parallax                  | skip     | -                     | Decorative motion without a task             |
-| `ease-in-out`               | Ease In / Ease Out        | build    | #163                  | Motion tokens                                |
-| `fade`                      | Fade                      | build    | #163                  | Motion tokens                                |
-| `slide`                     | Slide                     | build    | #163                  | Motion tokens                                |
-| `spring`                    | Spring                    | build    | #163                  | Motion tokens                                |
+| `ease-in-out`               | Ease In / Ease Out        | have     | motion tokens         | --ease-in, --ease-out, --ease-in-out         |
+| `fade`                      | Fade                      | have     | motion/reveal         | Reveal variant fade                          |
+| `slide`                     | Slide                     | have     | motion/reveal         | Reveal slide variants                        |
+| `spring`                    | Spring                    | have     | motion/reveal         | Reveal variant pop, --ease-spring            |
 | `bounce`                    | Bounce                    | skip     | -                     | Decorative motion without a task             |
-| `stagger`                   | Stagger                   | build    | #163                  | Motion tokens                                |
+| `stagger`                   | Stagger                   | have     | motion/reveal         | Stagger, --stagger-step                      |
 | `zoom-transition`           | Zoom Transition           | skip     | -                     | Decorative motion without a task             |
 
 ## Text motion (`text-motion`, 12)

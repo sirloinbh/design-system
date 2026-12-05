@@ -318,6 +318,38 @@ Atlas patterns: [permission-priming](https://ui-pattern-atlas.pages.dev/patterns
 - Call `request()` only from the "Turn on" click, never on page load: a browser may block a prompt the owner did not ask for.
 - After "Not now", do not ask again in the same visit. The switches in `NotificationSettings` stay available as another way in.
 
+## Settings list, theme switcher and notification settings
+
+Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                                    | Behaviour                                                                                                                                  |
+| ----------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| A settings page of grouped rows     | `SettingsGroup`, `SettingsRow` (`settings/`) | A titled section with a list; each row has a label, a description and one control or value; the label names the control                    |
+| Choose light, dark or system        | `ThemeSwitcher`                              | A segmented control that reads and applies the stored theme, or reports changes when `value` is passed; hidden with fewer than two choices |
+| Choose which notifications arrive   | `NotificationSettings`                       | One switch per category, saved at once; off and disabled until the browser permission is `granted`, with a hint for `default` and `denied` |
+| A compact theme menu in the app bar | `ThemeToggle` (layout)                       | Unchanged; use `ThemeSwitcher` on the settings page where the choice should be visible at once                                             |
+
+- Pass `controlId` to a row that has a control, so the label is the control's accessible name and a tap on it reaches the control.
+- A switch applies at once; for a value saved with a form, use a field and a Save button instead.
+- On a phone the control wraps under the row text, so nothing scrolls sideways at 360px.
+
+## Motion (#163)
+
+Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/page-transition), [expand-collapse-motion](https://ui-pattern-atlas.pages.dev/patterns/expand-collapse-motion), [stagger](https://ui-pattern-atlas.pages.dev/patterns/stagger), [fade](https://ui-pattern-atlas.pages.dev/patterns/fade), [slide](https://ui-pattern-atlas.pages.dev/patterns/slide), [spring](https://ui-pattern-atlas.pages.dev/patterns/spring) and [ease-in-out](https://ui-pattern-atlas.pages.dev/patterns/ease-in-out) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                          | Use it for                                                                              |
+| -------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------- |
+| One block that appears                 | `Reveal` (`motion/reveal`)         | `variant`: `fade`, `slide-up`, `slide-down`, `slide-start`, `slide-end`, `pop` (spring) |
+| A list or group that appears in order  | `Stagger` (`motion/reveal`)        | Each child enters one step after the one before; `as="ul"` keeps list semantics         |
+| A new screen after navigation          | `PageTransition` (`motion/reveal`) | Wrap the routed content and pass the path as `routeKey`                                 |
+| A block that opens and closes in place | `Collapse` (`motion/collapse`)     | Content under a button you own; for a plain question and answer use `Disclosure`        |
+
+- The durations and eases are the tokens `--duration-fast|normal|slow`, `--ease-in`, `--ease-out`, `--ease-in-out`, `--ease-spring`, `--stagger-step` and `--slide-distance` ([design-tokens.md](design-tokens.md)). Enter with ease-out, leave with ease-in, move between two places with ease-in-out, and use the spring only for a small pop that confirms an action.
+- Under `prefers-reduced-motion` the tokens turn the durations to 0 and every component removes its animation, so content just appears. Nothing is hidden before it animates, so screen readers and the keyboard order do not change.
+- `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
+- `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
+- Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).

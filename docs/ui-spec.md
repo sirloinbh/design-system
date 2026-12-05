@@ -704,6 +704,17 @@ The message names the shared icon to import instead.
 - States: default; hover none; focus summary `ring-[3px] ring-ring/50` (`outline-none`); open chevron rotated; disabled/invalid/loading/selected none
 - Differs from the spec: summary has `cursor-pointer` (ok). Hover is not styled (siblings List/Button show `hover:bg-accent`): inconsistent (disclosure.tsx:38).
 
+## Motion (Reveal, Stagger, PageTransition, Collapse)
+
+- Source: `src/components/motion/reveal.tsx`, `src/components/motion/collapse.tsx`
+- Size: none of their own; they wrap the content
+- Padding / gap: none; the caller sets them
+- Radius / border: none
+- Text: none; inherits
+- Motion: `duration-[var(--duration-normal)]` with `ease-[var(--ease-out)]` (`pop`: `ease-[var(--ease-spring)]`); stagger delay `calc(var(--stagger-step) * n)`, n up to 8; `Collapse` moves `grid-template-rows` 0fr to 1fr and opacity with `ease-[var(--ease-in-out)]`
+- States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
@@ -943,6 +954,31 @@ The message names the shared icon to import instead.
 - Text: row `text-body-sm`; group title `text-caption font-medium text-muted-foreground`; key `text-caption`
 - Icon size: close button inherited from Dialog
 - States: none beyond Dialog; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SettingsGroup and SettingsRow
+
+- Source: `src/components/settings/settings-list.tsx`
+- Size: row `min-h-14` 56px; the text block `basis-48` and the control wrap under it on a phone
+- Padding / gap: row `px-4 py-3`, `gap-x-4 gap-y-2`; group `gap-2`
+- Radius / border: list `rounded-lg border bg-card`, rows `divide-y divide-border`
+- Text: group title `text-body font-medium`; description `text-body-sm text-muted-foreground`; row label `text-body-sm font-medium`; row description `text-caption text-muted-foreground`
+- Icon size: none
+- States: label `cursor-pointer` when it names a control; not interactive otherwise; disabled/invalid/loading belong to the control
+- Differs from the spec: none.
+
+## ThemeSwitcher
+
+- Source: `src/components/settings/theme-switcher.tsx`
+- Size: SegmentedControl, option `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap / radius / text / states: inherited from SegmentedControl
+- Differs from the spec: none.
+
+## NotificationSettings
+
+- Source: `src/components/settings/notification-settings.tsx`
+- Size: a SettingsGroup with a Switch per row (track 20px high, 44px press area)
+- States: switches `disabled` (opacity 50) without push permission or while a change is saved; the hint is the group description
 - Differs from the spec: none.
 
 ## MultiSelect
