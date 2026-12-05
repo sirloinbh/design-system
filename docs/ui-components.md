@@ -209,6 +209,24 @@ Components are synced only to apps whose `features.ui` is `true` in the registry
 
 A new project is registered with `features.ui: true` from the start. The scaffold's `package.json` includes the dependencies above.
 
+## Small overlays
+
+Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), [tooltip](https://ui-pattern-atlas.pages.dev/patterns/tooltip), [hover-card](https://ui-pattern-atlas.pages.dev/patterns/hover-card), [dropdown-menu](https://ui-pattern-atlas.pages.dev/patterns/dropdown-menu) and [context-menu](https://ui-pattern-atlas.pages.dev/patterns/context-menu) (the map is [atlas-map.md](atlas-map.md)).
+
+All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
+
+| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
+| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
+| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
+| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
+| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
+| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
+
+- Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
+- `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- The date and month pickers now take their panel look from the same file.
+
 ## Navigation bars
 
 Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bottom-tab-bar), [navigation-rail](https://ui-pattern-atlas.pages.dev/patterns/navigation-rail), [sidebar-navigation](https://ui-pattern-atlas.pages.dev/patterns/sidebar-navigation) and [safe-area](https://ui-pattern-atlas.pages.dev/patterns/safe-area) (the map is [atlas-map.md](atlas-map.md)). One menu list (`NavItem[]`) feeds all three bars, so they always mark the same page as current.
@@ -305,24 +323,6 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
-## Small overlays
-
-Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), [tooltip](https://ui-pattern-atlas.pages.dev/patterns/tooltip), [hover-card](https://ui-pattern-atlas.pages.dev/patterns/hover-card), [dropdown-menu](https://ui-pattern-atlas.pages.dev/patterns/dropdown-menu) and [context-menu](https://ui-pattern-atlas.pages.dev/patterns/context-menu) (the map is [atlas-map.md](atlas-map.md)).
-
-All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
-
-| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
-| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
-| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
-| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
-| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
-| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
-| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
-
-- Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
-- `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
-- The date and month pickers now take their panel look from the same file.
-
 ## Choosing and tagging
 
 Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox) (the map is [atlas-map.md](atlas-map.md)).
@@ -394,6 +394,22 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
+
+## Success and reduced motion (#162)
+
+Atlas patterns: [success-checkmark](https://ui-pattern-atlas.pages.dev/patterns/success-checkmark), [confetti](https://ui-pattern-atlas.pages.dev/patterns/confetti), [success-screen](https://ui-pattern-atlas.pages.dev/patterns/success-screen) and [reduced-motion](https://ui-pattern-atlas.pages.dev/patterns/reduced-motion) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                                                 | Use it for                                                                  |
+| -------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A small "done" mark beside a result    | `SuccessCheckmark` (`success/`)                           | A drawn circle and check; says "Saved" (`label`) politely to screen readers |
+| A whole screen after a finished action | `SuccessScreen` (`success/`)                              | Checkmark, one title, an optional line and the next step                    |
+| A burst for a goal level reached       | `Confetti` (`success/`) or `celebrate` on `SuccessScreen` | Once per level, never for an ordinary save                                  |
+| Your own animation that needs JS       | `useReducedMotion()` (`lib/use-reduced-motion`)           | True while the device asks for less motion; follows changes                 |
+
+- **Which one.** An ordinary save is a toast. Use `SuccessScreen` only when the action ends a flow (a finished workout, a submitted form) and the next step is a choice. Confetti is for a goal level reached (ADR-0032), at most once per level.
+- **The reduced-motion rule.** Styles that only transition need no code: the `--duration-*` tokens are 0 and the `motion-reduce:` variants remove animations. A component that mounts pieces or runs a timer reads `useReducedMotion()`. Under the setting the checkmark is complete at once and confetti renders nothing and calls `onDone` immediately. Never let the result depend on the animation: the text says it too.
+- **Screen readers.** `SuccessCheckmark` is a polite status. Inside `SuccessScreen` it is decorative, so the title is announced once. Confetti is hidden from screen readers.
+- Confetti fills the nearest positioned parent, ignores the pointer, and its pieces follow a fixed formula (the same burst every time, at most 60 pieces).
 
 ## Touch targets
 

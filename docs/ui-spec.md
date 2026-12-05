@@ -727,6 +727,18 @@ The message names the shared icon to import instead.
 - States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
 - Differs from the spec: none.
 
+## Success (SuccessCheckmark, Confetti, SuccessScreen)
+
+- Source: `src/components/success/success-checkmark.tsx`, `src/components/success/confetti.tsx`, `src/components/success/success-screen.tsx` (hook: `src/lib/use-reduced-motion.ts`)
+- Size: checkmark 48px (`size`, 56px in the screen); screen fills its container
+- Padding / gap: screen `px-6 py-10 gap-3`; action `mt-2`
+- Radius / border: screen `rounded-xl border`; confetti pieces `rounded-[2px]`
+- Text: title `text-body font-semibold`; description `text-body-sm text-muted-foreground`, `max-w-sm`
+- Color: checkmark `text-success`; confetti `bg-primary`, `bg-success`, `bg-warning`, `bg-destructive`, `bg-muted-foreground`
+- Motion: strokes `duration-[var(--duration-slow)]` with `ease-[var(--ease-out)]`, the check starts one `--duration-normal` later; confetti 1400ms (`duration`), at most `MAX_CONFETTI` (60) pieces, `ease-[var(--ease-out)]`; reduced motion: strokes complete at once, confetti not rendered
+- States: checkmark drawing or drawn (`data-state`); confetti inactive or flying; others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
@@ -882,6 +894,49 @@ The message names the shared icon to import instead.
 - States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
+## Popover
+
+- Source: `src/components/ui/popover.tsx` (parts: Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverClose; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: open and close motion (fade, zoom, slide from the trigger side); focus stays inside; Escape closes; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## Tooltip
+
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `max-w-xs` 320px; height by content
+- Padding / gap: `px-3 py-2`
+- Radius / border: `rounded-md`, no border; `bg-foreground text-background`
+- Text: `text-caption`
+- Icon size: none
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- Differs from the spec: none.
+
+## HoverCard
+
+- Source: `src/components/ui/hover-card.tsx` (parts: HoverCard, HoverCardTrigger, HoverCardContent; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: opens after 300ms, closes after 150ms; also on keyboard focus; pointer only otherwise; no controls inside
+- Differs from the spec: none.
+
+## ContextMenu
+
+- Source: `src/components/ui/context-menu.tsx` (parts: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `min-w-[8rem]`; item `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap: list `p-1`; item `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`, `shadow-md`; item `rounded-sm`
+- Text: item `text-body-sm`; label `text-caption font-medium text-muted-foreground`
+- Icon size: `size-4` 16px inside an item
+- States: focused item `bg-accent text-accent-foreground`; destructive item `text-destructive`; disabled `opacity-50`; same look as DropdownMenu
+
 ## KpiCard
 
 - Source: `src/components/kpi-card/kpi-card.tsx` (helper `src/components/kpi-card/sparkline.tsx`: `Sparkline`)
@@ -1025,49 +1080,6 @@ The message names the shared icon to import instead.
 - Icon size: none (chips carry their own)
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
-
-## Popover
-
-- Source: `src/components/ui/popover.tsx` (parts: Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverClose; look shared in `src/components/ui/overlay-styles.ts`)
-- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
-- Padding / gap: `p-3`
-- Radius / border: `rounded-md border bg-popover`, `shadow-md`
-- Text: set by its content
-- Icon size: none
-- States: open and close motion (fade, zoom, slide from the trigger side); focus stays inside; Escape closes; disabled/invalid/loading none
-- Differs from the spec: none.
-
-## Tooltip
-
-- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
-- Size: `max-w-xs` 320px; height by content
-- Padding / gap: `px-3 py-2`
-- Radius / border: `rounded-md`, no border; `bg-foreground text-background`
-- Text: `text-caption`
-- Icon size: none
-- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
-- Differs from the spec: none.
-
-## HoverCard
-
-- Source: `src/components/ui/hover-card.tsx` (parts: HoverCard, HoverCardTrigger, HoverCardContent; look shared in `src/components/ui/overlay-styles.ts`)
-- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
-- Padding / gap: `p-3`
-- Radius / border: `rounded-md border bg-popover`, `shadow-md`
-- Text: set by its content
-- Icon size: none
-- States: opens after 300ms, closes after 150ms; also on keyboard focus; pointer only otherwise; no controls inside
-- Differs from the spec: none.
-
-## ContextMenu
-
-- Source: `src/components/ui/context-menu.tsx` (parts: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator; look shared in `src/components/ui/overlay-styles.ts`)
-- Size: `min-w-[8rem]`; item `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
-- Padding / gap: list `p-1`; item `px-2 py-2`, `gap-2`
-- Radius / border: list `rounded-md border`, `shadow-md`; item `rounded-sm`
-- Text: item `text-body-sm`; label `text-caption font-medium text-muted-foreground`
-- Icon size: `size-4` 16px inside an item
-- States: focused item `bg-accent text-accent-foreground`; destructive item `text-destructive`; disabled `opacity-50`; same look as DropdownMenu
 
 ## RecurrencePicker
 
