@@ -6,7 +6,8 @@ import { KanbanBoard, SortableList } from '../../src/components/sortable/sortabl
 
 // Reorder by dragging the grip, or by keyboard: Space picks up, arrows move, Space drops, Escape cancels.
 const meta = {
-  title: 'Components/Sortable',
+  id: 'components-sortable',
+  title: 'Components/Lists and tables/Sortable',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 
