@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BusyButton } from '../../src/components/busy-button/busy-button';
 
 const meta = {
-  title: 'Components/BusyButton',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-busybutton',
+  title: 'Components/Buttons/BusyButton',
   component: BusyButton,
   args: { children: 'Save entry' },
 } satisfies Meta<typeof BusyButton>;

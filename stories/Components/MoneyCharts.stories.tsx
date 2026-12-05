@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CandlestickChart, WaterfallChart } from '../../src/components/chart/money-chart';
 
 const meta = {
-  title: 'Components/Money charts',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-money-charts',
+  title: 'Components/Data visualization/Money charts',
   decorators: [
     (Story) => (
       <div className="w-[36rem] max-w-full">

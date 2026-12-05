@@ -8,7 +8,8 @@ import { Checkbox } from '../../src/components/ui/checkbox';
 
 // Streaks, badges and completion marks for goal levels and habits. They are still marks: no motion.
 const meta = {
-  title: 'Components/Achievements',
+  id: 'components-achievements',
+  title: 'Components/Completion and reward/Achievements',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

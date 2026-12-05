@@ -18,7 +18,11 @@ import {
   SelectValue,
 } from '../../src/components/ui/select';
 
-const meta = { title: 'Components/Pickers', parameters: { layout: 'padded' } } satisfies Meta;
+const meta = {
+  id: 'components-pickers',
+  title: 'Components/Selection/Pickers',
+  parameters: { layout: 'padded' },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

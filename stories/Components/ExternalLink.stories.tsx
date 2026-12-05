@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ExternalLink } from '../../src/components/external-link/external-link';
 
 const meta = {
-  title: 'Components/ExternalLink',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-externallink',
+  title: 'Components/Navigation/ExternalLink',
   component: ExternalLink,
   args: { href: 'https://example.com', children: 'Example site' },
 } satisfies Meta<typeof ExternalLink>;

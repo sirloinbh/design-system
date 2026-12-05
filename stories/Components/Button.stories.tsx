@@ -4,7 +4,9 @@ import { PlusIcon } from 'lucide-react';
 import { Button } from '../../src/components/ui/button';
 
 const meta = {
-  title: 'Components/Button',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-button',
+  title: 'Components/Buttons/Button',
   component: Button,
   args: { children: 'Save' },
   argTypes: {

@@ -24,7 +24,9 @@ const total = 1 + 2;
 <script>alert(1)</script> is shown as text.`;
 
 const meta = {
-  title: 'Components/Markdown',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-markdown',
+  title: 'Components/Layout/Markdown',
   component: Markdown,
   args: { children: sample },
   decorators: [

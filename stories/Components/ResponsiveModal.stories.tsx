@@ -5,7 +5,9 @@ import { Button } from '../../src/components/ui/button';
 import { Input } from '../../src/components/ui/input';
 
 const meta = {
-  title: 'Components/ResponsiveModal',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-responsivemodal',
+  title: 'Components/Overlay/ResponsiveModal',
   component: ResponsiveModal,
   args: {
     title: 'Edit workout',

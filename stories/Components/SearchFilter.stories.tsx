@@ -5,7 +5,8 @@ import { SearchFilters } from '../../src/components/search-filter/search-filters
 import { SearchSort } from '../../src/components/search-filter/search-sort';
 
 const meta = {
-  title: 'Components/SearchFilter',
+  id: 'components-searchfilter',
+  title: 'Components/Search and discovery/SearchFilter',
   decorators: [
     (Story) => (
       <div className="max-w-lg">

@@ -5,7 +5,9 @@ import { StickyActionBar } from '../../src/components/scroll-aids/sticky-action-
 import { Button } from '../../src/components/ui/button';
 
 const meta = {
-  title: 'Components/ScrollAids',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-scrollaids',
+  title: 'Components/Navigation/ScrollAids',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

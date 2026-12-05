@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProgressBar } from '../../src/components/progress-bar/progress-bar';
 
 const meta = {
-  title: 'Components/ProgressBar',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-progressbar',
+  title: 'Components/Indicators/ProgressBar',
   component: ProgressBar,
   args: { label: 'Storage used', value: 40 },
   decorators: [

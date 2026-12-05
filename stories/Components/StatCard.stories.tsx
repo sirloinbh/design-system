@@ -4,7 +4,9 @@ import { DumbbellIcon } from 'lucide-react';
 import { StatCard } from '../../src/components/ui/stat-card';
 
 const meta = {
-  title: 'Components/StatCard',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-statcard',
+  title: 'Components/Data visualization/StatCard',
   component: StatCard,
   args: {
     label: 'Sessions',

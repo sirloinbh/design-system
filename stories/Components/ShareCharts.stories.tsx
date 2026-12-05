@@ -12,7 +12,9 @@ const spending = [
 ];
 
 const meta = {
-  title: 'Components/Share charts',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-share-charts',
+  title: 'Components/Data visualization/Share charts',
   decorators: [
     (Story) => (
       <div className="w-96 max-w-full">

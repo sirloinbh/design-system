@@ -4,7 +4,9 @@ import { AdaptivePanel } from '../../src/components/adaptive-panel/adaptive-pane
 import { Button } from '../../src/components/ui/button';
 
 const meta = {
-  title: 'Components/AdaptivePanel',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-adaptivepanel',
+  title: 'Components/Overlay/AdaptivePanel',
   component: AdaptivePanel,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof AdaptivePanel>;

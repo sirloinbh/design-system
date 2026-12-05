@@ -1127,6 +1127,49 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## WelcomeScreen
+
+- Source: `src/components/onboarding/welcome-screen.tsx`
+- Size: `max-w-md`, centered; highlights full width
+- Padding / gap: root `py-8`, `gap-4`; highlight `px-3 py-2`; buttons `gap-2`
+- Radius / border: highlight `rounded-md border bg-card`
+- Text: title `text-title font-semibold`; sentence `text-body text-muted-foreground`; highlights `text-body-sm`
+- Icon size: none
+- States: buttons from Button (40px / 48px on touch); no animation
+- Differs from the spec: none.
+
+## SetupChecklist
+
+- Source: `src/components/onboarding/setup-checklist.tsx`
+- Size: a full-width card; row `py-2`; the text block `basis-40`, the action wraps under it on a phone
+- Padding / gap: card `p-4`, `gap-3`; row `gap-x-3 gap-y-2`
+- Radius / border: `rounded-lg border bg-card`; rows `divide-y divide-border`
+- Text: title `text-body font-medium`; step `text-body-sm font-medium`; note `text-caption text-muted-foreground`
+- Icon size: `size-4` 16px (done `text-success`, open `text-muted-foreground`)
+- States: done steps muted with a "(done)" text for screen readers; open steps have an outline `sm` Button; progress bar from ProgressBar
+- Differs from the spec: none.
+
+## CoachMark
+
+- Source: `src/components/onboarding/coach-mark.tsx`
+- Size: `w-72`, at most the viewport minus 1rem; buttons `sm`
+- Padding / gap: `p-4`, `gap-2`; side offset 8px
+- Radius / border: `rounded-lg border bg-popover shadow-md`
+- Text: title `text-body-sm font-medium`; text `text-body-sm text-muted-foreground`; step `text-caption`
+- Icon size: none
+- States: takes no focus on open; Escape closes it; no animation of its own
+- Differs from the spec: none.
+
+## WhatsNew
+
+- Source: `src/components/onboarding/whats-new.tsx`
+- Size: Dialog content (`sheet` below 640px); list `max-h-[60dvh]`
+- Padding / gap: releases `gap-4`; items `ps-5`
+- Radius / border: inherited from Dialog
+- Text: release `text-body-sm font-medium`; date `text-caption text-muted-foreground`; items `text-body-sm`
+- Icon size: close button inherited from Dialog
+- States: none beyond Dialog
+
 ## PermissionPriming
 
 - Source: `src/components/permission/permission-priming.tsx`

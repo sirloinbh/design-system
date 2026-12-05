@@ -5,7 +5,9 @@ import { TrashList } from '../../src/components/trash/trash';
 const now = new Date('2026-12-10T00:00:00Z');
 
 const meta = {
-  title: 'Components/Trash',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-trash',
+  title: 'Components/Risky actions and undo/Trash',
   component: TrashList,
   args: {
     now,

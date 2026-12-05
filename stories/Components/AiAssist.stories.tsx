@@ -6,7 +6,9 @@ import { ResponseFeedback } from '../../src/components/ai-assist/response-feedba
 import { SuggestedPrompts } from '../../src/components/ai-assist/suggested-prompts';
 
 const meta = {
-  title: 'Components/AiAssist',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-aiassist',
+  title: 'Components/AI/AiAssist',
   decorators: [
     (Story) => (
       <div className="max-w-md">

@@ -39,7 +39,11 @@ import {
   SheetTrigger,
 } from '../../src/components/ui/sheet';
 
-const meta = { title: 'Components/Overlays', parameters: { layout: 'padded' } } satisfies Meta;
+const meta = {
+  id: 'components-overlays',
+  title: 'Components/Overlay/Overlays',
+  parameters: { layout: 'padded' },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
