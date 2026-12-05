@@ -1322,6 +1322,29 @@ The message names the shared icon to import instead.
 - States: zero draws only the track; a value past the scale is clamped; no motion
 - Differs from the spec: none.
 
+## DonutChart
+
+- Source: `src/components/chart/share-chart.tsx` (helpers `sliceShares`, `largestRemainder` in chart-data.ts)
+- Use: shares of one whole, up to five slices (spending by category). Slices sort largest first; more than `limit` merge into "Other"; zero, negative and missing values are left out; percents add up to exactly 100. The ring is decoration (`aria-hidden`); a list under it names every slice with its value and percent, so colour is not the only signal, and the markers also differ in shape. Total in the middle.
+- Size: ring fills the parent up to `max-w-48` (192px), 14 units thick in a 100 unit view box; list `gap-1`
+- Padding / gap: figure `gap-3`
+- Radius / border: slices are arcs with a thin gap between them; track `stroke-accent`
+- Text: caption `text-body-sm font-medium`; total `text-title font-semibold tabular-nums` with "Total" in `text-caption`; list `text-body-sm`, values `text-muted-foreground tabular-nums`
+- Icon size: none
+- States: none; empty data shows "No data to show."; no motion
+- Differs from the spec: none. Use WaffleChart when exact percents matter more than the look.
+
+## WaffleChart
+
+- Source: `src/components/chart/share-chart.tsx`
+- Use: the same data as DonutChart as 100 squares, one per percent, so a slice's squares are its percent. Same list under it.
+- Size: grid fills the parent up to `max-w-60` (240px), 10 columns, squares `aspect-square`
+- Padding / gap: grid `gap-1`; figure `gap-3`
+- Radius / border: squares rounded, square or `rounded-sm` by slice
+- Text: as DonutChart
+- Icon size: none
+- States: none; empty data shows "No data to show."
+
 ## WaterfallChart
 
 - Source: `src/components/chart/money-chart.tsx` (helper `waterfallBars` in chart-data.ts)
