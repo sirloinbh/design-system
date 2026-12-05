@@ -1056,7 +1056,8 @@ The message names the shared icon to import instead.
 - Text: caption `text-body-sm font-medium`; weekday, month and legend `text-meta text-muted-foreground` (12px)
 - Icon size: none (14px squares)
 - States: shades `bg-accent` (0), `bg-primary/25`, `/50`, `/75`, `bg-primary` (top); region focus `ring-[3px] ring-ring/50`; others none
-- Differs from the spec: none (cells are `role="img"`, not controls). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning.
+- Pickable (`onSelect`, #156): days become `button`s (`aria-pressed` for `selected`, ring `ring-2 ring-foreground`), one tab stop (roving `tabindex`: the picked day, else the last day), arrows move by day and week, Home and End jump to the ends. The day under the pointer or focus is read out in a `text-body-sm` line under the grid (`data-slot="heatmap-readout"`). The scroll region is then not a tab stop.
+- Differs from the spec: none for the read-only grid (cells are `role="img"`). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning. Pickable days are 14px squares, below the 40/48 press size: the grid is dense on purpose (as in a contribution graph); use the MonthCalendar when days must be easy to hit by touch.
 
 ## MonthCalendar
 
@@ -1290,6 +1291,50 @@ The message names the shared icon to import instead.
 - Icon size: none
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
+
+## SuggestedPrompts
+
+- Source: `src/components/ai-assist/suggested-prompts.tsx`
+- Size: each button at least 40px tall (48px on touch), as wide as its text
+- Padding / gap: `px-4`; `gap-2`, wrapping
+- Radius / border: `rounded-full border border-input`
+- Text: `text-body-sm`
+- Icon size: none
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ContextPills
+
+- Source: `src/components/ai-assist/context-pills.tsx`
+- Size: a pill is about 28px tall; the remove button is 24px with a 44px press area (`after:-inset-2.5`)
+- Padding / gap: label `py-1 pl-3` (`pr-3` without a remove button); `gap-2`, wrapping
+- Radius / border: `rounded-full border bg-muted/40`
+- Text: `text-caption`
+- Icon size: the close icon 12px (`size-3`)
+- States: hover `bg-accent` on the remove button; focus ring; pointer cursor; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ResponseFeedback
+
+- Source: `src/components/ai-assist/response-feedback.tsx`
+- Size: two icon Buttons (40px, 48px on touch)
+- Padding / gap: `gap-1`
+- Radius / border: inherited from Button `ghost`
+- Text: none (the buttons are named by `aria-label`)
+- Icon size: 16px
+- States: `aria-pressed` on the chosen button with `bg-accent`; a second press clears it; focus ring and pointer cursor from Button; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RegenerateResponse
+
+- Source: `src/components/ai-assist/regenerate-response.tsx`
+- Size: Button `sm` (40px, 48px on touch)
+- Padding / gap: inherited from Button; icon and text `gap-2`
+- Radius / border: inherited from Button `ghost`
+- Text: `text-body-sm font-medium`
+- Icon size: 16px; spins only with `motion-safe` while busy
+- States: `busy` sets `aria-disabled`, changes the text to "Regenerating" and ignores presses; focus ring and pointer cursor from Button; disabled/invalid none
+- Differs from the spec: none.
 
 # Differences still open
 
