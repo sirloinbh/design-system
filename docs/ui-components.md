@@ -264,6 +264,32 @@ Atlas patterns: [kpi-card](https://ui-pattern-atlas.pages.dev/patterns/kpi-card)
 - Give the sparkline a `trendLabel` ("Last 7 days") for screen readers; without one it is hidden. It shows the shape, not the values, and does not animate.
 - Charts with axes, tooltips and tables are the `chart` module, not this.
 
+## Dashboard layouts
+
+Atlas patterns: [responsive-grid](https://ui-pattern-atlas.pages.dev/patterns/responsive-grid), [bento-grid](https://ui-pattern-atlas.pages.dev/patterns/bento-grid) and [dashboard-layout](https://ui-pattern-atlas.pages.dev/patterns/dashboard-layout) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                           | Component                                               | Behaviour                                                                                       |
+| ------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| A page of sections             | `DashboardLayout` and `DashboardSection` (`dashboard/`) | Sections stacked with the section gap; each is a region named by its heading (h2 by default)    |
+| Equal cards, such as KPI cards | `ResponsiveGrid`                                        | 1 column on a phone, 2 from 640px, 3 from 1024px, 4 from 1280px, up to `columns`                |
+| Cards of different weight      | `BentoGrid` with `BentoItem span`                       | 1, 2 and 4 columns; `wide`, `tall` or `large` spans apply from 640px and are ignored on a phone |
+
+- Markup order is reading and tab order: put the most important card first. Use at most 1 or 2 big cards.
+- The cards inside are `KpiCard`, `StatCard` or `Card`.
+
+## Long pages and scroll areas
+
+Atlas patterns: [sticky-action-bar](https://ui-pattern-atlas.pages.dev/patterns/sticky-action-bar), [scroll-shadows](https://ui-pattern-atlas.pages.dev/patterns/scroll-shadows) and [back-to-top](https://ui-pattern-atlas.pages.dev/patterns/back-to-top) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                            | Component                          | Behaviour                                                                                                                       |
+| ----------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Save and Cancel of a long form stay reachable   | `StickyActionBar` (`scroll-aids/`) | Sticks to the bottom of its scroll area, keeps the bottom safe area; buttons stack on a phone with the primary first            |
+| A list, table or tab row with its own scrolling | `ScrollShadows`                    | A soft shadow on the edge where more content is hidden; a focusable, named region (`label`); `direction` vertical or horizontal |
+| A long page                                     | `BackToTop`                        | Appears after 400px, scrolls up (instantly with reduced motion), then focus moves to `#main`                                    |
+
+- Under the app shell's bottom tab bar, give `StickyActionBar` `className="bottom-14"` and `BackToTop` `className="bottom-20"`.
+- The shadows are decoration: hidden from screen readers and never take clicks.
+
 ## Command palette and shortcuts
 
 Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/command-palette) and [keyboard-shortcuts-modal](https://ui-pattern-atlas.pages.dev/patterns/keyboard-shortcuts-modal) (the map is [atlas-map.md](atlas-map.md)).
@@ -278,6 +304,38 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Settings list, theme switcher and notification settings
+
+Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                                    | Behaviour                                                                                                                                  |
+| ----------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| A settings page of grouped rows     | `SettingsGroup`, `SettingsRow` (`settings/`) | A titled section with a list; each row has a label, a description and one control or value; the label names the control                    |
+| Choose light, dark or system        | `ThemeSwitcher`                              | A segmented control that reads and applies the stored theme, or reports changes when `value` is passed; hidden with fewer than two choices |
+| Choose which notifications arrive   | `NotificationSettings`                       | One switch per category, saved at once; off and disabled until the browser permission is `granted`, with a hint for `default` and `denied` |
+| A compact theme menu in the app bar | `ThemeToggle` (layout)                       | Unchanged; use `ThemeSwitcher` on the settings page where the choice should be visible at once                                             |
+
+- Pass `controlId` to a row that has a control, so the label is the control's accessible name and a tap on it reaches the control.
+- A switch applies at once; for a value saved with a form, use a field and a Save button instead.
+- On a phone the control wraps under the row text, so nothing scrolls sideways at 360px.
+
+## Motion (#163)
+
+Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/page-transition), [expand-collapse-motion](https://ui-pattern-atlas.pages.dev/patterns/expand-collapse-motion), [stagger](https://ui-pattern-atlas.pages.dev/patterns/stagger), [fade](https://ui-pattern-atlas.pages.dev/patterns/fade), [slide](https://ui-pattern-atlas.pages.dev/patterns/slide), [spring](https://ui-pattern-atlas.pages.dev/patterns/spring) and [ease-in-out](https://ui-pattern-atlas.pages.dev/patterns/ease-in-out) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                          | Use it for                                                                              |
+| -------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------- |
+| One block that appears                 | `Reveal` (`motion/reveal`)         | `variant`: `fade`, `slide-up`, `slide-down`, `slide-start`, `slide-end`, `pop` (spring) |
+| A list or group that appears in order  | `Stagger` (`motion/reveal`)        | Each child enters one step after the one before; `as="ul"` keeps list semantics         |
+| A new screen after navigation          | `PageTransition` (`motion/reveal`) | Wrap the routed content and pass the path as `routeKey`                                 |
+| A block that opens and closes in place | `Collapse` (`motion/collapse`)     | Content under a button you own; for a plain question and answer use `Disclosure`        |
+
+- The durations and eases are the tokens `--duration-fast|normal|slow`, `--ease-in`, `--ease-out`, `--ease-in-out`, `--ease-spring`, `--stagger-step` and `--slide-distance` ([design-tokens.md](design-tokens.md)). Enter with ease-out, leave with ease-in, move between two places with ease-in-out, and use the spring only for a small pop that confirms an action.
+- Under `prefers-reduced-motion` the tokens turn the durations to 0 and every component removes its animation, so content just appears. Nothing is hidden before it animates, so screen readers and the keyboard order do not change.
+- `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
+- `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
+- Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
@@ -288,6 +346,20 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 
 - Clickable kit controls show a pointer cursor on hover (`cursor-pointer`): Button, NativeSelect, the Select trigger and items, dropdown menu items, SegmentedControl segments, Checkbox and Switch. Disabled Button, Select trigger, Checkbox and Switch show `cursor-not-allowed` (user decision, 2026-11-26, #1126).
 - It is set per component, not in the shared base CSS, because a utility class such as `cursor-default` beats a base rule and the design-tokens package would need a release.
+
+## AI suggestions, context and feedback
+
+Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/suggested-prompts), [context-pills](https://ui-pattern-atlas.pages.dev/patterns/context-pills), [response-feedback](https://ui-pattern-atlas.pages.dev/patterns/response-feedback) and [regenerate-response](https://ui-pattern-atlas.pages.dev/patterns/regenerate-response) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-assist/`.
+
+| Moment                                | Component                                     | Behaviour                                                                                                       |
+| ------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| An empty chat or a new page           | `SuggestedPrompts` (`prompts`, `onSelect`)    | A named group of buttons; pressing one reports its text; show three or four chosen for the current page         |
+| What the assistant uses for an answer | `ContextPills` (`items`)                      | A named list of pills; a pill with `onRemove` has a "Remove <label>" button; nothing is drawn for an empty list |
+| After an answer                       | `ResponseFeedback` (`value`, `onChange`)      | "Good answer" and "Bad answer" toggle buttons with `aria-pressed`; a second press clears the choice             |
+| After the last answer                 | `RegenerateResponse` (`onRegenerate`, `busy`) | A ghost button; while `busy` it says "Regenerating" and ignores presses but keeps focus                         |
+
+- Show `RegenerateResponse` only on the last answer, and `ResponseFeedback` under each answer the owner may rate.
+- Put the pills above the prompt box and the suggestions in the empty chat, so they do not compete with the answer.
 
 ## Search filters, filter chips and sort
 
