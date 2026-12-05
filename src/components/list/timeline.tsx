@@ -52,7 +52,7 @@ function TimelineItem({
       <span
         aria-hidden
         data-tone={tone}
-        className={cn('relative mt-1.5 size-3 shrink-0 rounded-full', dotTone[tone])}
+        className={cn('relative mt-1 size-3 shrink-0 rounded-full', dotTone[tone])}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-baseline gap-x-3 text-body-sm">
