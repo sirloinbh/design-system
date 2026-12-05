@@ -39,4 +39,5 @@ jobs:
             playwright-report
             test-results
             showcase/tests/__screenshots__
+            showcase/tests/__screenshots__
           retention-days: 7
