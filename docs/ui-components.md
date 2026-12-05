@@ -336,6 +336,21 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
 
+## Streaks, badges and completion marks (#161)
+
+Atlas patterns: [streak](https://ui-pattern-atlas.pages.dev/patterns/streak), [achievement-badge](https://ui-pattern-atlas.pages.dev/patterns/achievement-badge), [completion-stamp](https://ui-pattern-atlas.pages.dev/patterns/completion-stamp) and [completed-task-strikethrough](https://ui-pattern-atlas.pages.dev/patterns/completed-task-strikethrough) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                           | Component                           | Use it for                                                          |
+| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------- |
+| Days or weeks in a row         | `Streak` (`achievement/`)           | `count`, `best`, a `note`, and `week` marks (oldest first)          |
+| A milestone, earned or not yet | `AchievementBadge` (`achievement/`) | `earned`, with a `date` once earned; a locked one reads "Locked"    |
+| A finished goal, level or list | `CompletionStamp` (`achievement/`)  | A rotated "Done" mark with an optional date, placed by your classes |
+| A task that is done            | `CompletedText` (`achievement/`)    | The label next to a checkbox: crossed out, with a hidden "Done:"    |
+
+- **Never only color or a line.** The streak is a count in words, the badge says "Earned" or "Locked" (solid or dashed border), the stamp is text, and a crossed-out task starts with a hidden "Done:" for screen readers.
+- These are still marks: no motion, so no reduced-motion handling. For a celebration on reaching a level use the success components (#162), at most once per level.
+- Use them with the goal levels (the data stays in the apps, ADR-0032): the stamp for a level reached, the streak for a habit, the badge for a milestone.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
