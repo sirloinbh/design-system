@@ -196,8 +196,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `bottom-tab-bar`         | Bottom Tab Bar           | build    | #131                                               | Phones                                               |
 | `stepper`                | Stepper / Step Indicator | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `mobile-menu`            | Mobile Menu              | have     | layout/app-shell menu sheet                        | In the kit                                           |
-| `infinite-scroll`        | Infinite Scroll          | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
-| `load-more`              | Load More                | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
+| `infinite-scroll`        | Infinite Scroll          | have     | long-list/infinite-scroll                          | In the kit                                           |
+| `load-more`              | Load More                | have     | long-list/load-more                                | In the kit                                           |
 | `mega-menu`              | Mega Menu                | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `table-of-contents`      | Table of Contents        | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `back-to-top`            | Back to Top              | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
@@ -290,7 +290,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
 | `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
 | `grouped-list`      | Grouped List       | have     | list/grouped-list             | Lists by day                               |
-| `virtualized-list`  | Virtualized List   | build    | #153                          | Long histories                             |
+| `virtualized-list`  | Virtualized List   | have     | long-list/virtualized-list    | In the kit                                 |
 | `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
 | `expandable-row`    | Expandable Row     | skip     | -                             | Specialised table or list no app needs now |
 | `grid-list-toggle`  | Grid / List Toggle | skip     | -                             | Specialised table or list no app needs now |

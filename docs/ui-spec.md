@@ -1662,6 +1662,39 @@ The message names the shared icon to import instead.
 - States: Enter sends, Shift+Enter adds a line, Enter while an input method composes only confirms; empty text is not sent; `busy` with `onStop` turns Send into Stop; `busy` without it keeps Send inert (`aria-disabled`); `disabled` disables the field; focus ring from the controls
 - Differs from the spec: none.
 
+## VirtualizedList
+
+- Source: `src/components/long-list/virtualized-list.tsx`
+- Size: the `height` the screen gives (a fixed value in px); every row `rowHeight` px (use 44 or more on touch)
+- Padding / gap: none; the row content sets its own padding
+- Radius / border: `rounded-md border`
+- Text: set by the row content
+- Icon size: none
+- States: a focusable scroll region (focus ring `ring-[3px] ring-ring/50`) that the keyboard scrolls; drawn rows have `aria-posinset` and `aria-setsize`; empty draws no rows; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## InfiniteScroll
+
+- Source: `src/components/long-list/infinite-scroll.tsx`
+- Size: by its container
+- Padding / gap: the LoadMore under the rows has `py-4`
+- Radius / border: none
+- Text: set by the rows; the LoadMore text is `text-body-sm`
+- Icon size: none (the spinner is in LoadMore)
+- States: the marker calls `onLoadMore` when it comes within `rootMargin` (200px); no call while loading or after an error; without IntersectionObserver only the button loads; disabled/invalid none
+- Differs from the spec: none.
+
+## LoadMore
+
+- Source: `src/components/long-list/load-more.tsx`
+- Size: a Button (40px, 48px on touch)
+- Padding / gap: `gap-2` between the message and the button
+- Radius / border: inherited from Button `outline`
+- Text: `text-body-sm`; the error is `text-destructive`, the finished line `text-muted-foreground`
+- Icon size: Spinner `sm` (16px), spins only with `motion-safe`
+- States: more rows ("Load more"), loading (`aria-disabled`, "Loading", presses ignored), failed (an alert and "Try again"), finished (a status line "All N loaded"); focus ring and pointer cursor from Button
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.
