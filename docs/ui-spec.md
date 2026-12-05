@@ -1014,15 +1014,26 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
-## PermissionPriming and PermissionRecovery
+## PermissionPriming
 
-- Source: `src/components/permission/permission-priming.tsx`, `permission-recovery.tsx`
+- Source: `src/components/permission/permission-priming.tsx`
 - Size: a card; buttons are Button (40px / 48px on touch) and wrap on a phone
 - Padding / gap: card `p-4`, `gap-3`; buttons `gap-2`
 - Radius / border: `rounded-lg border bg-card`
-- Text: title `text-body font-medium`; reason and steps `text-body-sm`; reassurance `text-caption text-muted-foreground`
+- Text: title `text-body font-medium`; reason and examples `text-body-sm`; reassurance `text-caption text-muted-foreground`
 - Icon size: none
-- States: buttons disabled while `busy` or `checking`; no hover or animation of their own
+- States: buttons disabled while `busy`; no hover or animation of their own
+- Differs from the spec: none.
+
+## PermissionRecovery
+
+- Source: `src/components/permission/permission-recovery.tsx`
+- Size: a card; buttons are Button (40px / 48px on touch) and wrap on a phone
+- Padding / gap: card `p-4`, `gap-3`; buttons `gap-2`
+- Radius / border: `rounded-lg border bg-card`
+- Text: title `text-body font-medium`; consequence and steps `text-body-sm`
+- Icon size: none
+- States: "Check again" disabled while `checking`; no hover or animation of their own
 - Differs from the spec: none.
 
 ## AppSwitcher
