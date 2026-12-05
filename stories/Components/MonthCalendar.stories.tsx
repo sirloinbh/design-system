@@ -71,3 +71,21 @@ export const ActivityHeatmap: Story = {
     />
   ),
 };
+
+function PickableHeatmap() {
+  const [day, setDay] = useState<string | null>('2026-11-17');
+  return (
+    <Heatmap
+      label="Workouts per day"
+      unit="workouts"
+      values={counts}
+      bands={[1, 3, 6]}
+      from="2026-09-01"
+      to="2026-11-27"
+      selected={day}
+      onSelect={setDay}
+    />
+  );
+}
+
+export const PickableActivityHeatmap: Story = { render: () => <PickableHeatmap /> };
