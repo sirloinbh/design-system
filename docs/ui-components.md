@@ -289,6 +289,21 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Clickable kit controls show a pointer cursor on hover (`cursor-pointer`): Button, NativeSelect, the Select trigger and items, dropdown menu items, SegmentedControl segments, Checkbox and Switch. Disabled Button, Select trigger, Checkbox and Switch show `cursor-not-allowed` (user decision, 2026-11-26, #1126).
 - It is set per component, not in the shared base CSS, because a utility class such as `cursor-default` beats a base rule and the design-tokens package would need a release.
 
+## Search filters, filter chips and sort
+
+Atlas patterns: [search-filters](https://ui-pattern-atlas.pages.dev/patterns/search-filters), [filter-chip](https://ui-pattern-atlas.pages.dev/patterns/filter-chip), [search-sort](https://ui-pattern-atlas.pages.dev/patterns/search-sort) and [no-filter-results](https://ui-pattern-atlas.pages.dev/patterns/no-filter-results) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-filter/`. `ListToolbar` is the select-based bar; use these when a list has a few short filters that read well as chips.
+
+| Moment                    | Component                                            | Behaviour                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Choose filters for a list | `SearchFilters` (`groups`, `onChange`, `onClearAll`) | One named group of toggle chips per filter; under them a named "Active filters" list with a removable chip for each filter that is on, and "Clear all" |
+| Show one applied filter   | `FilterChip` (`label`, `value`, `onRemove`)          | "Category: Food" with a remove button named "Remove filter Category: Food" and a 44px press area                                                       |
+| Order the list            | `SearchSort` (`options`, `value`, `onChange`)        | A labelled native select ("Sort by"); the page sorts its own rows                                                                                      |
+| Filters leave no row      | `NoFilterResults` (`empty-states`)                   | Names the empty list and offers "Reset filters"; call `onClearAll` there                                                                               |
+
+- The page owns the values and filters its own rows; keep them in the URL (`list-query.ts`) so the back button works.
+- Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
+- Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.

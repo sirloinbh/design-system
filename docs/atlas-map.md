@@ -331,7 +331,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `radio-group`       | Radio Group       | have     | ui/radio-group              | One of a few visible options           |
 | `select`            | Select            | have     | ui/select, ui/native-select | In the kit                             |
 | `combobox`          | Combobox          | have     | ui/combobox                 | In the kit                             |
-| `filter-chip`       | Filter Chip       | have     | toggle-chips                | In the kit                             |
+| `filter-chip`       | Filter Chip       | have     | search-filter/filter-chip   | In the kit                             |
 | `multi-select`      | Multi-select      | build    | #144                        | Combobox with several values           |
 | `slider`            | Slider            | have     | ui/slider                   | A value on a scale                     |
 | `range-slider`      | Range Slider      | have     | ui/slider                   | Two values                             |
@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card | Reason                 |
-| ----------------------- | --------------------- | -------- | --------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                     | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                     | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | build    | #170                  | Search                 |
-| `recent-searches`       | Recent Searches       | build    | #170                  | Search                 |
-| `trending-searches`     | Trending Searches     | skip     | -                     | No screen needs it now |
-| `search-filters`        | Search Filters        | build    | #171                  | Filters                |
-| `search-sort`           | Search Sort           | build    | #171                  | Filters                |
-| `search-term-highlight` | Search Term Highlight | build    | #170                  | Search                 |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                  | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                     | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card        | Reason                 |
+| ----------------------- | --------------------- | -------- | ---------------------------- | ---------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                            | No screen needs it now |
+| `search-this-area`      | Search This Area      | skip     | -                            | No screen needs it now |
+| `search-suggestions`    | Search Suggestions    | build    | #170                         | Search                 |
+| `recent-searches`       | Recent Searches       | build    | #170                         | Search                 |
+| `trending-searches`     | Trending Searches     | skip     | -                            | No screen needs it now |
+| `search-filters`        | Search Filters        | have     | search-filter/search-filters | In the kit             |
+| `search-sort`           | Search Sort           | have     | search-filter/search-sort    | In the kit             |
+| `search-term-highlight` | Search Term Highlight | build    | #170                         | Search                 |
+| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                         | Filters                |
+| `recently-viewed`       | Recently Viewed       | skip     | -                            | No screen needs it now |
 
 ## Onboarding (`onboarding`, 14)
 
@@ -591,19 +591,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Empty and error (`empty-error`, 11)
 
-| Slug                | Pattern           | Decision | Kit component or card | Reason                            |
-| ------------------- | ----------------- | -------- | --------------------- | --------------------------------- |
-| `empty-state`       | Empty State       | have     | ui/empty-state        | In the kit                        |
-| `error-state`       | Error State       | build    | #141                  | Error screens                     |
-| `no-results`        | No Results        | build    | #140                  | Empty variants                    |
-| `offline-state`     | Offline State     | build    | #141                  | Error screens                     |
-| `not-found-page`    | 404 Page          | build    | #141                  | Error screens                     |
-| `permission-denied` | Permission Denied | build    | #141                  | Error screens                     |
-| `maintenance-page`  | Maintenance Page  | skip     | -                     | Not needed beyond the cards above |
-| `no-filter-results` | No Filter Results | build    | #140                  | Empty variants                    |
-| `all-caught-up`     | All Caught Up     | skip     | -                     | Not needed beyond the cards above |
-| `emptied-state`     | Emptied State     | build    | #140                  | Empty variants                    |
-| `locked-content`    | Locked Content    | skip     | -                     | Not needed beyond the cards above |
+| Slug                | Pattern           | Decision | Kit component or card          | Reason                            |
+| ------------------- | ----------------- | -------- | ------------------------------ | --------------------------------- |
+| `empty-state`       | Empty State       | have     | ui/empty-state                 | In the kit                        |
+| `error-state`       | Error State       | build    | #141                           | Error screens                     |
+| `no-results`        | No Results        | build    | #140                           | Empty variants                    |
+| `offline-state`     | Offline State     | build    | #141                           | Error screens                     |
+| `not-found-page`    | 404 Page          | build    | #141                           | Error screens                     |
+| `permission-denied` | Permission Denied | build    | #141                           | Error screens                     |
+| `maintenance-page`  | Maintenance Page  | skip     | -                              | Not needed beyond the cards above |
+| `no-filter-results` | No Filter Results | have     | empty-states (NoFilterResults) | In the kit                        |
+| `all-caught-up`     | All Caught Up     | skip     | -                              | Not needed beyond the cards above |
+| `emptied-state`     | Emptied State     | build    | #140                           | Empty variants                    |
+| `locked-content`    | Locked Content    | skip     | -                              | Not needed beyond the cards above |
 
 ## Risky actions and undo (`risky-actions`, 7)
 
