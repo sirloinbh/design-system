@@ -25,7 +25,7 @@ function StreamingText({
         <span
           aria-hidden
           data-slot="streaming-caret"
-          className="ml-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-current motion-safe:animate-pulse"
+          className="ml-1 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-current motion-safe:animate-pulse"
         />
       ) : null}
     </p>
