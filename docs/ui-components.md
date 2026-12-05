@@ -305,6 +305,46 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Choosing and tagging
+
+Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                             | Component          | Behaviour                                                                                                                          |
+| ------------------------------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| One value from a long list, or a typed new value | `Combobox`         | Known list plus the typed value                                                                                                    |
+| Several values from a fixed list                 | `MultiSelect`      | Removable chips and a filtered list-box that stays open while you pick; arrows, Enter, Escape, Backspace                           |
+| Free-form tags the person types                  | `TagInput`         | Enter or a comma adds a tag (pasted lists too); duplicates and blanks are skipped; `maxTags` limits it; Backspace removes the last |
+| 2 to 5 options, one at a time                    | `SegmentedControl` | Always exactly one chosen                                                                                                          |
+
+- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons.
+
+## Repeating schedules
+
+Atlas pattern: [recurrence-picker](https://ui-pattern-atlas.pages.dev/patterns/recurrence-picker) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                               | Component                                 | Behaviour                                                                                                                                                                       |
+| -------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repeat a routine, a reminder or a recurring record | `RecurrencePicker` (`recurrence-picker/`) | Never, Daily, Weekly (on chosen weekdays) or Monthly (on a day of the month), every 1 to 99 units; a sentence under the controls says the rule and is announced when it changes |
+| The rule as a value, and as words                  | `Recurrence`, `describeRecurrence`        | `{ frequency, interval, weekdays (0 = Sunday), monthDay }`; `NO_RECURRENCE` means "Does not repeat"; `normalizeRecurrence` keeps a rule valid                                   |
+
+- The value is controlled (`value`, `onValueChange`). The last weekday cannot be switched off; a month day of 29 to 31 reads "(the last day in shorter months)", so the app must run it that way.
+- The picker only edits the rule. Turning a rule into dates (the next occurrences) is the app's or the server's job.
+
+## File uploads
+
+Atlas patterns: [file-upload](https://ui-pattern-atlas.pages.dev/patterns/file-upload) and [upload-queue](https://ui-pattern-atlas.pages.dev/patterns/upload-queue) (the map is [atlas-map.md](atlas-map.md); `image-cropper` stays a skip there).
+
+| Need                                | Component                                       | Behaviour                                                                                                                                                                                  |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One English "Choose file" button    | `FileField`                                     | The real file input stays in the page for the keyboard and screen readers; `onFiles` gets the chosen files                                                                                 |
+| Take files by drop, paste or button | `FileUpload` (`file-upload/`)                   | A dashed zone with the button inside; `accept`, `maxSize`, `maxFiles` and `currentCount` are the rules; good files go to `onFiles`, the rest are listed with a reason and go to `onReject` |
+| Show what is uploading              | `UploadQueue`                                   | One row per `UploadItem`: a picture for an image, the size, a progress bar while `uploading`, the failure reason with a Retry, and a Remove                                                |
+| Check files yourself                | `validateFiles`, `matchesAccept`, `formatBytes` | The pure helpers behind the zone                                                                                                                                                           |
+
+- The app owns the queue: it adds an `UploadItem` (`id`, `file`, `status`, `progress`, `error`) for each accepted file, does the upload, and updates the item. The kit does no networking.
+- Drop and paste are shortcuts; the button is always there, so keyboard and touch work the same.
+- A failure reason is announced (`role="alert"`). Messages are short English phrases.
+
 ## Settings list, theme switcher and notification settings
 
 Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
@@ -404,6 +444,49 @@ Atlas patterns: [search-suggestions](https://ui-pattern-atlas.pages.dev/patterns
 
 - Use one `storageKey` per app and field, for example `money-ledger:search`. Do not store anything the owner would not want on a shared device.
 - Show suggestions while the field has text and recent searches while it is empty, never both.
+
+## Search filters, filter chips and sort
+
+Atlas patterns: [search-filters](https://ui-pattern-atlas.pages.dev/patterns/search-filters), [filter-chip](https://ui-pattern-atlas.pages.dev/patterns/filter-chip), [search-sort](https://ui-pattern-atlas.pages.dev/patterns/search-sort) and [no-filter-results](https://ui-pattern-atlas.pages.dev/patterns/no-filter-results) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-filter/`. `ListToolbar` is the select-based bar; use these when a list has a few short filters that read well as chips.
+
+| Moment                    | Component                                            | Behaviour                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Choose filters for a list | `SearchFilters` (`groups`, `onChange`, `onClearAll`) | One named group of toggle chips per filter; under them a named "Active filters" list with a removable chip for each filter that is on, and "Clear all" |
+| Show one applied filter   | `FilterChip` (`label`, `value`, `onRemove`)          | "Category: Food" with a remove button named "Remove filter Category: Food" and a 44px press area                                                       |
+| Order the list            | `SearchSort` (`options`, `value`, `onChange`)        | A labelled native select ("Sort by"); the page sorts its own rows                                                                                      |
+| Filters leave no row      | `NoFilterResults` (`empty-states`)                   | Names the empty list and offers "Reset filters"; call `onClearAll` there                                                                               |
+
+- The page owns the values and filters its own rows; keep them in the URL (`list-query.ts`) so the back button works.
+- Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
+- Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
+
+## AI chat
+
+Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/chat-interface), [streaming-text](https://ui-pattern-atlas.pages.dev/patterns/streaming-text), [thinking-indicator](https://ui-pattern-atlas.pages.dev/patterns/thinking-indicator) and [prompt-input](https://ui-pattern-atlas.pages.dev/patterns/prompt-input) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-chat/`; the top bar button and panel (`layout/ai-shell`) is one use of them.
+
+| Moment                                 | Component                                       | Behaviour                                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The list of messages                   | `ChatInterface` (`messages`, `status`, `empty`) | A named log that announces new messages politely; the owner on the right, the assistant on the left, both with a visible name; follows the newest text unless the reader scrolled up |
+| The assistant has the message, no text | `ThinkingIndicator`                             | A status region with the words "Thinking"; the dots pulse only when motion is allowed                                                                                                |
+| Text that arrives in pieces            | `StreamingText` (`text`, `streaming`)           | Pass the whole text so far; a caret follows it and the element is `aria-busy`, so a screen reader waits for the end                                                                  |
+| Where the owner types                  | `PromptInput` (`onSubmit`, `busy`, `onStop`)    | Enter sends, Shift+Enter adds a line, Enter during IME composing only confirms; while `busy` with `onStop` the button is "Stop"                                                      |
+
+- Use `ThinkingIndicator` until the first text arrives, then `status="streaming"`; do not show both.
+- A message can carry rich `content` and a `footer` (steps, feedback) instead of plain `text`.
+
+## Long lists
+
+Atlas patterns: [virtualized-list](https://ui-pattern-atlas.pages.dev/patterns/virtualized-list), [infinite-scroll](https://ui-pattern-atlas.pages.dev/patterns/infinite-scroll) and [load-more](https://ui-pattern-atlas.pages.dev/patterns/load-more) (the map is [atlas-map.md](atlas-map.md)). The parts live in `long-list/`; none needs a package.
+
+| Moment                                     | Component                                                                           | Behaviour                                                                                                                                        |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Thousands of rows that are already loaded  | `VirtualizedList` (`items`, `rowHeight`, `height`, `renderItem`, `getKey`, `label`) | Draws only the rows in view plus `overscan`; fixed row height; a focusable, named scroll region; each row has `aria-posinset` and `aria-setsize` |
+| A history that grows as the reader scrolls | `InfiniteScroll` (`hasMore`, `loading`, `error`, `onLoadMore`)                      | Calls `onLoadMore` when the end comes near; never while loading or after an error; keeps the Load more button for the keyboard                   |
+| A page of rows the reader asks for         | `LoadMore` (`hasMore`, `loading`, `error`, `loadedCount`, `onLoadMore`)             | "Load more", "Loading", an alert with "Try again", and "All 120 loaded"; presses are ignored while loading, and focus stays on the button        |
+
+- Pick `LoadMore` for a short history, `InfiniteScroll` for a feed, and `VirtualizedList` when the rows are all in memory and the list is long (thousands). Combine `VirtualizedList` with `LoadMore` below it for a paged source.
+- Rows of `VirtualizedList` must all have the same height. For rows of different height use `InfiniteScroll` and keep each page short.
+- Keep the total in view ("5,000 entries") near the list; do not hide the length.
 
 ## Verification results (2026-10-22)
 
