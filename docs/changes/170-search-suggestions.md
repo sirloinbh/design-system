@@ -7,7 +7,7 @@
 
 ## Changes — 2026-12-05
 
-- `src/components/search-assist/`: `SearchSuggestions` (named list, matched words in bold, arrow-key movement), `RecentSearches` (run again, remove, clear all), `useRecentSearches` (localStorage, newest first, no duplicates, capped) and `SearchTermHighlight` with the `splitByTerms` helper (`search-term-match.ts`). New files only; `search/search-dialog` is not changed.
+- `src/components/search-assist/`: `SearchSuggestions` (named list, matched words in bold, arrow-key movement), `RecentSearches` (run again, remove, clear all), `useRecentSearches` (localStorage, newest first, no duplicates, capped) and `SearchTermHighlight` with the `splitByTerms` helper. New files only; `search/search-dialog` is not changed.
 - Tests, the story `Components/SearchAssist`, `docs/ui-components.md` section "Search suggestions, recent searches and highlights", the map rows, three sections in `docs/ui-spec.md`; `delivery/ui/frontend/` regenerated.
 
 ## Verification
