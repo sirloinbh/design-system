@@ -319,6 +319,31 @@ Atlas patterns: [permission-priming](https://ui-pattern-atlas.pages.dev/patterns
 - Call `request()` only from the "Turn on" click, never on page load: a browser may block a prompt the owner did not ask for.
 - After "Not now", do not ask again in the same visit. The switches in `NotificationSettings` stay available as another way in.
 
+## Choosing and tagging
+
+Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi-select), [tag-input](https://ui-pattern-atlas.pages.dev/patterns/tag-input) and [combobox](https://ui-pattern-atlas.pages.dev/patterns/combobox) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                             | Component          | Behaviour                                                                                                                          |
+| ------------------------------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| One value from a long list, or a typed new value | `Combobox`         | Known list plus the typed value                                                                                                    |
+| Several values from a fixed list                 | `MultiSelect`      | Removable chips and a filtered list-box that stays open while you pick; arrows, Enter, Escape, Backspace                           |
+| Free-form tags the person types                  | `TagInput`         | Enter or a comma adds a tag (pasted lists too); duplicates and blanks are skipped; `maxTags` limits it; Backspace removes the last |
+| 2 to 5 options, one at a time                    | `SegmentedControl` | Always exactly one chosen                                                                                                          |
+
+- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons.
+
+## Repeating schedules
+
+Atlas pattern: [recurrence-picker](https://ui-pattern-atlas.pages.dev/patterns/recurrence-picker) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                               | Component                                 | Behaviour                                                                                                                                                                       |
+| -------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repeat a routine, a reminder or a recurring record | `RecurrencePicker` (`recurrence-picker/`) | Never, Daily, Weekly (on chosen weekdays) or Monthly (on a day of the month), every 1 to 99 units; a sentence under the controls says the rule and is announced when it changes |
+| The rule as a value, and as words                  | `Recurrence`, `describeRecurrence`        | `{ frequency, interval, weekdays (0 = Sunday), monthDay }`; `NO_RECURRENCE` means "Does not repeat"; `normalizeRecurrence` keeps a rule valid                                   |
+
+- The value is controlled (`value`, `onValueChange`). The last weekday cannot be switched off; a month day of 29 to 31 reads "(the last day in shorter months)", so the app must run it that way.
+- The picker only edits the rule. Turning a rule into dates (the next occurrences) is the app's or the server's job.
+
 ## File uploads
 
 Atlas patterns: [file-upload](https://ui-pattern-atlas.pages.dev/patterns/file-upload) and [upload-queue](https://ui-pattern-atlas.pages.dev/patterns/upload-queue) (the map is [atlas-map.md](atlas-map.md); `image-cropper` stays a skip there).
@@ -365,6 +390,22 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
+
+## Success and reduced motion (#162)
+
+Atlas patterns: [success-checkmark](https://ui-pattern-atlas.pages.dev/patterns/success-checkmark), [confetti](https://ui-pattern-atlas.pages.dev/patterns/confetti), [success-screen](https://ui-pattern-atlas.pages.dev/patterns/success-screen) and [reduced-motion](https://ui-pattern-atlas.pages.dev/patterns/reduced-motion) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                                                 | Use it for                                                                  |
+| -------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A small "done" mark beside a result    | `SuccessCheckmark` (`success/`)                           | A drawn circle and check; says "Saved" (`label`) politely to screen readers |
+| A whole screen after a finished action | `SuccessScreen` (`success/`)                              | Checkmark, one title, an optional line and the next step                    |
+| A burst for a goal level reached       | `Confetti` (`success/`) or `celebrate` on `SuccessScreen` | Once per level, never for an ordinary save                                  |
+| Your own animation that needs JS       | `useReducedMotion()` (`lib/use-reduced-motion`)           | True while the device asks for less motion; follows changes                 |
+
+- **Which one.** An ordinary save is a toast. Use `SuccessScreen` only when the action ends a flow (a finished workout, a submitted form) and the next step is a choice. Confetti is for a goal level reached (ADR-0032), at most once per level.
+- **The reduced-motion rule.** Styles that only transition need no code: the `--duration-*` tokens are 0 and the `motion-reduce:` variants remove animations. A component that mounts pieces or runs a timer reads `useReducedMotion()`. Under the setting the checkmark is complete at once and confetti renders nothing and calls `onDone` immediately. Never let the result depend on the animation: the text says it too.
+- **Screen readers.** `SuccessCheckmark` is a polite status. Inside `SuccessScreen` it is decorative, so the title is announced once. Confetti is hidden from screen readers.
+- Confetti fills the nearest positioned parent, ignores the pointer, and its pieces follow a fixed formula (the same burst every time, at most 60 pieces).
 
 ## Touch targets
 
@@ -446,6 +487,34 @@ Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/cha
 
 - Use `ThinkingIndicator` until the first text arrives, then `status="streaming"`; do not show both.
 - A message can carry rich `content` and a `footer` (steps, feedback) instead of plain `text`.
+
+## Long lists
+
+Atlas patterns: [virtualized-list](https://ui-pattern-atlas.pages.dev/patterns/virtualized-list), [infinite-scroll](https://ui-pattern-atlas.pages.dev/patterns/infinite-scroll) and [load-more](https://ui-pattern-atlas.pages.dev/patterns/load-more) (the map is [atlas-map.md](atlas-map.md)). The parts live in `long-list/`; none needs a package.
+
+| Moment                                     | Component                                                                           | Behaviour                                                                                                                                        |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Thousands of rows that are already loaded  | `VirtualizedList` (`items`, `rowHeight`, `height`, `renderItem`, `getKey`, `label`) | Draws only the rows in view plus `overscan`; fixed row height; a focusable, named scroll region; each row has `aria-posinset` and `aria-setsize` |
+| A history that grows as the reader scrolls | `InfiniteScroll` (`hasMore`, `loading`, `error`, `onLoadMore`)                      | Calls `onLoadMore` when the end comes near; never while loading or after an error; keeps the Load more button for the keyboard                   |
+| A page of rows the reader asks for         | `LoadMore` (`hasMore`, `loading`, `error`, `loadedCount`, `onLoadMore`)             | "Load more", "Loading", an alert with "Try again", and "All 120 loaded"; presses are ignored while loading, and focus stays on the button        |
+
+- Pick `LoadMore` for a short history, `InfiniteScroll` for a feed, and `VirtualizedList` when the rows are all in memory and the list is long (thousands). Combine `VirtualizedList` with `LoadMore` below it for a paged source.
+- Rows of `VirtualizedList` must all have the same height. For rows of different height use `InfiniteScroll` and keep each page short.
+- Keep the total in view ("5,000 entries") near the list; do not hide the length.
+
+## Touch actions on lists
+
+Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/swipe-to-delete), [long-press](https://ui-pattern-atlas.pages.dev/patterns/long-press) and [pull-to-refresh](https://ui-pattern-atlas.pages.dev/patterns/pull-to-refresh) (the map is [atlas-map.md](atlas-map.md)). The parts live in `touch-actions/`. Each one is a shortcut for touch, never the only way: the same action stays reachable with a visible control.
+
+| Moment                     | Component                                            | Behaviour                                                                                                                                                |
+| -------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remove a row with a drag   | `SwipeToDelete` (`itemLabel`, `onDelete`)            | Drag left to show a Delete button (88px); past half keeps it open; the button is always in the page, named "Delete Lunch", and focusing it opens the row |
+| Extra actions on a row     | `useLongPress` (`onLongPress`, `delay`, `tolerance`) | Spread on the row; fires after 500ms of holding; moving more than 10px (a scroll) cancels it; the browser's touch callout is off                         |
+| Reload a list from the top | `PullToRefresh` (`onRefresh`)                        | Touch only, from the top of the scroll area; says "Pull to refresh", "Release to refresh" and "Refreshing"; a "Refresh" button appears on focus          |
+
+- After `SwipeToDelete` deletes, call `toastWithUndo` so a slip is cheap to undo.
+- A long press must have a visible twin (a "More" button on the row). The same goes for refresh: keep the "Refresh" button reachable by keyboard.
+- Dragging is horizontal only for `SwipeToDelete` (`touch-action: pan-y`), so the page keeps scrolling.
 
 ## Verification results (2026-10-22)
 

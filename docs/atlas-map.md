@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 105, build 78, skip 262.
+- **Totals.** have 110, build 74, skip 261.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -115,23 +115,23 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Motion (`motion`, 15)
 
-| Slug                        | Pattern                   | Decision | Kit component or card | Reason                                       |
-| --------------------------- | ------------------------- | -------- | --------------------- | -------------------------------------------- |
-| `reduced-motion`            | Reduced Motion            | build    | #162                  | Rule and helper for every animated component |
-| `page-transition`           | Page Transition           | have     | motion/reveal         | PageTransition, enter only                   |
-| `expand-collapse-motion`    | Expand/Collapse Motion    | have     | motion/collapse       | Collapse, 0fr to 1fr                         |
-| `micro-interaction`         | Micro-interaction         | skip     | -                     | Decorative motion without a task             |
-| `shake-on-error`            | Shake on Error            | skip     | -                     | Decorative; the error text is the signal     |
-| `shared-element-transition` | Shared Element Transition | skip     | -                     | Decorative motion without a task             |
-| `scroll-reveal`             | Scroll Reveal             | skip     | -                     | Decorative motion without a task             |
-| `parallax`                  | Parallax                  | skip     | -                     | Decorative motion without a task             |
-| `ease-in-out`               | Ease In / Ease Out        | have     | motion tokens         | --ease-in, --ease-out, --ease-in-out         |
-| `fade`                      | Fade                      | have     | motion/reveal         | Reveal variant fade                          |
-| `slide`                     | Slide                     | have     | motion/reveal         | Reveal slide variants                        |
-| `spring`                    | Spring                    | have     | motion/reveal         | Reveal variant pop, --ease-spring            |
-| `bounce`                    | Bounce                    | skip     | -                     | Decorative motion without a task             |
-| `stagger`                   | Stagger                   | have     | motion/reveal         | Stagger, --stagger-step                      |
-| `zoom-transition`           | Zoom Transition           | skip     | -                     | Decorative motion without a task             |
+| Slug                        | Pattern                   | Decision | Kit component or card  | Reason                                   |
+| --------------------------- | ------------------------- | -------- | ---------------------- | ---------------------------------------- |
+| `reduced-motion`            | Reduced Motion            | have     | lib/use-reduced-motion | useReducedMotion hook and the token rule |
+| `page-transition`           | Page Transition           | have     | motion/reveal          | PageTransition, enter only               |
+| `expand-collapse-motion`    | Expand/Collapse Motion    | have     | motion/collapse        | Collapse, 0fr to 1fr                     |
+| `micro-interaction`         | Micro-interaction         | skip     | -                      | Decorative motion without a task         |
+| `shake-on-error`            | Shake on Error            | skip     | -                      | Decorative; the error text is the signal |
+| `shared-element-transition` | Shared Element Transition | skip     | -                      | Decorative motion without a task         |
+| `scroll-reveal`             | Scroll Reveal             | skip     | -                      | Decorative motion without a task         |
+| `parallax`                  | Parallax                  | skip     | -                      | Decorative motion without a task         |
+| `ease-in-out`               | Ease In / Ease Out        | have     | motion tokens          | --ease-in, --ease-out, --ease-in-out     |
+| `fade`                      | Fade                      | have     | motion/reveal          | Reveal variant fade                      |
+| `slide`                     | Slide                     | have     | motion/reveal          | Reveal slide variants                    |
+| `spring`                    | Spring                    | have     | motion/reveal          | Reveal variant pop, --ease-spring        |
+| `bounce`                    | Bounce                    | skip     | -                      | Decorative motion without a task         |
+| `stagger`                   | Stagger                   | have     | motion/reveal          | Stagger, --stagger-step                  |
+| `zoom-transition`           | Zoom Transition           | skip     | -                      | Decorative motion without a task         |
 
 ## Text motion (`text-motion`, 12)
 
@@ -152,21 +152,21 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Gesture (`gesture`, 13)
 
-| Slug                 | Pattern            | Decision | Kit component or card | Reason                                 |
-| -------------------- | ------------------ | -------- | --------------------- | -------------------------------------- |
-| `pull-to-refresh`    | Pull to Refresh    | build    | #151                  | Touch                                  |
-| `swipe-to-delete`    | Swipe to Delete    | build    | #151                  | Touch                                  |
-| `drag-and-drop`      | Drag and Drop      | build    | #152                  | Sortable list and kanban               |
-| `long-press`         | Long Press         | build    | #151                  | Touch                                  |
-| `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                  | Part of the bottom sheet               |
-| `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                     | No screen needs this touch gesture now |
-| `swipe-navigation`   | Swipe Navigation   | skip     | -                     | No screen needs this touch gesture now |
-| `double-tap`         | Double Tap         | skip     | -                     | No screen needs this touch gesture now |
-| `tap`                | Tap                | skip     | -                     | No screen needs this touch gesture now |
-| `edge-swipe`         | Edge Swipe         | skip     | -                     | No screen needs this touch gesture now |
-| `momentum-scrolling` | Momentum Scrolling | skip     | -                     | No screen needs this touch gesture now |
-| `scroll-bounce`      | Scroll Bounce      | skip     | -                     | No screen needs this touch gesture now |
-| `slide-to-unlock`    | Slide to Unlock    | skip     | -                     | No screen needs this touch gesture now |
+| Slug                 | Pattern            | Decision | Kit component or card         | Reason                                 |
+| -------------------- | ------------------ | -------- | ----------------------------- | -------------------------------------- |
+| `pull-to-refresh`    | Pull to Refresh    | have     | touch-actions/pull-to-refresh | In the kit                             |
+| `swipe-to-delete`    | Swipe to Delete    | have     | touch-actions/swipe-to-delete | In the kit                             |
+| `drag-and-drop`      | Drag and Drop      | build    | #152                          | Sortable list and kanban               |
+| `long-press`         | Long Press         | have     | touch-actions/use-long-press  | In the kit                             |
+| `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                          | Part of the bottom sheet               |
+| `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                             | No screen needs this touch gesture now |
+| `swipe-navigation`   | Swipe Navigation   | skip     | -                             | No screen needs this touch gesture now |
+| `double-tap`         | Double Tap         | skip     | -                             | No screen needs this touch gesture now |
+| `tap`                | Tap                | skip     | -                             | No screen needs this touch gesture now |
+| `edge-swipe`         | Edge Swipe         | skip     | -                             | No screen needs this touch gesture now |
+| `momentum-scrolling` | Momentum Scrolling | skip     | -                             | No screen needs this touch gesture now |
+| `scroll-bounce`      | Scroll Bounce      | skip     | -                             | No screen needs this touch gesture now |
+| `slide-to-unlock`    | Slide to Unlock    | skip     | -                             | No screen needs this touch gesture now |
 
 ## Cursor effects (`cursor`, 9)
 
@@ -196,8 +196,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `bottom-tab-bar`         | Bottom Tab Bar           | build    | #131                                               | Phones                                               |
 | `stepper`                | Stepper / Step Indicator | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `mobile-menu`            | Mobile Menu              | have     | layout/app-shell menu sheet                        | In the kit                                           |
-| `infinite-scroll`        | Infinite Scroll          | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
-| `load-more`              | Load More                | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
+| `infinite-scroll`        | Infinite Scroll          | have     | long-list/infinite-scroll                          | In the kit                                           |
+| `load-more`              | Load More                | have     | long-list/load-more                                | In the kit                                           |
 | `mega-menu`              | Mega Menu                | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `table-of-contents`      | Table of Contents        | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `back-to-top`            | Back to Top              | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
@@ -290,7 +290,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
 | `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
 | `grouped-list`      | Grouped List       | have     | list/grouped-list             | Lists by day                               |
-| `virtualized-list`  | Virtualized List   | build    | #153                          | Long histories                             |
+| `virtualized-list`  | Virtualized List   | have     | long-list/virtualized-list    | In the kit                                 |
 | `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
 | `expandable-row`    | Expandable Row     | skip     | -                             | Specialised table or list no app needs now |
 | `grid-list-toggle`  | Grid / List Toggle | skip     | -                             | Specialised table or list no app needs now |
@@ -299,27 +299,27 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Special input (`special-input`, 19)
 
-| Slug                  | Pattern             | Decision | Kit component or card          | Reason                                              |
-| --------------------- | ------------------- | -------- | ------------------------------ | --------------------------------------------------- |
-| `seat-map`            | Seat Map            | skip     | -                              | Booking, design or niche input the apps do not have |
-| `upload-queue`        | Upload Queue        | have     | file-upload/upload-queue       | Part of file upload                                 |
-| `fare-calendar`       | Fare Calendar       | skip     | -                              | Booking, design or niche input the apps do not have |
-| `stay-availability`   | Stay Availability   | skip     | -                              | Booking, design or niche input the apps do not have |
-| `time-zone-converter` | Time Zone Converter | skip     | -                              | Booking, design or niche input the apps do not have |
-| `date-picker`         | Date Picker         | have     | ui/date-field                  | Calendar popup                                      |
-| `file-upload`         | File Upload         | have     | file-upload/file-upload        | Drop, paste and a queue                             |
-| `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field            | Periods                                             |
-| `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)      | Times                                               |
-| `calendar`            | Calendar            | have     | month-calendar                 | In the kit                                          |
-| `image-cropper`       | Image Cropper       | skip     | -                              | Booking, design or niche input the apps do not have |
-| `color-picker`        | Color Picker        | skip     | -                              | Booking, design or niche input the apps do not have |
-| `signature-pad`       | Signature Pad       | skip     | -                              | Booking, design or niche input the apps do not have |
-| `date-input`          | Date Input          | have     | ui/date-field, ui/date-stepper | In the kit                                          |
-| `quick-date-chips`    | Quick Date Chips    | have     | ui/quick-date-chips            | Today, Yesterday                                    |
-| `time-slots`          | Time Slots          | skip     | -                              | Booking, design or niche input the apps do not have |
-| `month-picker`        | Month Picker        | have     | ui/month-field                 | Year header and 12 months                           |
-| `wheel-picker`        | Wheel Picker        | skip     | -                              | Booking, design or niche input the apps do not have |
-| `recurrence-picker`   | Recurrence Picker   | build    | #146                           | Repeating schedules                                 |
+| Slug                  | Pattern             | Decision | Kit component or card               | Reason                                              |
+| --------------------- | ------------------- | -------- | ----------------------------------- | --------------------------------------------------- |
+| `seat-map`            | Seat Map            | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `upload-queue`        | Upload Queue        | have     | file-upload/upload-queue            | Part of file upload                                 |
+| `fare-calendar`       | Fare Calendar       | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `stay-availability`   | Stay Availability   | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `time-zone-converter` | Time Zone Converter | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `date-picker`         | Date Picker         | have     | ui/date-field                       | Calendar popup                                      |
+| `file-upload`         | File Upload         | have     | file-upload/file-upload             | Drop, paste and a queue                             |
+| `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field                 | Periods                                             |
+| `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)           | Times                                               |
+| `calendar`            | Calendar            | have     | month-calendar                      | In the kit                                          |
+| `image-cropper`       | Image Cropper       | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `color-picker`        | Color Picker        | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `signature-pad`       | Signature Pad       | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `date-input`          | Date Input          | have     | ui/date-field, ui/date-stepper      | In the kit                                          |
+| `quick-date-chips`    | Quick Date Chips    | have     | ui/quick-date-chips                 | Today, Yesterday                                    |
+| `time-slots`          | Time Slots          | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `month-picker`        | Month Picker        | have     | ui/month-field                      | Year header and 12 months                           |
+| `wheel-picker`        | Wheel Picker        | skip     | -                                   | Booking, design or niche input the apps do not have |
+| `recurrence-picker`   | Recurrence Picker   | have     | recurrence-picker/recurrence-picker | Repeating schedules                                 |
 
 ## Selection (`selection`, 14)
 
@@ -414,17 +414,17 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Completion and reward (`completion`, 9)
 
-| Slug                           | Pattern                      | Decision | Kit component or card | Reason                         |
-| ------------------------------ | ---------------------------- | -------- | --------------------- | ------------------------------ |
-| `success-screen`               | Success Screen               | skip     | -                     | Toast confirms saves           |
-| `success-checkmark`            | Success Checkmark            | build    | #162                  | Level-ups                      |
-| `confetti`                     | Confetti                     | build    | #162                  | Level-ups, with reduced motion |
-| `receipt-summary`              | Receipt Summary              | skip     | -                     | Decorative; a toast confirms   |
-| `streak`                       | Streak                       | build    | #161                  | Levels and habits              |
-| `achievement-badge`            | Achievement Badge            | build    | #161                  | Levels                         |
-| `completed-task-strikethrough` | Completed Task Strikethrough | skip     | -                     | Decorative; a toast confirms   |
-| `completion-stamp`             | Completion Stamp             | build    | #161                  | Levels                         |
-| `send-animation`               | Send Animation               | skip     | -                     | Decorative; a toast confirms   |
+| Slug                           | Pattern                      | Decision | Kit component or card     | Reason                              |
+| ------------------------------ | ---------------------------- | -------- | ------------------------- | ----------------------------------- |
+| `success-screen`               | Success Screen               | have     | success/success-screen    | Checkmark, title, next step         |
+| `success-checkmark`            | Success Checkmark            | have     | success/success-checkmark | Drawn check, polite status          |
+| `confetti`                     | Confetti                     | have     | success/confetti          | One burst, off under reduced motion |
+| `receipt-summary`              | Receipt Summary              | skip     | -                         | Decorative; a toast confirms        |
+| `streak`                       | Streak                       | build    | #161                      | Levels and habits                   |
+| `achievement-badge`            | Achievement Badge            | build    | #161                      | Levels                              |
+| `completed-task-strikethrough` | Completed Task Strikethrough | skip     | -                         | Decorative; a toast confirms        |
+| `completion-stamp`             | Completion Stamp             | build    | #161                      | Levels                              |
+| `send-animation`               | Send Animation               | skip     | -                         | Decorative; a toast confirms        |
 
 ## Events and rewards (`rewards`, 6)
 
