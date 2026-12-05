@@ -7,14 +7,13 @@ import { Button } from './button';
 import { monthNames, seoulToday } from './date-fields';
 import { formatMonth, monthOf, parseMonth } from './date-range';
 import { Input } from './input';
+import { popupClass } from './overlay-styles';
 
 // A month, as `YYYY-MM` (#142): a text field (type `2026-11`, paste or clear) plus a popover with a year header and the
 // twelve months. Use it for monthly summaries and statements, where a day would be noise. `min` and `max` are months and
 // grey out the months and years outside them. Like DateField the value is a string: a full month, or whatever is typed
 // so far, or "" when cleared; the form and the server still validate it.
 
-const popoverClass =
-  'z-[var(--z-popover)] rounded-md border bg-popover p-3 text-popover-foreground shadow-md outline-none';
 
 function MonthField({
   label,
@@ -83,7 +82,7 @@ function MonthField({
         </div>
       </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content align="start" sideOffset={4} aria-label="Months" className={popoverClass}>
+        <PopoverPrimitive.Content align="start" sideOffset={4} aria-label="Months" className={popupClass}>
           <div className="mb-2 flex items-center justify-between gap-2">
             <Button
               type="button"

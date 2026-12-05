@@ -209,6 +209,24 @@ Components are synced only to apps whose `features.ui` is `true` in the registry
 
 A new project is registered with `features.ui: true` from the start. The scaffold's `package.json` includes the dependencies above.
 
+## Small overlays
+
+Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), [tooltip](https://ui-pattern-atlas.pages.dev/patterns/tooltip), [hover-card](https://ui-pattern-atlas.pages.dev/patterns/hover-card), [dropdown-menu](https://ui-pattern-atlas.pages.dev/patterns/dropdown-menu) and [context-menu](https://ui-pattern-atlas.pages.dev/patterns/context-menu) (the map is [atlas-map.md](atlas-map.md)).
+
+All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
+
+| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
+| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
+| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
+| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
+| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
+| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
+
+- Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
+- `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- The date and month pickers now take their panel look from the same file.
+
 ## Navigation bars
 
 Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bottom-tab-bar), [navigation-rail](https://ui-pattern-atlas.pages.dev/patterns/navigation-rail), [sidebar-navigation](https://ui-pattern-atlas.pages.dev/patterns/sidebar-navigation) and [safe-area](https://ui-pattern-atlas.pages.dev/patterns/safe-area) (the map is [atlas-map.md](atlas-map.md)). One menu list (`NavItem[]`) feeds all three bars, so they always mark the same page as current.
@@ -421,6 +439,21 @@ Atlas patterns: [success-checkmark](https://ui-pattern-atlas.pages.dev/patterns/
 - **The reduced-motion rule.** Styles that only transition need no code: the `--duration-*` tokens are 0 and the `motion-reduce:` variants remove animations. A component that mounts pieces or runs a timer reads `useReducedMotion()`. Under the setting the checkmark is complete at once and confetti renders nothing and calls `onDone` immediately. Never let the result depend on the animation: the text says it too.
 - **Screen readers.** `SuccessCheckmark` is a polite status. Inside `SuccessScreen` it is decorative, so the title is announced once. Confetti is hidden from screen readers.
 - Confetti fills the nearest positioned parent, ignores the pointer, and its pieces follow a fixed formula (the same burst every time, at most 60 pieces).
+
+## Streaks, badges and completion marks (#161)
+
+Atlas patterns: [streak](https://ui-pattern-atlas.pages.dev/patterns/streak), [achievement-badge](https://ui-pattern-atlas.pages.dev/patterns/achievement-badge), [completion-stamp](https://ui-pattern-atlas.pages.dev/patterns/completion-stamp) and [completed-task-strikethrough](https://ui-pattern-atlas.pages.dev/patterns/completed-task-strikethrough) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                           | Component                           | Use it for                                                          |
+| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------- |
+| Days or weeks in a row         | `Streak` (`achievement/`)           | `count`, `best`, a `note`, and `week` marks (oldest first)          |
+| A milestone, earned or not yet | `AchievementBadge` (`achievement/`) | `earned`, with a `date` once earned; a locked one reads "Locked"    |
+| A finished goal, level or list | `CompletionStamp` (`achievement/`)  | A rotated "Done" mark with an optional date, placed by your classes |
+| A task that is done            | `CompletedText` (`achievement/`)    | The label next to a checkbox: crossed out, with a hidden "Done:"    |
+
+- **Never only color or a line.** The streak is a count in words, the badge says "Earned" or "Locked" (solid or dashed border), the stamp is text, and a crossed-out task starts with a hidden "Done:" for screen readers.
+- These are still marks: no motion, so no reduced-motion handling. For a celebration on reaching a level use the success components (#162), at most once per level.
+- Use them with the goal levels (the data stays in the apps, ADR-0032): the stamp for a level reached, the streak for a habit, the badge for a milestone.
 
 ## Touch targets
 
