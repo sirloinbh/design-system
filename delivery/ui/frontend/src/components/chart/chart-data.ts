@@ -91,3 +91,11 @@ export function totals(series: ChartSeries[], count: number) {
     series.reduce((sum, s) => sum + (s.data[i]?.value ?? 0), 0),
   );
 }
+
+export type BrushRange = { start: number; end: number };
+
+/** The count and the sum of the points inside the range (the whole set when there is no range). Gaps count as 0. */
+export function brushTotals(data: ChartPoint[], range: BrushRange | null) {
+  const picked = range ? data.slice(range.start, range.end + 1) : data;
+  return { count: picked.length, sum: picked.reduce((n, p) => n + (p.value ?? 0), 0) };
+}

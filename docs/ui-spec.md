@@ -1288,6 +1288,18 @@ The message names the shared icon to import instead.
 - States: zero draws only the track; a value past the scale is clamped; no motion
 - Differs from the spec: none.
 
+## BrushChart
+
+- Source: `src/components/chart/brush-chart.tsx` (helper `brushTotals` in chart-data.ts)
+- Use: narrow a bar chart to a period so a list and totals below it follow. The app owns `range` (`{ start, end }` bar positions, both included, or `null` for all) and `onRangeChange`, and filters its own list. Every bar is a `button` with `aria-pressed`: drag across bars, click one, Shift+click to extend, or focus a bar and press Shift with an arrow to extend (a bare arrow moves focus; Escape or the Clear button ends the brush). A status line (`role="status"`) writes the period out ("Mon to Wed: 3 bars, total 60"), so the selection does not depend on colour or on the drag.
+- Size: plot `h-48` (192px); bars share the width, `min-w-6` (24px), and each button spans the plot height; Clear is a Button `outline`
+- Padding / gap: bars `gap-1`; figure `gap-2`; status row `min-h-10`
+- Radius / border: bars `rounded-t-sm` inside `rounded-sm` buttons; baseline `border-b border-border`
+- Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow; status `text-body-sm tabular-nums`
+- Icon size: none
+- States: selected bars sit on `bg-accent`; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
+- Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters.
+
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
