@@ -99,3 +99,33 @@ export function brushTotals(data: ChartPoint[], range: BrushRange | null) {
   const picked = range ? data.slice(range.start, range.end + 1) : data;
   return { count: picked.length, sum: picked.reduce((n, p) => n + (p.value ?? 0), 0) };
 }
+
+export type WaterfallStep = {
+  label: string;
+  /** The change (negative for a loss), or for a `total` step the value the running sum is set to. */
+  value: number;
+  /** A subtotal or the end: drawn from zero, in the primary colour. */
+  total?: boolean;
+};
+
+export type WaterfallBar = {
+  label: string;
+  from: number;
+  to: number;
+  change: number;
+  total: boolean;
+};
+
+/** The running sum of the steps: each bar runs from where the sum was to where it is. A total step stands on zero. */
+export function waterfallBars(steps: WaterfallStep[]): WaterfallBar[] {
+  let sum = 0;
+  return steps.map((step) => {
+    if (step.total) {
+      sum = step.value;
+      return { label: step.label, from: 0, to: sum, change: sum, total: true };
+    }
+    const from = sum;
+    sum += step.value;
+    return { label: step.label, from, to: sum, change: step.value, total: false };
+  });
+}

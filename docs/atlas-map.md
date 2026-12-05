@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 102, build 81, skip 262.
+- **Totals.** have 109, build 74, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -86,7 +86,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
 | `chart-brushing`    | Chart Brushing    | have     | chart/brush-chart                              | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
-| `candlestick-chart` | Candlestick Chart | build    | #159                                           | mock-trading                        |
+| `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
 | `bar-chart`         | Bar Chart         | build    | #155                                           | Extend chart                        |
 | `line-chart`        | Line Chart        | have     | chart (LineChart); tooltips and tables in #155 | In the kit                          |
@@ -105,7 +105,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `area-chart`        | Area Chart        | build    | #155                                           | Extend chart                        |
 | `histogram`         | Histogram         | skip     | -                                              | Specialised chart no app needs now  |
 | `treemap`           | Treemap           | skip     | -                                              | Specialised chart no app needs now  |
-| `waterfall-chart`   | Waterfall Chart   | build    | #159                                           | Money apps                          |
+| `waterfall-chart`   | Waterfall Chart   | have     | chart/money-chart                              | Money apps                          |
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
 | `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
 | `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
@@ -302,12 +302,12 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | Slug                  | Pattern             | Decision | Kit component or card          | Reason                                              |
 | --------------------- | ------------------- | -------- | ------------------------------ | --------------------------------------------------- |
 | `seat-map`            | Seat Map            | skip     | -                              | Booking, design or niche input the apps do not have |
-| `upload-queue`        | Upload Queue        | build    | #147                           | Part of file upload                                 |
+| `upload-queue`        | Upload Queue        | have     | file-upload/upload-queue       | Part of file upload                                 |
 | `fare-calendar`       | Fare Calendar       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `stay-availability`   | Stay Availability   | skip     | -                              | Booking, design or niche input the apps do not have |
 | `time-zone-converter` | Time Zone Converter | skip     | -                              | Booking, design or niche input the apps do not have |
 | `date-picker`         | Date Picker         | have     | ui/date-field                  | Calendar popup                                      |
-| `file-upload`         | File Upload         | build    | #147                           | file-field has no queue                             |
+| `file-upload`         | File Upload         | have     | file-upload/file-upload        | Drop, paste and a queue                             |
 | `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field            | Periods                                             |
 | `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)      | Times                                               |
 | `calendar`            | Calendar            | have     | month-calendar                 | In the kit                                          |
@@ -331,7 +331,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `radio-group`       | Radio Group       | have     | ui/radio-group              | One of a few visible options           |
 | `select`            | Select            | have     | ui/select, ui/native-select | In the kit                             |
 | `combobox`          | Combobox          | have     | ui/combobox                 | In the kit                             |
-| `filter-chip`       | Filter Chip       | have     | toggle-chips                | In the kit                             |
+| `filter-chip`       | Filter Chip       | have     | search-filter/filter-chip   | In the kit                             |
 | `multi-select`      | Multi-select      | build    | #144                        | Combobox with several values           |
 | `slider`            | Slider            | have     | ui/slider                   | A value on a scale                     |
 | `range-slider`      | Range Slider      | have     | ui/slider                   | Two values                             |
@@ -538,8 +538,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
 | `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
 | `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
-| `search-filters`        | Search Filters        | build    | #171                                | Filters                |
-| `search-sort`           | Search Sort           | build    | #171                                | Filters                |
+| `search-filters`        | Search Filters        | have     | search-filter/search-filters        | In the kit             |
+| `search-sort`           | Search Sort           | have     | search-filter/search-sort           | In the kit             |
 | `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
 | `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
 | `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
@@ -591,19 +591,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Empty and error (`empty-error`, 11)
 
-| Slug                | Pattern           | Decision | Kit component or card | Reason                            |
-| ------------------- | ----------------- | -------- | --------------------- | --------------------------------- |
-| `empty-state`       | Empty State       | have     | ui/empty-state        | In the kit                        |
-| `error-state`       | Error State       | build    | #141                  | Error screens                     |
-| `no-results`        | No Results        | build    | #140                  | Empty variants                    |
-| `offline-state`     | Offline State     | build    | #141                  | Error screens                     |
-| `not-found-page`    | 404 Page          | build    | #141                  | Error screens                     |
-| `permission-denied` | Permission Denied | build    | #141                  | Error screens                     |
-| `maintenance-page`  | Maintenance Page  | skip     | -                     | Not needed beyond the cards above |
-| `no-filter-results` | No Filter Results | build    | #140                  | Empty variants                    |
-| `all-caught-up`     | All Caught Up     | skip     | -                     | Not needed beyond the cards above |
-| `emptied-state`     | Emptied State     | build    | #140                  | Empty variants                    |
-| `locked-content`    | Locked Content    | skip     | -                     | Not needed beyond the cards above |
+| Slug                | Pattern           | Decision | Kit component or card          | Reason                            |
+| ------------------- | ----------------- | -------- | ------------------------------ | --------------------------------- |
+| `empty-state`       | Empty State       | have     | ui/empty-state                 | In the kit                        |
+| `error-state`       | Error State       | build    | #141                           | Error screens                     |
+| `no-results`        | No Results        | build    | #140                           | Empty variants                    |
+| `offline-state`     | Offline State     | build    | #141                           | Error screens                     |
+| `not-found-page`    | 404 Page          | build    | #141                           | Error screens                     |
+| `permission-denied` | Permission Denied | build    | #141                           | Error screens                     |
+| `maintenance-page`  | Maintenance Page  | skip     | -                              | Not needed beyond the cards above |
+| `no-filter-results` | No Filter Results | have     | empty-states (NoFilterResults) | In the kit                        |
+| `all-caught-up`     | All Caught Up     | skip     | -                              | Not needed beyond the cards above |
+| `emptied-state`     | Emptied State     | build    | #140                           | Empty variants                    |
+| `locked-content`    | Locked Content    | skip     | -                              | Not needed beyond the cards above |
 
 ## Risky actions and undo (`risky-actions`, 7)
 
