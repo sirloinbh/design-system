@@ -306,6 +306,20 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - Clickable kit controls show a pointer cursor on hover (`cursor-pointer`): Button, NativeSelect, the Select trigger and items, dropdown menu items, SegmentedControl segments, Checkbox and Switch. Disabled Button, Select trigger, Checkbox and Switch show `cursor-not-allowed` (user decision, 2026-11-26, #1126).
 - It is set per component, not in the shared base CSS, because a utility class such as `cursor-default` beats a base rule and the design-tokens package would need a release.
 
+## AI suggestions, context and feedback
+
+Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/suggested-prompts), [context-pills](https://ui-pattern-atlas.pages.dev/patterns/context-pills), [response-feedback](https://ui-pattern-atlas.pages.dev/patterns/response-feedback) and [regenerate-response](https://ui-pattern-atlas.pages.dev/patterns/regenerate-response) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-assist/`.
+
+| Moment                                | Component                                     | Behaviour                                                                                                       |
+| ------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| An empty chat or a new page           | `SuggestedPrompts` (`prompts`, `onSelect`)    | A named group of buttons; pressing one reports its text; show three or four chosen for the current page         |
+| What the assistant uses for an answer | `ContextPills` (`items`)                      | A named list of pills; a pill with `onRemove` has a "Remove <label>" button; nothing is drawn for an empty list |
+| After an answer                       | `ResponseFeedback` (`value`, `onChange`)      | "Good answer" and "Bad answer" toggle buttons with `aria-pressed`; a second press clears the choice             |
+| After the last answer                 | `RegenerateResponse` (`onRegenerate`, `busy`) | A ghost button; while `busy` it says "Regenerating" and ignores presses but keeps focus                         |
+
+- Show `RegenerateResponse` only on the last answer, and `ResponseFeedback` under each answer the owner may rate.
+- Put the pills above the prompt box and the suggestions in the empty chat, so they do not compete with the answer.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
