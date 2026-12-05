@@ -60,4 +60,4 @@ function NotificationSettings({
   );
 }
 
-export { type NotificationCategory,NotificationSettings };
+export { type NotificationCategory, NotificationSettings };
