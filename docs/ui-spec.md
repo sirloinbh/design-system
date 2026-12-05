@@ -1471,6 +1471,39 @@ The message names the shared icon to import instead.
 - States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow; `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
 - Differs from the spec: none.
 
+## SearchSuggestions
+
+- Source: `src/components/search-assist/search-suggestions.tsx`
+- Size: each row at least 40px tall (48px on touch), full width
+- Padding / gap: row `px-3`, icon and text `gap-3`
+- Radius / border: row `rounded-md`
+- Text: `text-body-sm`; matched words `font-semibold`
+- Icon size: 16px (`size-4`)
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; Up, Down, Home and End move focus; empty shows `emptyMessage` in `text-body-sm text-muted-foreground`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RecentSearches
+
+- Source: `src/components/search-assist/recent-searches.tsx`
+- Size: row at least 40px tall (48px on touch); the remove button is an icon Button (40px, 48px on touch)
+- Padding / gap: title row `px-3`; row `px-3`, icon and text `gap-3`; `gap-1` between title and list
+- Radius / border: row `rounded-md`
+- Text: title `text-caption font-medium text-muted-foreground`; row `text-body-sm`, truncated
+- Icon size: 16px
+- States: hover `bg-accent`; focus ring; pointer cursor; arrow keys move focus; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchTermHighlight
+
+- Source: `src/components/search-assist/search-term-highlight.tsx` (helper `splitByTerms`)
+- Size: inline with the text
+- Padding / gap: none
+- Radius / border: `rounded-sm`
+- Text: inherited; the match is `font-semibold text-foreground` on `bg-warning/30`
+- Icon size: none
+- States: matches are `<mark>` elements, so the highlight is not colour only; no hover, focus or animation (not interactive); disabled/invalid/loading none
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.

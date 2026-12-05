@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card | Reason                 |
-| ----------------------- | --------------------- | -------- | --------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                     | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                     | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | build    | #170                  | Search                 |
-| `recent-searches`       | Recent Searches       | build    | #170                  | Search                 |
-| `trending-searches`     | Trending Searches     | skip     | -                     | No screen needs it now |
-| `search-filters`        | Search Filters        | build    | #171                  | Filters                |
-| `search-sort`           | Search Sort           | build    | #171                  | Filters                |
-| `search-term-highlight` | Search Term Highlight | build    | #170                  | Search                 |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                  | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                     | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card               | Reason                 |
+| ----------------------- | --------------------- | -------- | ----------------------------------- | ---------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now |
+| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now |
+| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
+| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
+| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
+| `search-filters`        | Search Filters        | build    | #171                                | Filters                |
+| `search-sort`           | Search Sort           | build    | #171                                | Filters                |
+| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
+| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
+| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
 
 ## Onboarding (`onboarding`, 14)
 
