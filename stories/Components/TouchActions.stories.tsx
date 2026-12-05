@@ -1,0 +1,40 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { PullToRefresh } from '../../src/components/touch-actions/pull-to-refresh';
+import { SwipeToDelete } from '../../src/components/touch-actions/swipe-to-delete';
+
+const meta = {
+  title: 'Components/TouchActions',
+  decorators: [
+    (Story) => (
+      <div className="max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SwipeRows: Story = {
+  render: () => (
+    <ul className="rounded-md border">
+      {['Lunch 12 USD', 'Train pass 55 USD', 'Coffee 4 USD'].map((entry) => (
+        <li key={entry} className="border-b last:border-b-0">
+          <SwipeToDelete itemLabel={entry} onDelete={() => {}}>
+            <p className="px-3 py-3 text-body-sm">{entry}</p>
+          </SwipeToDelete>
+        </li>
+      ))}
+    </ul>
+  ),
+};
+
+export const PullList: Story = {
+  render: () => (
+    <PullToRefresh onRefresh={() => Promise.resolve()} className="rounded-md border">
+      <p className="px-3 py-3 text-body-sm">Pull this list down on a touch screen to refresh it.</p>
+    </PullToRefresh>
+  ),
+};
