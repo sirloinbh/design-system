@@ -15,14 +15,14 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------------- | ------------------------ | -------- | --------------------------------- | ---------------------------------------------------------------------------- |
 | `drawer`                   | Drawer                   | have     | ui/drawer, ui/sheet               | In the kit                                                                   |
 | `modal-dialog`             | Modal Dialog             | have     | ui/dialog, responsive-modal       | In the kit                                                                   |
-| `popover`                  | Popover                  | build    | #136                              | No shared popover yet                                                        |
-| `tooltip`                  | Tooltip                  | build    | #136                              | No shared tooltip yet                                                        |
+| `popover`                  | Popover                  | have     | ui/popover                        | Shared popover                                                               |
+| `tooltip`                  | Tooltip                  | have     | ui/tooltip                        | Shared tooltip                                                               |
 | `bottom-sheet`             | Bottom Sheet             | build    | #134                              | ui/drawer is the draggable sheet; the card adds the phone and desktop switch |
 | `dropdown-menu`            | Dropdown Menu            | have     | ui/dropdown-menu                  | In the kit                                                                   |
 | `alert-dialog`             | Alert Dialog             | have     | ui/confirm-dialog                 | In the kit                                                                   |
-| `context-menu`             | Context Menu             | build    | #136                              | Same card as popover and tooltip                                             |
+| `context-menu`             | Context Menu             | have     | ui/context-menu                   | Right click or long press menu                                               |
 | `command-palette`          | Command Palette          | build    | #135                              | The app search dialog grows into a palette                                   |
-| `hover-card`               | Hover Card               | build    | #136                              | Pointer-only preview; lowest priority                                        |
+| `hover-card`               | Hover Card               | have     | ui/hover-card                     | Pointer-only preview                                                         |
 | `confirmation-dialog`      | Confirmation Dialog      | have     | ui/confirm-dialog, confirm-delete | In the kit                                                                   |
 | `keyboard-shortcuts-modal` | Keyboard Shortcuts Modal | build    | #135                              | Shortcut help for the palette                                                |
 | `dim`                      | Dim                      | skip     | -                                 | Part of dialog and sheet, not a pattern to pick                              |

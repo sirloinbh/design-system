@@ -209,6 +209,24 @@ Components are synced only to apps whose `features.ui` is `true` in the registry
 
 A new project is registered with `features.ui: true` from the start. The scaffold's `package.json` includes the dependencies above.
 
+## Small overlays
+
+Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), [tooltip](https://ui-pattern-atlas.pages.dev/patterns/tooltip), [hover-card](https://ui-pattern-atlas.pages.dev/patterns/hover-card), [dropdown-menu](https://ui-pattern-atlas.pages.dev/patterns/dropdown-menu) and [context-menu](https://ui-pattern-atlas.pages.dev/patterns/context-menu) (the map is [atlas-map.md](atlas-map.md)).
+
+All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
+
+| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
+| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
+| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
+| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
+| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
+| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
+
+- Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
+- `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- The date and month pickers now take their panel look from the same file.
+
 ## Navigation bars
 
 Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bottom-tab-bar), [navigation-rail](https://ui-pattern-atlas.pages.dev/patterns/navigation-rail), [sidebar-navigation](https://ui-pattern-atlas.pages.dev/patterns/sidebar-navigation) and [safe-area](https://ui-pattern-atlas.pages.dev/patterns/safe-area) (the map is [atlas-map.md](atlas-map.md)). One menu list (`NavItem[]`) feeds all three bars, so they always mark the same page as current.
