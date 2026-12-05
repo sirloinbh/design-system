@@ -1562,6 +1562,39 @@ The message names the shared icon to import instead.
 - States: matches are `<mark>` elements, so the highlight is not colour only; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
 
+## FilterChip
+
+- Source: `src/components/search-filter/filter-chip.tsx`
+- Size: about 32px tall; the remove button is 24px with a 44px press area (`after:-inset-2.5`)
+- Padding / gap: label `py-1 pl-3`; remove button `mx-1`
+- Radius / border: `rounded-full border bg-secondary`
+- Text: `text-body-sm text-secondary-foreground`
+- Icon size: the close icon 12px (`size-3`)
+- States: hover `bg-accent` on the remove button; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchFilters
+
+- Source: `src/components/search-filter/search-filters.tsx`
+- Size: by its container
+- Padding / gap: groups `gap-3`; group name and chips `gap-2`; active chips `gap-2`, wrapping
+- Radius / border: inherited from ToggleChips and FilterChip
+- Text: group name `text-body-sm font-medium`
+- Icon size: inherited from FilterChip
+- States: ToggleChips `multiple` per group (pressed chips are `aria-pressed`); the "Active filters" list is drawn only when a filter is on; "Clear all" is a Button `sm` ghost; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchSort
+
+- Source: `src/components/search-filter/search-sort.tsx`
+- Size: full width, `sm:w-52`; the select 40px tall (48px on touch)
+- Padding / gap: label and select `gap-2`
+- Radius / border: inherited from NativeSelect
+- Text: label `text-body-sm font-medium`
+- Icon size: 16px chevron from NativeSelect
+- States: native select (focus ring and pointer cursor from NativeSelect); disabled/invalid/loading none
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.
