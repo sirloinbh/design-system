@@ -727,6 +727,18 @@ The message names the shared icon to import instead.
 - States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
 - Differs from the spec: none.
 
+## Success (SuccessCheckmark, Confetti, SuccessScreen)
+
+- Source: `src/components/success/success-checkmark.tsx`, `src/components/success/confetti.tsx`, `src/components/success/success-screen.tsx` (hook: `src/lib/use-reduced-motion.ts`)
+- Size: checkmark 48px (`size`, 56px in the screen); screen fills its container
+- Padding / gap: screen `px-6 py-10 gap-3`; action `mt-2`
+- Radius / border: screen `rounded-xl border`; confetti pieces `rounded-[2px]`
+- Text: title `text-body font-semibold`; description `text-body-sm text-muted-foreground`, `max-w-sm`
+- Color: checkmark `text-success`; confetti `bg-primary`, `bg-success`, `bg-warning`, `bg-destructive`, `bg-muted-foreground`
+- Motion: strokes `duration-[var(--duration-slow)]` with `ease-[var(--ease-out)]`, the check starts one `--duration-normal` later; confetti 1400ms (`duration`), at most `MAX_CONFETTI` (60) pieces, `ease-[var(--ease-out)]`; reduced motion: strokes complete at once, confetti not rendered
+- States: checkmark drawing or drawn (`data-state`); confetti inactive or flying; others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
