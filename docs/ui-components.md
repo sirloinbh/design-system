@@ -377,6 +377,22 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
 
+## Success and reduced motion (#162)
+
+Atlas patterns: [success-checkmark](https://ui-pattern-atlas.pages.dev/patterns/success-checkmark), [confetti](https://ui-pattern-atlas.pages.dev/patterns/confetti), [success-screen](https://ui-pattern-atlas.pages.dev/patterns/success-screen) and [reduced-motion](https://ui-pattern-atlas.pages.dev/patterns/reduced-motion) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                                                 | Use it for                                                                  |
+| -------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A small "done" mark beside a result    | `SuccessCheckmark` (`success/`)                           | A drawn circle and check; says "Saved" (`label`) politely to screen readers |
+| A whole screen after a finished action | `SuccessScreen` (`success/`)                              | Checkmark, one title, an optional line and the next step                    |
+| A burst for a goal level reached       | `Confetti` (`success/`) or `celebrate` on `SuccessScreen` | Once per level, never for an ordinary save                                  |
+| Your own animation that needs JS       | `useReducedMotion()` (`lib/use-reduced-motion`)           | True while the device asks for less motion; follows changes                 |
+
+- **Which one.** An ordinary save is a toast. Use `SuccessScreen` only when the action ends a flow (a finished workout, a submitted form) and the next step is a choice. Confetti is for a goal level reached (ADR-0032), at most once per level.
+- **The reduced-motion rule.** Styles that only transition need no code: the `--duration-*` tokens are 0 and the `motion-reduce:` variants remove animations. A component that mounts pieces or runs a timer reads `useReducedMotion()`. Under the setting the checkmark is complete at once and confetti renders nothing and calls `onDone` immediately. Never let the result depend on the animation: the text says it too.
+- **Screen readers.** `SuccessCheckmark` is a polite status. Inside `SuccessScreen` it is decorative, so the title is announced once. Confetti is hidden from screen readers.
+- Confetti fills the nearest positioned parent, ignores the pointer, and its pieces follow a fixed formula (the same burst every time, at most 60 pieces).
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
