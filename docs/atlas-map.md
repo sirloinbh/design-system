@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 87, build 96, skip 262.
+- **Totals.** have 94, build 89, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -286,16 +286,16 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `data-table`        | Data Table         | build    | #148                          | table has no sorting, filtering or paging  |
 | `selectable-table`  | Selectable Table   | have     | table/data-table (selectable) | Row selection                              |
 | `description-list`  | Description List   | have     | description-list              | In the kit                                 |
-| `timeline`          | Timeline           | build    | #150                          | History views                              |
+| `timeline`          | Timeline           | have     | list/timeline                 | History views                              |
 | `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
 | `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
-| `grouped-list`      | Grouped List       | build    | #150                          | Lists by day                               |
+| `grouped-list`      | Grouped List       | have     | list/grouped-list             | Lists by day                               |
 | `virtualized-list`  | Virtualized List   | build    | #153                          | Long histories                             |
 | `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
 | `expandable-row`    | Expandable Row     | skip     | -                             | Specialised table or list no app needs now |
 | `grid-list-toggle`  | Grid / List Toggle | skip     | -                             | Specialised table or list no app needs now |
 | `comparison-table`  | Comparison Table   | skip     | -                             | Specialised table or list no app needs now |
-| `activity-feed`     | Activity Feed      | build    | #150                          | Same card as timeline                      |
+| `activity-feed`     | Activity Feed      | have     | list/timeline                 | Same card as timeline                      |
 
 ## Special input (`special-input`, 19)
 
@@ -405,8 +405,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `regenerate-response` | Regenerate Response | have     | ai-assist/regenerate-response | In the kit                |
 | `edit-prompt`         | Edit Prompt         | skip     | -                             | Beyond the AI shell cards |
 | `file-attachment`     | File Attachment     | skip     | -                             | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | build    | #165                          | AI shell                  |
-| `tool-approval`       | Tool Approval       | build    | #165                          | AI shell                  |
+| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps          | In the kit                |
+| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval        | In the kit                |
 | `canvas-split-view`   | Canvas Split View   | skip     | -                             | Beyond the AI shell cards |
 | `inline-ai`           | Inline AI           | skip     | -                             | Beyond the AI shell cards |
 | `voice-mode`          | Voice Mode          | skip     | -                             | Beyond the AI shell cards |
@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card        | Reason                 |
-| ----------------------- | --------------------- | -------- | ---------------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                            | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                            | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | build    | #170                         | Search                 |
-| `recent-searches`       | Recent Searches       | build    | #170                         | Search                 |
-| `trending-searches`     | Trending Searches     | skip     | -                            | No screen needs it now |
-| `search-filters`        | Search Filters        | have     | search-filter/search-filters | In the kit             |
-| `search-sort`           | Search Sort           | have     | search-filter/search-sort    | In the kit             |
-| `search-term-highlight` | Search Term Highlight | build    | #170                         | Search                 |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                         | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                            | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card               | Reason                 |
+| ----------------------- | --------------------- | -------- | ----------------------------------- | ---------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now |
+| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now |
+| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
+| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
+| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
+| `search-filters`        | Search Filters        | have     | search-filter/search-filters        | In the kit             |
+| `search-sort`           | Search Sort           | have     | search-filter/search-sort           | In the kit             |
+| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
+| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
+| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
 
 ## Onboarding (`onboarding`, 14)
 
