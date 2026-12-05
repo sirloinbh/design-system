@@ -978,6 +978,17 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## RecurrencePicker
+
+- Source: `src/components/recurrence-picker/recurrence-picker.tsx` (helpers `src/components/recurrence-picker/recurrence.ts`: `describeRecurrence`, `normalizeRecurrence`)
+- Size: segmented control and number input as in their own entries (40px / `pointer-coarse:` 48px); weekday chips `min-h-10` / `pointer-coarse:min-h-12`
+- Padding / gap: root `gap-3`; interval and month-day rows `gap-2`; chips `gap-2`
+- Radius / border: inherited from SegmentedControl, NumberInput and ToggleChips
+- Text: unit and labels `text-body-sm`; summary sentence `text-body-sm text-muted-foreground`
+- Icon size: the number input's − and + icons, inherited
+- States: interval and month-day fields keep what is typed until blur; the last weekday cannot be switched off; disabled turns every control off; invalid/loading none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
