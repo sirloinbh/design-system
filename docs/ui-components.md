@@ -305,6 +305,21 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## File uploads
+
+Atlas patterns: [file-upload](https://ui-pattern-atlas.pages.dev/patterns/file-upload) and [upload-queue](https://ui-pattern-atlas.pages.dev/patterns/upload-queue) (the map is [atlas-map.md](atlas-map.md); `image-cropper` stays a skip there).
+
+| Need                                | Component                                       | Behaviour                                                                                                                                                                                  |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One English "Choose file" button    | `FileField`                                     | The real file input stays in the page for the keyboard and screen readers; `onFiles` gets the chosen files                                                                                 |
+| Take files by drop, paste or button | `FileUpload` (`file-upload/`)                   | A dashed zone with the button inside; `accept`, `maxSize`, `maxFiles` and `currentCount` are the rules; good files go to `onFiles`, the rest are listed with a reason and go to `onReject` |
+| Show what is uploading              | `UploadQueue`                                   | One row per `UploadItem`: a picture for an image, the size, a progress bar while `uploading`, the failure reason with a Retry, and a Remove                                                |
+| Check files yourself                | `validateFiles`, `matchesAccept`, `formatBytes` | The pure helpers behind the zone                                                                                                                                                           |
+
+- The app owns the queue: it adds an `UploadItem` (`id`, `file`, `status`, `progress`, `error`) for each accepted file, does the upload, and updates the item. The kit does no networking.
+- Drop and paste are shortcuts; the button is always there, so keyboard and touch work the same.
+- A failure reason is announced (`role="alert"`). Messages are short English phrases.
+
 ## Settings list, theme switcher and notification settings
 
 Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
@@ -361,6 +376,62 @@ Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/
 
 - Show `RegenerateResponse` only on the last answer, and `ResponseFeedback` under each answer the owner may rate.
 - Put the pills above the prompt box and the suggestions in the empty chat, so they do not compete with the answer.
+
+## AI tool approval and steps
+
+Atlas patterns: [tool-approval](https://ui-pattern-atlas.pages.dev/patterns/tool-approval) and [agent-steps](https://ui-pattern-atlas.pages.dev/patterns/agent-steps) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-agent/`.
+
+| Moment                         | Component                                     | Behaviour                                                                                                                                         |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A tool wants to change data    | `ToolApproval` (`tool`, `summary`, `changes`) | Names the tool and app, lists what will change, asks Allow or Refuse; focus starts on Allow; after the answer the buttons give way to the outcome |
+| A change that cannot be undone | `ToolApproval` with `destructive`             | Red border and a destructive Allow button; set `approveLabel` to the verb ("Delete")                                                              |
+| A turn that uses several tools | `AgentSteps` (`steps`)                        | A numbered list with an icon and the state in words for each step, and a status line "2 of 4 steps done"                                          |
+
+- Read-only tools need no approval; show them as an `AgentSteps` item. Ask only for tools that change data.
+- Escape does not answer a request: the owner decides with a button.
+
+## Search suggestions, recent searches and highlights
+
+Atlas patterns: [search-suggestions](https://ui-pattern-atlas.pages.dev/patterns/search-suggestions), [recent-searches](https://ui-pattern-atlas.pages.dev/patterns/recent-searches) and [search-term-highlight](https://ui-pattern-atlas.pages.dev/patterns/search-term-highlight) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-assist/`; `SearchDialog` keeps its own list and can adopt them later.
+
+| Moment                            | Component                                                     | Behaviour                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| The owner types in a search field | `SearchSuggestions` (`query`, `suggestions`, `onSelect`)      | A named list under the field; matched words are bold; Up, Down, Home and End move between rows; `emptyMessage` shows when there is none |
+| The search field is empty         | `RecentSearches` (`items`, `onSelect`, `onRemove`, `onClear`) | Rows that run a search again, a "Remove <search>" button per row and "Clear all"; nothing is drawn for an empty list                    |
+| Keep the list on this device      | `useRecentSearches(storageKey, limit)`                        | Newest first, no duplicates (ignoring case), blank text skipped, default 8; blocked storage is ignored                                  |
+| Show why a result matched         | `SearchTermHighlight` (`text`, `query`)                       | Every word of the query is marked with `<mark>` (bold with a tinted background); `splitByTerms` gives the parts for other markup        |
+
+- Use one `storageKey` per app and field, for example `money-ledger:search`. Do not store anything the owner would not want on a shared device.
+- Show suggestions while the field has text and recent searches while it is empty, never both.
+
+## Search filters, filter chips and sort
+
+Atlas patterns: [search-filters](https://ui-pattern-atlas.pages.dev/patterns/search-filters), [filter-chip](https://ui-pattern-atlas.pages.dev/patterns/filter-chip), [search-sort](https://ui-pattern-atlas.pages.dev/patterns/search-sort) and [no-filter-results](https://ui-pattern-atlas.pages.dev/patterns/no-filter-results) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-filter/`. `ListToolbar` is the select-based bar; use these when a list has a few short filters that read well as chips.
+
+| Moment                    | Component                                            | Behaviour                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Choose filters for a list | `SearchFilters` (`groups`, `onChange`, `onClearAll`) | One named group of toggle chips per filter; under them a named "Active filters" list with a removable chip for each filter that is on, and "Clear all" |
+| Show one applied filter   | `FilterChip` (`label`, `value`, `onRemove`)          | "Category: Food" with a remove button named "Remove filter Category: Food" and a 44px press area                                                       |
+| Order the list            | `SearchSort` (`options`, `value`, `onChange`)        | A labelled native select ("Sort by"); the page sorts its own rows                                                                                      |
+| Filters leave no row      | `NoFilterResults` (`empty-states`)                   | Names the empty list and offers "Reset filters"; call `onClearAll` there                                                                               |
+
+- The page owns the values and filters its own rows; keep them in the URL (`list-query.ts`) so the back button works.
+- Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
+- Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
+
+## AI chat
+
+Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/chat-interface), [streaming-text](https://ui-pattern-atlas.pages.dev/patterns/streaming-text), [thinking-indicator](https://ui-pattern-atlas.pages.dev/patterns/thinking-indicator) and [prompt-input](https://ui-pattern-atlas.pages.dev/patterns/prompt-input) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-chat/`; the top bar button and panel (`layout/ai-shell`) is one use of them.
+
+| Moment                                 | Component                                       | Behaviour                                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The list of messages                   | `ChatInterface` (`messages`, `status`, `empty`) | A named log that announces new messages politely; the owner on the right, the assistant on the left, both with a visible name; follows the newest text unless the reader scrolled up |
+| The assistant has the message, no text | `ThinkingIndicator`                             | A status region with the words "Thinking"; the dots pulse only when motion is allowed                                                                                                |
+| Text that arrives in pieces            | `StreamingText` (`text`, `streaming`)           | Pass the whole text so far; a caret follows it and the element is `aria-busy`, so a screen reader waits for the end                                                                  |
+| Where the owner types                  | `PromptInput` (`onSubmit`, `busy`, `onStop`)    | Enter sends, Shift+Enter adds a line, Enter during IME composing only confirms; while `busy` with `onStop` the button is "Stop"                                                      |
+
+- Use `ThinkingIndicator` until the first text arrives, then `status="streaming"`; do not show both.
+- A message can carry rich `content` and a `footer` (steps, feedback) instead of plain `text`.
 
 ## Verification results (2026-10-22)
 

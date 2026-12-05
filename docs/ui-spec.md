@@ -704,6 +704,17 @@ The message names the shared icon to import instead.
 - Text: `text-caption text-muted-foreground`; the error state `text-destructive`
 - Icon size: Spinner `sm` while saving (decorative, hidden from screen readers)
 - States: idle (empty), saving, saved, error
+
+## TrashList
+
+- Source: `src/components/trash/trash.tsx` (exports TrashList; `trash-days.ts` has daysLeft and keptText; the backend side is in [trash-recipe.md](trash-recipe.md))
+- Use: the screen of deleted records that can still be restored. Each row has the label, how long it is still kept ("29 days left", "Last day"), Restore and Delete forever. Delete forever and the optional Empty trash (`onEmpty`) ask first with ConfirmDialog. An empty trash is an EmptyState with `role="status"`.
+- Size: List rows (44px, 48px on touch); buttons Button `sm`
+- Padding / gap: row `gap-3`; actions `gap-2`; Empty trash sits above the list with `mb-3`
+- Radius / border: inherited from List and Button
+- Text: label `text-body-sm` truncated, days left `text-caption text-muted-foreground`
+- Icon size: inherited from Button (icons are decorative; buttons carry the record name in `aria-label`)
+- States: a Restore that returns a promise blocks a second Restore until it settles; a rejection is logged and the row stays
 - Differs from the spec: none.
 
 ## DescriptionList (with DescriptionItem)
@@ -1038,6 +1049,28 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## FileUpload
+
+- Source: `src/components/file-upload/file-upload.tsx` (helpers `src/components/file-upload/upload-files.ts`)
+- Size: the zone grows with its content; the button is FileField (`min-h-10` 40px / `pointer-coarse:min-h-12` 48px)
+- Padding / gap: zone `p-4`, `gap-2`; root `gap-2`; rejected list `gap-1`
+- Radius / border: zone `rounded-md border border-dashed border-input`
+- Text: prompt `text-body-sm`; rules hint `text-caption text-muted-foreground`; rejected list `text-body-sm text-destructive`
+- Icon size: UploadIcon `size-6` 24px
+- States: dragging over `border-primary bg-accent` (`data-over`); disabled `opacity-50` and takes no files; rejected files listed with `role="alert"`; invalid/loading none
+- Differs from the spec: none.
+
+## UploadQueue
+
+- Source: `src/components/file-upload/upload-queue.tsx`
+- Size: rows by content; preview `size-10` 40px; Retry and Remove are icon buttons `size-10` / `pointer-coarse:size-12`; progress bar `h-2`
+- Padding / gap: row `p-3`, `gap-3`; text column `gap-1`; list `gap-2`
+- Radius / border: row `rounded-md border`; preview `rounded-sm border`
+- Text: name `text-body-sm font-medium`; size `text-body-sm text-muted-foreground`; status `text-caption`
+- Icon size: RetryIcon and CloseIcon inherited from the icon button
+- States: queued "Waiting", uploading with the bar and percent, done "Uploaded", error `text-destructive` with the reason and `role="alert"`; no preview for a non-image; hover/focus inherited from Button; disabled/invalid none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
@@ -1312,6 +1345,53 @@ The message names the shared icon to import instead.
 - States: zero draws only the track; a value past the scale is clamped; no motion
 - Differs from the spec: none.
 
+## DonutChart
+
+- Source: `src/components/chart/share-chart.tsx` (helpers `sliceShares`, `largestRemainder` in chart-data.ts)
+- Use: shares of one whole, up to five slices (spending by category). Slices sort largest first; more than `limit` merge into "Other"; zero, negative and missing values are left out; percents add up to exactly 100. The ring is decoration (`aria-hidden`); a list under it names every slice with its value and percent, so colour is not the only signal, and the markers also differ in shape. Total in the middle.
+- Size: ring fills the parent up to `max-w-48` (192px), 14 units thick in a 100 unit view box; list `gap-1`
+- Padding / gap: figure `gap-3`
+- Radius / border: slices are arcs with a thin gap between them; track `stroke-accent`
+- Text: caption `text-body-sm font-medium`; total `text-title font-semibold tabular-nums` with "Total" in `text-caption`; list `text-body-sm`, values `text-muted-foreground tabular-nums`
+- Icon size: none
+- States: none; empty data shows "No data to show."; no motion
+- Differs from the spec: none. Use WaffleChart when exact percents matter more than the look.
+
+## WaffleChart
+
+- Source: `src/components/chart/share-chart.tsx`
+- Use: the same data as DonutChart as 100 squares, one per percent, so a slice's squares are its percent. Same list under it.
+- Size: grid fills the parent up to `max-w-60` (240px), 10 columns, squares `aspect-square`
+- Padding / gap: grid `gap-1`; figure `gap-3`
+- Radius / border: squares rounded, square or `rounded-sm` by slice
+- Text: as DonutChart
+- Icon size: none
+- States: none; empty data shows "No data to show."
+
+## WaterfallChart
+
+- Source: `src/components/chart/money-chart.tsx` (helper `waterfallBars` in chart-data.ts)
+- Use: how a start value becomes an end value through gains and losses (a month's cash flow). A step has a `value` (negative for a loss); a `total` step is a subtotal or the end and stands on zero. The drawing is hidden from screen readers and the same numbers are a table (step, change, running total). Each step shows its sign under the bar, so green and red are not the only signal.
+- Size: plot `192px` tall; columns `w-12` (48px), the plot scrolls sideways in its frame; axis labels at the top and bottom of the value range
+- Padding / gap: columns `gap-2`; bars `inset-x-1`; figure `gap-2`
+- Radius / border: bars `rounded-sm`, at least 2px tall; baseline `border-b border-border`
+- Text: caption `text-body-sm font-medium`; values and labels `text-meta` (12px); key line `text-meta text-muted-foreground`
+- Icon size: none
+- States: gain `bg-success`, loss `bg-destructive`, total `bg-primary`; empty data shows "No data to show."; no motion
+- Differs from the spec: none.
+
+## CandlestickChart
+
+- Source: `src/components/chart/money-chart.tsx`
+- Use: price history per period with open, high, low and close (mock-trading). The price axis spans the lows to the highs with 5 % padding, not from zero. Rows that are not numbers, or whose high is below the low, are left out. A candle that closed up (close at or above open) is hollow and green; one that closed down is filled and red; the thin line is the high and the low. The same values are a table.
+- Size: plot `192px` tall; columns `w-10` (40px), scrolls sideways; body at least 2px tall, wick `w-px`
+- Padding / gap: columns `gap-2`; body `inset-x-1`
+- Radius / border: body `rounded-sm border-2`
+- Text: as WaterfallChart
+- Icon size: none
+- States: up `border-success bg-background`, down `border-destructive bg-destructive`; empty data shows "No data to show."; no motion
+- Differs from the spec: none.
+
 ## DataTable
 
 - Source: `src/components/table/data-table.tsx` (exports DataTable, Pagination; the logic is in `data-table-model.ts`)
@@ -1471,6 +1551,138 @@ The message names the shared icon to import instead.
 - Text: `text-body-sm font-medium`
 - Icon size: 16px; spins only with `motion-safe` while busy
 - States: `busy` sets `aria-disabled`, changes the text to "Regenerating" and ignores presses; focus ring and pointer cursor from Button; disabled/invalid none
+- Differs from the spec: none.
+
+## AgentSteps
+
+- Source: `src/components/ai-agent/agent-steps.tsx`
+- Size: by its container
+- Padding / gap: steps `gap-2`; icon column 16px, then `gap-x-2`
+- Radius / border: none
+- Text: label `text-body-sm font-medium`; state `text-caption text-muted-foreground`; detail `text-body-sm text-muted-foreground`; summary `text-caption`
+- Icon size: 16px (`size-4`)
+- States: pending, running (spins only with `motion-safe`), done `text-success`, failed `text-destructive`, refused; every state is also in words; the summary is a polite status region; disabled/invalid none
+- Differs from the spec: none.
+
+## ToolApproval
+
+- Source: `src/components/ai-agent/tool-approval.tsx`
+- Size: by its container
+- Padding / gap: `p-3`, `gap-3`; change list `p-2`, `gap-x-3 gap-y-1`; buttons `gap-2`
+- Radius / border: `rounded-lg border`; `destructive` uses `border-destructive/50`; change list `rounded-md bg-muted/40`
+- Text: title `text-body-sm font-medium`; summary and changes `text-body-sm`; outcome `text-caption`
+- Icon size: none
+- States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow; `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchSuggestions
+
+- Source: `src/components/search-assist/search-suggestions.tsx`
+- Size: each row at least 40px tall (48px on touch), full width
+- Padding / gap: row `px-3`, icon and text `gap-3`
+- Radius / border: row `rounded-md`
+- Text: `text-body-sm`; matched words `font-semibold`
+- Icon size: 16px (`size-4`)
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; Up, Down, Home and End move focus; empty shows `emptyMessage` in `text-body-sm text-muted-foreground`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RecentSearches
+
+- Source: `src/components/search-assist/recent-searches.tsx`
+- Size: row at least 40px tall (48px on touch); the remove button is an icon Button (40px, 48px on touch)
+- Padding / gap: title row `px-3`; row `px-3`, icon and text `gap-3`; `gap-1` between title and list
+- Radius / border: row `rounded-md`
+- Text: title `text-caption font-medium text-muted-foreground`; row `text-body-sm`, truncated
+- Icon size: 16px
+- States: hover `bg-accent`; focus ring; pointer cursor; arrow keys move focus; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchTermHighlight
+
+- Source: `src/components/search-assist/search-term-highlight.tsx` (helper `splitByTerms`)
+- Size: inline with the text
+- Padding / gap: none
+- Radius / border: `rounded-sm`
+- Text: inherited; the match is `font-semibold text-foreground` on `bg-warning/30`
+- Icon size: none
+- States: matches are `<mark>` elements, so the highlight is not colour only; no hover, focus or animation (not interactive); disabled/invalid/loading none
+- Differs from the spec: none.
+
+## FilterChip
+
+- Source: `src/components/search-filter/filter-chip.tsx`
+- Size: about 32px tall; the remove button is 24px with a 44px press area (`after:-inset-2.5`)
+- Padding / gap: label `py-1 pl-3`; remove button `mx-1`
+- Radius / border: `rounded-full border bg-secondary`
+- Text: `text-body-sm text-secondary-foreground`
+- Icon size: the close icon 12px (`size-3`)
+- States: hover `bg-accent` on the remove button; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchFilters
+
+- Source: `src/components/search-filter/search-filters.tsx`
+- Size: by its container
+- Padding / gap: groups `gap-3`; group name and chips `gap-2`; active chips `gap-2`, wrapping
+- Radius / border: inherited from ToggleChips and FilterChip
+- Text: group name `text-body-sm font-medium`
+- Icon size: inherited from FilterChip
+- States: ToggleChips `multiple` per group (pressed chips are `aria-pressed`); the "Active filters" list is drawn only when a filter is on; "Clear all" is a Button `sm` ghost; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchSort
+
+- Source: `src/components/search-filter/search-sort.tsx`
+- Size: full width, `sm:w-52`; the select 40px tall (48px on touch)
+- Padding / gap: label and select `gap-2`
+- Radius / border: inherited from NativeSelect
+- Text: label `text-body-sm font-medium`
+- Icon size: 16px chevron from NativeSelect
+- States: native select (focus ring and pointer cursor from NativeSelect); disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ChatInterface
+
+- Source: `src/components/ai-chat/chat-interface.tsx`
+- Size: message bubble at most 85% of the list width; the list scrolls inside the height its container gives
+- Padding / gap: bubble `px-3 py-2`; list `gap-4`; name and bubble `gap-1`
+- Radius / border: bubble `rounded-lg`; the assistant bubble has a border and `bg-muted/40`, the owner bubble is `bg-primary`
+- Text: sender name `text-caption text-muted-foreground`; message `text-body-sm`
+- Icon size: none
+- States: role `log` with `aria-live="polite"`; follows the newest text unless scrolled up more than 48px; `streaming` puts a caret on the last assistant message; `thinking` shows ThinkingIndicator; empty shows the `empty` content; disabled/invalid none
+- Differs from the spec: none.
+
+## StreamingText
+
+- Source: `src/components/ai-chat/streaming-text.tsx`
+- Size: by its container
+- Padding / gap: none
+- Radius / border: none
+- Text: `text-body-sm`, line breaks kept (`whitespace-pre-wrap`)
+- Icon size: none (the caret is 2px wide and 1em tall)
+- States: `streaming` adds the caret and `aria-busy`; the caret pulses only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## ThinkingIndicator
+
+- Source: `src/components/ai-chat/thinking-indicator.tsx`
+- Size: three dots of 6px (`size-1.5`) and the label
+- Padding / gap: dots `gap-1`; dots and label `gap-2`
+- Radius / border: dots are round
+- Text: `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: role `status` with the label in words; the dots pulse only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## PromptInput
+
+- Source: `src/components/ai-chat/prompt-input.tsx`
+- Size: the Textarea (2 rows, grows with its text, 40px minimum, 48px on touch) and a Button `icon` (40px, 48px on touch) or a Button `sm` for Stop
+- Padding / gap: `gap-2`, aligned to the bottom edge
+- Radius / border: inherited from Textarea and Button
+- Text: inherited `text-body-sm`
+- Icon size: the send icon 16px
+- States: Enter sends, Shift+Enter adds a line, Enter while an input method composes only confirms; empty text is not sent; `busy` with `onStop` turns Send into Stop; `busy` without it keeps Send inert (`aria-disabled`); `disabled` disables the field; focus ring from the controls
 - Differs from the spec: none.
 
 # Differences still open

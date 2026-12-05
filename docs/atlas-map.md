@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 96, build 87, skip 262.
+- **Totals.** have 107, build 76, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -86,11 +86,11 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
 | `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
-| `candlestick-chart` | Candlestick Chart | build    | #159                                           | mock-trading                        |
+| `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
 | `bar-chart`         | Bar Chart         | build    | #155                                           | Extend chart                        |
 | `line-chart`        | Line Chart        | have     | chart (LineChart); tooltips and tables in #155 | In the kit                          |
-| `donut-chart`       | Donut Chart       | build    | #158                                           | Shares                              |
+| `donut-chart`       | Donut Chart       | have     | chart/share-chart                              | Shares                              |
 | `sparkline`         | Sparkline         | build    | #154                                           | Inline trend for KPI cards          |
 | `gauge`             | Gauge             | have     | chart/goal-chart                               | Half circle gauge                   |
 | `heatmap`           | Heatmap           | have     | chart/heatmap                                  | In the kit                          |
@@ -105,10 +105,10 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `area-chart`        | Area Chart        | build    | #155                                           | Extend chart                        |
 | `histogram`         | Histogram         | skip     | -                                              | Specialised chart no app needs now  |
 | `treemap`           | Treemap           | skip     | -                                              | Specialised chart no app needs now  |
-| `waterfall-chart`   | Waterfall Chart   | build    | #159                                           | Money apps                          |
+| `waterfall-chart`   | Waterfall Chart   | have     | chart/money-chart                              | Money apps                          |
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
 | `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
-| `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
+| `waffle-chart`      | Waffle Chart      | have     | chart/share-chart                              | Shares                              |
 | `calendar-heatmap`  | Calendar Heatmap  | have     | month-calendar/heatmap (selectable, #156)      | Daily activity                      |
 | `slope-chart`       | Slope Chart       | skip     | -                                              | Specialised chart no app needs now  |
 | `polar-area-chart`  | Polar Area Chart  | skip     | -                                              | Specialised chart no app needs now  |
@@ -225,19 +225,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Feedback (`feedback`, 11)
 
-| Slug                   | Pattern              | Decision | Kit component or card | Reason                                                   |
-| ---------------------- | -------------------- | -------- | --------------------- | -------------------------------------------------------- |
-| `alert-banner`         | Alert Banner         | have     | ui/alert-banner       | In the kit                                               |
-| `inline-validation`    | Inline Validation    | build    | #138                  | Forms                                                    |
-| `toast`                | Toast                | build    | #137                  | ui/sonner has the toaster; add undo and progress         |
-| `snackbar`             | Snackbar             | build    | #137                  | Same as toast                                            |
-| `error-summary`        | Error Summary        | build    | #138                  | Forms                                                    |
-| `undo`                 | Undo                 | build    | #137                  | Undo in the toast                                        |
-| `callout`              | Callout              | have     | ui/notice             | In the kit                                               |
-| `notification-center`  | Notification Center  | skip     | -                     | One-user apps have no inbox                              |
-| `progress-toast`       | Progress Toast       | build    | #137                  | Long jobs                                                |
-| `confirmation-message` | Confirmation Message | build    | #137                  | Toast                                                    |
-| `push-notification`    | Push Notification    | skip     | -                     | Web Push is the shared module in project-standards #1315 |
+| Slug                   | Pattern              | Decision | Kit component or card  | Reason                                                   |
+| ---------------------- | -------------------- | -------- | ---------------------- | -------------------------------------------------------- |
+| `alert-banner`         | Alert Banner         | have     | ui/alert-banner        | In the kit                                               |
+| `inline-validation`    | Inline Validation    | build    | #138                   | Forms                                                    |
+| `toast`                | Toast                | build    | #137                   | ui/sonner has the toaster; add undo and progress         |
+| `snackbar`             | Snackbar             | build    | #137                   | Same as toast                                            |
+| `error-summary`        | Error Summary        | build    | #138                   | Forms                                                    |
+| `undo`                 | Undo                 | have     | toasts (toastWithUndo) | Undo in the toast                                        |
+| `callout`              | Callout              | have     | ui/notice              | In the kit                                               |
+| `notification-center`  | Notification Center  | skip     | -                      | One-user apps have no inbox                              |
+| `progress-toast`       | Progress Toast       | build    | #137                   | Long jobs                                                |
+| `confirmation-message` | Confirmation Message | build    | #137                   | Toast                                                    |
+| `push-notification`    | Push Notification    | skip     | -                      | Web Push is the shared module in project-standards #1315 |
 
 ## Loading (`loading`, 9)
 
@@ -302,12 +302,12 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | Slug                  | Pattern             | Decision | Kit component or card          | Reason                                              |
 | --------------------- | ------------------- | -------- | ------------------------------ | --------------------------------------------------- |
 | `seat-map`            | Seat Map            | skip     | -                              | Booking, design or niche input the apps do not have |
-| `upload-queue`        | Upload Queue        | build    | #147                           | Part of file upload                                 |
+| `upload-queue`        | Upload Queue        | have     | file-upload/upload-queue       | Part of file upload                                 |
 | `fare-calendar`       | Fare Calendar       | skip     | -                              | Booking, design or niche input the apps do not have |
 | `stay-availability`   | Stay Availability   | skip     | -                              | Booking, design or niche input the apps do not have |
 | `time-zone-converter` | Time Zone Converter | skip     | -                              | Booking, design or niche input the apps do not have |
 | `date-picker`         | Date Picker         | have     | ui/date-field                  | Calendar popup                                      |
-| `file-upload`         | File Upload         | build    | #147                           | file-field has no queue                             |
+| `file-upload`         | File Upload         | have     | file-upload/file-upload        | Drop, paste and a queue                             |
 | `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field            | Periods                                             |
 | `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)      | Times                                               |
 | `calendar`            | Calendar            | have     | month-calendar                 | In the kit                                          |
@@ -331,7 +331,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `radio-group`       | Radio Group       | have     | ui/radio-group              | One of a few visible options           |
 | `select`            | Select            | have     | ui/select, ui/native-select | In the kit                             |
 | `combobox`          | Combobox          | have     | ui/combobox                 | In the kit                             |
-| `filter-chip`       | Filter Chip       | have     | toggle-chips                | In the kit                             |
+| `filter-chip`       | Filter Chip       | have     | search-filter/filter-chip   | In the kit                             |
 | `multi-select`      | Multi-select      | build    | #144                        | Combobox with several values           |
 | `slider`            | Slider            | have     | ui/slider                   | A value on a scale                     |
 | `range-slider`      | Range Slider      | have     | ui/slider                   | Two values                             |
@@ -394,19 +394,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 | Slug                  | Pattern             | Decision | Kit component or card         | Reason                    |
 | --------------------- | ------------------- | -------- | ----------------------------- | ------------------------- |
-| `chat-interface`      | Chat Interface      | build    | #164                          | AI shell                  |
-| `streaming-text`      | Streaming Text      | build    | #164                          | AI shell                  |
-| `prompt-input`        | Prompt Input        | have     | layout/ai-shell               | In the kit                |
+| `chat-interface`      | Chat Interface      | have     | ai-chat/chat-interface        | In the kit                |
+| `streaming-text`      | Streaming Text      | have     | ai-chat/streaming-text        | In the kit                |
+| `prompt-input`        | Prompt Input        | have     | ai-chat/prompt-input          | In the kit                |
 | `suggested-prompts`   | Suggested Prompts   | have     | ai-assist/suggested-prompts   | In the kit                |
-| `thinking-indicator`  | Thinking Indicator  | build    | #164                          | AI shell                  |
+| `thinking-indicator`  | Thinking Indicator  | have     | ai-chat/thinking-indicator    | In the kit                |
 | `response-feedback`   | Response Feedback   | have     | ai-assist/response-feedback   | In the kit                |
 | `citation`            | Citation            | skip     | -                             | Beyond the AI shell cards |
 | `model-picker`        | Model Picker        | skip     | -                             | Beyond the AI shell cards |
 | `regenerate-response` | Regenerate Response | have     | ai-assist/regenerate-response | In the kit                |
 | `edit-prompt`         | Edit Prompt         | skip     | -                             | Beyond the AI shell cards |
 | `file-attachment`     | File Attachment     | skip     | -                             | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | build    | #165                          | AI shell                  |
-| `tool-approval`       | Tool Approval       | build    | #165                          | AI shell                  |
+| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps          | In the kit                |
+| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval        | In the kit                |
 | `canvas-split-view`   | Canvas Split View   | skip     | -                             | Beyond the AI shell cards |
 | `inline-ai`           | Inline AI           | skip     | -                             | Beyond the AI shell cards |
 | `voice-mode`          | Voice Mode          | skip     | -                             | Beyond the AI shell cards |
@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card | Reason                 |
-| ----------------------- | --------------------- | -------- | --------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                     | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                     | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | build    | #170                  | Search                 |
-| `recent-searches`       | Recent Searches       | build    | #170                  | Search                 |
-| `trending-searches`     | Trending Searches     | skip     | -                     | No screen needs it now |
-| `search-filters`        | Search Filters        | build    | #171                  | Filters                |
-| `search-sort`           | Search Sort           | build    | #171                  | Filters                |
-| `search-term-highlight` | Search Term Highlight | build    | #170                  | Search                 |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                  | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                     | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card               | Reason                 |
+| ----------------------- | --------------------- | -------- | ----------------------------------- | ---------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now |
+| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now |
+| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
+| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
+| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
+| `search-filters`        | Search Filters        | have     | search-filter/search-filters        | In the kit             |
+| `search-sort`           | Search Sort           | have     | search-filter/search-sort           | In the kit             |
+| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
+| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
+| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
 
 ## Onboarding (`onboarding`, 14)
 
@@ -591,19 +591,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Empty and error (`empty-error`, 11)
 
-| Slug                | Pattern           | Decision | Kit component or card | Reason                            |
-| ------------------- | ----------------- | -------- | --------------------- | --------------------------------- |
-| `empty-state`       | Empty State       | have     | ui/empty-state        | In the kit                        |
-| `error-state`       | Error State       | build    | #141                  | Error screens                     |
-| `no-results`        | No Results        | build    | #140                  | Empty variants                    |
-| `offline-state`     | Offline State     | build    | #141                  | Error screens                     |
-| `not-found-page`    | 404 Page          | build    | #141                  | Error screens                     |
-| `permission-denied` | Permission Denied | build    | #141                  | Error screens                     |
-| `maintenance-page`  | Maintenance Page  | skip     | -                     | Not needed beyond the cards above |
-| `no-filter-results` | No Filter Results | build    | #140                  | Empty variants                    |
-| `all-caught-up`     | All Caught Up     | skip     | -                     | Not needed beyond the cards above |
-| `emptied-state`     | Emptied State     | build    | #140                  | Empty variants                    |
-| `locked-content`    | Locked Content    | skip     | -                     | Not needed beyond the cards above |
+| Slug                | Pattern           | Decision | Kit component or card          | Reason                            |
+| ------------------- | ----------------- | -------- | ------------------------------ | --------------------------------- |
+| `empty-state`       | Empty State       | have     | ui/empty-state                 | In the kit                        |
+| `error-state`       | Error State       | build    | #141                           | Error screens                     |
+| `no-results`        | No Results        | build    | #140                           | Empty variants                    |
+| `offline-state`     | Offline State     | build    | #141                           | Error screens                     |
+| `not-found-page`    | 404 Page          | build    | #141                           | Error screens                     |
+| `permission-denied` | Permission Denied | build    | #141                           | Error screens                     |
+| `maintenance-page`  | Maintenance Page  | skip     | -                              | Not needed beyond the cards above |
+| `no-filter-results` | No Filter Results | have     | empty-states (NoFilterResults) | In the kit                        |
+| `all-caught-up`     | All Caught Up     | skip     | -                              | Not needed beyond the cards above |
+| `emptied-state`     | Emptied State     | build    | #140                           | Empty variants                    |
+| `locked-content`    | Locked Content    | skip     | -                              | Not needed beyond the cards above |
 
 ## Risky actions and undo (`risky-actions`, 7)
 
@@ -611,7 +611,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------- | ------------------------ | -------- | ----------------------------------------- | ------------------------- |
 | `edit-conflict`      | Edit Conflict Resolution | build    | #174                                      | Conflict notice           |
 | `type-to-confirm`    | Type to Confirm          | have     | type-to-confirm                           | Destructive confirm       |
-| `trash`              | Trash                    | build    | #172                                      | Restore instead of delete |
+| `trash`              | Trash                    | have     | trash                                     | Restore instead of delete |
 | `autosave-indicator` | Autosave Indicator       | have     | inline-edit                               | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | have     | unsaved-changes                           | Leave guard               |
 | `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |
