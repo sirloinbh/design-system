@@ -394,11 +394,11 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 | Slug                  | Pattern             | Decision | Kit component or card         | Reason                    |
 | --------------------- | ------------------- | -------- | ----------------------------- | ------------------------- |
-| `chat-interface`      | Chat Interface      | build    | #164                          | AI shell                  |
-| `streaming-text`      | Streaming Text      | build    | #164                          | AI shell                  |
-| `prompt-input`        | Prompt Input        | have     | layout/ai-shell               | In the kit                |
+| `chat-interface`      | Chat Interface      | have     | ai-chat/chat-interface        | In the kit                |
+| `streaming-text`      | Streaming Text      | have     | ai-chat/streaming-text        | In the kit                |
+| `prompt-input`        | Prompt Input        | have     | ai-chat/prompt-input          | In the kit                |
 | `suggested-prompts`   | Suggested Prompts   | have     | ai-assist/suggested-prompts   | In the kit                |
-| `thinking-indicator`  | Thinking Indicator  | build    | #164                          | AI shell                  |
+| `thinking-indicator`  | Thinking Indicator  | have     | ai-chat/thinking-indicator    | In the kit                |
 | `response-feedback`   | Response Feedback   | have     | ai-assist/response-feedback   | In the kit                |
 | `citation`            | Citation            | skip     | -                             | Beyond the AI shell cards |
 | `model-picker`        | Model Picker        | skip     | -                             | Beyond the AI shell cards |
