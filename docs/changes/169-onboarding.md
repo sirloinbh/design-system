@@ -17,3 +17,7 @@
 ## Verification
 
 - eslint, tsc and the onboarding tests locally; full check and baselines in CI.
+
+## Follow-up
+
+- The stories are grouped by Atlas category: `Components/Onboarding/Onboarding` with id `components-onboarding` (docs/showcase-tests.md); the baseline file names do not change.
