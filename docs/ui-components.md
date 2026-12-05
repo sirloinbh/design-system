@@ -304,6 +304,24 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Small overlays
+
+Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), [tooltip](https://ui-pattern-atlas.pages.dev/patterns/tooltip), [hover-card](https://ui-pattern-atlas.pages.dev/patterns/hover-card), [dropdown-menu](https://ui-pattern-atlas.pages.dev/patterns/dropdown-menu) and [context-menu](https://ui-pattern-atlas.pages.dev/patterns/context-menu) (the map is [atlas-map.md](atlas-map.md)).
+
+All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
+
+| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
+| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
+| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
+| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
+| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
+| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
+
+- Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
+- `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- The date and month pickers now take their panel look from the same file.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
