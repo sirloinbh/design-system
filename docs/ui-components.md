@@ -361,6 +361,20 @@ Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/
 - Show `RegenerateResponse` only on the last answer, and `ResponseFeedback` under each answer the owner may rate.
 - Put the pills above the prompt box and the suggestions in the empty chat, so they do not compete with the answer.
 
+## Long lists
+
+Atlas patterns: [virtualized-list](https://ui-pattern-atlas.pages.dev/patterns/virtualized-list), [infinite-scroll](https://ui-pattern-atlas.pages.dev/patterns/infinite-scroll) and [load-more](https://ui-pattern-atlas.pages.dev/patterns/load-more) (the map is [atlas-map.md](atlas-map.md)). The parts live in `long-list/`; none needs a package.
+
+| Moment                                     | Component                                                                           | Behaviour                                                                                                                                        |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Thousands of rows that are already loaded  | `VirtualizedList` (`items`, `rowHeight`, `height`, `renderItem`, `getKey`, `label`) | Draws only the rows in view plus `overscan`; fixed row height; a focusable, named scroll region; each row has `aria-posinset` and `aria-setsize` |
+| A history that grows as the reader scrolls | `InfiniteScroll` (`hasMore`, `loading`, `error`, `onLoadMore`)                      | Calls `onLoadMore` when the end comes near; never while loading or after an error; keeps the Load more button for the keyboard                   |
+| A page of rows the reader asks for         | `LoadMore` (`hasMore`, `loading`, `error`, `loadedCount`, `onLoadMore`)             | "Load more", "Loading", an alert with "Try again", and "All 120 loaded"; presses are ignored while loading, and focus stays on the button        |
+
+- Pick `LoadMore` for a short history, `InfiniteScroll` for a feed, and `VirtualizedList` when the rows are all in memory and the list is long (thousands). Combine `VirtualizedList` with `LoadMore` below it for a paged source.
+- Rows of `VirtualizedList` must all have the same height. For rows of different height use `InfiniteScroll` and keep each page short.
+- Keep the total in view ("5,000 entries") near the list; do not hide the length.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
