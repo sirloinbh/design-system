@@ -34,7 +34,7 @@ function CoachMark({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <PopoverPrimitive.Anchor asChild>
-        <span data-slot="coach-mark-anchor" className="inline-flex">
+        <span data-slot="coach-mark-anchor" className="inline-flex h-fit w-fit">
           {children}
         </span>
       </PopoverPrimitive.Anchor>
