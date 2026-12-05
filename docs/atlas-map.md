@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 95, build 88, skip 262.
+- **Totals.** have 97, build 86, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -225,19 +225,19 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Feedback (`feedback`, 11)
 
-| Slug                   | Pattern              | Decision | Kit component or card | Reason                                                   |
-| ---------------------- | -------------------- | -------- | --------------------- | -------------------------------------------------------- |
-| `alert-banner`         | Alert Banner         | have     | ui/alert-banner       | In the kit                                               |
-| `inline-validation`    | Inline Validation    | build    | #138                  | Forms                                                    |
-| `toast`                | Toast                | build    | #137                  | ui/sonner has the toaster; add undo and progress         |
-| `snackbar`             | Snackbar             | build    | #137                  | Same as toast                                            |
-| `error-summary`        | Error Summary        | build    | #138                  | Forms                                                    |
-| `undo`                 | Undo                 | build    | #137                  | Undo in the toast                                        |
-| `callout`              | Callout              | have     | ui/notice             | In the kit                                               |
-| `notification-center`  | Notification Center  | skip     | -                     | One-user apps have no inbox                              |
-| `progress-toast`       | Progress Toast       | build    | #137                  | Long jobs                                                |
-| `confirmation-message` | Confirmation Message | build    | #137                  | Toast                                                    |
-| `push-notification`    | Push Notification    | skip     | -                     | Web Push is the shared module in project-standards #1315 |
+| Slug                   | Pattern              | Decision | Kit component or card  | Reason                                                   |
+| ---------------------- | -------------------- | -------- | ---------------------- | -------------------------------------------------------- |
+| `alert-banner`         | Alert Banner         | have     | ui/alert-banner        | In the kit                                               |
+| `inline-validation`    | Inline Validation    | build    | #138                   | Forms                                                    |
+| `toast`                | Toast                | build    | #137                   | ui/sonner has the toaster; add undo and progress         |
+| `snackbar`             | Snackbar             | build    | #137                   | Same as toast                                            |
+| `error-summary`        | Error Summary        | build    | #138                   | Forms                                                    |
+| `undo`                 | Undo                 | have     | toasts (toastWithUndo) | Undo in the toast                                        |
+| `callout`              | Callout              | have     | ui/notice              | In the kit                                               |
+| `notification-center`  | Notification Center  | skip     | -                      | One-user apps have no inbox                              |
+| `progress-toast`       | Progress Toast       | build    | #137                   | Long jobs                                                |
+| `confirmation-message` | Confirmation Message | build    | #137                   | Toast                                                    |
+| `push-notification`    | Push Notification    | skip     | -                      | Web Push is the shared module in project-standards #1315 |
 
 ## Loading (`loading`, 9)
 
@@ -405,8 +405,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `regenerate-response` | Regenerate Response | have     | ai-assist/regenerate-response | In the kit                |
 | `edit-prompt`         | Edit Prompt         | skip     | -                             | Beyond the AI shell cards |
 | `file-attachment`     | File Attachment     | skip     | -                             | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | build    | #165                          | AI shell                  |
-| `tool-approval`       | Tool Approval       | build    | #165                          | AI shell                  |
+| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps          | In the kit                |
+| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval        | In the kit                |
 | `canvas-split-view`   | Canvas Split View   | skip     | -                             | Beyond the AI shell cards |
 | `inline-ai`           | Inline AI           | skip     | -                             | Beyond the AI shell cards |
 | `voice-mode`          | Voice Mode          | skip     | -                             | Beyond the AI shell cards |
@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card | Reason                 |
-| ----------------------- | --------------------- | -------- | --------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                     | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                     | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | build    | #170                  | Search                 |
-| `recent-searches`       | Recent Searches       | build    | #170                  | Search                 |
-| `trending-searches`     | Trending Searches     | skip     | -                     | No screen needs it now |
-| `search-filters`        | Search Filters        | build    | #171                  | Filters                |
-| `search-sort`           | Search Sort           | build    | #171                  | Filters                |
-| `search-term-highlight` | Search Term Highlight | build    | #170                  | Search                 |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                  | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                     | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card               | Reason                 |
+| ----------------------- | --------------------- | -------- | ----------------------------------- | ---------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now |
+| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now |
+| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
+| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
+| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
+| `search-filters`        | Search Filters        | build    | #171                                | Filters                |
+| `search-sort`           | Search Sort           | build    | #171                                | Filters                |
+| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
+| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
+| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
 
 ## Onboarding (`onboarding`, 14)
 
@@ -611,7 +611,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------- | ------------------------ | -------- | ----------------------------------------- | ------------------------- |
 | `edit-conflict`      | Edit Conflict Resolution | build    | #174                                      | Conflict notice           |
 | `type-to-confirm`    | Type to Confirm          | have     | type-to-confirm                           | Destructive confirm       |
-| `trash`              | Trash                    | build    | #172                                      | Restore instead of delete |
+| `trash`              | Trash                    | have     | trash                                     | Restore instead of delete |
 | `autosave-indicator` | Autosave Indicator       | build    | #145                                      | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | have     | unsaved-changes                           | Leave guard               |
 | `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |

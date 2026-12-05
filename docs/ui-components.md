@@ -387,6 +387,33 @@ Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/
 - Show `RegenerateResponse` only on the last answer, and `ResponseFeedback` under each answer the owner may rate.
 - Put the pills above the prompt box and the suggestions in the empty chat, so they do not compete with the answer.
 
+## AI tool approval and steps
+
+Atlas patterns: [tool-approval](https://ui-pattern-atlas.pages.dev/patterns/tool-approval) and [agent-steps](https://ui-pattern-atlas.pages.dev/patterns/agent-steps) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-agent/`.
+
+| Moment                         | Component                                     | Behaviour                                                                                                                                         |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A tool wants to change data    | `ToolApproval` (`tool`, `summary`, `changes`) | Names the tool and app, lists what will change, asks Allow or Refuse; focus starts on Allow; after the answer the buttons give way to the outcome |
+| A change that cannot be undone | `ToolApproval` with `destructive`             | Red border and a destructive Allow button; set `approveLabel` to the verb ("Delete")                                                              |
+| A turn that uses several tools | `AgentSteps` (`steps`)                        | A numbered list with an icon and the state in words for each step, and a status line "2 of 4 steps done"                                          |
+
+- Read-only tools need no approval; show them as an `AgentSteps` item. Ask only for tools that change data.
+- Escape does not answer a request: the owner decides with a button.
+
+## Search suggestions, recent searches and highlights
+
+Atlas patterns: [search-suggestions](https://ui-pattern-atlas.pages.dev/patterns/search-suggestions), [recent-searches](https://ui-pattern-atlas.pages.dev/patterns/recent-searches) and [search-term-highlight](https://ui-pattern-atlas.pages.dev/patterns/search-term-highlight) (the map is [atlas-map.md](atlas-map.md)). The parts live in `search-assist/`; `SearchDialog` keeps its own list and can adopt them later.
+
+| Moment                            | Component                                                     | Behaviour                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| The owner types in a search field | `SearchSuggestions` (`query`, `suggestions`, `onSelect`)      | A named list under the field; matched words are bold; Up, Down, Home and End move between rows; `emptyMessage` shows when there is none |
+| The search field is empty         | `RecentSearches` (`items`, `onSelect`, `onRemove`, `onClear`) | Rows that run a search again, a "Remove <search>" button per row and "Clear all"; nothing is drawn for an empty list                    |
+| Keep the list on this device      | `useRecentSearches(storageKey, limit)`                        | Newest first, no duplicates (ignoring case), blank text skipped, default 8; blocked storage is ignored                                  |
+| Show why a result matched         | `SearchTermHighlight` (`text`, `query`)                       | Every word of the query is marked with `<mark>` (bold with a tinted background); `splitByTerms` gives the parts for other markup        |
+
+- Use one `storageKey` per app and field, for example `money-ledger:search`. Do not store anything the owner would not want on a shared device.
+- Show suggestions while the field has text and recent searches while it is empty, never both.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
