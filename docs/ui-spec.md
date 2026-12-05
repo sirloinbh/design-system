@@ -704,6 +704,17 @@ The message names the shared icon to import instead.
 - States: default; hover none; focus summary `ring-[3px] ring-ring/50` (`outline-none`); open chevron rotated; disabled/invalid/loading/selected none
 - Differs from the spec: summary has `cursor-pointer` (ok). Hover is not styled (siblings List/Button show `hover:bg-accent`): inconsistent (disclosure.tsx:38).
 
+## Motion (Reveal, Stagger, PageTransition, Collapse)
+
+- Source: `src/components/motion/reveal.tsx`, `src/components/motion/collapse.tsx`
+- Size: none of their own; they wrap the content
+- Padding / gap: none; the caller sets them
+- Radius / border: none
+- Text: none; inherits
+- Motion: `duration-[var(--duration-normal)]` with `ease-[var(--ease-out)]` (`pop`: `ease-[var(--ease-spring)]`); stagger delay `calc(var(--stagger-step) * n)`, n up to 8; `Collapse` moves `grid-template-rows` 0fr to 1fr and opacity with `ease-[var(--ease-in-out)]`
+- States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
@@ -945,6 +956,31 @@ The message names the shared icon to import instead.
 - States: none beyond Dialog; disabled/invalid/loading none
 - Differs from the spec: none.
 
+## SettingsGroup and SettingsRow
+
+- Source: `src/components/settings/settings-list.tsx`
+- Size: row `min-h-14` 56px; the text block `basis-48` and the control wrap under it on a phone
+- Padding / gap: row `px-4 py-3`, `gap-x-4 gap-y-2`; group `gap-2`
+- Radius / border: list `rounded-lg border bg-card`, rows `divide-y divide-border`
+- Text: group title `text-body font-medium`; description `text-body-sm text-muted-foreground`; row label `text-body-sm font-medium`; row description `text-caption text-muted-foreground`
+- Icon size: none
+- States: label `cursor-pointer` when it names a control; not interactive otherwise; disabled/invalid/loading belong to the control
+- Differs from the spec: none.
+
+## ThemeSwitcher
+
+- Source: `src/components/settings/theme-switcher.tsx`
+- Size: SegmentedControl, option `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap / radius / text / states: inherited from SegmentedControl
+- Differs from the spec: none.
+
+## NotificationSettings
+
+- Source: `src/components/settings/notification-settings.tsx`
+- Size: a SettingsGroup with a Switch per row (track 20px high, 44px press area)
+- States: switches `disabled` (opacity 50) without push permission or while a change is saved; the hint is the group description
+- Differs from the spec: none.
+
 ## MultiSelect
 
 - Source: `src/components/multi-select/multi-select.tsx`
@@ -1042,6 +1078,30 @@ The message names the shared icon to import instead.
 - Text: inherits
 - Icon size: none
 - States: none
+- Differs from the spec: none.
+
+## GroupedListGroup
+
+- Source: `src/components/list/grouped-list.tsx` (`GroupedList` is the column that stacks the groups, `gap-4`)
+- Use: records grouped by day or category. A named `section` with a heading that sticks to the top of the scroll area (`sticky top-0 z-10 bg-background`) while its rows pass under it, then a `List`. Heading level 2 to 4 (default h3), so a screen reader can jump between groups. An optional count sits beside the name.
+- Size: heading `py-2`; rows see ListItem
+- Padding / gap: heading `px-1`; the list sits flush under the heading
+- Radius / border: heading `border-b border-border`; the list has no top border or top radius
+- Text: heading `text-body-sm font-semibold`; count `font-normal text-muted-foreground tabular-nums`, written "(2)" after the name
+- Icon size: none
+- States: none
+- Differs from the spec: none. The sticky heading needs a scroll area above it (the page or a scrolling panel).
+
+## Timeline
+
+- Source: `src/components/list/timeline.tsx` (`Timeline` is an `ol`, `TimelineItem` is the entry)
+- Use: a history with a time, a title and optional detail, in the order the app passes. The dot and the line are decoration (`aria-hidden`); `tone` colours the dot (default, success, warning, destructive) and `status` says the same in words for a screen reader, spoken before the title.
+- Size: dot `size-3` (12px); line `w-px`; entries `pb-6` apart
+- Padding / gap: dot to text `gap-3`; title and time `gap-x-3`; detail `gap-1` below
+- Radius / border: dot `rounded-full`; line `bg-border`
+- Text: `text-body-sm`; title `font-medium`; time and detail `text-muted-foreground`, time `tabular-nums` in a `<time>`
+- Icon size: none
+- States: none (entries are not controls)
 - Differs from the spec: none.
 
 ## ListToolbar

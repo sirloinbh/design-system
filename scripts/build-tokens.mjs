@@ -31,6 +31,12 @@ export function renderTokensCss(t) {
     `  --duration-normal: ${t.motion.normal};`,
     `  --duration-slow: ${t.motion.slow};`,
     `  --ease-standard: ${t.motion.easing};`,
+    `  --ease-in: ${t.motion.easeIn};`,
+    `  --ease-out: ${t.motion.easeOut};`,
+    `  --ease-in-out: ${t.motion.easeInOut};`,
+    `  --ease-spring: ${t.motion.spring};`,
+    `  --stagger-step: ${t.motion.stagger};`,
+    `  --slide-distance: ${t.motion.distance};`,
     ...layout.map((l) => `  --${l.name}: ${l.mobile};`),
     '}',
     '',
@@ -49,7 +55,7 @@ export function renderTokensCss(t) {
     const min = t.breakpoints.find((b) => b.name === bp).minWidth;
     lines.push(`@media (min-width: ${min}) {`, '  :root {', ...layout.map((l) => `    --${l.name}: ${l[bp]};`), '  }', '}', '');
   }
-  lines.push('@media (prefers-reduced-motion: reduce) {', '  :root {', '    --duration-fast: 0ms;', '    --duration-normal: 0ms;', '    --duration-slow: 0ms;', '  }', '}', '');
+  lines.push('@media (prefers-reduced-motion: reduce) {', '  :root {', '    --duration-fast: 0ms;', '    --duration-normal: 0ms;', '    --duration-slow: 0ms;', '    --stagger-step: 0ms;', '  }', '}', '');
   return lines.join('\n');
 }
 
