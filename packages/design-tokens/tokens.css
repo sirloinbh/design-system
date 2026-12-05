@@ -52,6 +52,12 @@
   --duration-normal: 200ms;
   --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --stagger-step: 40ms;
+  --slide-distance: 0.5rem;
   --page-x: 1rem;
   --section-gap: 1.5rem;
   --stack-gap: 0.75rem;
@@ -155,5 +161,6 @@
     --duration-fast: 0ms;
     --duration-normal: 0ms;
     --duration-slow: 0ms;
+    --stagger-step: 0ms;
   }
 }
