@@ -8,7 +8,9 @@ import { WhatsNew } from '../../src/components/onboarding/whats-new';
 import { Button } from '../../src/components/ui/button';
 
 const meta = {
-  title: 'Components/Onboarding',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-onboarding',
+  title: 'Components/Onboarding/Onboarding',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 
