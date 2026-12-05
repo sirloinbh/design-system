@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 106, build 77, skip 262.
+- **Totals.** have 131, build 55, skip 259.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -15,14 +15,14 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------------- | ------------------------ | -------- | --------------------------------- | ---------------------------------------------------------------------------- |
 | `drawer`                   | Drawer                   | have     | ui/drawer, ui/sheet               | In the kit                                                                   |
 | `modal-dialog`             | Modal Dialog             | have     | ui/dialog, responsive-modal       | In the kit                                                                   |
-| `popover`                  | Popover                  | build    | #136                              | No shared popover yet                                                        |
-| `tooltip`                  | Tooltip                  | build    | #136                              | No shared tooltip yet                                                        |
+| `popover`                  | Popover                  | have     | ui/popover                        | Shared popover                                                               |
+| `tooltip`                  | Tooltip                  | have     | ui/tooltip                        | Shared tooltip                                                               |
 | `bottom-sheet`             | Bottom Sheet             | build    | #134                              | ui/drawer is the draggable sheet; the card adds the phone and desktop switch |
 | `dropdown-menu`            | Dropdown Menu            | have     | ui/dropdown-menu                  | In the kit                                                                   |
 | `alert-dialog`             | Alert Dialog             | have     | ui/confirm-dialog                 | In the kit                                                                   |
-| `context-menu`             | Context Menu             | build    | #136                              | Same card as popover and tooltip                                             |
+| `context-menu`             | Context Menu             | have     | ui/context-menu                   | Right click or long press menu                                               |
 | `command-palette`          | Command Palette          | build    | #135                              | The app search dialog grows into a palette                                   |
-| `hover-card`               | Hover Card               | build    | #136                              | Pointer-only preview; lowest priority                                        |
+| `hover-card`               | Hover Card               | have     | ui/hover-card                     | Pointer-only preview                                                         |
 | `confirmation-dialog`      | Confirmation Dialog      | have     | ui/confirm-dialog, confirm-delete | In the kit                                                                   |
 | `keyboard-shortcuts-modal` | Keyboard Shortcuts Modal | build    | #135                              | Shortcut help for the palette                                                |
 | `dim`                      | Dim                      | skip     | -                                 | Part of dialog and sheet, not a pattern to pick                              |
@@ -84,7 +84,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 | Slug                | Pattern           | Decision | Kit component or card                          | Reason                              |
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
-| `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
+| `chart-brushing`    | Chart Brushing    | have     | chart/brush-chart                              | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
 | `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
@@ -115,23 +115,23 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Motion (`motion`, 15)
 
-| Slug                        | Pattern                   | Decision | Kit component or card | Reason                                       |
-| --------------------------- | ------------------------- | -------- | --------------------- | -------------------------------------------- |
-| `reduced-motion`            | Reduced Motion            | build    | #162                  | Rule and helper for every animated component |
-| `page-transition`           | Page Transition           | have     | motion/reveal         | PageTransition, enter only                   |
-| `expand-collapse-motion`    | Expand/Collapse Motion    | have     | motion/collapse       | Collapse, 0fr to 1fr                         |
-| `micro-interaction`         | Micro-interaction         | skip     | -                     | Decorative motion without a task             |
-| `shake-on-error`            | Shake on Error            | skip     | -                     | Decorative; the error text is the signal     |
-| `shared-element-transition` | Shared Element Transition | skip     | -                     | Decorative motion without a task             |
-| `scroll-reveal`             | Scroll Reveal             | skip     | -                     | Decorative motion without a task             |
-| `parallax`                  | Parallax                  | skip     | -                     | Decorative motion without a task             |
-| `ease-in-out`               | Ease In / Ease Out        | have     | motion tokens         | --ease-in, --ease-out, --ease-in-out         |
-| `fade`                      | Fade                      | have     | motion/reveal         | Reveal variant fade                          |
-| `slide`                     | Slide                     | have     | motion/reveal         | Reveal slide variants                        |
-| `spring`                    | Spring                    | have     | motion/reveal         | Reveal variant pop, --ease-spring            |
-| `bounce`                    | Bounce                    | skip     | -                     | Decorative motion without a task             |
-| `stagger`                   | Stagger                   | have     | motion/reveal         | Stagger, --stagger-step                      |
-| `zoom-transition`           | Zoom Transition           | skip     | -                     | Decorative motion without a task             |
+| Slug                        | Pattern                   | Decision | Kit component or card  | Reason                                   |
+| --------------------------- | ------------------------- | -------- | ---------------------- | ---------------------------------------- |
+| `reduced-motion`            | Reduced Motion            | have     | lib/use-reduced-motion | useReducedMotion hook and the token rule |
+| `page-transition`           | Page Transition           | have     | motion/reveal          | PageTransition, enter only               |
+| `expand-collapse-motion`    | Expand/Collapse Motion    | have     | motion/collapse        | Collapse, 0fr to 1fr                     |
+| `micro-interaction`         | Micro-interaction         | skip     | -                      | Decorative motion without a task         |
+| `shake-on-error`            | Shake on Error            | skip     | -                      | Decorative; the error text is the signal |
+| `shared-element-transition` | Shared Element Transition | skip     | -                      | Decorative motion without a task         |
+| `scroll-reveal`             | Scroll Reveal             | skip     | -                      | Decorative motion without a task         |
+| `parallax`                  | Parallax                  | skip     | -                      | Decorative motion without a task         |
+| `ease-in-out`               | Ease In / Ease Out        | have     | motion tokens          | --ease-in, --ease-out, --ease-in-out     |
+| `fade`                      | Fade                      | have     | motion/reveal          | Reveal variant fade                      |
+| `slide`                     | Slide                     | have     | motion/reveal          | Reveal slide variants                    |
+| `spring`                    | Spring                    | have     | motion/reveal          | Reveal variant pop, --ease-spring        |
+| `bounce`                    | Bounce                    | skip     | -                      | Decorative motion without a task         |
+| `stagger`                   | Stagger                   | have     | motion/reveal          | Stagger, --stagger-step                  |
+| `zoom-transition`           | Zoom Transition           | skip     | -                      | Decorative motion without a task         |
 
 ## Text motion (`text-motion`, 12)
 
@@ -356,7 +356,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `tag-input`          | Tag Input                   | build    | #144                           | Tags                                                 |
 | `multi-step-form`    | Multi-step Form             | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `floating-label`     | Floating Label              | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
-| `inline-edit`        | Inline Edit                 | build    | #145                           | Edit in place                                        |
+| `inline-edit`        | Inline Edit                 | have     | inline-edit                    | Edit in place                                        |
 | `formatting-toolbar` | Floating Formatting Toolbar | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `helper-text`        | Helper Text                 | build    | #138                           | Field description                                    |
 | `required-mark`      | Required and Optional Marks | build    | #138                           | Field                                                |
@@ -414,17 +414,17 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Completion and reward (`completion`, 9)
 
-| Slug                           | Pattern                      | Decision | Kit component or card | Reason                         |
-| ------------------------------ | ---------------------------- | -------- | --------------------- | ------------------------------ |
-| `success-screen`               | Success Screen               | skip     | -                     | Toast confirms saves           |
-| `success-checkmark`            | Success Checkmark            | build    | #162                  | Level-ups                      |
-| `confetti`                     | Confetti                     | build    | #162                  | Level-ups, with reduced motion |
-| `receipt-summary`              | Receipt Summary              | skip     | -                     | Decorative; a toast confirms   |
-| `streak`                       | Streak                       | build    | #161                  | Levels and habits              |
-| `achievement-badge`            | Achievement Badge            | build    | #161                  | Levels                         |
-| `completed-task-strikethrough` | Completed Task Strikethrough | skip     | -                     | Decorative; a toast confirms   |
-| `completion-stamp`             | Completion Stamp             | build    | #161                  | Levels                         |
-| `send-animation`               | Send Animation               | skip     | -                     | Decorative; a toast confirms   |
+| Slug                           | Pattern                      | Decision | Kit component or card     | Reason                              |
+| ------------------------------ | ---------------------------- | -------- | ------------------------- | ----------------------------------- |
+| `success-screen`               | Success Screen               | have     | success/success-screen    | Checkmark, title, next step         |
+| `success-checkmark`            | Success Checkmark            | have     | success/success-checkmark | Drawn check, polite status          |
+| `confetti`                     | Confetti                     | have     | success/confetti          | One burst, off under reduced motion |
+| `receipt-summary`              | Receipt Summary              | skip     | -                         | Decorative; a toast confirms        |
+| `streak`                       | Streak                       | build    | #161                      | Levels and habits                   |
+| `achievement-badge`            | Achievement Badge            | build    | #161                      | Levels                              |
+| `completed-task-strikethrough` | Completed Task Strikethrough | skip     | -                         | Decorative; a toast confirms        |
+| `completion-stamp`             | Completion Stamp             | build    | #161                      | Levels                              |
+| `send-animation`               | Send Animation               | skip     | -                         | Decorative; a toast confirms        |
 
 ## Events and rewards (`rewards`, 6)
 
@@ -612,7 +612,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `edit-conflict`      | Edit Conflict Resolution | build    | #174                                      | Conflict notice           |
 | `type-to-confirm`    | Type to Confirm          | have     | type-to-confirm                           | Destructive confirm       |
 | `trash`              | Trash                    | have     | trash                                     | Restore instead of delete |
-| `autosave-indicator` | Autosave Indicator       | build    | #145                                      | Inline edit               |
+| `autosave-indicator` | Autosave Indicator       | have     | inline-edit                               | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | have     | unsaved-changes                           | Leave guard               |
 | `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |
 | `version-history`    | Version History          | have     | revision-history; conflict notice in #174 | In the kit                |

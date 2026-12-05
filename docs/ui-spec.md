@@ -682,6 +682,29 @@ The message names the shared icon to import instead.
 - States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
 - Differs from the spec: none.
 
+## InlineEdit
+
+- Source: `src/components/inline-edit/inline-edit.tsx`
+- Use: one simple field edited in place and saved without a Save button. The value reads as text on a button named "Edit <label>"; pressing it opens an Input. Enter or leaving the field saves, Escape restores the old value, and an unchanged value sends nothing. `validate` keeps the field open with a message (`role="alert"`, linked by `aria-describedby`). An async `onSave` shows Saving, then Saved; a failure keeps the field open with "Could not save" and Retry. Use a form for several fields that belong together.
+- Size: button and Input `min-h-10` (48px on touch); width fills the parent
+- Padding / gap: button `px-3 py-1`, `gap-2`; the parts stack with `gap-1`
+- Radius / border: button `rounded-md`; Input inherited
+- Text: value `text-body`, empty placeholder `text-muted-foreground`; indicator and message `text-caption`
+- Icon size: edit icon `size-4`; Spinner `sm` while saving (decorative)
+- States: hover `bg-accent`; focus `ring-[3px] ring-ring/50`; the field is disabled while saving; the indicator is a polite `role="status"` that is always in the page (idle is empty); error text uses `text-destructive`
+- Differs from the spec: none.
+
+## AutosaveIndicator
+
+- Source: `src/components/inline-edit/autosave-indicator.tsx`
+- Use: says whether a change made without a Save button has been kept. A polite `role="status"` that is always in the page, so a screen reader hears Saving, then Saved or Could not save; `idle` is empty. `onRetry` adds a Retry button after an error. InlineEdit shows one; use it on its own for any autosaving form.
+- Size: `min-h-5`; Retry is a Button `sm` link
+- Padding / gap: `gap-2`
+- Radius / border: none
+- Text: `text-caption text-muted-foreground`; the error state `text-destructive`
+- Icon size: Spinner `sm` while saving (decorative, hidden from screen readers)
+- States: idle (empty), saving, saved, error
+
 ## TrashList
 
 - Source: `src/components/trash/trash.tsx` (exports TrashList; `trash-days.ts` has daysLeft and keptText; the backend side is in [trash-recipe.md](trash-recipe.md))
@@ -725,6 +748,18 @@ The message names the shared icon to import instead.
 - Text: none; inherits
 - Motion: `duration-[var(--duration-normal)]` with `ease-[var(--ease-out)]` (`pop`: `ease-[var(--ease-spring)]`); stagger delay `calc(var(--stagger-step) * n)`, n up to 8; `Collapse` moves `grid-template-rows` 0fr to 1fr and opacity with `ease-[var(--ease-in-out)]`
 - States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
+- Differs from the spec: none.
+
+## Success (SuccessCheckmark, Confetti, SuccessScreen)
+
+- Source: `src/components/success/success-checkmark.tsx`, `src/components/success/confetti.tsx`, `src/components/success/success-screen.tsx` (hook: `src/lib/use-reduced-motion.ts`)
+- Size: checkmark 48px (`size`, 56px in the screen); screen fills its container
+- Padding / gap: screen `px-6 py-10 gap-3`; action `mt-2`
+- Radius / border: screen `rounded-xl border`; confetti pieces `rounded-[2px]`
+- Text: title `text-body font-semibold`; description `text-body-sm text-muted-foreground`, `max-w-sm`
+- Color: checkmark `text-success`; confetti `bg-primary`, `bg-success`, `bg-warning`, `bg-destructive`, `bg-muted-foreground`
+- Motion: strokes `duration-[var(--duration-slow)]` with `ease-[var(--ease-out)]`, the check starts one `--duration-normal` later; confetti 1400ms (`duration`), at most `MAX_CONFETTI` (60) pieces, `ease-[var(--ease-out)]`; reduced motion: strokes complete at once, confetti not rendered
+- States: checkmark drawing or drawn (`data-state`); confetti inactive or flying; others none
 - Differs from the spec: none.
 
 ## ExternalLink
@@ -882,6 +917,49 @@ The message names the shared icon to import instead.
 - States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
+## Popover
+
+- Source: `src/components/ui/popover.tsx` (parts: Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverClose; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: open and close motion (fade, zoom, slide from the trigger side); focus stays inside; Escape closes; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## Tooltip
+
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `max-w-xs` 320px; height by content
+- Padding / gap: `px-3 py-2`
+- Radius / border: `rounded-md`, no border; `bg-foreground text-background`
+- Text: `text-caption`
+- Icon size: none
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- Differs from the spec: none.
+
+## HoverCard
+
+- Source: `src/components/ui/hover-card.tsx` (parts: HoverCard, HoverCardTrigger, HoverCardContent; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: opens after 300ms, closes after 150ms; also on keyboard focus; pointer only otherwise; no controls inside
+- Differs from the spec: none.
+
+## ContextMenu
+
+- Source: `src/components/ui/context-menu.tsx` (parts: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `min-w-[8rem]`; item `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap: list `p-1`; item `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`, `shadow-md`; item `rounded-sm`
+- Text: item `text-body-sm`; label `text-caption font-medium text-muted-foreground`
+- Icon size: `size-4` 16px inside an item
+- States: focused item `bg-accent text-accent-foreground`; destructive item `text-destructive`; disabled `opacity-50`; same look as DropdownMenu
+
 ## KpiCard
 
 - Source: `src/components/kpi-card/kpi-card.tsx` (helper `src/components/kpi-card/sparkline.tsx`: `Sparkline`)
@@ -1025,6 +1103,27 @@ The message names the shared icon to import instead.
 - Icon size: none (chips carry their own)
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
+
+## PermissionPriming
+
+- Source: `src/components/permission/permission-priming.tsx`
+- Size: a card; buttons are Button (40px / 48px on touch) and wrap on a phone
+- Padding / gap: card `p-4`, `gap-3`; buttons `gap-2`
+- Radius / border: `rounded-lg border bg-card`
+- Text: title `text-body font-medium`; reason and examples `text-body-sm`; reassurance `text-caption text-muted-foreground`
+- Icon size: none
+- States: buttons disabled while `busy`; no hover or animation of their own
+- Differs from the spec: none.
+
+## PermissionRecovery
+
+- Source: `src/components/permission/permission-recovery.tsx`
+- Size: a card; buttons are Button (40px / 48px on touch) and wrap on a phone
+- Padding / gap: card `p-4`, `gap-3`; buttons `gap-2`
+- Radius / border: `rounded-lg border bg-card`
+- Text: title `text-body font-medium`; consequence and steps `text-body-sm`
+- Icon size: none
+- States: "Check again" disabled while `checking`; no hover or animation of their own
 
 ## RecurrencePicker
 
@@ -1331,6 +1430,18 @@ The message names the shared icon to import instead.
 - Icon size: none
 - States: zero draws only the track; a value past the scale is clamped; no motion
 - Differs from the spec: none.
+
+## BrushChart
+
+- Source: `src/components/chart/brush-chart.tsx` (helper `brushTotals` in chart-data.ts)
+- Use: narrow a bar chart to a period so a list and totals below it follow. The app owns `range` (`{ start, end }` bar positions, both included, or `null` for all) and `onRangeChange`, and filters its own list. Every bar is a `button` with `aria-pressed`: drag across bars, click one, Shift+click to extend, or focus a bar and press Shift with an arrow to extend (a bare arrow moves focus; Escape or the Clear button ends the brush). A status line (`role="status"`) writes the period out ("Mon to Wed: 3 bars, total 60"), so the selection does not depend on colour or on the drag.
+- Size: plot `h-48` (192px); bars share the width, `min-w-6` (24px), and each button spans the plot height; Clear is a Button `outline`
+- Padding / gap: bars `gap-1`; figure `gap-2`; status row `min-h-10`
+- Radius / border: bars `rounded-t-sm` inside `rounded-sm` buttons; baseline `border-b border-border`
+- Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow; status `text-body-sm tabular-nums`
+- Icon size: none
+- States: selected bars sit on `bg-accent`; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
+- Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters.
 
 ## DonutChart
 
