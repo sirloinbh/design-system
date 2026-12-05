@@ -278,6 +278,21 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Settings list, theme switcher and notification settings
+
+Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                | Component                                    | Behaviour                                                                                                                                  |
+| ----------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| A settings page of grouped rows     | `SettingsGroup`, `SettingsRow` (`settings/`) | A titled section with a list; each row has a label, a description and one control or value; the label names the control                    |
+| Choose light, dark or system        | `ThemeSwitcher`                              | A segmented control that reads and applies the stored theme, or reports changes when `value` is passed; hidden with fewer than two choices |
+| Choose which notifications arrive   | `NotificationSettings`                       | One switch per category, saved at once; off and disabled until the browser permission is `granted`, with a hint for `default` and `denied` |
+| A compact theme menu in the app bar | `ThemeToggle` (layout)                       | Unchanged; use `ThemeSwitcher` on the settings page where the choice should be visible at once                                             |
+
+- Pass `controlId` to a row that has a control, so the label is the control's accessible name and a tap on it reaches the control.
+- A switch applies at once; for a value saved with a form, use a field and a Save button instead.
+- On a phone the control wraps under the row text, so nothing scrolls sideways at 360px.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
