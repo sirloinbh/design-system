@@ -1,0 +1,41 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+
+import { BrushChart, type BrushRange } from '../../src/components/chart/brush-chart';
+import { List, ListItem, ListItemActions } from '../../src/components/list/list';
+
+const days = [
+  { label: 'Mon', value: 42000 },
+  { label: 'Tue', value: 18000 },
+  { label: 'Wed', value: 65000 },
+  { label: 'Thu', value: 12000 },
+  { label: 'Fri', value: 88000 },
+  { label: 'Sat', value: 54000 },
+  { label: 'Sun', value: 21000 },
+];
+
+const meta = { title: 'Components/Brush chart' } satisfies Meta;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+function Linked() {
+  const [range, setRange] = useState<BrushRange | null>({ start: 1, end: 3 });
+  const shown = range ? days.slice(range.start, range.end + 1) : days;
+  return (
+    <div className="flex w-[32rem] max-w-full flex-col gap-4">
+      <BrushChart title="Spending per day" data={days} range={range} onRangeChange={setRange} />
+      <List aria-label="Days in the picked period">
+        {shown.map((day) => (
+          <ListItem key={day.label}>
+            {day.label}
+            <ListItemActions>{day.value.toLocaleString('en-US')}</ListItemActions>
+          </ListItem>
+        ))}
+      </List>
+    </div>
+  );
+}
+
+export const LinkedList: Story = { render: () => <Linked /> };

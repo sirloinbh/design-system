@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 114, build 71, skip 260.
+- **Totals.** have 133, build 54, skip 258.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -15,14 +15,14 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------------- | ------------------------ | -------- | --------------------------------- | ---------------------------------------------------------------------------- |
 | `drawer`                   | Drawer                   | have     | ui/drawer, ui/sheet               | In the kit                                                                   |
 | `modal-dialog`             | Modal Dialog             | have     | ui/dialog, responsive-modal       | In the kit                                                                   |
-| `popover`                  | Popover                  | build    | #136                              | No shared popover yet                                                        |
-| `tooltip`                  | Tooltip                  | build    | #136                              | No shared tooltip yet                                                        |
+| `popover`                  | Popover                  | have     | ui/popover                        | Shared popover                                                               |
+| `tooltip`                  | Tooltip                  | have     | ui/tooltip                        | Shared tooltip                                                               |
 | `bottom-sheet`             | Bottom Sheet             | build    | #134                              | ui/drawer is the draggable sheet; the card adds the phone and desktop switch |
 | `dropdown-menu`            | Dropdown Menu            | have     | ui/dropdown-menu                  | In the kit                                                                   |
 | `alert-dialog`             | Alert Dialog             | have     | ui/confirm-dialog                 | In the kit                                                                   |
-| `context-menu`             | Context Menu             | build    | #136                              | Same card as popover and tooltip                                             |
+| `context-menu`             | Context Menu             | have     | ui/context-menu                   | Right click or long press menu                                               |
 | `command-palette`          | Command Palette          | build    | #135                              | The app search dialog grows into a palette                                   |
-| `hover-card`               | Hover Card               | build    | #136                              | Pointer-only preview; lowest priority                                        |
+| `hover-card`               | Hover Card               | have     | ui/hover-card                     | Pointer-only preview                                                         |
 | `confirmation-dialog`      | Confirmation Dialog      | have     | ui/confirm-dialog, confirm-delete | In the kit                                                                   |
 | `keyboard-shortcuts-modal` | Keyboard Shortcuts Modal | build    | #135                              | Shortcut help for the palette                                                |
 | `dim`                      | Dim                      | skip     | -                                 | Part of dialog and sheet, not a pattern to pick                              |
@@ -84,7 +84,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 | Slug                | Pattern           | Decision | Kit component or card                          | Reason                              |
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
-| `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
+| `chart-brushing`    | Chart Brushing    | have     | chart/brush-chart                              | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
 | `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
