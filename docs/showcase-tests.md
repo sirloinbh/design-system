@@ -5,7 +5,7 @@ CI runs browser checks over the built Storybook (`.github/workflows/showcase-tes
 - **Accessibility**: an axe scan of the page; no serious or critical issue.
 - **Text size**: no visible text under 12px (the floor in `AGENTS.project.md`).
 - **English only**: no Hangul in the rendered text, except a line that contains `korean-ok`.
-- **Screenshot**: the page matches the stored baseline in `showcase/tests/__screenshots__/`. A changed or missing baseline fails CI, so a component change shows up as a reviewed image diff in the pull request.
+- **Screenshot** (stories only, not docs pages: a docs page is markdown and editing it would change its baseline in every parallel pull request, #226): the page matches the stored baseline in `showcase/tests/__screenshots__/`. A changed or missing baseline fails CI, so a component change shows up as a reviewed image diff in the pull request.
 
 ## Run it locally
 

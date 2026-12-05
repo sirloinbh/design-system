@@ -90,7 +90,9 @@ for (const entry of entries) {
           .filter((line) => HANGUL.test(line) && !line.includes('korean-ok'));
         expect(hangul, 'Hangul in the rendered page').toEqual([]);
 
-        if (visual) {
+        // Docs pages are markdown with no visual logic of their own, and editing one would change its baseline in every parallel PR (#226).
+        // Their checks above still run; the component stories carry the visuals.
+        if (visual && entry.type !== 'docs') {
           await expect(page).toHaveScreenshot(`${entry.id}-${theme}-${width}.png`, {
             fullPage: true,
           });
