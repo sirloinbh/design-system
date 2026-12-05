@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 77, build 106, skip 262.
+- **Totals.** have 78, build 105, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -109,7 +109,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
 | `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
 | `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
-| `calendar-heatmap`  | Calendar Heatmap  | build    | #156                                           | Daily activity                      |
+| `calendar-heatmap`  | Calendar Heatmap  | have     | month-calendar/heatmap (selectable, #156)      | Daily activity                      |
 | `slope-chart`       | Slope Chart       | skip     | -                                              | Specialised chart no app needs now  |
 | `polar-area-chart`  | Polar Area Chart  | skip     | -                                              | Specialised chart no app needs now  |
 
@@ -392,25 +392,25 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## AI (`ai`, 17)
 
-| Slug                  | Pattern             | Decision | Kit component or card  | Reason                    |
-| --------------------- | ------------------- | -------- | ---------------------- | ------------------------- |
-| `chat-interface`      | Chat Interface      | build    | #164                   | AI shell                  |
-| `streaming-text`      | Streaming Text      | build    | #164                   | AI shell                  |
-| `prompt-input`        | Prompt Input        | have     | layout/ai-shell        | In the kit                |
-| `suggested-prompts`   | Suggested Prompts   | build    | #166                   | AI shell                  |
-| `thinking-indicator`  | Thinking Indicator  | build    | #164                   | AI shell                  |
-| `response-feedback`   | Response Feedback   | build    | #166                   | AI shell                  |
-| `citation`            | Citation            | skip     | -                      | Beyond the AI shell cards |
-| `model-picker`        | Model Picker        | skip     | -                      | Beyond the AI shell cards |
-| `regenerate-response` | Regenerate Response | build    | #166                   | AI shell                  |
-| `edit-prompt`         | Edit Prompt         | skip     | -                      | Beyond the AI shell cards |
-| `file-attachment`     | File Attachment     | skip     | -                      | Beyond the AI shell cards |
-| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps   | In the kit                |
-| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval | In the kit                |
-| `canvas-split-view`   | Canvas Split View   | skip     | -                      | Beyond the AI shell cards |
-| `inline-ai`           | Inline AI           | skip     | -                      | Beyond the AI shell cards |
-| `voice-mode`          | Voice Mode          | skip     | -                      | Beyond the AI shell cards |
-| `context-pills`       | Context Pills       | build    | #166                   | AI shell                  |
+| Slug                  | Pattern             | Decision | Kit component or card         | Reason                    |
+| --------------------- | ------------------- | -------- | ----------------------------- | ------------------------- |
+| `chat-interface`      | Chat Interface      | build    | #164                          | AI shell                  |
+| `streaming-text`      | Streaming Text      | build    | #164                          | AI shell                  |
+| `prompt-input`        | Prompt Input        | have     | layout/ai-shell               | In the kit                |
+| `suggested-prompts`   | Suggested Prompts   | have     | ai-assist/suggested-prompts   | In the kit                |
+| `thinking-indicator`  | Thinking Indicator  | build    | #164                          | AI shell                  |
+| `response-feedback`   | Response Feedback   | have     | ai-assist/response-feedback   | In the kit                |
+| `citation`            | Citation            | skip     | -                             | Beyond the AI shell cards |
+| `model-picker`        | Model Picker        | skip     | -                             | Beyond the AI shell cards |
+| `regenerate-response` | Regenerate Response | have     | ai-assist/regenerate-response | In the kit                |
+| `edit-prompt`         | Edit Prompt         | skip     | -                             | Beyond the AI shell cards |
+| `file-attachment`     | File Attachment     | skip     | -                             | Beyond the AI shell cards |
+| `agent-steps`         | Agent Steps         | have     | ai-agent/agent-steps          | In the kit                |
+| `tool-approval`       | Tool Approval       | have     | ai-agent/tool-approval        | In the kit                |
+| `canvas-split-view`   | Canvas Split View   | skip     | -                             | Beyond the AI shell cards |
+| `inline-ai`           | Inline AI           | skip     | -                             | Beyond the AI shell cards |
+| `voice-mode`          | Voice Mode          | skip     | -                             | Beyond the AI shell cards |
+| `context-pills`       | Context Pills       | have     | ai-assist/context-pills       | In the kit                |
 
 ## Completion and reward (`completion`, 9)
 
