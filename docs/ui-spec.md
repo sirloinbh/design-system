@@ -891,6 +891,39 @@ The message names the shared icon to import instead.
 - States: none beyond Dialog; disabled/invalid/loading none
 - Differs from the spec: none.
 
+## MultiSelect
+
+- Source: `src/components/multi-select/multi-select.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-72`
+- Padding / gap: root `gap-2`; chips `gap-2`; list `p-1`; option `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`; option `rounded-sm`
+- Text: option `text-body-sm`; empty message `text-body-sm text-muted-foreground`
+- Icon size: selected check `size-4` 16px
+- States: active option `bg-accent text-accent-foreground`; selected option shows the check and `aria-selected`; empty message; disabled follows Input; invalid/loading none
+- Differs from the spec: none.
+
+## TagChip
+
+- Source: `src/components/multi-select/tag-chip.tsx`
+- Size: `min-h-8` 32px; remove button `size-8` 32px
+- Padding / gap: `pr-1 pl-3`, `gap-1`
+- Radius / border: `rounded-full border border-input`, `bg-muted`
+- Text: `text-body-sm`, label `break-all`
+- Icon size: close icon `size-4` 16px
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `cursor-not-allowed` with reduced opacity; invalid/loading none
+- Differs from the spec: the remove target is 32px, smaller than the 44px touch minimum; the chip row is a secondary control next to a 40/48px field.
+
+## TagInput
+
+- Source: `src/components/multi-select/tag-input.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); chips as in TagChip
+- Padding / gap: root `gap-2`; chips `gap-2`
+- Radius / border: inherited from Input and TagChip
+- Text: inherited
+- Icon size: none (chips carry their own)
+- States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
@@ -1022,7 +1055,8 @@ The message names the shared icon to import instead.
 - Text: caption `text-body-sm font-medium`; weekday, month and legend `text-meta text-muted-foreground` (12px)
 - Icon size: none (14px squares)
 - States: shades `bg-accent` (0), `bg-primary/25`, `/50`, `/75`, `bg-primary` (top); region focus `ring-[3px] ring-ring/50`; others none
-- Differs from the spec: none (cells are `role="img"`, not controls). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning.
+- Pickable (`onSelect`, #156): days become `button`s (`aria-pressed` for `selected`, ring `ring-2 ring-foreground`), one tab stop (roving `tabindex`: the picked day, else the last day), arrows move by day and week, Home and End jump to the ends. The day under the pointer or focus is read out in a `text-body-sm` line under the grid (`data-slot="heatmap-readout"`). The scroll region is then not a tab stop.
+- Differs from the spec: none for the read-only grid (cells are `role="img"`). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning. Pickable days are 14px squares, below the 40/48 press size: the grid is dense on purpose (as in a contribution graph); use the MonthCalendar when days must be easy to hit by touch.
 
 ## MonthCalendar
 
