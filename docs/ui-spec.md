@@ -773,6 +773,18 @@ The message names the shared icon to import instead.
 - States: streak active or none; badge earned or locked; task done or open; others none
 - Differs from the spec: none.
 
+## Sortable (SortableList, KanbanBoard)
+
+- Source: `src/components/sortable/sortable.tsx`
+- Source: `src/components/sortable/move.ts` (helpers `moveItem`, `moveBetween`, `findItem`, `sameOrder`, `indexFromPoint`, `columnFromPoint`)
+- Size: grip `size-11` 44px / `pointer-coarse:size-12` 48px; rows fill the container; board columns `md:auto-cols-fr`, stacked below 768px
+- Padding / gap: row `p-1 gap-1`; list `gap-2`; column `p-2 gap-2`, `gap-3` between columns
+- Radius / border: rows `rounded-md border bg-card`; column `rounded-lg bg-muted/40`; grip `rounded-md`
+- Text: item `text-body-sm`; column heading `text-body-sm font-semibold` with the count in `text-muted-foreground`
+- Icon size: grip `size-4`, hidden from screen readers
+- States: default; grip hover `bg-accent`; focus `ring-[3px] ring-ring/50`; picked up `aria-pressed` (grip `bg-accent`, grabbing cursor, row `border-ring shadow-md`); empty column text; disabled/invalid/loading none
+- Differs from the spec: none. The grip uses `touch-none` so a drag does not scroll the page.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)

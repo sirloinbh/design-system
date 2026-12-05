@@ -455,6 +455,21 @@ Atlas patterns: [streak](https://ui-pattern-atlas.pages.dev/patterns/streak), [a
 - These are still marks: no motion, so no reduced-motion handling. For a celebration on reaching a level use the success components (#162), at most once per level.
 - Use them with the goal levels (the data stays in the apps, ADR-0032): the stamp for a level reached, the streak for a habit, the badge for a milestone.
 
+## Sortable list and kanban board (#152)
+
+Atlas patterns: [sortable-list](https://ui-pattern-atlas.pages.dev/patterns/sortable-list), [kanban-board](https://ui-pattern-atlas.pages.dev/patterns/kanban-board) and [drag-and-drop](https://ui-pattern-atlas.pages.dev/patterns/drag-and-drop) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                       | Component                    | Use it for                                             |
+| ------------------------------------------ | ---------------------------- | ------------------------------------------------------ |
+| Put one list in order                      | `SortableList` (`sortable/`) | Exercises in a workout, routine steps, a priority list |
+| Move cards between columns and within them | `KanbanBoard` (`sortable/`)  | Status columns such as To do, Doing and Done           |
+
+- **Controlled.** Both take the items (or the columns) and call `onChange` with the new arrangement: on each key move and when a drag is dropped. They keep no copy of the data. `getLabel` names an item for the grip button and the announcements.
+- **Drag by the grip only.** The grip button (44px, 48px on touch) starts a drag, so the card's own links and buttons keep working and a page still scrolls by touch. No drag library is used.
+- **Keyboard.** On the grip: Space or Enter picks the item up, Up and Down move it, Left and Right move a card to the next column (board), Space or Enter drops it, Escape puts it back, and tabbing away drops it. Each step is announced in a polite live region ("Moved Squat, position 2 of 4"), and the grip keeps focus when a card changes column.
+- **Not for** long lists that need paging or a table's rows (use the data table), and not when the order is computed (sort by a field instead).
+- Save the order in the app: the components only report it.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
