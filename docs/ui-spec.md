@@ -657,6 +657,30 @@ The message names the shared icon to import instead.
 - States: closed when `item === null`; open otherwise; confirm failing keeps the dialog open (inherited)
 - Differs from the spec: none.
 
+## TypeToConfirm
+
+- Source: `src/components/type-to-confirm/type-to-confirm.tsx`
+- Use: a large action that cannot be undone (delete an account or every record). The person types the name first; the destructive button stays inert (`aria-disabled`) until the text matches `expected` exactly (case matters, spaces at either end do not). Enter in the field confirms once it matches. Use ConfirmDelete for smaller deletes, and prefer a trash with restore where the action can be undone.
+- Size: Dialog (`sm:max-w-lg`), field and buttons are the Input and Button defaults (40 / 48)
+- Padding / gap: form `gap-4`, label and field `gap-2`; footer `gap-2` (inherited)
+- Radius / border: inherited from Dialog and Input
+- Text: label `text-body-sm`, the expected text bold
+- Icon size: Spinner `sm` while the action runs
+- States: busy while `onConfirm` runs (dialog closes on resolve, stays open on reject); the typed text clears when the dialog closes; autocomplete, capitalisation and spell check are off
+- Differs from the spec: none.
+
+## UnsavedChangesDialog (with useUnsavedChanges)
+
+- Source: `src/components/unsaved-changes/unsaved-changes-dialog.tsx`, `use-unsaved-changes.ts`
+- Use: leave guard for a form with edits. While `dirty`, closing the tab or reloading shows the browser prompt, and `guard(leave)` opens the dialog instead of running `leave`. Keep editing comes first and has focus; Escape and a click outside keep editing. With `onSave` the dialog also offers Save. It knows no router: wrap the navigation in `guard`.
+- Size: Dialog, no close button; buttons Button default (40 / 48)
+- Padding / gap: inherited from Dialog; footer `gap-2`
+- Radius / border: inherited
+- Text: title only, no description
+- Icon size: Spinner `sm` on Save while it runs
+- States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
