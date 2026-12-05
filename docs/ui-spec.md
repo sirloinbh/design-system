@@ -1026,6 +1026,16 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## RecurrencePicker
+
+- Source: `src/components/recurrence-picker/recurrence-picker.tsx` (helpers `src/components/recurrence-picker/recurrence.ts`: `describeRecurrence`, `normalizeRecurrence`)
+- Size: segmented control and number input as in their own entries (40px / `pointer-coarse:` 48px); weekday chips `min-h-10` / `pointer-coarse:min-h-12`
+- Padding / gap: root `gap-3`; interval and month-day rows `gap-2`; chips `gap-2`
+- Radius / border: inherited from SegmentedControl, NumberInput and ToggleChips
+- Text: unit and labels `text-body-sm`; summary sentence `text-body-sm text-muted-foreground`
+- Icon size: the number input's − and + icons, inherited
+- States: interval and month-day fields keep what is typed until blur; the last weekday cannot be switched off; disabled turns every control off; invalid/loading none
+
 ## FileUpload
 
 - Source: `src/components/file-upload/file-upload.tsx` (helpers `src/components/file-upload/upload-files.ts`)
@@ -1672,6 +1682,61 @@ The message names the shared icon to import instead.
 - Text: inherited `text-body-sm`
 - Icon size: the send icon 16px
 - States: Enter sends, Shift+Enter adds a line, Enter while an input method composes only confirms; empty text is not sent; `busy` with `onStop` turns Send into Stop; `busy` without it keeps Send inert (`aria-disabled`); `disabled` disables the field; focus ring from the controls
+- Differs from the spec: none.
+
+## VirtualizedList
+
+- Source: `src/components/long-list/virtualized-list.tsx`
+- Size: the `height` the screen gives (a fixed value in px); every row `rowHeight` px (use 44 or more on touch)
+- Padding / gap: none; the row content sets its own padding
+- Radius / border: `rounded-md border`
+- Text: set by the row content
+- Icon size: none
+- States: a focusable scroll region (focus ring `ring-[3px] ring-ring/50`) that the keyboard scrolls; drawn rows have `aria-posinset` and `aria-setsize`; empty draws no rows; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## InfiniteScroll
+
+- Source: `src/components/long-list/infinite-scroll.tsx`
+- Size: by its container
+- Padding / gap: the LoadMore under the rows has `py-4`
+- Radius / border: none
+- Text: set by the rows; the LoadMore text is `text-body-sm`
+- Icon size: none (the spinner is in LoadMore)
+- States: the marker calls `onLoadMore` when it comes within `rootMargin` (200px); no call while loading or after an error; without IntersectionObserver only the button loads; disabled/invalid none
+- Differs from the spec: none.
+
+## LoadMore
+
+- Source: `src/components/long-list/load-more.tsx`
+- Size: a Button (40px, 48px on touch)
+- Padding / gap: `gap-2` between the message and the button
+- Radius / border: inherited from Button `outline`
+- Text: `text-body-sm`; the error is `text-destructive`, the finished line `text-muted-foreground`
+- Icon size: Spinner `sm` (16px), spins only with `motion-safe`
+- States: more rows ("Load more"), loading (`aria-disabled`, "Loading", presses ignored), failed (an alert and "Try again"), finished (a status line "All N loaded"); focus ring and pointer cursor from Button
+- Differs from the spec: none.
+
+## SwipeToDelete
+
+- Source: `src/components/touch-actions/swipe-to-delete.tsx`
+- Size: the row's own height; the Delete button is 88px wide and as tall as the row (at least 44px with the row content)
+- Padding / gap: button icon and text `gap-2`; the row content sets its own padding
+- Radius / border: none (the list draws the borders)
+- Text: button `text-body-sm font-medium text-destructive-foreground` on `bg-destructive`
+- Icon size: 16px
+- States: the row slides by up to 88px (`translateX`, no transition while dragging or with reduced motion); a drag past half keeps it open; focusing the button opens it; pointer cursor and an inset focus ring on the button; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## PullToRefresh
+
+- Source: `src/components/touch-actions/pull-to-refresh.tsx`
+- Size: by its container; the status area grows with the pull (up to 96px) and is 32px while refreshing
+- Padding / gap: status icon and text `gap-2`
+- Radius / border: none
+- Text: status `text-caption text-muted-foreground`; the Refresh button `text-body-sm`
+- Icon size: 16px; spins only with `motion-safe` while refreshing
+- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch and pen only; the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
 - Differs from the spec: none.
 
 # Differences still open
