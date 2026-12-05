@@ -84,7 +84,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 | Slug                | Pattern           | Decision | Kit component or card                          | Reason                              |
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
-| `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
+| `chart-brushing`    | Chart Brushing    | have     | chart/brush-chart                              | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
 | `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
