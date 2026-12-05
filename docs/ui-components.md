@@ -337,6 +337,21 @@ Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/pa
 - `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
 - Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
 
+## Welcome, setup checklist, coach marks and what's new
+
+Atlas patterns: [welcome-screen](https://ui-pattern-atlas.pages.dev/patterns/welcome-screen), [setup-checklist](https://ui-pattern-atlas.pages.dev/patterns/setup-checklist), [coach-mark](https://ui-pattern-atlas.pages.dev/patterns/coach-mark) and [whats-new](https://ui-pattern-atlas.pages.dev/patterns/whats-new) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                               | Component                       | Behaviour                                                                                               |
+| ---------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| A first visit: what the app is for | `WelcomeScreen` (`onboarding/`) | A title, one sentence, up to three highlights, "Get started" and an optional skip                       |
+| What is left to set up             | `SetupChecklist`                | Steps with done state, an action per open step and a progress bar; about five steps at most             |
+| A one-time tip on a control        | `CoachMark`                     | A popover beside the wrapped control; "Got it", or Next and Skip tour with a step count; takes no focus |
+| What changed since the last visit  | `WhatsNew`                      | A dialog with releases, newest first; show it once after an update                                      |
+
+- Each is shown once: the app stores a "seen" flag (or the last seen version for `WhatsNew`) and does not show it again.
+- A coach mark never blocks the control it points at, and every tip's information is also reachable without it.
+- Keep text short and in English; a checklist step names what the owner does, not what the app does.
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).

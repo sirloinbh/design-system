@@ -1014,6 +1014,17 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## WelcomeScreen, SetupChecklist, CoachMark and WhatsNew
+
+- Source: `src/components/onboarding/`
+- Size: WelcomeScreen `max-w-md`; SetupChecklist is a full-width card, row `py-2`; CoachMark `w-72` (at most the viewport minus 1rem); WhatsNew is a Dialog (`sheet` below 640px), list `max-h-[60dvh]`
+- Padding / gap: card `p-4`, `gap-3`; highlight `px-3 py-2`; coach mark `p-4`, `gap-2`
+- Radius / border: card and coach mark `rounded-lg border`; highlight `rounded-md border bg-card`
+- Text: title `text-title` (welcome) / `text-body font-medium`; body `text-body-sm`; step count and notes `text-caption text-muted-foreground`
+- Icon size: checklist `size-4` 16px (done `text-success`, open `text-muted-foreground`)
+- States: buttons from Button (40px / 48px on touch); coach mark does not take focus; Escape closes it and the dialog
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
