@@ -892,6 +892,39 @@ The message names the shared icon to import instead.
 - States: switches `disabled` (opacity 50) without push permission or while a change is saved; the hint is the group description
 - Differs from the spec: none.
 
+## MultiSelect
+
+- Source: `src/components/multi-select/multi-select.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); option `min-h-10` / `pointer-coarse:min-h-12`; list `max-h-72`
+- Padding / gap: root `gap-2`; chips `gap-2`; list `p-1`; option `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`; option `rounded-sm`
+- Text: option `text-body-sm`; empty message `text-body-sm text-muted-foreground`
+- Icon size: selected check `size-4` 16px
+- States: active option `bg-accent text-accent-foreground`; selected option shows the check and `aria-selected`; empty message; disabled follows Input; invalid/loading none
+- Differs from the spec: none.
+
+## TagChip
+
+- Source: `src/components/multi-select/tag-chip.tsx`
+- Size: `min-h-8` 32px; remove button `size-8` 32px
+- Padding / gap: `pr-1 pl-3`, `gap-1`
+- Radius / border: `rounded-full border border-input`, `bg-muted`
+- Text: `text-body-sm`, label `break-all`
+- Icon size: close icon `size-4` 16px
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `cursor-not-allowed` with reduced opacity; invalid/loading none
+- Differs from the spec: the remove target is 32px, smaller than the 44px touch minimum; the chip row is a secondary control next to a 40/48px field.
+
+## TagInput
+
+- Source: `src/components/multi-select/tag-input.tsx`
+- Size: field is the Input (`h-10` 40px / `pointer-coarse:h-12` 48px); chips as in TagChip
+- Padding / gap: root `gap-2`; chips `gap-2`
+- Radius / border: inherited from Input and TagChip
+- Text: inherited
+- Icon size: none (chips carry their own)
+- States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
