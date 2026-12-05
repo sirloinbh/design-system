@@ -59,7 +59,7 @@ function AgentSteps({
             data-status={step.status}
             className="grid grid-cols-[1rem_1fr] items-start gap-x-2 text-body-sm"
           >
-            <span className="mt-0.5">
+            <span className="translate-y-0.5">
               <StepIcon status={step.status} />
             </span>
             <span>
