@@ -86,7 +86,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
 | `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
-| `candlestick-chart` | Candlestick Chart | build    | #159                                           | mock-trading                        |
+| `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
 | `bar-chart`         | Bar Chart         | build    | #155                                           | Extend chart                        |
 | `line-chart`        | Line Chart        | have     | chart (LineChart); tooltips and tables in #155 | In the kit                          |
@@ -105,7 +105,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `area-chart`        | Area Chart        | build    | #155                                           | Extend chart                        |
 | `histogram`         | Histogram         | skip     | -                                              | Specialised chart no app needs now  |
 | `treemap`           | Treemap           | skip     | -                                              | Specialised chart no app needs now  |
-| `waterfall-chart`   | Waterfall Chart   | build    | #159                                           | Money apps                          |
+| `waterfall-chart`   | Waterfall Chart   | have     | chart/money-chart                              | Money apps                          |
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
 | `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
 | `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
