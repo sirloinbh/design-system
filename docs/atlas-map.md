@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 69, build 114, skip 262.
+- **Totals.** have 77, build 106, skip 262.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -92,7 +92,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `line-chart`        | Line Chart        | have     | chart (LineChart); tooltips and tables in #155 | In the kit                          |
 | `donut-chart`       | Donut Chart       | build    | #158                                           | Shares                              |
 | `sparkline`         | Sparkline         | build    | #154                                           | Inline trend for KPI cards          |
-| `gauge`             | Gauge             | build    | #157                                           | Goal progress                       |
+| `gauge`             | Gauge             | have     | chart/goal-chart                               | Half circle gauge                   |
 | `heatmap`           | Heatmap           | have     | chart/heatmap                                  | In the kit                          |
 | `kpi-card`          | KPI Card          | build    | #154                                           | stat-card has no trend or sparkline |
 | `stacked-bar-chart` | Stacked Bar Chart | build    | #155                                           | Extend chart                        |
@@ -107,7 +107,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `treemap`           | Treemap           | skip     | -                                              | Specialised chart no app needs now  |
 | `waterfall-chart`   | Waterfall Chart   | build    | #159                                           | Money apps                          |
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
-| `bullet-chart`      | Bullet Chart      | build    | #157                                           | Goal progress                       |
+| `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
 | `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
 | `calendar-heatmap`  | Calendar Heatmap  | build    | #156                                           | Daily activity                      |
 | `slope-chart`       | Slope Chart       | skip     | -                                              | Specialised chart no app needs now  |
@@ -276,26 +276,26 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Lists and tables (`list-table`, 18)
 
-| Slug                | Pattern            | Decision | Kit component or card | Reason                                     |
-| ------------------- | ------------------ | -------- | --------------------- | ------------------------------------------ |
-| `column-mapping`    | Column Mapping     | skip     | -                     | Specialised table or list no app needs now |
-| `marquee-selection` | Marquee Selection  | skip     | -                     | Specialised table or list no app needs now |
-| `fill-handle`       | Fill Handle        | skip     | -                     | Specialised table or list no app needs now |
-| `waypoint-reorder`  | Waypoint Reorder   | skip     | -                     | Specialised table or list no app needs now |
-| `list`              | List               | have     | list                  | In the kit                                 |
-| `data-table`        | Data Table         | build    | #148                  | table has no sorting, filtering or paging  |
-| `selectable-table`  | Selectable Table   | build    | #149                  | Row selection                              |
-| `description-list`  | Description List   | have     | description-list      | In the kit                                 |
-| `timeline`          | Timeline           | build    | #150                  | History views                              |
-| `kanban-board`      | Kanban Board       | build    | #152                  | Boards                                     |
-| `sortable-list`     | Sortable List      | build    | #152                  | Reorder                                    |
-| `grouped-list`      | Grouped List       | build    | #150                  | Lists by day                               |
-| `virtualized-list`  | Virtualized List   | build    | #153                  | Long histories                             |
-| `diff-viewer`       | Diff Viewer        | have     | revision-history      | In the kit                                 |
-| `expandable-row`    | Expandable Row     | skip     | -                     | Specialised table or list no app needs now |
-| `grid-list-toggle`  | Grid / List Toggle | skip     | -                     | Specialised table or list no app needs now |
-| `comparison-table`  | Comparison Table   | skip     | -                     | Specialised table or list no app needs now |
-| `activity-feed`     | Activity Feed      | build    | #150                  | Same card as timeline                      |
+| Slug                | Pattern            | Decision | Kit component or card         | Reason                                     |
+| ------------------- | ------------------ | -------- | ----------------------------- | ------------------------------------------ |
+| `column-mapping`    | Column Mapping     | skip     | -                             | Specialised table or list no app needs now |
+| `marquee-selection` | Marquee Selection  | skip     | -                             | Specialised table or list no app needs now |
+| `fill-handle`       | Fill Handle        | skip     | -                             | Specialised table or list no app needs now |
+| `waypoint-reorder`  | Waypoint Reorder   | skip     | -                             | Specialised table or list no app needs now |
+| `list`              | List               | have     | list                          | In the kit                                 |
+| `data-table`        | Data Table         | build    | #148                          | table has no sorting, filtering or paging  |
+| `selectable-table`  | Selectable Table   | have     | table/data-table (selectable) | Row selection                              |
+| `description-list`  | Description List   | have     | description-list              | In the kit                                 |
+| `timeline`          | Timeline           | build    | #150                          | History views                              |
+| `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
+| `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
+| `grouped-list`      | Grouped List       | build    | #150                          | Lists by day                               |
+| `virtualized-list`  | Virtualized List   | build    | #153                          | Long histories                             |
+| `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
+| `expandable-row`    | Expandable Row     | skip     | -                             | Specialised table or list no app needs now |
+| `grid-list-toggle`  | Grid / List Toggle | skip     | -                             | Specialised table or list no app needs now |
+| `comparison-table`  | Comparison Table   | skip     | -                             | Specialised table or list no app needs now |
+| `activity-feed`     | Activity Feed      | build    | #150                          | Same card as timeline                      |
 
 ## Special input (`special-input`, 19)
 
@@ -328,15 +328,15 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `segmented-control` | Segmented Control | have     | ui/segmented-control        | In the kit                             |
 | `switch`            | Switch            | have     | ui/switch                   | In the kit                             |
 | `checkbox`          | Checkbox          | have     | ui/checkbox                 | In the kit                             |
-| `radio-group`       | Radio Group       | build    | #186                        | No radio group in the kit; new card    |
+| `radio-group`       | Radio Group       | have     | ui/radio-group              | One of a few visible options           |
 | `select`            | Select            | have     | ui/select, ui/native-select | In the kit                             |
 | `combobox`          | Combobox          | have     | ui/combobox                 | In the kit                             |
 | `filter-chip`       | Filter Chip       | have     | toggle-chips                | In the kit                             |
 | `multi-select`      | Multi-select      | build    | #144                        | Combobox with several values           |
-| `slider`            | Slider            | build    | #186                        | No slider in the kit; new card         |
-| `range-slider`      | Range Slider      | build    | #186                        | Same new card as the slider            |
+| `slider`            | Slider            | have     | ui/slider                   | A value on a scale                     |
+| `range-slider`      | Range Slider      | have     | ui/slider                   | Two values                             |
 | `listbox`           | Listbox           | skip     | -                           | Specialised selection no app needs now |
-| `radio-card`        | Radio Card        | build    | #186                        | Same new card as the radio group       |
+| `radio-card`        | Radio Card        | have     | ui/radio-group (RadioCard)  | An option as a card                    |
 | `cascader`          | Cascader          | skip     | -                           | Specialised selection no app needs now |
 | `transfer-list`     | Transfer List     | skip     | -                           | Specialised selection no app needs now |
 
@@ -614,7 +614,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `trash`              | Trash                    | build    | #172                                      | Restore instead of delete |
 | `autosave-indicator` | Autosave Indicator       | build    | #145                                      | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | build    | #173                                      | Leave guard               |
-| `bulk-actions`       | Bulk Actions             | build    | #149                                      | Selection                 |
+| `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |
 | `version-history`    | Version History          | have     | revision-history; conflict notice in #174 | In the kit                |
 
 ## Leaving and coming back (`leave-return`, 7)
