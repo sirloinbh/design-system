@@ -682,6 +682,18 @@ The message names the shared icon to import instead.
 - States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
 - Differs from the spec: none.
 
+## TrashList
+
+- Source: `src/components/trash/trash.tsx` (exports TrashList; `trash-days.ts` has daysLeft and keptText; the backend side is in [trash-recipe.md](trash-recipe.md))
+- Use: the screen of deleted records that can still be restored. Each row has the label, how long it is still kept ("29 days left", "Last day"), Restore and Delete forever. Delete forever and the optional Empty trash (`onEmpty`) ask first with ConfirmDialog. An empty trash is an EmptyState with `role="status"`.
+- Size: List rows (44px, 48px on touch); buttons Button `sm`
+- Padding / gap: row `gap-3`; actions `gap-2`; Empty trash sits above the list with `mb-3`
+- Radius / border: inherited from List and Button
+- Text: label `text-body-sm` truncated, days left `text-caption text-muted-foreground`
+- Icon size: inherited from Button (icons are decorative; buttons carry the record name in `aria-label`)
+- States: a Restore that returns a promise blocks a second Restore until it settles; a rejection is logged and the row stays
+- Differs from the spec: none.
+
 ## DescriptionList (with DescriptionItem)
 
 - Source: `src/components/description-list/description-list.tsx`
@@ -1310,6 +1322,29 @@ The message names the shared icon to import instead.
 - Text: as DonutChart
 - Icon size: none
 - States: none; empty data shows "No data to show."
+
+## WaterfallChart
+
+- Source: `src/components/chart/money-chart.tsx` (helper `waterfallBars` in chart-data.ts)
+- Use: how a start value becomes an end value through gains and losses (a month's cash flow). A step has a `value` (negative for a loss); a `total` step is a subtotal or the end and stands on zero. The drawing is hidden from screen readers and the same numbers are a table (step, change, running total). Each step shows its sign under the bar, so green and red are not the only signal.
+- Size: plot `192px` tall; columns `w-12` (48px), the plot scrolls sideways in its frame; axis labels at the top and bottom of the value range
+- Padding / gap: columns `gap-2`; bars `inset-x-1`; figure `gap-2`
+- Radius / border: bars `rounded-sm`, at least 2px tall; baseline `border-b border-border`
+- Text: caption `text-body-sm font-medium`; values and labels `text-meta` (12px); key line `text-meta text-muted-foreground`
+- Icon size: none
+- States: gain `bg-success`, loss `bg-destructive`, total `bg-primary`; empty data shows "No data to show."; no motion
+- Differs from the spec: none.
+
+## CandlestickChart
+
+- Source: `src/components/chart/money-chart.tsx`
+- Use: price history per period with open, high, low and close (mock-trading). The price axis spans the lows to the highs with 5 % padding, not from zero. Rows that are not numbers, or whose high is below the low, are left out. A candle that closed up (close at or above open) is hollow and green; one that closed down is filled and red; the thin line is the high and the low. The same values are a table.
+- Size: plot `192px` tall; columns `w-10` (40px), scrolls sideways; body at least 2px tall, wick `w-px`
+- Padding / gap: columns `gap-2`; body `inset-x-1`
+- Radius / border: body `rounded-sm border-2`
+- Text: as WaterfallChart
+- Icon size: none
+- States: up `border-success bg-background`, down `border-destructive bg-destructive`; empty data shows "No data to show."; no motion
 - Differs from the spec: none.
 
 ## DataTable
@@ -1471,6 +1506,61 @@ The message names the shared icon to import instead.
 - Text: `text-body-sm font-medium`
 - Icon size: 16px; spins only with `motion-safe` while busy
 - States: `busy` sets `aria-disabled`, changes the text to "Regenerating" and ignores presses; focus ring and pointer cursor from Button; disabled/invalid none
+- Differs from the spec: none.
+
+## AgentSteps
+
+- Source: `src/components/ai-agent/agent-steps.tsx`
+- Size: by its container
+- Padding / gap: steps `gap-2`; icon column 16px, then `gap-x-2`
+- Radius / border: none
+- Text: label `text-body-sm font-medium`; state `text-caption text-muted-foreground`; detail `text-body-sm text-muted-foreground`; summary `text-caption`
+- Icon size: 16px (`size-4`)
+- States: pending, running (spins only with `motion-safe`), done `text-success`, failed `text-destructive`, refused; every state is also in words; the summary is a polite status region; disabled/invalid none
+- Differs from the spec: none.
+
+## ToolApproval
+
+- Source: `src/components/ai-agent/tool-approval.tsx`
+- Size: by its container
+- Padding / gap: `p-3`, `gap-3`; change list `p-2`, `gap-x-3 gap-y-1`; buttons `gap-2`
+- Radius / border: `rounded-lg border`; `destructive` uses `border-destructive/50`; change list `rounded-md bg-muted/40`
+- Text: title `text-body-sm font-medium`; summary and changes `text-body-sm`; outcome `text-caption`
+- Icon size: none
+- States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow; `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchSuggestions
+
+- Source: `src/components/search-assist/search-suggestions.tsx`
+- Size: each row at least 40px tall (48px on touch), full width
+- Padding / gap: row `px-3`, icon and text `gap-3`
+- Radius / border: row `rounded-md`
+- Text: `text-body-sm`; matched words `font-semibold`
+- Icon size: 16px (`size-4`)
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; Up, Down, Home and End move focus; empty shows `emptyMessage` in `text-body-sm text-muted-foreground`; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## RecentSearches
+
+- Source: `src/components/search-assist/recent-searches.tsx`
+- Size: row at least 40px tall (48px on touch); the remove button is an icon Button (40px, 48px on touch)
+- Padding / gap: title row `px-3`; row `px-3`, icon and text `gap-3`; `gap-1` between title and list
+- Radius / border: row `rounded-md`
+- Text: title `text-caption font-medium text-muted-foreground`; row `text-body-sm`, truncated
+- Icon size: 16px
+- States: hover `bg-accent`; focus ring; pointer cursor; arrow keys move focus; an empty list draws nothing; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## SearchTermHighlight
+
+- Source: `src/components/search-assist/search-term-highlight.tsx` (helper `splitByTerms`)
+- Size: inline with the text
+- Padding / gap: none
+- Radius / border: `rounded-sm`
+- Text: inherited; the match is `font-semibold text-foreground` on `bg-warning/30`
+- Icon size: none
+- States: matches are `<mark>` elements, so the highlight is not colour only; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
 
 # Differences still open
