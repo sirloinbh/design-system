@@ -330,6 +330,21 @@ Atlas pattern: [recurrence-picker](https://ui-pattern-atlas.pages.dev/patterns/r
 - The value is controlled (`value`, `onValueChange`). The last weekday cannot be switched off; a month day of 29 to 31 reads "(the last day in shorter months)", so the app must run it that way.
 - The picker only edits the rule. Turning a rule into dates (the next occurrences) is the app's or the server's job.
 
+## File uploads
+
+Atlas patterns: [file-upload](https://ui-pattern-atlas.pages.dev/patterns/file-upload) and [upload-queue](https://ui-pattern-atlas.pages.dev/patterns/upload-queue) (the map is [atlas-map.md](atlas-map.md); `image-cropper` stays a skip there).
+
+| Need                                | Component                                       | Behaviour                                                                                                                                                                                  |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One English "Choose file" button    | `FileField`                                     | The real file input stays in the page for the keyboard and screen readers; `onFiles` gets the chosen files                                                                                 |
+| Take files by drop, paste or button | `FileUpload` (`file-upload/`)                   | A dashed zone with the button inside; `accept`, `maxSize`, `maxFiles` and `currentCount` are the rules; good files go to `onFiles`, the rest are listed with a reason and go to `onReject` |
+| Show what is uploading              | `UploadQueue`                                   | One row per `UploadItem`: a picture for an image, the size, a progress bar while `uploading`, the failure reason with a Retry, and a Remove                                                |
+| Check files yourself                | `validateFiles`, `matchesAccept`, `formatBytes` | The pure helpers behind the zone                                                                                                                                                           |
+
+- The app owns the queue: it adds an `UploadItem` (`id`, `file`, `status`, `progress`, `error`) for each accepted file, does the upload, and updates the item. The kit does no networking.
+- Drop and paste are shortcuts; the button is always there, so keyboard and touch work the same.
+- A failure reason is announced (`role="alert"`). Messages are short English phrases.
+
 ## Settings list, theme switcher and notification settings
 
 Atlas patterns: [settings-list](https://ui-pattern-atlas.pages.dev/patterns/settings-list), [theme-switcher](https://ui-pattern-atlas.pages.dev/patterns/theme-switcher) and [notification-settings](https://ui-pattern-atlas.pages.dev/patterns/notification-settings) (the map is [atlas-map.md](atlas-map.md)).

@@ -86,7 +86,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | ------------------- | ----------------- | -------- | ---------------------------------------------- | ----------------------------------- |
 | `chart-brushing`    | Chart Brushing    | build    | #160                                           | Range filter linked to a list       |
 | `gantt-chart`       | Gantt Chart       | skip     | -                                              | Specialised chart no app needs now  |
-| `candlestick-chart` | Candlestick Chart | build    | #159                                           | mock-trading                        |
+| `candlestick-chart` | Candlestick Chart | have     | chart/money-chart                              | mock-trading                        |
 | `choropleth-map`    | Choropleth Map    | skip     | -                                              | Specialised chart no app needs now  |
 | `bar-chart`         | Bar Chart         | build    | #155                                           | Extend chart                        |
 | `line-chart`        | Line Chart        | have     | chart (LineChart); tooltips and tables in #155 | In the kit                          |
@@ -105,7 +105,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `area-chart`        | Area Chart        | build    | #155                                           | Extend chart                        |
 | `histogram`         | Histogram         | skip     | -                                              | Specialised chart no app needs now  |
 | `treemap`           | Treemap           | skip     | -                                              | Specialised chart no app needs now  |
-| `waterfall-chart`   | Waterfall Chart   | build    | #159                                           | Money apps                          |
+| `waterfall-chart`   | Waterfall Chart   | have     | chart/money-chart                              | Money apps                          |
 | `box-plot`          | Box Plot          | skip     | -                                              | Specialised chart no app needs now  |
 | `bullet-chart`      | Bullet Chart      | have     | chart/goal-chart                               | Bar, target, bands                  |
 | `waffle-chart`      | Waffle Chart      | build    | #158                                           | Shares                              |
@@ -302,12 +302,12 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | Slug                  | Pattern             | Decision | Kit component or card               | Reason                                              |
 | --------------------- | ------------------- | -------- | ----------------------------------- | --------------------------------------------------- |
 | `seat-map`            | Seat Map            | skip     | -                                   | Booking, design or niche input the apps do not have |
-| `upload-queue`        | Upload Queue        | build    | #147                                | Part of file upload                                 |
+| `upload-queue`        | Upload Queue        | have     | file-upload/upload-queue            | Part of file upload                                 |
 | `fare-calendar`       | Fare Calendar       | skip     | -                                   | Booking, design or niche input the apps do not have |
 | `stay-availability`   | Stay Availability   | skip     | -                                   | Booking, design or niche input the apps do not have |
 | `time-zone-converter` | Time Zone Converter | skip     | -                                   | Booking, design or niche input the apps do not have |
 | `date-picker`         | Date Picker         | have     | ui/date-field                       | Calendar popup                                      |
-| `file-upload`         | File Upload         | build    | #147                                | file-field has no queue                             |
+| `file-upload`         | File Upload         | have     | file-upload/file-upload             | Drop, paste and a queue                             |
 | `date-range-picker`   | Date Range Picker   | have     | ui/date-range-field                 | Periods                                             |
 | `time-picker`         | Time Picker         | have     | ui/date-field (TimeField)           | Times                                               |
 | `calendar`            | Calendar            | have     | month-calendar                      | In the kit                                          |

@@ -1035,6 +1035,27 @@ The message names the shared icon to import instead.
 - Text: unit and labels `text-body-sm`; summary sentence `text-body-sm text-muted-foreground`
 - Icon size: the number input's − and + icons, inherited
 - States: interval and month-day fields keep what is typed until blur; the last weekday cannot be switched off; disabled turns every control off; invalid/loading none
+
+## FileUpload
+
+- Source: `src/components/file-upload/file-upload.tsx` (helpers `src/components/file-upload/upload-files.ts`)
+- Size: the zone grows with its content; the button is FileField (`min-h-10` 40px / `pointer-coarse:min-h-12` 48px)
+- Padding / gap: zone `p-4`, `gap-2`; root `gap-2`; rejected list `gap-1`
+- Radius / border: zone `rounded-md border border-dashed border-input`
+- Text: prompt `text-body-sm`; rules hint `text-caption text-muted-foreground`; rejected list `text-body-sm text-destructive`
+- Icon size: UploadIcon `size-6` 24px
+- States: dragging over `border-primary bg-accent` (`data-over`); disabled `opacity-50` and takes no files; rejected files listed with `role="alert"`; invalid/loading none
+- Differs from the spec: none.
+
+## UploadQueue
+
+- Source: `src/components/file-upload/upload-queue.tsx`
+- Size: rows by content; preview `size-10` 40px; Retry and Remove are icon buttons `size-10` / `pointer-coarse:size-12`; progress bar `h-2`
+- Padding / gap: row `p-3`, `gap-3`; text column `gap-1`; list `gap-2`
+- Radius / border: row `rounded-md border`; preview `rounded-sm border`
+- Text: name `text-body-sm font-medium`; size `text-body-sm text-muted-foreground`; status `text-caption`
+- Icon size: RetryIcon and CloseIcon inherited from the icon button
+- States: queued "Waiting", uploading with the bar and percent, done "Uploaded", error `text-destructive` with the reason and `role="alert"`; no preview for a non-image; hover/focus inherited from Button; disabled/invalid none
 - Differs from the spec: none.
 
 ## AppSwitcher
@@ -1309,6 +1330,30 @@ The message names the shared icon to import instead.
 - Text: value `text-title font-semibold tabular-nums` in the middle; caption `text-body-sm text-muted-foreground`
 - Icon size: none
 - States: zero draws only the track; a value past the scale is clamped; no motion
+- Differs from the spec: none.
+
+## WaterfallChart
+
+- Source: `src/components/chart/money-chart.tsx` (helper `waterfallBars` in chart-data.ts)
+- Use: how a start value becomes an end value through gains and losses (a month's cash flow). A step has a `value` (negative for a loss); a `total` step is a subtotal or the end and stands on zero. The drawing is hidden from screen readers and the same numbers are a table (step, change, running total). Each step shows its sign under the bar, so green and red are not the only signal.
+- Size: plot `192px` tall; columns `w-12` (48px), the plot scrolls sideways in its frame; axis labels at the top and bottom of the value range
+- Padding / gap: columns `gap-2`; bars `inset-x-1`; figure `gap-2`
+- Radius / border: bars `rounded-sm`, at least 2px tall; baseline `border-b border-border`
+- Text: caption `text-body-sm font-medium`; values and labels `text-meta` (12px); key line `text-meta text-muted-foreground`
+- Icon size: none
+- States: gain `bg-success`, loss `bg-destructive`, total `bg-primary`; empty data shows "No data to show."; no motion
+- Differs from the spec: none.
+
+## CandlestickChart
+
+- Source: `src/components/chart/money-chart.tsx`
+- Use: price history per period with open, high, low and close (mock-trading). The price axis spans the lows to the highs with 5 % padding, not from zero. Rows that are not numbers, or whose high is below the low, are left out. A candle that closed up (close at or above open) is hollow and green; one that closed down is filled and red; the thin line is the high and the low. The same values are a table.
+- Size: plot `192px` tall; columns `w-10` (40px), scrolls sideways; body at least 2px tall, wick `w-px`
+- Padding / gap: columns `gap-2`; body `inset-x-1`
+- Radius / border: body `rounded-sm border-2`
+- Text: as WaterfallChart
+- Icon size: none
+- States: up `border-success bg-background`, down `border-destructive bg-destructive`; empty data shows "No data to show."; no motion
 - Differs from the spec: none.
 
 ## DataTable
