@@ -92,12 +92,60 @@ export function totals(series: ChartSeries[], count: number) {
   );
 }
 
-export type BrushRange = { start: number; end: number };
+export type Slice = { label: string; value: number; percent: number; note?: string };
 
-/** The count and the sum of the points inside the range (the whole set when there is no range). Gaps count as 0. */
-export function brushTotals(data: ChartPoint[], range: BrushRange | null) {
-  const picked = range ? data.slice(range.start, range.end + 1) : data;
-  return { count: picked.length, sum: picked.reduce((n, p) => n + (p.value ?? 0), 0) };
+/**
+ * The slices of a whole (#158): negative, missing and zero values are left out, the rest are sorted largest first.
+ * More than `limit` slices keep the largest `limit - 1` and add the rest as one "Other" slice, so a chart never needs more
+ * colours than the theme has. `percent` is rounded so the slices add up to exactly 100.
+ */
+export function sliceShares(points: ChartPoint[], limit = 5): Slice[] {
+  const kept = points
+    .filter(
+      (p): p is ChartPoint & { value: number } => Number.isFinite(p.value) && (p.value ?? 0) > 0,
+    )
+    .sort((a, b) => b.value - a.value);
+  const merged =
+    kept.length > limit
+      ? [
+          ...kept.slice(0, limit - 1),
+          {
+            label: 'Other',
+            value: kept.slice(limit - 1).reduce((sum, p) => sum + p.value, 0),
+            note: undefined,
+          },
+        ]
+      : kept;
+  const total = merged.reduce((sum, p) => sum + p.value, 0);
+  const percents = largestRemainder(
+    merged.map((p) => p.value),
+    total,
+    100,
+  );
+  return merged.map((p, i) => ({
+    label: p.label,
+    value: p.value,
+    percent: percents[i],
+    note: p.note,
+  }));
+}
+
+/** Splits `parts` whole units over the values in proportion, so the counts always add up to `parts` (largest remainder). */
+export function largestRemainder(values: number[], total: number, parts: number) {
+  if (total <= 0) return values.map(() => 0);
+  const exact = values.map((v) => (v / total) * parts);
+  const counts = exact.map(Math.floor);
+  let left = parts - counts.reduce((a, b) => a + b, 0);
+  exact
+    .map((x, i) => ({ i, rest: x - Math.floor(x) }))
+    .sort((a, b) => b.rest - a.rest)
+    .forEach(({ i }) => {
+      if (left > 0) {
+        counts[i] += 1;
+        left -= 1;
+      }
+    });
+  return counts;
 }
 
 export type WaterfallStep = {
@@ -128,4 +176,12 @@ export function waterfallBars(steps: WaterfallStep[]): WaterfallBar[] {
     sum += step.value;
     return { label: step.label, from, to: sum, change: step.value, total: false };
   });
+}
+
+export type BrushRange = { start: number; end: number };
+
+/** The count and the sum of the points inside the range (the whole set when there is no range). Gaps count as 0. */
+export function brushTotals(data: ChartPoint[], range: BrushRange | null) {
+  const picked = range ? data.slice(range.start, range.end + 1) : data;
+  return { count: picked.length, sum: picked.reduce((n, p) => n + (p.value ?? 0), 0) };
 }

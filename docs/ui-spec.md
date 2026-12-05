@@ -1334,6 +1334,29 @@ The message names the shared icon to import instead.
 - States: selected bars sit on `bg-accent`; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
 - Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters.
 
+## DonutChart
+
+- Source: `src/components/chart/share-chart.tsx` (helpers `sliceShares`, `largestRemainder` in chart-data.ts)
+- Use: shares of one whole, up to five slices (spending by category). Slices sort largest first; more than `limit` merge into "Other"; zero, negative and missing values are left out; percents add up to exactly 100. The ring is decoration (`aria-hidden`); a list under it names every slice with its value and percent, so colour is not the only signal, and the markers also differ in shape. Total in the middle.
+- Size: ring fills the parent up to `max-w-48` (192px), 14 units thick in a 100 unit view box; list `gap-1`
+- Padding / gap: figure `gap-3`
+- Radius / border: slices are arcs with a thin gap between them; track `stroke-accent`
+- Text: caption `text-body-sm font-medium`; total `text-title font-semibold tabular-nums` with "Total" in `text-caption`; list `text-body-sm`, values `text-muted-foreground tabular-nums`
+- Icon size: none
+- States: none; empty data shows "No data to show."; no motion
+- Differs from the spec: none. Use WaffleChart when exact percents matter more than the look.
+
+## WaffleChart
+
+- Source: `src/components/chart/share-chart.tsx`
+- Use: the same data as DonutChart as 100 squares, one per percent, so a slice's squares are its percent. Same list under it.
+- Size: grid fills the parent up to `max-w-60` (240px), 10 columns, squares `aspect-square`
+- Padding / gap: grid `gap-1`; figure `gap-3`
+- Radius / border: squares rounded, square or `rounded-sm` by slice
+- Text: as DonutChart
+- Icon size: none
+- States: none; empty data shows "No data to show."
+
 ## WaterfallChart
 
 - Source: `src/components/chart/money-chart.tsx` (helper `waterfallBars` in chart-data.ts)
@@ -1605,6 +1628,50 @@ The message names the shared icon to import instead.
 - Text: label `text-body-sm font-medium`
 - Icon size: 16px chevron from NativeSelect
 - States: native select (focus ring and pointer cursor from NativeSelect); disabled/invalid/loading none
+- Differs from the spec: none.
+
+## ChatInterface
+
+- Source: `src/components/ai-chat/chat-interface.tsx`
+- Size: message bubble at most 85% of the list width; the list scrolls inside the height its container gives
+- Padding / gap: bubble `px-3 py-2`; list `gap-4`; name and bubble `gap-1`
+- Radius / border: bubble `rounded-lg`; the assistant bubble has a border and `bg-muted/40`, the owner bubble is `bg-primary`
+- Text: sender name `text-caption text-muted-foreground`; message `text-body-sm`
+- Icon size: none
+- States: role `log` with `aria-live="polite"`; follows the newest text unless scrolled up more than 48px; `streaming` puts a caret on the last assistant message; `thinking` shows ThinkingIndicator; empty shows the `empty` content; disabled/invalid none
+- Differs from the spec: none.
+
+## StreamingText
+
+- Source: `src/components/ai-chat/streaming-text.tsx`
+- Size: by its container
+- Padding / gap: none
+- Radius / border: none
+- Text: `text-body-sm`, line breaks kept (`whitespace-pre-wrap`)
+- Icon size: none (the caret is 2px wide and 1em tall)
+- States: `streaming` adds the caret and `aria-busy`; the caret pulses only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## ThinkingIndicator
+
+- Source: `src/components/ai-chat/thinking-indicator.tsx`
+- Size: three dots of 6px (`size-1.5`) and the label
+- Padding / gap: dots `gap-1`; dots and label `gap-2`
+- Radius / border: dots are round
+- Text: `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: role `status` with the label in words; the dots pulse only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## PromptInput
+
+- Source: `src/components/ai-chat/prompt-input.tsx`
+- Size: the Textarea (2 rows, grows with its text, 40px minimum, 48px on touch) and a Button `icon` (40px, 48px on touch) or a Button `sm` for Stop
+- Padding / gap: `gap-2`, aligned to the bottom edge
+- Radius / border: inherited from Textarea and Button
+- Text: inherited `text-body-sm`
+- Icon size: the send icon 16px
+- States: Enter sends, Shift+Enter adds a line, Enter while an input method composes only confirms; empty text is not sent; `busy` with `onStop` turns Send into Stop; `busy` without it keeps Send inert (`aria-disabled`); `disabled` disables the field; focus ring from the controls
 - Differs from the spec: none.
 
 # Differences still open
