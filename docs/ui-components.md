@@ -278,6 +278,23 @@ Atlas patterns: [command-palette](https://ui-pattern-atlas.pages.dev/patterns/co
 - Every command must also be reachable another way (a menu or a button); the palette is a shortcut, not the only door.
 - Command labels are short English phrases that start with a verb or "Go to".
 
+## Motion (#163)
+
+Atlas patterns: [page-transition](https://ui-pattern-atlas.pages.dev/patterns/page-transition), [expand-collapse-motion](https://ui-pattern-atlas.pages.dev/patterns/expand-collapse-motion), [stagger](https://ui-pattern-atlas.pages.dev/patterns/stagger), [fade](https://ui-pattern-atlas.pages.dev/patterns/fade), [slide](https://ui-pattern-atlas.pages.dev/patterns/slide), [spring](https://ui-pattern-atlas.pages.dev/patterns/spring) and [ease-in-out](https://ui-pattern-atlas.pages.dev/patterns/ease-in-out) (the map is [atlas-map.md](atlas-map.md)).
+
+| Need                                   | Component                          | Use it for                                                                              |
+| -------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------- |
+| One block that appears                 | `Reveal` (`motion/reveal`)         | `variant`: `fade`, `slide-up`, `slide-down`, `slide-start`, `slide-end`, `pop` (spring) |
+| A list or group that appears in order  | `Stagger` (`motion/reveal`)        | Each child enters one step after the one before; `as="ul"` keeps list semantics         |
+| A new screen after navigation          | `PageTransition` (`motion/reveal`) | Wrap the routed content and pass the path as `routeKey`                                 |
+| A block that opens and closes in place | `Collapse` (`motion/collapse`)     | Content under a button you own; for a plain question and answer use `Disclosure`        |
+
+- The durations and eases are the tokens `--duration-fast|normal|slow`, `--ease-in`, `--ease-out`, `--ease-in-out`, `--ease-spring`, `--stagger-step` and `--slide-distance` ([design-tokens.md](design-tokens.md)). Enter with ease-out, leave with ease-in, move between two places with ease-in-out, and use the spring only for a small pop that confirms an action.
+- Under `prefers-reduced-motion` the tokens turn the durations to 0 and every component removes its animation, so content just appears. Nothing is hidden before it animates, so screen readers and the keyboard order do not change.
+- `Collapse` needs a trigger from the caller with `aria-expanded` and `aria-controls`. A closed block is `inert` and `aria-hidden`, so its buttons cannot be focused.
+- `PageTransition` animates only the entering screen: the old one is replaced at once. `Stagger` waits at most 8 steps, so a long list does not appear late.
+- Not built: micro-interaction, shake on error, bounce and other decorative motion (the atlas map explains each skip).
+
 ## Touch targets
 
 - Button, Input, NativeSelect and the Select trigger are 40px tall on a desktop (`h-10`; Button `sm` is `h-9`, `lg` is `h-12`, `icon` is `size-10`) and at least 48px on touch screens (`pointer-coarse:min-h-12`, icon `size-12`) (user decision, 2026-11-26, #1125).
