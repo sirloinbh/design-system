@@ -1233,6 +1233,50 @@ The message names the shared icon to import instead.
 - States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
 
+## ChatInterface
+
+- Source: `src/components/ai-chat/chat-interface.tsx`
+- Size: message bubble at most 85% of the list width; the list scrolls inside the height its container gives
+- Padding / gap: bubble `px-3 py-2`; list `gap-4`; name and bubble `gap-1`
+- Radius / border: bubble `rounded-lg`; the assistant bubble has a border and `bg-muted/40`, the owner bubble is `bg-primary`
+- Text: sender name `text-caption text-muted-foreground`; message `text-body-sm`
+- Icon size: none
+- States: role `log` with `aria-live="polite"`; follows the newest text unless scrolled up more than 48px; `streaming` puts a caret on the last assistant message; `thinking` shows ThinkingIndicator; empty shows the `empty` content; disabled/invalid none
+- Differs from the spec: none.
+
+## StreamingText
+
+- Source: `src/components/ai-chat/streaming-text.tsx`
+- Size: by its container
+- Padding / gap: none
+- Radius / border: none
+- Text: `text-body-sm`, line breaks kept (`whitespace-pre-wrap`)
+- Icon size: none (the caret is 2px wide and 1em tall)
+- States: `streaming` adds the caret and `aria-busy`; the caret pulses only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## ThinkingIndicator
+
+- Source: `src/components/ai-chat/thinking-indicator.tsx`
+- Size: three dots of 6px (`size-1.5`) and the label
+- Padding / gap: dots `gap-1`; dots and label `gap-2`
+- Radius / border: dots are round
+- Text: `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: role `status` with the label in words; the dots pulse only with `motion-safe`; disabled/invalid none
+- Differs from the spec: none.
+
+## PromptInput
+
+- Source: `src/components/ai-chat/prompt-input.tsx`
+- Size: the Textarea (2 rows, grows with its text, 40px minimum, 48px on touch) and a Button `icon` (40px, 48px on touch) or a Button `sm` for Stop
+- Padding / gap: `gap-2`, aligned to the bottom edge
+- Radius / border: inherited from Textarea and Button
+- Text: inherited `text-body-sm`
+- Icon size: the send icon 16px
+- States: Enter sends, Shift+Enter adds a line, Enter while an input method composes only confirms; empty text is not sent; `busy` with `onStop` turns Send into Stop; `busy` without it keeps Send inert (`aria-disabled`); `disabled` disables the field; focus ring from the controls
+- Differs from the spec: none.
+
 # Differences still open
 
 The kit now follows the spec except for the places below. Everything else that the first version of this page listed (heights, press areas, cursors, type scale tokens, raw colors and sizes, focus and invalid looks, text size on touch, titles, `StatCard`) was fixed in #69, and `AppShell` in #99.
