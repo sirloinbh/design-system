@@ -704,6 +704,17 @@ The message names the shared icon to import instead.
 - States: default; hover none; focus summary `ring-[3px] ring-ring/50` (`outline-none`); open chevron rotated; disabled/invalid/loading/selected none
 - Differs from the spec: summary has `cursor-pointer` (ok). Hover is not styled (siblings List/Button show `hover:bg-accent`): inconsistent (disclosure.tsx:38).
 
+## Motion (Reveal, Stagger, PageTransition, Collapse)
+
+- Source: `src/components/motion/reveal.tsx`, `src/components/motion/collapse.tsx`
+- Size: none of their own; they wrap the content
+- Padding / gap: none; the caller sets them
+- Radius / border: none
+- Text: none; inherits
+- Motion: `duration-[var(--duration-normal)]` with `ease-[var(--ease-out)]` (`pop`: `ease-[var(--ease-spring)]`); stagger delay `calc(var(--stagger-step) * n)`, n up to 8; `Collapse` moves `grid-template-rows` 0fr to 1fr and opacity with `ease-[var(--ease-in-out)]`
+- States: `Collapse` open or closed (closed: `inert`, `aria-hidden`, `opacity-0`); reduced motion removes the animation (`motion-reduce:animate-none`, `motion-reduce:transition-none`); others none
+- Differs from the spec: none.
+
 ## ExternalLink
 
 - Source: `src/components/external-link/external-link.tsx` (helper: web-link.ts `safeWebUrl`)
@@ -869,6 +880,27 @@ The message names the shared icon to import instead.
 - Icon size: the passed icon in a `p-2` chip, as in StatCard; sparkline last point radius 2
 - States: change tone `good` `text-success`, `bad` `text-destructive`, `neutral` `text-muted-foreground`; no hover, focus or animation (not interactive); disabled/invalid/loading none
 - Differs from the spec: none.
+
+## ResponsiveGrid
+
+- Source: `src/components/dashboard/grids.tsx`
+- Size: columns 1 / 2 (sm) / 3 (lg) / 4 (xl) by `columns`; also exports BentoGrid and BentoItem
+- Padding / gap: `gap-[var(--stack-gap)]` (12px, 16px from sm)
+- Radius / border: none
+- Text: none
+- Icon size: none
+- States: none; BentoGrid rows `auto-rows-[minmax(8rem,auto)]`, 1 / 2 / 4 columns, spans from sm
+- Differs from the spec: none.
+
+## DashboardLayout
+
+- Source: `src/components/dashboard/dashboard-layout.tsx`
+- Size: full width; also exports DashboardSection
+- Padding / gap: layout `gap-[var(--section-gap)]`; section `gap-[var(--stack-gap)]`; heading block `gap-1`
+- Radius / border: none
+- Text: heading `text-title`; description `text-body-sm text-muted-foreground`
+- Icon size: none
+- States: none; each section is a region named by its heading
 
 ## StickyActionBar
 
