@@ -14,6 +14,7 @@ import {
   runs,
   totals,
 } from './chart-data';
+import { lookOf } from './chart-looks';
 
 // Small charts drawn without a charting library (#1176, #155): line, area, bar and stacked bar, with one or more series,
 // a fixed or non-zero axis, gaps, a range band, status colours and a tooltip. Labels are HTML text, so the 12px floor
@@ -21,41 +22,6 @@ import {
 // figure with a caption and the same values as a table: the table is read by screen readers (or shown, with
 // `showTable`), and ChartBoundary shows it when the chart cannot be drawn. The drawn part is hidden from screen readers,
 // so values are not read twice; the tooltip follows the pointer (mouse, touch and pen).
-
-type Look = { bar: string; line: string; fill: string; dash?: string; shape: string };
-
-// Series differ by colour, line dash and marker shape, so they stay apart without colour vision.
-const looks: Look[] = [
-  { bar: 'bg-primary', line: 'stroke-primary', fill: 'fill-primary/20', shape: 'rounded-full' },
-  {
-    bar: 'bg-success',
-    line: 'stroke-success',
-    fill: 'fill-success/20',
-    dash: '6 4',
-    shape: 'rounded-none',
-  },
-  {
-    bar: 'bg-warning',
-    line: 'stroke-warning',
-    fill: 'fill-warning/20',
-    dash: '2 3',
-    shape: 'rotate-45 rounded-none',
-  },
-  {
-    bar: 'bg-destructive',
-    line: 'stroke-destructive',
-    fill: 'fill-destructive/20',
-    dash: '10 3 2 3',
-    shape: 'rounded-sm',
-  },
-  {
-    bar: 'bg-muted-foreground',
-    line: 'stroke-muted-foreground',
-    fill: 'fill-muted-foreground/20',
-    shape: 'rounded-full',
-  },
-];
-const lookOf = (index: number) => looks[index % looks.length];
 
 const statusBar: Record<ChartStatus, string | undefined> = {
   normal: undefined,
