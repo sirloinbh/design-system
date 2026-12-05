@@ -1026,6 +1026,28 @@ The message names the shared icon to import instead.
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
+## FileUpload
+
+- Source: `src/components/file-upload/file-upload.tsx` (helpers `src/components/file-upload/upload-files.ts`)
+- Size: the zone grows with its content; the button is FileField (`min-h-10` 40px / `pointer-coarse:min-h-12` 48px)
+- Padding / gap: zone `p-4`, `gap-2`; root `gap-2`; rejected list `gap-1`
+- Radius / border: zone `rounded-md border border-dashed border-input`
+- Text: prompt `text-body-sm`; rules hint `text-caption text-muted-foreground`; rejected list `text-body-sm text-destructive`
+- Icon size: UploadIcon `size-6` 24px
+- States: dragging over `border-primary bg-accent` (`data-over`); disabled `opacity-50` and takes no files; rejected files listed with `role="alert"`; invalid/loading none
+- Differs from the spec: none.
+
+## UploadQueue
+
+- Source: `src/components/file-upload/upload-queue.tsx`
+- Size: rows by content; preview `size-10` 40px; Retry and Remove are icon buttons `size-10` / `pointer-coarse:size-12`; progress bar `h-2`
+- Padding / gap: row `p-3`, `gap-3`; text column `gap-1`; list `gap-2`
+- Radius / border: row `rounded-md border`; preview `rounded-sm border`
+- Text: name `text-body-sm font-medium`; size `text-body-sm text-muted-foreground`; status `text-caption`
+- Icon size: RetryIcon and CloseIcon inherited from the icon button
+- States: queued "Waiting", uploading with the bar and percent, done "Uploaded", error `text-destructive` with the reason and `role="alert"`; no preview for a non-image; hover/focus inherited from Button; disabled/invalid none
+- Differs from the spec: none.
+
 ## AppSwitcher
 
 - Source: `src/components/layout/app-switcher.tsx`
