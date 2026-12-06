@@ -7,7 +7,11 @@ import { Label } from '../../src/components/ui/label';
 import { Switch } from '../../src/components/ui/switch';
 import { Textarea } from '../../src/components/ui/textarea';
 
-const meta = { title: 'Components/Inputs', parameters: { layout: 'padded' } } satisfies Meta;
+const meta = {
+  id: 'components-inputs',
+  title: 'Components/Text input/Inputs',
+  parameters: { layout: 'padded' },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

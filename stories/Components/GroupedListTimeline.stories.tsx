@@ -5,7 +5,9 @@ import { ListItem, ListItemActions } from '../../src/components/list/list';
 import { Timeline, TimelineItem } from '../../src/components/list/timeline';
 
 const meta = {
-  title: 'Components/Grouped list and timeline',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-grouped-list-and-timeline',
+  title: 'Components/Lists and tables/Grouped list and timeline',
   decorators: [
     (Story) => (
       <div className="w-96 max-w-full">

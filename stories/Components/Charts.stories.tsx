@@ -19,7 +19,9 @@ const week = [
 ];
 
 const meta = {
-  title: 'Components/Charts',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-charts',
+  title: 'Components/Data visualization/Charts',
   component: BarChart,
   args: { title: 'Minutes per day', valueLabel: 'Minutes', data: week },
   // The story canvas centres and shrink-wraps its content; a chart needs a width to draw in.

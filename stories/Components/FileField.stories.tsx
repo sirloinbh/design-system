@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileField } from '../../src/components/file-field/file-field';
 
 const meta = {
-  title: 'Components/FileField',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-filefield',
+  title: 'Components/Special input/FileField',
   component: FileField,
   args: { onFiles: () => {} },
 } satisfies Meta<typeof FileField>;

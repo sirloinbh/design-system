@@ -7,7 +7,9 @@ import { ThemeSwitcher } from '../../src/components/settings/theme-switcher';
 import { Switch } from '../../src/components/ui/switch';
 
 const meta = {
-  title: 'Components/Settings',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-settings',
+  title: 'Components/Settings and permissions/Settings',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

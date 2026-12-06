@@ -14,7 +14,10 @@ const days = [
   { label: 'Sun', value: 21000 },
 ];
 
-const meta = { title: 'Components/Brush chart' } satisfies Meta;
+const meta = {
+  id: 'components-brush-chart',
+  title: 'Components/Data visualization/Brush chart',
+} satisfies Meta;
 
 export default meta;
 

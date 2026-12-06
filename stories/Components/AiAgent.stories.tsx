@@ -4,7 +4,9 @@ import { AgentSteps } from '../../src/components/ai-agent/agent-steps';
 import { ToolApproval } from '../../src/components/ai-agent/tool-approval';
 
 const meta = {
-  title: 'Components/AiAgent',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-aiagent',
+  title: 'Components/AI/AiAgent',
   decorators: [
     (Story) => (
       <div className="max-w-md">

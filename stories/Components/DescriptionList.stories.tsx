@@ -6,7 +6,9 @@ import {
 } from '../../src/components/description-list/description-list';
 
 const meta = {
-  title: 'Components/DescriptionList',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-descriptionlist',
+  title: 'Components/Lists and tables/DescriptionList',
   component: DescriptionList,
   args: { 'aria-label': 'Body measurements' },
   render: (args) => (

@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BulletChart, Gauge } from '../../src/components/chart/goal-chart';
 
 const meta = {
-  title: 'Components/Goal charts',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-goal-charts',
+  title: 'Components/Data visualization/Goal charts',
   decorators: [
     (Story) => (
       <div className="w-96 max-w-full">

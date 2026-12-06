@@ -9,7 +9,8 @@ import { Button } from '../../src/components/ui/button';
 // The checkmark draws in, confetti bursts once, and both stay still under reduced motion. The showcase screenshots disable
 // animations, so they capture the settled state (the checkmark complete, no confetti pieces left).
 const meta = {
-  title: 'Components/Success',
+  id: 'components-success',
+  title: 'Components/Completion and reward/Success',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

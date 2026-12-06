@@ -26,6 +26,7 @@ import {
   weekdayOf,
 } from './date-fields';
 import { Input } from './input';
+import { popupClass } from './overlay-styles';
 
 // An English date and time field (#1138). The browser's own date and time inputs write their parts
 // and calendar in the browser's language (the year / month / day labels follow it), and `lang` does not change that. These
@@ -39,8 +40,6 @@ type FieldProps = Omit<
   'value' | 'onChange' | 'type' | 'min' | 'max' | 'aria-label' | 'children' | 'children'
 >;
 
-const popoverClass =
-  'z-[var(--z-popover)] rounded-md border bg-popover p-3 text-popover-foreground shadow-md outline-none';
 const cell =
   'flex size-10 cursor-pointer items-center justify-center rounded-md text-body-sm outline-none pointer-coarse:size-12 hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 group-aria-selected:bg-primary group-aria-selected:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:underline';
 
@@ -212,7 +211,7 @@ function PickerField({
           align="start"
           sideOffset={4}
           aria-label={icon === 'calendar' ? 'Calendar' : 'Time list'}
-          className={popoverClass}
+          className={popupClass}
         >
           {children(() => setOpen(false))}
         </PopoverPrimitive.Content>

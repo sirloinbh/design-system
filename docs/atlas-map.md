@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 125, build 61, skip 259.
+- **Totals.** have 138, build 49, skip 258.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -15,14 +15,14 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------------- | ------------------------ | -------- | --------------------------------- | ---------------------------------------------------------------------------- |
 | `drawer`                   | Drawer                   | have     | ui/drawer, ui/sheet               | In the kit                                                                   |
 | `modal-dialog`             | Modal Dialog             | have     | ui/dialog, responsive-modal       | In the kit                                                                   |
-| `popover`                  | Popover                  | build    | #136                              | No shared popover yet                                                        |
-| `tooltip`                  | Tooltip                  | build    | #136                              | No shared tooltip yet                                                        |
+| `popover`                  | Popover                  | have     | ui/popover                        | Shared popover                                                               |
+| `tooltip`                  | Tooltip                  | have     | ui/tooltip                        | Shared tooltip                                                               |
 | `bottom-sheet`             | Bottom Sheet             | build    | #134                              | ui/drawer is the draggable sheet; the card adds the phone and desktop switch |
 | `dropdown-menu`            | Dropdown Menu            | have     | ui/dropdown-menu                  | In the kit                                                                   |
 | `alert-dialog`             | Alert Dialog             | have     | ui/confirm-dialog                 | In the kit                                                                   |
-| `context-menu`             | Context Menu             | build    | #136                              | Same card as popover and tooltip                                             |
+| `context-menu`             | Context Menu             | have     | ui/context-menu                   | Right click or long press menu                                               |
 | `command-palette`          | Command Palette          | build    | #135                              | The app search dialog grows into a palette                                   |
-| `hover-card`               | Hover Card               | build    | #136                              | Pointer-only preview; lowest priority                                        |
+| `hover-card`               | Hover Card               | have     | ui/hover-card                     | Pointer-only preview                                                         |
 | `confirmation-dialog`      | Confirmation Dialog      | have     | ui/confirm-dialog, confirm-delete | In the kit                                                                   |
 | `keyboard-shortcuts-modal` | Keyboard Shortcuts Modal | build    | #135                              | Shortcut help for the palette                                                |
 | `dim`                      | Dim                      | skip     | -                                 | Part of dialog and sheet, not a pattern to pick                              |
@@ -156,7 +156,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | -------------------- | ------------------ | -------- | ----------------------------- | -------------------------------------- |
 | `pull-to-refresh`    | Pull to Refresh    | have     | touch-actions/pull-to-refresh | In the kit                             |
 | `swipe-to-delete`    | Swipe to Delete    | have     | touch-actions/swipe-to-delete | In the kit                             |
-| `drag-and-drop`      | Drag and Drop      | build    | #152                          | Sortable list and kanban               |
+| `drag-and-drop`      | Drag and Drop      | have     | sortable/sortable             | Grip, pointer and keyboard             |
 | `long-press`         | Long Press         | have     | touch-actions/use-long-press  | In the kit                             |
 | `swipe-to-dismiss`   | Swipe to Dismiss   | build    | #134                          | Part of the bottom sheet               |
 | `pinch-to-zoom`      | Pinch to Zoom      | skip     | -                             | No screen needs this touch gesture now |
@@ -287,8 +287,8 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `selectable-table`  | Selectable Table   | have     | table/data-table (selectable) | Row selection                              |
 | `description-list`  | Description List   | have     | description-list              | In the kit                                 |
 | `timeline`          | Timeline           | have     | list/timeline                 | History views                              |
-| `kanban-board`      | Kanban Board       | build    | #152                          | Boards                                     |
-| `sortable-list`     | Sortable List      | build    | #152                          | Reorder                                    |
+| `kanban-board`      | Kanban Board       | have     | sortable/sortable             | KanbanBoard, cross-column moves            |
+| `sortable-list`     | Sortable List      | have     | sortable/sortable             | SortableList, reorder                      |
 | `grouped-list`      | Grouped List       | have     | list/grouped-list             | Lists by day                               |
 | `virtualized-list`  | Virtualized List   | have     | long-list/virtualized-list    | In the kit                                 |
 | `diff-viewer`       | Diff Viewer        | have     | revision-history              | In the kit                                 |
@@ -356,7 +356,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `tag-input`          | Tag Input                   | build    | #144                           | Tags                                                 |
 | `multi-step-form`    | Multi-step Form             | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `floating-label`     | Floating Label              | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
-| `inline-edit`        | Inline Edit                 | build    | #145                           | Edit in place                                        |
+| `inline-edit`        | Inline Edit                 | have     | inline-edit                    | Edit in place                                        |
 | `formatting-toolbar` | Floating Formatting Toolbar | skip     | -                              | Specialised input; auth inputs belong to shared-auth |
 | `helper-text`        | Helper Text                 | build    | #138                           | Field description                                    |
 | `required-mark`      | Required and Optional Marks | build    | #138                           | Field                                                |
@@ -414,17 +414,17 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Completion and reward (`completion`, 9)
 
-| Slug                           | Pattern                      | Decision | Kit component or card     | Reason                              |
-| ------------------------------ | ---------------------------- | -------- | ------------------------- | ----------------------------------- |
-| `success-screen`               | Success Screen               | have     | success/success-screen    | Checkmark, title, next step         |
-| `success-checkmark`            | Success Checkmark            | have     | success/success-checkmark | Drawn check, polite status          |
-| `confetti`                     | Confetti                     | have     | success/confetti          | One burst, off under reduced motion |
-| `receipt-summary`              | Receipt Summary              | skip     | -                         | Decorative; a toast confirms        |
-| `streak`                       | Streak                       | build    | #161                      | Levels and habits                   |
-| `achievement-badge`            | Achievement Badge            | build    | #161                      | Levels                              |
-| `completed-task-strikethrough` | Completed Task Strikethrough | skip     | -                         | Decorative; a toast confirms        |
-| `completion-stamp`             | Completion Stamp             | build    | #161                      | Levels                              |
-| `send-animation`               | Send Animation               | skip     | -                         | Decorative; a toast confirms        |
+| Slug                           | Pattern                      | Decision | Kit component or card         | Reason                              |
+| ------------------------------ | ---------------------------- | -------- | ----------------------------- | ----------------------------------- |
+| `success-screen`               | Success Screen               | have     | success/success-screen        | Checkmark, title, next step         |
+| `success-checkmark`            | Success Checkmark            | have     | success/success-checkmark     | Drawn check, polite status          |
+| `confetti`                     | Confetti                     | have     | success/confetti              | One burst, off under reduced motion |
+| `receipt-summary`              | Receipt Summary              | skip     | -                             | Decorative; a toast confirms        |
+| `streak`                       | Streak                       | have     | achievement/streak            | Count, best run, week marks         |
+| `achievement-badge`            | Achievement Badge            | have     | achievement/achievement-badge | Earned or locked, in words          |
+| `completed-task-strikethrough` | Completed Task Strikethrough | have     | achievement/completed-text    | Crossed out, hidden Done            |
+| `completion-stamp`             | Completion Stamp             | have     | achievement/completion-stamp  | Still Done stamp                    |
+| `send-animation`               | Send Animation               | skip     | -                             | Decorative; a toast confirms        |
 
 ## Events and rewards (`rewards`, 6)
 
@@ -612,7 +612,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `edit-conflict`      | Edit Conflict Resolution | build    | #174                                      | Conflict notice           |
 | `type-to-confirm`    | Type to Confirm          | have     | type-to-confirm                           | Destructive confirm       |
 | `trash`              | Trash                    | have     | trash                                     | Restore instead of delete |
-| `autosave-indicator` | Autosave Indicator       | build    | #145                                      | Inline edit               |
+| `autosave-indicator` | Autosave Indicator       | have     | inline-edit                               | Inline edit               |
 | `unsaved-changes`    | Unsaved Changes Warning  | have     | unsaved-changes                           | Leave guard               |
 | `bulk-actions`       | Bulk Actions             | have     | table/data-table (selectable)             | Bulk bar                  |
 | `version-history`    | Version History          | have     | revision-history; conflict notice in #174 | In the kit                |

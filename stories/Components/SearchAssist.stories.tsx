@@ -5,7 +5,9 @@ import { SearchSuggestions } from '../../src/components/search-assist/search-sug
 import { SearchTermHighlight } from '../../src/components/search-assist/search-term-highlight';
 
 const meta = {
-  title: 'Components/SearchAssist',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-searchassist',
+  title: 'Components/Search and discovery/SearchAssist',
   decorators: [
     (Story) => (
       <div className="max-w-sm">

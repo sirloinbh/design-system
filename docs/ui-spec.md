@@ -682,6 +682,29 @@ The message names the shared icon to import instead.
 - States: Save is busy while `onSave` runs and the dialog stays open when it rejects; focus returns to the control that tried to leave
 - Differs from the spec: none.
 
+## InlineEdit
+
+- Source: `src/components/inline-edit/inline-edit.tsx`
+- Use: one simple field edited in place and saved without a Save button. The value reads as text on a button named "Edit <label>"; pressing it opens an Input. Enter or leaving the field saves, Escape restores the old value, and an unchanged value sends nothing. `validate` keeps the field open with a message (`role="alert"`, linked by `aria-describedby`). An async `onSave` shows Saving, then Saved; a failure keeps the field open with "Could not save" and Retry. Use a form for several fields that belong together.
+- Size: button and Input `min-h-10` (48px on touch); width fills the parent
+- Padding / gap: button `px-3 py-1`, `gap-2`; the parts stack with `gap-1`
+- Radius / border: button `rounded-md`; Input inherited
+- Text: value `text-body`, empty placeholder `text-muted-foreground`; indicator and message `text-caption`
+- Icon size: edit icon `size-4`; Spinner `sm` while saving (decorative)
+- States: hover `bg-accent`; focus `ring-[3px] ring-ring/50`; the field is disabled while saving; the indicator is a polite `role="status"` that is always in the page (idle is empty); error text uses `text-destructive`
+- Differs from the spec: none.
+
+## AutosaveIndicator
+
+- Source: `src/components/inline-edit/autosave-indicator.tsx`
+- Use: says whether a change made without a Save button has been kept. A polite `role="status"` that is always in the page, so a screen reader hears Saving, then Saved or Could not save; `idle` is empty. `onRetry` adds a Retry button after an error. InlineEdit shows one; use it on its own for any autosaving form.
+- Size: `min-h-5`; Retry is a Button `sm` link
+- Padding / gap: `gap-2`
+- Radius / border: none
+- Text: `text-caption text-muted-foreground`; the error state `text-destructive`
+- Icon size: Spinner `sm` while saving (decorative, hidden from screen readers)
+- States: idle (empty), saving, saved, error
+
 ## TrashList
 
 - Source: `src/components/trash/trash.tsx` (exports TrashList; `trash-days.ts` has daysLeft and keptText; the backend side is in [trash-recipe.md](trash-recipe.md))
@@ -738,6 +761,29 @@ The message names the shared icon to import instead.
 - Motion: strokes `duration-[var(--duration-slow)]` with `ease-[var(--ease-out)]`, the check starts one `--duration-normal` later; confetti 1400ms (`duration`), at most `MAX_CONFETTI` (60) pieces, `ease-[var(--ease-out)]`; reduced motion: strokes complete at once, confetti not rendered
 - States: checkmark drawing or drawn (`data-state`); confetti inactive or flying; others none
 - Differs from the spec: none.
+
+## Achievements (Streak, AchievementBadge, CompletionStamp, CompletedText)
+
+- Source: `src/components/achievement/streak.tsx`, `src/components/achievement/achievement-badge.tsx`, `src/components/achievement/completion-stamp.tsx`, `src/components/achievement/completed-text.tsx`
+- Size: badge `min-h-11` 44px, icon circle `size-10`; streak week marks `size-3`; stamp by content
+- Padding / gap: badge `p-3 gap-3`; stamp `px-3 py-1`; streak `gap-1`, marks `gap-2`
+- Radius / border: badge `rounded-md border` (earned `border-solid border-success`, locked `border-dashed`); stamp `rounded-md border-2 border-success`; marks `rounded-full`
+- Text: streak `text-body font-semibold`, best `text-body-sm`; badge title `text-body-sm font-semibold`; stamp label `text-body-sm font-bold uppercase`, date `text-xs` (12px); completed text `text-muted-foreground line-through`
+- Icon size: flame `size-5` (`text-warning` when active), badge `size-5`; icons hidden from screen readers
+- States: streak active or none; badge earned or locked; task done or open; others none
+- Differs from the spec: none.
+
+## Sortable (SortableList, KanbanBoard)
+
+- Source: `src/components/sortable/sortable.tsx`
+- Source: `src/components/sortable/move.ts` (helpers `moveItem`, `moveBetween`, `findItem`, `sameOrder`, `indexFromPoint`, `columnFromPoint`)
+- Size: grip `size-11` 44px / `pointer-coarse:size-12` 48px; rows fill the container; board columns `md:auto-cols-fr`, stacked below 768px
+- Padding / gap: row `p-1 gap-1`; list `gap-2`; column `p-2 gap-2`, `gap-3` between columns
+- Radius / border: rows `rounded-md border bg-card`; column `rounded-lg bg-muted/40`; grip `rounded-md`
+- Text: item `text-body-sm`; column heading `text-body-sm font-semibold` with the count in `text-muted-foreground`
+- Icon size: grip `size-4`, hidden from screen readers
+- States: default; grip hover `bg-accent`; focus `ring-[3px] ring-ring/50`; picked up `aria-pressed` (grip `bg-accent`, grabbing cursor, row `border-ring shadow-md`); empty column text; disabled/invalid/loading none
+- Differs from the spec: none. The grip uses `touch-none` so a drag does not scroll the page.
 
 ## ExternalLink
 
@@ -894,6 +940,49 @@ The message names the shared icon to import instead.
 - States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
+## Popover
+
+- Source: `src/components/ui/popover.tsx` (parts: Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverClose; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: open and close motion (fade, zoom, slide from the trigger side); focus stays inside; Escape closes; disabled/invalid/loading none
+- Differs from the spec: none.
+
+## Tooltip
+
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `max-w-xs` 320px; height by content
+- Padding / gap: `px-3 py-2`
+- Radius / border: `rounded-md`, no border; `bg-foreground text-background`
+- Text: `text-caption`
+- Icon size: none
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- Differs from the spec: none.
+
+## HoverCard
+
+- Source: `src/components/ui/hover-card.tsx` (parts: HoverCard, HoverCardTrigger, HoverCardContent; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `w-72` 288px, at most `100vw - 2rem`; height by content
+- Padding / gap: `p-3`
+- Radius / border: `rounded-md border bg-popover`, `shadow-md`
+- Text: set by its content
+- Icon size: none
+- States: opens after 300ms, closes after 150ms; also on keyboard focus; pointer only otherwise; no controls inside
+- Differs from the spec: none.
+
+## ContextMenu
+
+- Source: `src/components/ui/context-menu.tsx` (parts: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator; look shared in `src/components/ui/overlay-styles.ts`)
+- Size: `min-w-[8rem]`; item `min-h-10` 40px / `pointer-coarse:min-h-12` 48px
+- Padding / gap: list `p-1`; item `px-2 py-2`, `gap-2`
+- Radius / border: list `rounded-md border`, `shadow-md`; item `rounded-sm`
+- Text: item `text-body-sm`; label `text-caption font-medium text-muted-foreground`
+- Icon size: `size-4` 16px inside an item
+- States: focused item `bg-accent text-accent-foreground`; destructive item `text-destructive`; disabled `opacity-50`; same look as DropdownMenu
+
 ## KpiCard
 
 - Source: `src/components/kpi-card/kpi-card.tsx` (helper `src/components/kpi-card/sparkline.tsx`: `Sparkline`)
@@ -1037,6 +1126,49 @@ The message names the shared icon to import instead.
 - Icon size: none (chips carry their own)
 - States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
+
+## WelcomeScreen
+
+- Source: `src/components/onboarding/welcome-screen.tsx`
+- Size: `max-w-md`, centered; highlights full width
+- Padding / gap: root `py-8`, `gap-4`; highlight `px-3 py-2`; buttons `gap-2`
+- Radius / border: highlight `rounded-md border bg-card`
+- Text: title `text-title font-semibold`; sentence `text-body text-muted-foreground`; highlights `text-body-sm`
+- Icon size: none
+- States: buttons from Button (40px / 48px on touch); no animation
+- Differs from the spec: none.
+
+## SetupChecklist
+
+- Source: `src/components/onboarding/setup-checklist.tsx`
+- Size: a full-width card; row `py-2`; the text block `basis-40`, the action wraps under it on a phone
+- Padding / gap: card `p-4`, `gap-3`; row `gap-x-3 gap-y-2`
+- Radius / border: `rounded-lg border bg-card`; rows `divide-y divide-border`
+- Text: title `text-body font-medium`; step `text-body-sm font-medium`; note `text-caption text-muted-foreground`
+- Icon size: `size-4` 16px (done `text-success`, open `text-muted-foreground`)
+- States: done steps muted with a "(done)" text for screen readers; open steps have an outline `sm` Button; progress bar from ProgressBar
+- Differs from the spec: none.
+
+## CoachMark
+
+- Source: `src/components/onboarding/coach-mark.tsx`
+- Size: `w-72`, at most the viewport minus 1rem; buttons `sm`
+- Padding / gap: `p-4`, `gap-2`; side offset 8px
+- Radius / border: `rounded-lg border bg-popover shadow-md`
+- Text: title `text-body-sm font-medium`; text `text-body-sm text-muted-foreground`; step `text-caption`
+- Icon size: none
+- States: takes no focus on open; Escape closes it; no animation of its own
+- Differs from the spec: none.
+
+## WhatsNew
+
+- Source: `src/components/onboarding/whats-new.tsx`
+- Size: Dialog content (`sheet` below 640px); list `max-h-[60dvh]`
+- Padding / gap: releases `gap-4`; items `ps-5`
+- Radius / border: inherited from Dialog
+- Text: release `text-body-sm font-medium`; date `text-caption text-muted-foreground`; items `text-body-sm`
+- Icon size: close button inherited from Dialog
+- States: none beyond Dialog
 
 ## PermissionPriming
 

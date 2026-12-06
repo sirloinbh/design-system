@@ -18,7 +18,9 @@ function Demo({ period, weekStartsOn }: { period: PeriodKind; weekStartsOn?: 0 |
 }
 
 const meta = {
-  title: 'Components/PeriodNav',
+  // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
+  id: 'components-periodnav',
+  title: 'Components/Navigation/PeriodNav',
   component: PeriodNav,
   args: { period: 'day', date: '2026-11-27', today: '2026-11-27', onDateChange: () => {} },
 } satisfies Meta<typeof PeriodNav>;

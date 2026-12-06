@@ -29,7 +29,8 @@ const columns: Column<Row>[] = [
 ];
 
 const meta = {
-  title: 'Components/DataTable',
+  id: 'components-datatable',
+  title: 'Components/Lists and tables/DataTable',
   component: DataTable<Row>,
   args: { caption: 'Spending', columns, rows, rowKey: (r: Row) => r.id, pageSize: 8 },
   decorators: [
