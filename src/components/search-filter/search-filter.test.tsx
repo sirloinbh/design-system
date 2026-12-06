@@ -107,9 +107,9 @@ test('SearchScopeTabs is a tab list whose tabs name their count and control the 
   const list = screen.getByRole('tablist', { name: 'Search scope' });
   const tabs = within(list).getAllByRole('tab');
   expect(tabs.map((tab) => tab.textContent)).toEqual([
-    'All12, 12 results',
-    'Pages4, 4 results',
-    'Content8, 8 results',
+    'All1212 results',
+    'Pages44 results',
+    'Content88 results',
   ]);
   expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
   expect(tabs[0]).toHaveAttribute('aria-controls', 'results');

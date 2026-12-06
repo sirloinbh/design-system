@@ -76,15 +76,20 @@ export const Sort: Story = {
 
 export const ScopeTabs: Story = {
   render: () => (
-    <SearchScopeTabs
-      panelId="scope-results"
-      value="pages"
-      onChange={() => {}}
-      scopes={[
-        { value: 'all', label: 'All', count: 12 },
-        { value: 'pages', label: 'Pages', count: 4 },
-        { value: 'content', label: 'Content', count: 8 },
-      ]}
-    />
+    <>
+      <SearchScopeTabs
+        panelId="scope-results"
+        value="pages"
+        onChange={() => {}}
+        scopes={[
+          { value: 'all', label: 'All', count: 12 },
+          { value: 'pages', label: 'Pages', count: 4 },
+          { value: 'content', label: 'Content', count: 8 },
+        ]}
+      />
+      <div id="scope-results" role="tabpanel" className="py-3 text-body-sm text-muted-foreground">
+        4 pages match.
+      </div>
+    </>
   ),
 };

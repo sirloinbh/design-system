@@ -95,7 +95,7 @@ function SearchScopeTabs({
                 </span>
               )}
               {scope.count === undefined ? null : (
-                <span className="sr-only">{`, ${plural(scope.count, noun)}`}</span>
+                <span className="sr-only">{plural(scope.count, noun)}</span>
               )}
             </button>
           );
