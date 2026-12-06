@@ -2,6 +2,13 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.5.0
+
+App changes: an app that mounts its own fixed bottom tab bar can set `navigation="bottom-tabs"` on `AppShell` and delete its spacer element after the sync; no other app change is needed (minor).
+
+- Quick capture inside the AI shell (sirloinbh/project-standards#1313) (minor; `docs/changes/1313-ai-shell-capture.md`)
+- `AppShell` option `navigation="bottom-tabs"` for apps with their own bottom tab bar: the sidebar stays from md, the header menu button is hidden under md, and the content column reserves the bar's room so a short phone page does not scroll; `adaptive` reserves it too (sirloinbh/project-standards#1487, #1497) (minor; `docs/changes/1487-appshell-bottom-tabs.md`)
+
 ## 1.4.1
 
 App changes: none needed.
