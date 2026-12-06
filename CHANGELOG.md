@@ -2,6 +2,76 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.4.0
+
+The kit grows from the UI Pattern Atlas map: more charts, lists, inputs, feedback, navigation, AI shell and settings components. App changes: none needed (minor). Apart from the DateStepper fix below, nothing that exists changes behaviour; apps receive the new files and adopt them card by card. Every new component names its Atlas pattern in `docs/ui-spec.md`, has Vitest tests and showcase stories, and keeps colour from being the only signal.
+
+New components:
+
+- Charts: `KpiCard` and `Sparkline` (#154), `BulletChart` and `Gauge` (#157), `DonutChart` and `WaffleChart` (#158), `WaterfallChart` and `CandlestickChart` (#159), `BrushChart` to narrow a linked list to a period (#160). The existing `Heatmap` can now be picked: `selected` and `onSelect` make its days buttons with arrow-key movement and a readout line (#156).
+- Lists and tables: row selection with bulk actions in `DataTable` (#149), `GroupedListGroup` with sticky headings and `Timeline` (#150), a virtualized list for long histories (#153), swipe to delete, long press and pull to refresh (#151).
+- Inputs: `RadioGroup`, radio cards, `Slider` and a range slider (#186), `MultiSelect` and `TagInput` (#144), date range, quick date chips and a month picker (#142), masked input for money and units (#143), a recurrence picker (#146), file upload with a queue and preview (#147).
+- Feedback and states: toast helpers (#137), inline form validation with an error summary (#138), a delayed spinner and optimistic updates (#139), empty and no-results states (#140), error, offline, not-found and permission screens (#141), a success checkmark and confetti (#162), motion tokens and transitions (#163), trash with restore (#172), an unsaved-changes guard and type-to-confirm (#173).
+- Navigation and layout: `StickyActionBar`, `ScrollShadows` and `BackToTop` (#132), dashboard grids (#133), an adaptive bottom sheet and drawer (#134), `CommandPalette` and `ShortcutsModal` (#135), search suggestions (#170) and search filters (#171).
+- AI shell: a rebuilt chat with streaming text (#164), tool approval and agent steps (#165), suggested prompts, context pills, feedback and regenerate (#166).
+- Settings and permissions: `SettingsGroup`, `SettingsRow`, `ThemeSwitcher` and `NotificationSettings` (#167), `PermissionPriming`, `PermissionRecovery` and `useNotificationPermission` (#168).
+- More: a sortable list and kanban board (#152), inline edit with an autosave indicator (#145), streak and achievement badges with a completion stamp (#161), `WelcomeScreen`, `SetupChecklist`, `CoachMark` and `WhatsNew` (#169), and one set of small overlays for popover, tooltip, hover card and menus (#136).
+
+Fixed:
+
+- DateStepper no longer overflows at 320px width; the date label shrinks and truncates instead of pushing the buttons out (#247, PR #248, merge d6bfe72).
+
+Changes:
+
+- #129 Pattern selection rules in the guidelines and the UX audit skill (minor; docs/changes/129-pattern-selection-rules.md)
+- #130 Retitle the Achievements story (patch; docs/changes/130-achievements-title.md)
+- #130 Group the showcase by Atlas category and link each story to its pattern (minor; docs/changes/130-showcase-categories.md)
+- #132 Add StickyActionBar, ScrollShadows and BackToTop (minor; docs/changes/132-scroll-aids.md)
+- #133 Add dashboard grids and layout (minor; docs/changes/133-dashboard-layout.md)
+- #134 Add an adaptive bottom sheet and drawer panel (minor; docs/changes/134-adaptive-panel.md)
+- #135 Add CommandPalette and ShortcutsModal (minor; docs/changes/135-command-palette.md)
+- #136 Unify popover, tooltip, hover card, dropdown and context menus (minor; docs/changes/136-small-overlays.md)
+- #137 Add toast helpers for saves, undo and progress (minor; docs/changes/137-toasts.md)
+- #138 Inline validation and an error summary for forms (patch; docs/changes/138-form-errors.md)
+- #139 Delayed spinner and optimistic update helpers (patch; docs/changes/139-loading-helpers.md)
+- #140 Empty, no-results and no-filter-results states (patch; docs/changes/140-empty-variants.md)
+- #141 Error, offline, not-found and permission-denied screens (patch; docs/changes/141-error-screens.md)
+- #142 Date range, quick date chips and month picker (minor; docs/changes/142-date-range-month.md)
+- #143 Masked input for money and units (minor; docs/changes/143-masked-input.md)
+- #144 Add MultiSelect and TagInput (minor; docs/changes/144-multi-select.md)
+- #145 Inline edit with an autosave indicator (minor; docs/changes/145-inline-edit.md)
+- #146 Add a recurrence picker for repeating schedules (minor; docs/changes/146-recurrence-picker.md)
+- #147 Add file upload with a queue and preview (minor; docs/changes/147-file-upload.md)
+- #149 Row selection with bulk actions (minor; docs/changes/149-row-selection.md)
+- #150 Grouped list and timeline (minor; docs/changes/150-grouped-list-timeline.md)
+- #151 Add swipe to delete, long press and pull to refresh for touch (minor; docs/changes/151-touch-actions.md)
+- #152 Sortable list and kanban board (minor; docs/changes/152-sortable-kanban.md)
+- #153 Add a virtualized list for long histories (minor; docs/changes/153-long-list.md)
+- #154 Add KpiCard and Sparkline (minor; docs/changes/154-kpi-card.md)
+- #156 Pickable calendar heatmap (minor; docs/changes/156-calendar-heatmap.md)
+- #157 Bullet chart and gauge for goal progress (minor; docs/changes/157-bullet-gauge.md)
+- #158 Donut and waffle charts for shares (minor; docs/changes/158-donut-waffle.md)
+- #159 Waterfall and candlestick charts (minor; docs/changes/159-waterfall-candlestick.md)
+- #160 Chart brushing to narrow a linked list (minor; docs/changes/160-chart-brushing.md)
+- #161 Streak, achievement badges and a completion stamp (minor; docs/changes/161-achievements.md)
+- #162 Success checkmark, confetti and a reduced-motion helper (minor; docs/changes/162-success.md)
+- #163 Motion tokens and page, expand and stagger transitions (minor; docs/changes/163-motion.md)
+- #164 Rebuild the AI shell chat with streaming text and a thinking indicator (minor; docs/changes/164-ai-chat.md)
+- #165 Show tool approval and agent steps in the AI shell (minor; docs/changes/165-agent-steps.md)
+- #166 Add suggested prompts, context pills, response feedback and regenerate (minor; docs/changes/166-ai-assist.md)
+- #167 Add SettingsGroup, SettingsRow, ThemeSwitcher and NotificationSettings (minor; docs/changes/167-settings-list.md)
+- #168 Add PermissionPriming, PermissionRecovery and useNotificationPermission (minor; docs/changes/168-permission-priming.md)
+- #169 Add WelcomeScreen, SetupChecklist, CoachMark and WhatsNew (minor; docs/changes/169-onboarding.md)
+- #170 Add search suggestions, recent searches and highlighted matches (minor; docs/changes/170-search-suggestions.md)
+- #171 Add search filters with filter chips and sort (minor; docs/changes/171-search-filters.md)
+- #172 Trash with restore instead of immediate delete (minor; docs/changes/172-trash.md)
+- #173 Unsaved changes guard and type-to-confirm (minor; docs/changes/173-risky-actions.md)
+- #186 Radio group, radio card, slider and range slider (minor; docs/changes/186-radio-group-slider.md)
+- #226 No screenshots of docs pages in the showcase tests (none; docs/changes/226-docs-baselines.md)
+- #239 Release v1.4.0: CHANGELOG (none; docs/changes/239-release-1-4-0.md)
+- #241 Restore the strict showcase screenshot check on main (none; docs/changes/241-strict-showcase.md)
+- #247 Fix the DateStepper overflow at 320px (patch; docs/changes/247-date-stepper-320.md)
+
 ## 1.3.0
 
 The kit gets a full set of charts, a data table and mobile navigation bars. App changes: none needed (minor). v1.2.2 was never tagged, so this release also carries its fixes: the `AppShell` top bar fits a 320px phone (#178) and a button that is disabled while it is busy gives focus back when the action ends (#182).
