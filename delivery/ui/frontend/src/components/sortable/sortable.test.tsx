@@ -54,8 +54,8 @@ function Board({ onChange }: { onChange?: (cols: Column<Task>[]) => void }) {
 const names = () =>
   screen
     .getAllByRole('listitem')
-    .filter((li) => li.dataset.itemId)
-    .map((li) => li.dataset.itemId);
+    .filter((li) => li.dataset['itemId'])
+    .map((li) => li.dataset['itemId']);
 const grip = (name: string) => screen.getByRole('button', { name: `Reorder ${name}` });
 const key = (el: HTMLElement, k: string) => fireEvent.keyDown(el, { key: k });
 const status = () => screen.getByRole('status').textContent;
@@ -147,10 +147,10 @@ function rows(top: Record<string, number>, left = 0) {
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
     this: HTMLElement,
   ) {
-    const id = this.dataset.itemId;
+    const id = this.dataset['itemId'];
     if (id !== undefined)
       return { top: top[id] ?? 0, height: 40, left, right: left + 100 } as DOMRect;
-    const column = this.dataset.column;
+    const column = this.dataset['column'];
     if (column !== undefined)
       return {
         top: 0,

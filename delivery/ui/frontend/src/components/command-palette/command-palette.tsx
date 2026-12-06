@@ -9,11 +9,11 @@ type Command = {
   id: string;
   label: string;
   /** Extra words that find the command, such as "export" for "Download backup". */
-  keywords?: string[];
+  keywords?: string[] | undefined;
   /** A heading to group commands under, such as "Go to" or "Actions". */
-  group?: string;
+  group?: string | undefined;
   /** The keys to show beside the label, such as "G then D"; display only. */
-  shortcut?: string;
+  shortcut?: string | undefined;
   onSelect: () => void;
 };
 
@@ -34,8 +34,8 @@ function CommandPalette({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   commands: readonly Command[];
-  placeholder?: string;
-  onCloseAutoFocus?: (event: Event) => void;
+  placeholder?: string | undefined;
+  onCloseAutoFocus?: ((event: Event) => void) | undefined;
 }) {
   const listId = useId();
   const [query, setQuery] = useState('');
@@ -109,7 +109,8 @@ function CommandPalette({
                 setActive((i) => (i - 1 + shown.length) % shown.length);
               } else if (event.key === 'Enter') {
                 event.preventDefault();
-                run(shown[active]);
+                const command = shown[active];
+                if (command) run(command);
               }
             }}
             placeholder={placeholder}

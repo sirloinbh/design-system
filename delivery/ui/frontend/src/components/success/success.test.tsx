@@ -84,9 +84,9 @@ test('confetti draws the pieces by a fixed formula, hidden from screen readers, 
   expect(burst).toHaveClass('pointer-events-none');
   const pieces = first.container.querySelectorAll<HTMLElement>('[data-slot="confetti-piece"]');
   expect(pieces).toHaveLength(10);
-  expect(pieces[0].style.opacity).toBe('1');
+  expect(pieces[0]?.style.opacity).toBe('1');
   frame();
-  expect(pieces[0].style.opacity).toBe('0');
+  expect(pieces[0]?.style.opacity).toBe('0');
   expect(onDone).not.toHaveBeenCalled();
   void act(() => vi.advanceTimersByTime(1000));
   expect(onDone).toHaveBeenCalledTimes(1);

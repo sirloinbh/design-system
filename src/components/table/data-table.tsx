@@ -40,15 +40,15 @@ type Column<Row> = {
   /** What the cell shows. */
   cell: (row: Row) => ReactNode;
   /** The value that is sorted and searched. Without it the column can be neither. */
-  value?: (row: Row) => CellValue;
+  value?: ((row: Row) => CellValue) | undefined;
   /** Right-aligned digits that line up. */
-  numeric?: boolean;
+  numeric?: boolean | undefined;
   /** Keeps the column in place while the table scrolls sideways. Use it for the first column. */
-  sticky?: boolean;
+  sticky?: boolean | undefined;
   /** The column cannot be hidden. The first column is never hideable. */
-  required?: boolean;
+  required?: boolean | undefined;
   /** Hidden until the user shows it from the Columns list. */
-  defaultHidden?: boolean;
+  defaultHidden?: boolean | undefined;
 };
 
 type PaginationProps = {
@@ -56,7 +56,7 @@ type PaginationProps = {
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
-  className?: string;
+  className?: string | undefined;
 };
 
 /** Previous and Next with the position in words ("Page 2 of 5"). The buttons use the shared icons and are 40px (48px on touch). */
@@ -121,26 +121,26 @@ function DataTable<Row>({
   /** A stable key for a row. */
   rowKey: (row: Row) => string;
   /** Show the filter box. It searches every column that has a `value`. */
-  filterable?: boolean;
+  filterable?: boolean | undefined;
   /** Show the Columns list. */
-  columnToggle?: boolean;
+  columnToggle?: boolean | undefined;
   /** Rows per page; 0 shows every row and no pagination. */
-  pageSize?: number;
-  initialSort?: SortState;
+  pageSize?: number | undefined;
+  initialSort?: SortState | undefined;
   /** `scroll` keeps the table and scrolls it sideways on a phone; `cards` shows each row as a card below 640px. */
-  phone?: 'scroll' | 'cards';
+  phone?: 'scroll' | 'cards' | undefined;
   /** Shown when the filter leaves no rows. */
-  emptyMessage?: string;
+  emptyMessage?: string | undefined;
   /** Add a checkbox column. The header checkbox selects the rows of the current page. */
-  selectable?: boolean;
+  selectable?: boolean | undefined;
   /** The keys (from `rowKey`) of the selected rows, to control the selection. Leave it out to let the table keep it. */
-  selected?: string[];
-  onSelectedChange?: (keys: string[]) => void;
+  selected?: string[] | undefined;
+  onSelectedChange?: ((keys: string[]) => void) | undefined;
   /** Names a row for its checkbox ("Select <label>"). Default: the row key. */
-  rowLabel?: (row: Row) => string;
+  rowLabel?: ((row: Row) => string) | undefined;
   /** The actions of the bulk bar, shown while rows are selected. */
-  bulkActions?: (context: { selectedRows: Row[]; clear: () => void }) => ReactNode;
-  className?: string;
+  bulkActions?: ((context: { selectedRows: Row[]; clear: () => void }) => ReactNode) | undefined;
+  className?: string | undefined;
 }) {
   const id = useId();
   const [sort, setSort] = useState<SortState>(initialSort);

@@ -34,14 +34,14 @@ function KpiCard({
 }: {
   label: string;
   value: string;
-  unit?: string;
-  change?: { text: string; direction: Trend; tone?: Tone };
-  trend?: readonly number[];
+  unit?: string | undefined;
+  change?: { text: string; direction: Trend; tone?: Tone } | undefined;
+  trend?: readonly number[] | undefined;
   /** What the sparkline shows, for screen readers, for example "Last 7 days". */
-  trendLabel?: string;
-  icon?: ReactNode;
-  foot?: string;
-  className?: string;
+  trendLabel?: string | undefined;
+  icon?: ReactNode | undefined;
+  foot?: string | undefined;
+  className?: string | undefined;
 }) {
   const tone = change?.tone ?? 'neutral';
   return (

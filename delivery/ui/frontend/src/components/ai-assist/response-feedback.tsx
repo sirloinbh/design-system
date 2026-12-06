@@ -16,9 +16,9 @@ function ResponseFeedback({
   className,
   ...props
 }: Omit<React.ComponentProps<'div'>, 'children' | 'onChange'> & {
-  value?: ResponseRating | null;
+  value?: ResponseRating | null | undefined;
   onChange: (value: ResponseRating | null) => void;
-  label?: string;
+  label?: string | undefined;
 }) {
   const option = (rating: ResponseRating, name: string, icon: React.ReactNode) => (
     <Button

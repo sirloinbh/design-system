@@ -52,8 +52,8 @@ function Month({
   onPick,
 }: {
   value: string;
-  min?: string;
-  max?: string;
+  min?: string | undefined;
+  max?: string | undefined;
   today: string;
   weekStartsOn: 0 | 1;
   onPick: (day: string) => void;
@@ -69,7 +69,7 @@ function Month({
     grid.current?.querySelector<HTMLElement>('button[tabindex="0"]')?.focus();
   });
   const weeks = monthWeeks(focused, weekStartsOn);
-  const heads = Array.from({ length: 7 }, (_, i) => weekdayNames[(weekStartsOn + i) % 7]);
+  const heads = Array.from({ length: 7 }, (_, i) => weekdayNames[(weekStartsOn + i) % 7] ?? '');
   const focusDay = (day: string) => {
     focusNext.current = true;
     setFocused(clampDate(day, min, max));
@@ -85,9 +85,10 @@ function Month({
       Home: addDays(focused, -((weekdayOf(focused) - weekStartsOn + 7) % 7)),
       End: addDays(focused, 6 - ((weekdayOf(focused) - weekStartsOn + 7) % 7)),
     };
-    if (step[event.key]) {
+    const target = step[event.key];
+    if (target) {
       event.preventDefault();
-      focusDay(step[event.key]);
+      focusDay(target);
     }
   };
   const outside = (day: string) => (min !== undefined && day < min) || (max !== undefined && day > max);
@@ -167,7 +168,7 @@ function PickerField({
   children,
   ...props
 }: FieldProps & {
-  label?: string;
+  label?: string | undefined;
   value: string;
   onValueChange: (value: string) => void;
   placeholder: string;
@@ -233,13 +234,13 @@ export function DateField({
   required,
   ...props
 }: FieldProps & {
-  label?: string;
+  label?: string | undefined;
   value: string;
   onValueChange: (value: string) => void;
-  min?: string;
-  max?: string;
-  today?: string;
-  weekStartsOn?: 0 | 1;
+  min?: string | undefined;
+  max?: string | undefined;
+  today?: string | undefined;
+  weekStartsOn?: 0 | 1 | undefined;
 }) {
   const name = label ?? 'date';
   return (

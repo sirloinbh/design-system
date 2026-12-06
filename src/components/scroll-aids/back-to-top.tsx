@@ -18,11 +18,11 @@ function BackToTop({
   target,
   className,
 }: {
-  threshold?: number;
-  label?: string;
+  threshold?: number | undefined;
+  label?: string | undefined;
   /** The scrolling element; the page when omitted. */
-  target?: HTMLElement | null;
-  className?: string;
+  target?: HTMLElement | null | undefined;
+  className?: string | undefined;
 }) {
   const [visible, setVisible] = useState(false);
 

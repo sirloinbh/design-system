@@ -21,8 +21,8 @@ function SearchSuggestions({
   query: string;
   suggestions: string[];
   onSelect: (suggestion: string) => void;
-  label?: string;
-  emptyMessage?: React.ReactNode;
+  label?: string | undefined;
+  emptyMessage?: React.ReactNode | undefined;
 }) {
   if (suggestions.length === 0) {
     return emptyMessage ? (

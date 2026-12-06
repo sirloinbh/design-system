@@ -11,14 +11,14 @@ import { Textarea } from '../ui/textarea';
 // (`value` and `onValueChange`) and uncontrolled. Give the field a name with `label`.
 type PromptInputProps = Omit<React.ComponentProps<'form'>, 'onSubmit' | 'children'> & {
   onSubmit: (text: string) => void;
-  value?: string;
-  onValueChange?: (value: string) => void;
-  label?: string;
-  placeholder?: string;
-  rows?: number;
-  busy?: boolean;
-  onStop?: () => void;
-  disabled?: boolean;
+  value?: string | undefined;
+  onValueChange?: ((value: string) => void) | undefined;
+  label?: string | undefined;
+  placeholder?: string | undefined;
+  rows?: number | undefined;
+  busy?: boolean | undefined;
+  onStop?: (() => void) | undefined;
+  disabled?: boolean | undefined;
 };
 
 function PromptInput({

@@ -11,7 +11,10 @@ export const SPINNER_MIN_MS = 500;
  */
 export function useDelayed(
   active: boolean,
-  { delayMs = SPINNER_DELAY_MS, minMs = SPINNER_MIN_MS }: { delayMs?: number; minMs?: number } = {},
+  {
+    delayMs = SPINNER_DELAY_MS,
+    minMs = SPINNER_MIN_MS,
+  }: { delayMs?: number | undefined; minMs?: number | undefined } = {},
 ): boolean {
   const [shownAt, setShownAt] = useState<number | null>(null);
   const [visible, setVisible] = useState(false);

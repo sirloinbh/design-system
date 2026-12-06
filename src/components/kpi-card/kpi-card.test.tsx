@@ -8,11 +8,11 @@ import { sparklinePoints } from './sparkline-points';
 test('sparklinePoints scales the series into the box and ignores bad numbers', () => {
   const points = sparklinePoints([1, Number.NaN, 3, 2]);
   expect(points).toHaveLength(3);
-  expect(points[0].x).toBe(2);
-  expect(points[2].x).toBe(98);
+  expect(points[0]?.x).toBe(2);
+  expect(points[2]?.x).toBe(98);
   // The highest value is at the top, the lowest at the bottom.
-  expect(points[1].y).toBeLessThan(points[0].y);
-  expect(points[1].y).toBeLessThan(points[2].y);
+  expect(points[1]?.y).toBeLessThan(points[0]?.y ?? Number.NEGATIVE_INFINITY);
+  expect(points[1]?.y).toBeLessThan(points[2]?.y ?? Number.NEGATIVE_INFINITY);
   expect(sparklinePoints([])).toEqual([]);
   expect(sparklinePoints([5, 5, 5]).every((point) => point.y === 14)).toBe(true);
   expect(sparklinePoints([7])).toEqual([{ x: 50, y: 14 }]);

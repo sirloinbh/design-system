@@ -54,7 +54,7 @@ function useBoard<T>({
     if (id === null) return;
     focusId.current = null;
     const grip = [...(root.current?.querySelectorAll<HTMLElement>('[data-item-id]') ?? [])]
-      .find((el) => el.dataset.itemId === id)
+      .find((el) => el.dataset['itemId'] === id)
       ?.querySelector<HTMLElement>('[data-slot="drag-handle"]');
     if (grip && document.activeElement !== grip) grip.focus();
   });
@@ -62,8 +62,8 @@ function useBoard<T>({
   const say = (id: string, arranged: Column<T>[], verb: string) => {
     const place = findItem(arranged, id, getId);
     const item = place ? arranged[place.column]?.items[place.index] : undefined;
-    if (!place || !item) return;
-    const column = arranged[place.column];
+    const column = place ? arranged[place.column] : undefined;
+    if (!place || !item || !column) return;
     const where = `position ${place.index + 1} of ${column.items.length}`;
     const inColumn = arranged.length > 1 ? ` in ${column.title}` : '';
     setMessage(`${verb} ${getLabel(item)}, ${where}${inColumn}.`);
@@ -80,7 +80,7 @@ function useBoard<T>({
         )
       : 0;
     const rows = [...(cols[column]?.querySelectorAll<HTMLElement>('[data-item-id]') ?? [])].filter(
-      (r) => r.dataset.itemId !== id,
+      (r) => r.dataset['itemId'] !== id,
     );
     return {
       column,
@@ -126,7 +126,10 @@ function useBoard<T>({
           else return;
           event.preventDefault();
           if (column < 0 || column >= columns.length) return;
-          if (column === place.column && (index < 0 || index >= columns[column].items.length))
+          if (
+            column === place.column &&
+            (index < 0 || index >= (columns[column]?.items.length ?? 0))
+          )
             return;
           const next = moveBetween(columns, place, { column, index });
           focusId.current = id;
@@ -227,16 +230,16 @@ function SortableList<T>({
   onChange: (items: T[]) => void;
   /** Names the list for screen readers. */
   label: string;
-  className?: string;
+  className?: string | undefined;
 }) {
   const board = useBoard<T>({
     columns: [{ id: 'list', title: label, items }],
     getId,
     getLabel,
-    onChange: (next) => onChange(next[0].items),
+    onChange: (next) => onChange(next[0]?.items ?? []),
     horizontal: false,
   });
-  const list = board.shown[0].items;
+  const list = board.shown[0]?.items ?? [];
   return (
     <div ref={board.root} data-slot="sortable-list" className={className}>
       <Status id={board.helpId} message={board.message} />
@@ -280,8 +283,8 @@ function KanbanBoard<T>({
   renderCard: (item: T) => React.ReactNode;
   onChange: (columns: Column<T>[]) => void;
   /** Shown in an empty column. */
-  emptyText?: string;
-  className?: string;
+  emptyText?: string | undefined;
+  className?: string | undefined;
 }) {
   const board = useBoard<T>({ columns, getId, getLabel, onChange, horizontal: true });
   return (

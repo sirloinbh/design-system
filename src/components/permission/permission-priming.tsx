@@ -16,16 +16,16 @@ function PermissionPriming({
   dismissLabel = 'Not now',
   busy = false,
 }: {
-  title?: string;
+  title?: string | undefined;
   /** One sentence on what the notifications are for. */
   reason: string;
   /** Short examples of what arrives, such as "The morning briefing at 07:30". */
-  benefits?: readonly string[];
+  benefits?: readonly string[] | undefined;
   onAllow: () => void;
   onDismiss: () => void;
-  allowLabel?: string;
-  dismissLabel?: string;
-  busy?: boolean;
+  allowLabel?: string | undefined;
+  dismissLabel?: string | undefined;
+  busy?: boolean | undefined;
 }) {
   const titleId = useId();
   return (

@@ -44,12 +44,12 @@ function fieldErrors(data: unknown): FieldError[] {
 }
 
 export type RequestOptions = {
-  method?: string;
-  headers?: Record<string, string>;
+  method?: string | undefined;
+  headers?: Record<string, string> | undefined;
   /** Aborting rejects with a RequestError of kind `abort`. */
-  signal?: AbortSignal;
+  signal?: AbortSignal | undefined;
   /** Milliseconds before the request is cancelled (kind `timeout`). Default 30 s; 0 disables it. */
-  timeoutMs?: number;
+  timeoutMs?: number | undefined;
 };
 
 export type JsonRequestOptions = RequestOptions & {
@@ -71,7 +71,15 @@ export function onUnauthorized(handler: () => void): () => void {
   };
 }
 
-async function send<T>(path: string, init: RequestInit, options: RequestOptions): Promise<T> {
+async function send<T>(
+  path: string,
+  init: {
+    method: string;
+    headers?: Record<string, string> | undefined;
+    body?: BodyInit | undefined;
+  },
+  options: RequestOptions,
+): Promise<T> {
   const controller = new AbortController();
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   let timedOut = false;
@@ -89,7 +97,9 @@ async function send<T>(path: string, init: RequestInit, options: RequestOptions)
   try {
     let response: Response;
     try {
-      response = await fetch(path, { ...init, signal: controller.signal });
+      // The cast only drops `undefined` from the optional keys: fetch treats an explicit undefined like a missing key,
+      // and the tests pin the call shape, so the init object is passed on unchanged.
+      response = await fetch(path, { ...init, signal: controller.signal } as RequestInit);
     } catch {
       if (timedOut) throw new RequestError('The request timed out', undefined, 'timeout');
       if (controller.signal.aborted) {

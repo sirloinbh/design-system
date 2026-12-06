@@ -20,10 +20,10 @@ export function DateStepper({
   label: string;
   value: string;
   onValueChange: (date: string) => void;
-  onMove?: (direction: -1 | 1) => void;
-  previousLabel?: string;
-  nextLabel?: string;
-  className?: string;
+  onMove?: ((direction: -1 | 1) => void) | undefined;
+  previousLabel?: string | undefined;
+  nextLabel?: string | undefined;
+  className?: string | undefined;
 }) {
   // What is typed so far. Only a whole valid date moves the anchor; a half-typed or cleared field
   // keeps the current date, and leaving the field shows the current date again.
@@ -82,8 +82,8 @@ export function RangeSummary({
 }: {
   from: string;
   to: string;
-  children?: ReactNode;
-  className?: string;
+  children?: ReactNode | undefined;
+  className?: string | undefined;
 }) {
   return (
     <p data-slot="range-summary" className={cn('mt-4 mb-4 text-meta text-foreground', className)}>

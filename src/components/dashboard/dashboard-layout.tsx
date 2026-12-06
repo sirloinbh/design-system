@@ -27,8 +27,8 @@ function DashboardSection({
   ...props
 }: Omit<React.ComponentProps<'section'>, 'title'> & {
   title: string;
-  description?: React.ReactNode;
-  headingLevel?: 2 | 3;
+  description?: React.ReactNode | undefined;
+  headingLevel?: 2 | 3 | undefined;
 }) {
   const heading = React.useId();
   const Heading = headingLevel === 2 ? 'h2' : 'h3';

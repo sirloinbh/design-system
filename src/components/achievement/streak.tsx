@@ -18,12 +18,12 @@ function Streak({
 }: Omit<React.ComponentProps<'div'>, 'children'> & {
   /** Consecutive units done, 0 or more. */
   count: number;
-  best?: number;
+  best?: number | undefined;
   /** Singular word for one unit; an "s" is added for other counts. */
-  unit?: string;
-  note?: React.ReactNode;
+  unit?: string | undefined;
+  note?: React.ReactNode | undefined;
   /** The last days, oldest first: true when done. */
-  week?: boolean[];
+  week?: boolean[] | undefined;
 }) {
   const safe = Math.max(0, Math.floor(count));
   const text = safe === 0 ? 'No streak' : `${safe} ${unit}${safe === 1 ? '' : 's'} streak`;

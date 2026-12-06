@@ -24,7 +24,7 @@ function VirtualizedList<T>({
   height: number;
   renderItem: (item: T, index: number) => React.ReactNode;
   getKey: (item: T, index: number) => string | number;
-  overscan?: number;
+  overscan?: number | undefined;
   /** The name of the list, for screen readers. */
   label: string;
 }) {
@@ -32,8 +32,8 @@ function VirtualizedList<T>({
   const first = Math.max(0, Math.floor(top / rowHeight) - overscan);
   const last = Math.min(items.length, Math.ceil((top + height) / rowHeight) + overscan);
   const rows = [];
-  for (let index = first; index < last; index += 1) {
-    const item = items[index];
+  for (const [offset, item] of items.slice(first, last).entries()) {
+    const index = first + offset;
     rows.push(
       <div
         key={getKey(item, index)}

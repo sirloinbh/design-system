@@ -13,7 +13,7 @@ function Collapse({
   ...props
 }: Omit<React.ComponentProps<'div'>, 'children'> & {
   open: boolean;
-  contentClassName?: string;
+  contentClassName?: string | undefined;
   children: React.ReactNode;
 }) {
   return (

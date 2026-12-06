@@ -45,7 +45,7 @@ export function caretFor(display: string, count: number) {
   if (count <= 0) return 0;
   let seen = 0;
   for (let index = 0; index < display.length; index += 1) {
-    if (/[\d.-]/.test(display[index])) seen += 1;
+    if (/[\d.-]/.test(display[index] ?? '')) seen += 1;
     if (seen === count) return index + 1;
   }
   return display.length;

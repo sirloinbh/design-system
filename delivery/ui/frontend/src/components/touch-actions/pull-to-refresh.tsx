@@ -18,7 +18,7 @@ function PullToRefresh({
   ...props
 }: Omit<React.ComponentProps<'div'>, 'onChange'> & {
   onRefresh: () => Promise<unknown> | void;
-  threshold?: number;
+  threshold?: number | undefined;
 }) {
   const [pull, setPull] = React.useState(0);
   const [refreshing, setRefreshing] = React.useState(false);

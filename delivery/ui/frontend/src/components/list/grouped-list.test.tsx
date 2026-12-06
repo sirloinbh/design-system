@@ -22,7 +22,7 @@ test('each group is a named section with a sticky heading and its own list', () 
   expect(screen.getByRole('heading', { level: 2, name: 'Nov 11' })).toBeInTheDocument();
   const lists = screen.getAllByRole('list');
   expect(lists).toHaveLength(2);
-  expect(within(lists[0]).getAllByRole('listitem')).toHaveLength(2);
+  expect(within(lists[0] ?? document.body).getAllByRole('listitem')).toHaveLength(2);
 });
 
 test('the timeline is an ordered list; the time is a time element and the dot is hidden', () => {

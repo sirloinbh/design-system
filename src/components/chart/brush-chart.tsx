@@ -35,8 +35,8 @@ function BrushChart({
   /** The narrowed period as bar positions, both ends included; `null` is the whole chart. */
   range: BrushRange | null;
   onRangeChange: (range: BrushRange | null) => void;
-  format?: (value: number) => string;
-  className?: string;
+  format?: ((value: number) => string) | undefined;
+  className?: string | undefined;
 }) {
   const captionId = useId();
   const [anchor, setAnchor] = useState<number | null>(null);

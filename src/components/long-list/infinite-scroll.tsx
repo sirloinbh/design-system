@@ -17,11 +17,11 @@ function InfiniteScroll({
   children,
 }: {
   hasMore: boolean;
-  loading?: boolean;
-  error?: string;
-  loadedCount?: number;
+  loading?: boolean | undefined;
+  error?: string | undefined;
+  loadedCount?: number | undefined;
   onLoadMore: () => void;
-  rootMargin?: string;
+  rootMargin?: string | undefined;
   children: React.ReactNode;
 }) {
   const marker = React.useRef<HTMLDivElement>(null);

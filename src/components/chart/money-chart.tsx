@@ -47,7 +47,7 @@ function Frame({
   title: string;
   caption: string;
   empty: boolean;
-  className?: string;
+  className?: string | undefined;
   children: React.ReactNode;
   table: React.ReactNode;
 }) {
@@ -82,8 +82,8 @@ function WaterfallChart({
 }: {
   title: string;
   steps: Step[];
-  format?: (value: number) => string;
-  className?: string;
+  format?: ((value: number) => string) | undefined;
+  className?: string | undefined;
 }) {
   const bars = waterfallBars(steps.filter((s) => Number.isFinite(s.value)));
   const axis = axisOf(bars.flatMap((b) => [b.from, b.to]));
@@ -173,8 +173,8 @@ function CandlestickChart({
 }: {
   title: string;
   data: Candle[];
-  format?: (value: number) => string;
-  className?: string;
+  format?: ((value: number) => string) | undefined;
+  className?: string | undefined;
 }) {
   const candles = data.filter(valid);
   // A price axis does not start at zero: it spans the lows to the highs.

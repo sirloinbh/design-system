@@ -13,7 +13,7 @@ type AgentStep = {
   id: string | number;
   label: string;
   status: AgentStepStatus;
-  detail?: React.ReactNode;
+  detail?: React.ReactNode | undefined;
 };
 
 const STATUS_TEXT: Record<AgentStepStatus, string> = {

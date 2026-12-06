@@ -2,6 +2,14 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## Unreleased
+
+The kit compiles under the strictest tsconfig preset (types only; optional props also accept undefined) (#249).
+
+Changes:
+
+- #249 Make the kit compile under the strictest tsconfig preset (none; docs/changes/249-strictest-clean.md)
+
 ## 1.3.0
 
 The kit gets a full set of charts, a data table and mobile navigation bars. App changes: none needed (minor). v1.2.2 was never tagged, so this release also carries its fixes: the `AppShell` top bar fits a 320px phone (#178) and a button that is disabled while it is busy gives focus back when the action ends (#182).

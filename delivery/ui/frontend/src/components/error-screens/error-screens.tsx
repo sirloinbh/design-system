@@ -23,10 +23,10 @@ function ErrorState({
   ...common
 }: Common & {
   /** Say what failed: "Entries could not be loaded". */
-  title?: string;
-  onRetry?: () => void;
-  pending?: boolean;
-  retryLabel?: ReactNode;
+  title?: string | undefined;
+  onRetry?: (() => void) | undefined;
+  pending?: boolean | undefined;
+  retryLabel?: ReactNode | undefined;
 }) {
   return (
     <EmptyState
@@ -54,10 +54,10 @@ function OfflineState({
   retryLabel,
   ...common
 }: Common & {
-  title?: string;
-  onRetry?: () => void;
-  pending?: boolean;
-  retryLabel?: ReactNode;
+  title?: string | undefined;
+  onRetry?: (() => void) | undefined;
+  pending?: boolean | undefined;
+  retryLabel?: ReactNode | undefined;
 }) {
   return (
     <EmptyState
@@ -85,12 +85,12 @@ function NotFoundPage({
   homeLabel = 'Go to home',
   ...common
 }: Common & {
-  title?: string;
+  title?: string | undefined;
   /** Where "home" is, for an app with plain links. */
-  homeHref?: string;
+  homeHref?: string | undefined;
   /** For an app with a router: navigate home. Ignored when `homeHref` is set. */
-  onGoHome?: () => void;
-  homeLabel?: ReactNode;
+  onGoHome?: (() => void) | undefined;
+  homeLabel?: ReactNode | undefined;
 }) {
   const action = homeHref ? (
     <Button asChild variant="outline">
@@ -124,11 +124,11 @@ function PermissionDenied({
   action,
   ...common
 }: Common & {
-  title?: string;
-  onBack?: () => void;
-  backLabel?: ReactNode;
+  title?: string | undefined;
+  onBack?: (() => void) | undefined;
+  backLabel?: ReactNode | undefined;
   /** Replaces the back button. */
-  action?: ReactNode;
+  action?: ReactNode | undefined;
 }) {
   return (
     <EmptyState

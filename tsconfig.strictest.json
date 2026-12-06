@@ -1,0 +1,4 @@
+{
+  "extends": ["@sirloinbh/tsconfig/react-app.json", "@sirloinbh/tsconfig/strictest.json"],
+  "include": ["src", "test"]
+}

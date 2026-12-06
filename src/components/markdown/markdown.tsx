@@ -19,7 +19,7 @@ function Markdown({
   ...props
 }: Omit<React.ComponentProps<'div'>, 'children'> & {
   children: string;
-  headingStart?: 2 | 3 | 4;
+  headingStart?: 2 | 3 | 4 | undefined;
 }) {
   const blocks = useMemo(() => parseBlocks(children), [children]);
   return (

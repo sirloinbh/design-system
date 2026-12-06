@@ -1,6 +1,6 @@
 import { ToggleGroup } from 'radix-ui';
 
-import { cn } from '../../lib/utils';
+import { cn, omitUndefined } from '../../lib/utils';
 
 export type SegmentOption<T extends string> = { value: T; label: string };
 
@@ -19,15 +19,15 @@ export function SegmentedControl<T extends string>({
   options: readonly SegmentOption<T>[];
   value: T;
   onValueChange: (value: T) => void;
-  onReselect?: () => void;
-  className?: string;
-  disabled?: boolean;
+  onReselect?: (() => void) | undefined;
+  className?: string | undefined;
+  disabled?: boolean | undefined;
 }) {
   return (
     <ToggleGroup.Root
       type="single"
       aria-label={label}
-      disabled={disabled}
+      {...omitUndefined({ disabled })}
       value={value}
       onValueChange={(next) => {
         if (next) onValueChange(next as T);

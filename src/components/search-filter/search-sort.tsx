@@ -19,7 +19,7 @@ function SearchSort({
   options: SearchSortOption[];
   value: string;
   onChange: (value: string) => void;
-  label?: string;
+  label?: string | undefined;
 }) {
   const id = React.useId();
   return (

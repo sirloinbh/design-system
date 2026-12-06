@@ -11,19 +11,19 @@ type ToolApprovalChange = { label: string; value: React.ReactNode };
 
 type ToolApprovalProps = Omit<React.ComponentProps<'section'>, 'children' | 'title'> & {
   tool: string;
-  app?: string;
+  app?: string | undefined;
   /** One sentence: what the assistant wants to do. */
   summary: string;
-  changes?: ToolApprovalChange[];
+  changes?: ToolApprovalChange[] | undefined;
   /** `waiting` shows the buttons; the others show the outcome. */
-  status?: 'waiting' | 'approved' | 'refused';
-  onApprove?: () => void;
-  onRefuse?: () => void;
-  approveLabel?: string;
-  refuseLabel?: string;
+  status?: 'waiting' | 'approved' | 'refused' | undefined;
+  onApprove?: (() => void) | undefined;
+  onRefuse?: (() => void) | undefined;
+  approveLabel?: string | undefined;
+  refuseLabel?: string | undefined;
   /** Use for a delete or any change that cannot be undone. */
-  destructive?: boolean;
-  autoFocus?: boolean;
+  destructive?: boolean | undefined;
+  autoFocus?: boolean | undefined;
 };
 
 function ToolApproval({

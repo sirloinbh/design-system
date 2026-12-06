@@ -17,11 +17,11 @@ function SuccessScreen({
   ...props
 }: Omit<React.ComponentProps<'section'>, 'title'> & {
   title: string;
-  description?: React.ReactNode;
+  description?: React.ReactNode | undefined;
   /** The next step, usually a Button. */
-  action?: React.ReactNode;
-  celebrate?: boolean;
-  headingLevel?: 'h2' | 'h3' | 'h4';
+  action?: React.ReactNode | undefined;
+  celebrate?: boolean | undefined;
+  headingLevel?: 'h2' | 'h3' | 'h4' | undefined;
 }) {
   const [bursting, setBursting] = React.useState(celebrate);
   return (

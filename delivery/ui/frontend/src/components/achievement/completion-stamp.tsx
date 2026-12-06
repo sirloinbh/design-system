@@ -11,9 +11,9 @@ function CompletionStamp({
   className,
   ...props
 }: Omit<React.ComponentProps<'span'>, 'children'> & {
-  label?: string;
+  label?: string | undefined;
   /** Already formatted, shown under the label. */
-  date?: string;
+  date?: string | undefined;
 }) {
   return (
     <span

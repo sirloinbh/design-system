@@ -31,12 +31,12 @@ function TimelineItem({
 }: Omit<React.ComponentProps<'li'>, 'title'> & {
   title: React.ReactNode;
   /** The time as shown, for example "Nov 12, 18:30". */
-  time?: React.ReactNode;
+  time?: React.ReactNode | undefined;
   /** The machine-readable time for `<time>`, for example "2026-11-12T18:30". */
-  dateTime?: string;
-  tone?: Tone;
+  dateTime?: string | undefined;
+  tone?: Tone | undefined;
   /** The tone in words for a screen reader, for example "Failed". Not shown. */
-  status?: string;
+  status?: string | undefined;
 }) {
   return (
     <li

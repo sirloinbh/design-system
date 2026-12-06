@@ -22,10 +22,10 @@ function NoResults({
   ...common
 }: Common & {
   /** The words searched for. Long ones are cut to 40 characters in the title. */
-  query?: string;
+  query?: string | undefined;
   /** Leave out when there is nothing to clear. */
-  onClear?: () => void;
-  clearLabel?: ReactNode;
+  onClear?: (() => void) | undefined;
+  clearLabel?: ReactNode | undefined;
 }) {
   const words = query?.trim();
   return (
@@ -54,10 +54,10 @@ function NoFilterResults({
   ...common
 }: Common & {
   /** What the list holds, in the plural: "entries", "workouts". */
-  subject?: string;
+  subject?: string | undefined;
   /** Leave out when the filters cannot be reset from here. */
-  onReset?: () => void;
-  resetLabel?: ReactNode;
+  onReset?: (() => void) | undefined;
+  resetLabel?: ReactNode | undefined;
 }) {
   return (
     <EmptyState
@@ -85,10 +85,10 @@ function EmptiedState({
   ...common
 }: Common & {
   /** What was removed, in the plural: "entries", "workouts". */
-  subject?: string;
+  subject?: string | undefined;
   /** The one-step way back. Leave out when the removal cannot be undone. */
-  onUndo?: () => void;
-  undoLabel?: ReactNode;
+  onUndo?: (() => void) | undefined;
+  undoLabel?: ReactNode | undefined;
 }) {
   return (
     <EmptyState

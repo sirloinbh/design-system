@@ -26,13 +26,13 @@ function DateRangeField({
   label: string;
   value: DateRange;
   onValueChange: (range: DateRange) => void;
-  min?: string;
-  max?: string;
-  today?: string;
-  weekStartsOn?: 0 | 1;
+  min?: string | undefined;
+  max?: string | undefined;
+  today?: string | undefined;
+  weekStartsOn?: 0 | 1 | undefined;
   /** Quick chips above the fields. Pass `true` for the default set, or a list. Default: none. */
-  presets?: boolean | QuickRangeId[];
-  className?: string;
+  presets?: boolean | QuickRangeId[] | undefined;
+  className?: string | undefined;
 }) {
   const problemId = useId();
   const problem = rangeProblem(value);

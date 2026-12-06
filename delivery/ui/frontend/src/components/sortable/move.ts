@@ -7,8 +7,8 @@ export type Column<T> = { id: string; title: string; items: T[] };
 export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   if (from < 0 || from >= list.length) return [...list];
   const next = [...list];
-  const [item] = next.splice(from, 1);
-  next.splice(Math.min(Math.max(to, 0), next.length), 0, item);
+  const moved = next.splice(from, 1);
+  next.splice(Math.min(Math.max(to, 0), next.length), 0, ...moved);
   return next;
 }
 
@@ -21,7 +21,7 @@ export function findItem<T>(
   getId: (item: T) => string,
 ): Place | null {
   for (let column = 0; column < columns.length; column += 1) {
-    const index = columns[column].items.findIndex((item) => getId(item) === id);
+    const index = columns[column]?.items.findIndex((item) => getId(item) === id) ?? -1;
     if (index >= 0) return { column, index };
   }
   return null;
@@ -32,11 +32,11 @@ export function moveBetween<T>(columns: readonly Column<T>[], from: Place, to: P
   const source = columns[from.column];
   if (!source || from.index < 0 || from.index >= source.items.length)
     return columns.map((c) => ({ ...c, items: [...c.items] }));
-  const item = source.items[from.index];
+  const picked = source.items.slice(from.index, from.index + 1);
   const target = Math.min(Math.max(to.column, 0), columns.length - 1);
   return columns.map((column, c) => {
     const items = column.items.filter((_, i) => !(c === from.column && i === from.index));
-    if (c === target) items.splice(Math.min(Math.max(to.index, 0), items.length), 0, item);
+    if (c === target) items.splice(Math.min(Math.max(to.index, 0), items.length), 0, ...picked);
     return { ...column, items };
   });
 }
@@ -50,10 +50,13 @@ export function sameOrder<T>(
   return (
     a.length === b.length &&
     a.every((column, c) => {
-      const other = b[c].items;
+      const other = b[c]?.items ?? [];
       return (
         column.items.length === other.length &&
-        column.items.every((item, i) => getId(item) === getId(other[i]))
+        column.items.every((item, i) => {
+          const match = other[i];
+          return match !== undefined && getId(item) === getId(match);
+        })
       );
     })
   );

@@ -22,13 +22,13 @@ export function FileUpload({
   onReject,
   className,
 }: FileRules & {
-  multiple?: boolean;
-  disabled?: boolean;
-  label?: string;
-  buttonLabel?: string;
+  multiple?: boolean | undefined;
+  disabled?: boolean | undefined;
+  label?: string | undefined;
+  buttonLabel?: string | undefined;
   onFiles: (files: File[]) => void;
-  onReject?: (rejected: FileRejection[]) => void;
-  className?: string;
+  onReject?: ((rejected: FileRejection[]) => void) | undefined;
+  className?: string | undefined;
 }) {
   const [over, setOver] = useState(false);
   const [rejected, setRejected] = useState<FileRejection[]>([]);

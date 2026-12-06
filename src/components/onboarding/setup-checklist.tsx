@@ -8,10 +8,10 @@ import { Button } from '../ui/button';
 type SetupStep = {
   id: string;
   label: string;
-  description?: string;
+  description?: string | undefined;
   done: boolean;
   /** The button that does the step; hidden once the step is done. */
-  action?: { label: string; onClick: () => void };
+  action?: { label: string; onClick: () => void } | undefined;
 };
 
 // A short list of what is left to set up (Atlas: setup-checklist), with how far along the owner is. Done steps stay
@@ -22,9 +22,9 @@ function SetupChecklist({
   steps,
   doneMessage = 'All set.',
 }: {
-  title?: string;
+  title?: string | undefined;
   steps: readonly SetupStep[];
-  doneMessage?: string;
+  doneMessage?: string | undefined;
 }) {
   const titleId = useId();
   const done = steps.filter((step) => step.done).length;

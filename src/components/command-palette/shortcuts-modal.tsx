@@ -14,7 +14,7 @@ function ShortcutsModal({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   groups: readonly ShortcutGroup[];
-  title?: string;
+  title?: string | undefined;
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

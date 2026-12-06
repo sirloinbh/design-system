@@ -42,13 +42,13 @@ function Heatmap({
   /** What the heatmap shows, for example "Workouts per day". Names the region. */
   label: string;
   /** Word after a value in a square's label, for example "workouts". */
-  unit?: string;
-  weekStartsOn?: 0 | 1;
+  unit?: string | undefined;
+  weekStartsOn?: 0 | 1 | undefined;
   /** The picked day (`YYYY-MM-DD`), when days can be picked. */
-  selected?: string | null;
+  selected?: string | null | undefined;
   /** Makes the days buttons. Called with the day the user picks. */
-  onSelect?: (day: string) => void;
-  className?: string;
+  onSelect?: ((day: string) => void) | undefined;
+  className?: string | undefined;
 }) {
   const [active, setActive] = useState<string | null>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -73,7 +73,7 @@ function Heatmap({
     let next: string;
     if (key === 'Home') next = from;
     else if (key === 'End') next = to;
-    else if (key in step) next = addDays(day, step[key]);
+    else if (key in step) next = addDays(day, step[key] ?? 0);
     else return false;
     if (next < from) next = from;
     if (next > to) next = to;
@@ -97,7 +97,7 @@ function Heatmap({
           >
             {Array.from({ length: 7 }, (_, d) => (
               <span key={d} className="flex h-3.5 items-center">
-                {d % 2 === 1 ? weekdayNames[(weekStartsOn + d) % 7].slice(0, 3) : ''}
+                {d % 2 === 1 ? weekdayNames[(weekStartsOn + d) % 7]?.slice(0, 3) : ''}
               </span>
             ))}
           </div>
@@ -110,7 +110,7 @@ function Heatmap({
                     className="h-5 text-meta whitespace-nowrap text-muted-foreground"
                     aria-hidden="true"
                   >
-                    {first ? monthNames[Number(first.slice(5, 7)) - 1].slice(0, 3) : ''}
+                    {first ? monthNames[Number(first.slice(5, 7)) - 1]?.slice(0, 3) : ''}
                   </span>
                   {week.map((day) => {
                     const inRange = day >= from && day <= to;

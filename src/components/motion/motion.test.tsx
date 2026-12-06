@@ -51,9 +51,9 @@ test('Stagger delays each child by one step and caps the delay', () => {
   );
   const items = document.querySelectorAll<HTMLElement>('[data-slot="stagger-item"]');
   expect(items).toHaveLength(12);
-  expect(items[0].style.animationDelay).toBe('calc(var(--stagger-step) * 0)');
-  expect(items[3].style.animationDelay).toBe('calc(var(--stagger-step) * 3)');
-  expect(items[11].style.animationDelay).toBe('calc(var(--stagger-step) * 8)');
+  expect(items[0]?.style.animationDelay).toBe('calc(var(--stagger-step) * 0)');
+  expect(items[3]?.style.animationDelay).toBe('calc(var(--stagger-step) * 3)');
+  expect(items[11]?.style.animationDelay).toBe('calc(var(--stagger-step) * 8)');
   expect(items[0]).toHaveClass('motion-reduce:animate-none');
 });
 

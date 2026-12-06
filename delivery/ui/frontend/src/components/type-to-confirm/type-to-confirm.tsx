@@ -24,13 +24,13 @@ type TypeToConfirmProps = {
   title: string;
   /** The text that has to be typed, for example the project name. */
   expected: string;
-  confirmLabel?: string;
-  cancelLabel?: string;
+  confirmLabel?: string | undefined;
+  cancelLabel?: string | undefined;
   onConfirm: () => void | Promise<unknown>;
-  trigger?: React.ReactElement;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  returnFocusRef?: React.RefObject<HTMLElement | null>;
+  trigger?: React.ReactElement | undefined;
+  open?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
+  returnFocusRef?: React.RefObject<HTMLElement | null> | undefined;
 };
 
 function TypeToConfirm({

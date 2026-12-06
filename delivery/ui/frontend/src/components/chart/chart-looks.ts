@@ -1,10 +1,16 @@
 // How each series or slice looks (#1176, #155, #158): colour, line dash and marker shape, so they stay apart without
 // colour vision. Shared by the line, bar and share charts.
 
-export type Look = { bar: string; line: string; fill: string; dash?: string; shape: string };
+export type Look = {
+  bar: string;
+  line: string;
+  fill: string;
+  dash?: string | undefined;
+  shape: string;
+};
 
 // Series differ by colour, line dash and marker shape, so they stay apart without colour vision.
-const looks: Look[] = [
+const looks: [Look, ...Look[]] = [
   { bar: 'bg-primary', line: 'stroke-primary', fill: 'fill-primary/20', shape: 'rounded-full' },
   {
     bar: 'bg-success',
@@ -34,4 +40,4 @@ const looks: Look[] = [
     shape: 'rounded-full',
   },
 ];
-export const lookOf = (index: number) => looks[index % looks.length];
+export const lookOf = (index: number) => looks[index % looks.length] ?? looks[0];

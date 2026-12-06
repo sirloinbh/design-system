@@ -14,7 +14,7 @@ function SuggestedPrompts({
 }: Omit<React.ComponentProps<'div'>, 'children' | 'onSelect'> & {
   prompts: string[];
   onSelect: (prompt: string) => void;
-  label?: string;
+  label?: string | undefined;
 }) {
   return (
     <div
