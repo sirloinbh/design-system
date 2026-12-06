@@ -1849,6 +1849,17 @@ The message names the shared icon to import instead.
 - States: role `alert` (read at once); "Load their version" and "Keep mine and overwrite" are both disabled while `busy`; nothing runs until one is pressed
 - Differs from the spec: none.
 
+## FeedbackButton
+
+- Source: `src/components/feedback-button/feedback-button.tsx`
+- Size: the button is a normal `Button` (40px, 48px on touch); the dialog is the standard `DialogContent` width
+- Padding / gap: form `gap-4`; label and field `gap-2`
+- Radius / border: from Button, Dialog, SegmentedControl and Textarea
+- Text: message and status `text-body-sm`; counter `text-caption`; failure `text-body-sm font-medium` destructive
+- Icon size: none
+- States: Send is `aria-disabled` until the message has text and is within 2000 characters, and while sending (with a Spinner named "Sending"); a sent message shows `role="status"` and a Done button; a failure shows `role="alert"` and keeps the form; the form is empty again after a sent message when reopened
+- Differs from the spec: none.
+
 ## ChatInterface
 
 - Source: `src/components/ai-chat/chat-interface.tsx`
