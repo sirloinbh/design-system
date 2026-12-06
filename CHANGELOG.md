@@ -2,6 +2,13 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.4.1
+
+App changes: none needed.
+
+- #249 The kit compiles under the strictest tsconfig preset, with no change in behaviour (`docs/changes/249-strictest-clean.md`)
+- #251 The theme switcher tests skip in a dark-only app, so the 1.4.0 release check passes in workout-memo (`docs/changes/251-theme-test-dark-only.md`)
+
 ## 1.4.0
 
 The kit grows from the UI Pattern Atlas map: more charts, lists, inputs, feedback, navigation, AI shell and settings components. App changes: none needed (minor). Apart from the DateStepper fix below, nothing that exists changes behaviour; apps receive the new files and adopt them card by card. Every new component names its Atlas pattern in `docs/ui-spec.md`, has Vitest tests and showcase stories, and keeps colour from being the only signal.

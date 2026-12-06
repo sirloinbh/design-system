@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
+import { DARK_ONLY } from '../../lib/theme-config';
 import { Switch } from '../ui/switch';
 import { NotificationSettings } from './notification-settings';
 import { SettingsGroup, SettingsRow } from './settings-list';
@@ -43,7 +44,7 @@ test('the row label names its control and a click on it reaches the control', ()
   expect(control).toBeInTheDocument();
 });
 
-test('the theme switcher applies and stores the choice on its own', () => {
+test.skipIf(DARK_ONLY)('the theme switcher applies and stores the choice on its own', () => {
   render(<ThemeSwitcher />);
   expect(screen.getByRole('radio', { name: 'System' })).toBeChecked();
   fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
@@ -52,7 +53,7 @@ test('the theme switcher applies and stores the choice on its own', () => {
   expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
 });
 
-test('a controlled theme switcher only reports the change', () => {
+test.skipIf(DARK_ONLY)('a controlled theme switcher only reports the change', () => {
   const change = vi.fn();
   render(<ThemeSwitcher value="light" onValueChange={change} />);
   fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
