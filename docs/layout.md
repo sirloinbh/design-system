@@ -76,6 +76,7 @@ The scaffold creates all of this for a new app. For an existing app, do the foll
    </AppShell>
    <Toaster />
    ```
+   To show headings in the sidebar and the menu sheet, give neighbouring items the same `group` (`{ to: pages.plan, label: 'Plan', group: 'Plan' }`); a list without groups stays flat, and the bottom tab bar and the rail ignore it (#262).
 4. In the UI test setup (`src/test/setup.ts`), add a stand-in for `window.matchMedia`. jsdom does not have it, and toasts and the drawer read it (see the scaffold).
 
 ## Verified results (2026-10-22)

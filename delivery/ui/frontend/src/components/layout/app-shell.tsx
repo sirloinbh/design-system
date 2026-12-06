@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
 import { CurrentAppIcon } from '../../lib/apps';
@@ -43,15 +43,55 @@ function NavEntry({ to, label, icon: Icon, end, activePaths, onNavigate }: NavIt
   );
 }
 
-function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate?: (() => void) | undefined }) {
+function NavItems({ items, onNavigate }: { items: NavItem[]; onNavigate?: (() => void) | undefined }) {
   return (
-    <ul className="flex flex-col gap-1 p-2">
+    <ul className="flex flex-col gap-1">
       {items.map((item) => (
         <li key={item.to}>
           <NavEntry {...item} onNavigate={onNavigate} />
         </li>
       ))}
     </ul>
+  );
+}
+
+// Neighbouring items with the same `group` form one run. An app without groups gets one plain run (the flat list).
+function runsOf(items: NavItem[]): { group: string | undefined; items: NavItem[] }[] {
+  const runs: { group: string | undefined; items: NavItem[] }[] = [];
+  for (const item of items) {
+    const last = runs[runs.length - 1];
+    if (last && last.group === item.group) last.items.push(item);
+    else runs.push({ group: item.group, items: [item] });
+  }
+  return runs;
+}
+
+function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate?: (() => void) | undefined }) {
+  const runs = runsOf(items);
+  const idPrefix = useId();
+  if (runs.every((run) => run.group === undefined)) {
+    return (
+      <div className="p-2">
+        <NavItems items={items} onNavigate={onNavigate} />
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3 p-2">
+      {runs.map((run, index) => {
+        const headingId = `${idPrefix}-group-${index}`;
+        return (
+          <div key={`${index}-${run.group ?? ''}`} role={run.group ? 'group' : undefined} aria-labelledby={run.group ? headingId : undefined}>
+            {run.group ? (
+              <p id={headingId} className="px-3 pb-1 text-caption font-medium text-muted-foreground">
+                {run.group}
+              </p>
+            ) : null}
+            <NavItems items={run.items} onNavigate={onNavigate} />
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
