@@ -26,3 +26,13 @@ export const Default: Story = {};
 export const HalfSteps: Story = { args: { min: 0.5, max: 5, step: 0.5, value: null } };
 
 export const NoRating: Story = { args: { value: null } };
+
+export const ValueLabels: Story = {
+  args: {
+    min: 1,
+    max: 5,
+    valueLabels: ['Poor', 'Fair', 'Okay', 'Good', 'Great'],
+    lowLabel: undefined,
+    highLabel: undefined,
+  },
+};

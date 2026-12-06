@@ -1455,7 +1455,7 @@ The message names the shared icon to import instead.
 - Radius / border: option `rounded-md border border-input bg-background`
 - Text: option `text-body-sm font-medium`; legend `text-body-sm font-medium`; hint `text-caption text-muted-foreground`
 - Icon size: none
-- States: default `bg-background`; hover `bg-accent`; focus `has-focus-visible:ring-[3px] ring-ring/50`; selected `has-checked:border-primary bg-primary text-primary-foreground`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none
+- States: default `bg-background`; hover `bg-accent`; focus `has-focus-visible:ring-[3px] ring-ring/50`; selected `has-checked:border-primary bg-primary text-primary-foreground`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; `valueLabels` puts a `text-caption` text under each number, part of the radio's name (#271)
 - Differs from the spec:
   - score-field.tsx:53 option label `px-3` vs ToggleChips `px-4`, `rounded-md` vs `rounded-full`: same job (pick a value), different shape.
 
