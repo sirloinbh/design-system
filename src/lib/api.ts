@@ -97,9 +97,11 @@ async function send<T>(
   try {
     let response: Response;
     try {
-      // The cast only drops `undefined` from the optional keys: fetch treats an explicit undefined like a missing key,
-      // and the tests pin the call shape, so the init object is passed on unchanged.
-      response = await fetch(path, { ...init, signal: controller.signal } as RequestInit);
+      // Keys without a value are left out: under exactOptionalPropertyTypes RequestInit does not accept an explicit undefined.
+      const request: RequestInit = { method: init.method, signal: controller.signal };
+      if (init.headers !== undefined) request.headers = init.headers;
+      if (init.body !== undefined) request.body = init.body;
+      response = await fetch(path, request);
     } catch {
       if (timedOut) throw new RequestError('The request timed out', undefined, 'timeout');
       if (controller.signal.aborted) {
