@@ -28,12 +28,12 @@ function MultiSelect({
   options: readonly string[];
   /** Accessible name of the list; it must not contain the field's own label. */
   listLabel: string;
-  emptyMessage?: string;
-  placeholder?: string;
-  disabled?: boolean;
-  id?: string;
-  className?: string;
-  'aria-label'?: string;
+  emptyMessage?: string | undefined;
+  placeholder?: string | undefined;
+  disabled?: boolean | undefined;
+  id?: string | undefined;
+  className?: string | undefined;
+  'aria-label'?: string | undefined;
 }) {
   const generated = useId();
   const base = id ?? generated;
@@ -104,7 +104,8 @@ function MultiSelect({
             } else if (event.key === 'Enter' && open && shown.length > 0) {
               // Toggling an option must not submit the form.
               event.preventDefault();
-              toggle(shown[activeIndex]);
+              const option = shown[activeIndex];
+              if (option !== undefined) toggle(option);
             } else if (event.key === 'Backspace' && query === '' && value.length > 0) {
               onValueChange(value.slice(0, -1));
             }

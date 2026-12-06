@@ -12,7 +12,7 @@ type ReleaseNote = {
   /** A label such as "1.4.0" or "December". */
   version: string;
   /** `YYYY-MM-DD`; shown as written. */
-  date?: string;
+  date?: string | undefined;
   items: readonly string[];
 };
 
@@ -28,7 +28,7 @@ function WhatsNew({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   releases: readonly ReleaseNote[];
-  title?: string;
+  title?: string | undefined;
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

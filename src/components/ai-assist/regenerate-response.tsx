@@ -12,7 +12,7 @@ function RegenerateResponse({
   ...props
 }: Omit<React.ComponentProps<typeof Button>, 'onClick' | 'children'> & {
   onRegenerate: () => void;
-  busy?: boolean;
+  busy?: boolean | undefined;
 }) {
   return (
     <Button

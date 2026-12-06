@@ -12,7 +12,7 @@ type SummaryError = {
   name: string;
   message: string;
   /** The field's label, shown before the message: "Weight: Enter a number". */
-  label?: string;
+  label?: string | undefined;
 };
 
 /** The control that `invalidProps(name, message)` marked, or else the message itself. */
@@ -36,10 +36,10 @@ function ErrorSummary({
   className,
 }: {
   errors: SummaryError[];
-  title?: string;
-  focusKey?: number;
-  headingLevel?: 'h2' | 'h3' | 'h4';
-  className?: string;
+  title?: string | undefined;
+  focusKey?: number | undefined;
+  headingLevel?: 'h2' | 'h3' | 'h4' | undefined;
+  className?: string | undefined;
 }) {
   const ref = useRef<HTMLElement>(null);
   const titleId = useId();

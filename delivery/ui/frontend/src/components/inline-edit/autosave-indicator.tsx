@@ -15,8 +15,8 @@ function AutosaveIndicator({
 }: {
   status: AutosaveStatus;
   /** Shown after an error. */
-  onRetry?: () => void;
-  className?: string;
+  onRetry?: (() => void) | undefined;
+  className?: string | undefined;
 }) {
   return (
     <span

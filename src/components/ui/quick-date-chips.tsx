@@ -21,16 +21,16 @@ function QuickDateChips({
   className,
 }: {
   /** Names the group for screen readers. */
-  label?: string;
+  label?: string | undefined;
   /** The current range, to mark the chip that equals it. */
-  value?: DateRange;
+  value?: DateRange | undefined;
   onPick: (range: DateRange, preset: QuickRangeId) => void;
-  presets?: QuickRangeId[];
+  presets?: QuickRangeId[] | undefined;
   /** Default: today in Asia/Seoul. */
-  today?: string;
-  min?: string;
-  max?: string;
-  className?: string;
+  today?: string | undefined;
+  min?: string | undefined;
+  max?: string | undefined;
+  className?: string | undefined;
 }) {
   return (
     <div role="group" aria-label={label} data-slot="quick-date-chips" className={cn('flex flex-wrap gap-2', className)}>

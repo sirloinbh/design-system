@@ -13,9 +13,9 @@ function BusyButton({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button> & {
-  busy?: boolean;
+  busy?: boolean | undefined;
   /** Spoken name of the Spinner while busy. */
-  busyLabel?: string;
+  busyLabel?: string | undefined;
 }) {
   return (
     <Button

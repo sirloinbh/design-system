@@ -142,7 +142,7 @@ test('an image gets a preview that is released on unmount', () => {
   const create = vi.fn(() => 'blob:one');
   const revoke = vi.fn();
   Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke });
-  const { unmount, container } = render(<Queue initial={[items[0]]} />);
+  const { unmount, container } = render(<Queue initial={items.slice(0, 1)} />);
   expect(container.querySelector('img')).toHaveAttribute('src', 'blob:one');
   unmount();
   expect(revoke).toHaveBeenCalledWith('blob:one');

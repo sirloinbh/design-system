@@ -13,10 +13,10 @@ function SuccessCheckmark({
   className,
   ...props
 }: Omit<React.ComponentProps<'span'>, 'children'> & {
-  label?: string;
-  decorative?: boolean;
+  label?: string | undefined;
+  decorative?: boolean | undefined;
   /** Width and height in pixels. */
-  size?: number;
+  size?: number | undefined;
 }) {
   const reduced = useReducedMotion();
   const [drawn, setDrawn] = React.useState(false);

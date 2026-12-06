@@ -55,13 +55,13 @@ test('arrows move the highlight and Enter closes the palette, then runs the comm
   const onOpenChange = vi.fn();
   render(<Palette onOpenChange={onOpenChange} />);
   fireEvent.keyDown(field(), { key: 'ArrowDown' });
-  expect(field()).toHaveAttribute('aria-activedescendant', screen.getAllByRole('option')[1].id);
+  expect(field()).toHaveAttribute('aria-activedescendant', screen.getAllByRole('option')[1]?.id);
   fireEvent.keyDown(field(), { key: 'Enter' });
   expect(onOpenChange).toHaveBeenCalledWith(false);
   expect(run).toHaveBeenCalledWith('week');
   fireEvent.keyDown(field(), { key: 'ArrowUp' });
   fireEvent.keyDown(field(), { key: 'ArrowUp' });
-  expect(field()).toHaveAttribute('aria-activedescendant', screen.getAllByRole('option')[2].id);
+  expect(field()).toHaveAttribute('aria-activedescendant', screen.getAllByRole('option')[2]?.id);
 });
 
 test('clicking a command runs it', () => {

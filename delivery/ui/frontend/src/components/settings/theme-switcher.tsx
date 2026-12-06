@@ -20,11 +20,11 @@ function ThemeSwitcher({
   label = 'Theme',
   className,
 }: {
-  value?: ThemeChoice;
-  onValueChange?: (value: ThemeChoice) => void;
-  choices?: readonly ThemeChoice[];
-  label?: string;
-  className?: string;
+  value?: ThemeChoice | undefined;
+  onValueChange?: ((value: ThemeChoice) => void) | undefined;
+  choices?: readonly ThemeChoice[] | undefined;
+  label?: string | undefined;
+  className?: string | undefined;
 }) {
   const [own, setOwn] = useState<ThemeChoice>(readTheme);
   const options = ALL.filter((option) => choices.includes(option.value));

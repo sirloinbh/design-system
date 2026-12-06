@@ -6,22 +6,22 @@ export type UploadItem = {
   file: File;
   status: UploadStatus;
   /** 0 to 100, while `uploading`. Leave it out when the amount is unknown. */
-  progress?: number;
+  progress?: number | undefined;
   /** Why it failed, for `error`. */
-  error?: string;
+  error?: string | undefined;
 };
 
 export type FileRejection = { file: File; reason: string };
 
 export type FileRules = {
   /** Same text as the input's `accept`: extensions (".png"), types ("image/png") or wildcards ("image/*"). */
-  accept?: string;
+  accept?: string | undefined;
   /** Largest size of one file, in bytes. */
-  maxSize?: number;
+  maxSize?: number | undefined;
   /** Most files in the queue, counting the ones already in it. */
-  maxFiles?: number;
+  maxFiles?: number | undefined;
   /** How many files are already in the queue. */
-  currentCount?: number;
+  currentCount?: number | undefined;
 };
 
 export function formatBytes(bytes: number): string {

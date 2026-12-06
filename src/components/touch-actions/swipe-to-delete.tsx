@@ -19,7 +19,7 @@ function SwipeToDelete({
   ...props
 }: Omit<React.ComponentProps<'div'>, 'onDelete'> & {
   onDelete: () => void;
-  deleteLabel?: string;
+  deleteLabel?: string | undefined;
   /** Names the row for the Delete button: "Delete Lunch". */
   itemLabel: string;
 }) {

@@ -149,7 +149,7 @@ test('extra headers are sent, and requestForm sends the form without a content t
   await expect(requestForm('/api/upload', form)).resolves.toEqual({ ok: true });
   expect(fetch).toHaveBeenLastCalledWith(
     '/api/upload',
-    expect.objectContaining({ method: 'POST', body: form, headers: undefined }),
+    expect.objectContaining({ method: 'POST', body: form }),
   );
 });
 

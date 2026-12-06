@@ -52,16 +52,16 @@ function BulletChart({
   label: string;
   value: number;
   /** The goal; drawn as a line across the bar. */
-  target?: number;
+  target?: number | undefined;
   /** The end of the scale. Defaults to the largest of the value, the target and the last band. */
-  max?: number;
+  max?: number | undefined;
   /** Quality bands behind the bar, from the start of the scale; each ends at `upTo`. Their labels are spoken. */
-  bands?: Band[];
-  format?: (n: number) => string;
+  bands?: Band[] | undefined;
+  format?: ((n: number) => string) | undefined;
   /** Replaces the spoken and shown text, for example "800,000 of 1,000,000 KRW". */
-  valueText?: string;
-  tone?: Tone;
-  className?: string;
+  valueText?: string | undefined;
+  tone?: Tone | undefined;
+  className?: string | undefined;
 }) {
   const labelId = useId();
   const end = max ?? Math.max(value, target ?? 0, ...(bands ?? []).map((b) => b.upTo), 1);
@@ -143,15 +143,15 @@ function Gauge({
   /** What is measured. Always the accessible name. */
   label: string;
   value: number;
-  min?: number;
-  max?: number;
+  min?: number | undefined;
+  max?: number | undefined;
   /** A goal; drawn as a tick across the arc. */
-  target?: number;
-  format?: (n: number) => string;
+  target?: number | undefined;
+  format?: ((n: number) => string) | undefined;
   /** Replaces the spoken text and the number in the middle, for example "72 of 100". */
-  valueText?: string;
-  tone?: Tone;
-  className?: string;
+  valueText?: string | undefined;
+  tone?: Tone | undefined;
+  className?: string | undefined;
 }) {
   const labelId = useId();
   const span = max - min || 1;

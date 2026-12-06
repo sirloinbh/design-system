@@ -25,10 +25,10 @@ function LoadingRegion({
 }: {
   /** What is loading, for example "Loading entries". */
   label: string;
-  shape?: LoadingShape;
+  shape?: LoadingShape | undefined;
   /** Number of rows (shape "rows") or cards (shape "cards"). */
-  rows?: number;
-  className?: string;
+  rows?: number | undefined;
+  className?: string | undefined;
 }) {
   return (
     <div
@@ -66,9 +66,9 @@ function RetryButton({
   className,
 }: {
   onRetry: () => void;
-  pending?: boolean;
-  children?: ReactNode;
-  className?: string;
+  pending?: boolean | undefined;
+  children?: ReactNode | undefined;
+  className?: string | undefined;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -111,10 +111,10 @@ function LoadFailed({
 }: {
   message: ReactNode;
   /** Leave out when retrying cannot help; the message is then shown alone. */
-  onRetry?: () => void;
-  pending?: boolean;
-  retryLabel?: ReactNode;
-  className?: string;
+  onRetry?: (() => void) | undefined;
+  pending?: boolean | undefined;
+  retryLabel?: ReactNode | undefined;
+  className?: string | undefined;
 }) {
   return (
     <AlertBanner
@@ -149,11 +149,11 @@ function DelayedSpinner({
 }: {
   active: boolean;
   /** Announced to screen readers when the spinner appears. */
-  label?: string;
-  size?: 'sm' | 'md' | 'lg';
-  delayMs?: number;
-  minMs?: number;
-  className?: string;
+  label?: string | undefined;
+  size?: 'sm' | 'md' | 'lg' | undefined;
+  delayMs?: number | undefined;
+  minMs?: number | undefined;
+  className?: string | undefined;
 }) {
   const visible = useDelayed(active, { delayMs, minMs });
   return (

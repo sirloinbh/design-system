@@ -32,10 +32,10 @@ function MonthField({
   label: string;
   value: string;
   onValueChange: (value: string) => void;
-  min?: string;
-  max?: string;
+  min?: string | undefined;
+  max?: string | undefined;
   /** Default: today in Asia/Seoul. */
-  today?: string;
+  today?: string | undefined;
 }) {
   const [open, setOpen] = useState(false);
   const current = monthOf(`${value}-01`) || monthOf(today);

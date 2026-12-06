@@ -7,7 +7,7 @@ type UnsavedChangesDialogProps = {
   onKeepEditing: () => void;
   onDiscard: () => void;
   /** Present when the hook got an `onSave`: the dialog then offers Save as well. */
-  onSave?: () => void;
+  onSave?: (() => void) | undefined;
   saving: boolean;
   /** Where focus goes when the person keeps editing: the control that tried to leave. */
   returnFocusRef: RefObject<HTMLElement | null>;
@@ -24,7 +24,7 @@ export function useUnsavedChanges({
   onSave,
 }: {
   dirty: boolean;
-  onSave?: () => void | Promise<unknown>;
+  onSave?: (() => void | Promise<unknown>) | undefined;
 }): { guard: (leave: LeaveAction) => void; dialogProps: UnsavedChangesDialogProps } {
   const [pending, setPending] = useState<LeaveAction | null>(null);
   const [saving, setSaving] = useState(false);

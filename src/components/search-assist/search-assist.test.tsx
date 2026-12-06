@@ -42,16 +42,16 @@ test('SearchSuggestions lists named rows, reports the choice and moves focus wit
   const list = screen.getByRole('list', { name: 'Search suggestions' });
   const buttons = within(list).getAllByRole('button');
   expect(buttons).toHaveLength(3);
-  buttons[0].focus();
-  fireEvent.keyDown(buttons[0], { key: 'ArrowDown' });
+  buttons[0]?.focus();
+  fireEvent.keyDown(buttons[0] ?? list, { key: 'ArrowDown' });
   expect(buttons[1]).toHaveFocus();
-  fireEvent.keyDown(buttons[1], { key: 'End' });
+  fireEvent.keyDown(buttons[1] ?? list, { key: 'End' });
   expect(buttons[2]).toHaveFocus();
-  fireEvent.keyDown(buttons[2], { key: 'ArrowDown' });
+  fireEvent.keyDown(buttons[2] ?? list, { key: 'ArrowDown' });
   expect(buttons[2]).toHaveFocus();
-  fireEvent.keyDown(buttons[2], { key: 'Home' });
+  fireEvent.keyDown(buttons[2] ?? list, { key: 'Home' });
   expect(buttons[0]).toHaveFocus();
-  fireEvent.click(buttons[1]);
+  fireEvent.click(buttons[1] ?? list);
   expect(onSelect).toHaveBeenCalledWith('Fuel');
 });
 

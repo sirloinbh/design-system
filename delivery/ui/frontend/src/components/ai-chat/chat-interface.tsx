@@ -12,23 +12,23 @@ type ChatMessage = {
   id: string | number;
   role: 'user' | 'assistant';
   /** Plain text. Use `content` for anything richer. */
-  text?: string;
+  text?: string | undefined;
   /** Rich content shown instead of `text`, for example tool steps. */
-  content?: React.ReactNode;
+  content?: React.ReactNode | undefined;
   /** Extra content under the message: feedback buttons, steps. */
-  footer?: React.ReactNode;
+  footer?: React.ReactNode | undefined;
 };
 
 type ChatStatus = 'idle' | 'thinking' | 'streaming';
 
 type ChatInterfaceProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   messages: ChatMessage[];
-  status?: ChatStatus;
+  status?: ChatStatus | undefined;
   /** Shown when there are no messages: a short hint or suggested prompts. */
-  empty?: React.ReactNode;
-  label?: string;
-  userName?: string;
-  assistantName?: string;
+  empty?: React.ReactNode | undefined;
+  label?: string | undefined;
+  userName?: string | undefined;
+  assistantName?: string | undefined;
 };
 
 function ChatInterface({

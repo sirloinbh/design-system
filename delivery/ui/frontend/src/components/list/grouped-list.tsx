@@ -26,9 +26,9 @@ function GroupedListGroup({
   /** The group name, for example a date or a category. */
   label: React.ReactNode;
   /** How many rows the group holds, shown beside the name. */
-  count?: number;
+  count?: number | undefined;
   /** Heading level, 2 to 4. */
-  level?: Level;
+  level?: Level | undefined;
 }) {
   const Heading = `h${level}` as const;
   return (

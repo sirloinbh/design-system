@@ -128,6 +128,6 @@ test("what's new lists releases and closes", () => {
   const dialog = screen.getByRole('dialog', { name: "What's new" });
   expect(within(dialog).getByRole('region', { name: '1.4.0' })).toHaveTextContent('Settings pages');
   expect(within(dialog).getByRole('region', { name: '1.3.0' })).toHaveTextContent('Charts');
-  fireEvent.click(within(dialog).getAllByRole('button', { name: 'Got it' })[0]);
+  fireEvent.click(within(dialog).getAllByRole('button', { name: 'Got it' })[0] ?? dialog);
   expect(change).toHaveBeenCalledWith(false);
 });

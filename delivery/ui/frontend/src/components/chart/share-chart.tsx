@@ -14,10 +14,10 @@ type ShareProps = {
   title: string;
   /** One point per slice. */
   data: ChartPoint[];
-  format?: (value: number) => string;
+  format?: ((value: number) => string) | undefined;
   /** The most slices drawn, the rest merged into "Other". 2 to 5. */
-  limit?: number;
-  className?: string;
+  limit?: number | undefined;
+  className?: string | undefined;
 };
 
 function useSlices({ data, limit }: Pick<ShareProps, 'data' | 'limit'>) {
@@ -59,7 +59,7 @@ function ShareFrame({
 }: {
   kind: string;
   title: string;
-  className?: string;
+  className?: string | undefined;
   empty: boolean;
   children: React.ReactNode;
 }) {
@@ -140,7 +140,7 @@ function WaffleChart({ title, data, format = formatValue, limit, className }: Sh
         {cells.map((slice, n) => (
           <span
             key={n}
-            data-slice={slices[slice].label}
+            data-slice={slices[slice]?.label}
             className={cn(
               'aspect-square',
               lookOf(slice).bar,

@@ -6,7 +6,7 @@ import { SettingsGroup, SettingsRow } from './settings-list';
 type NotificationCategory = {
   id: string;
   label: string;
-  description?: string;
+  description?: string | undefined;
   enabled: boolean;
 };
 
@@ -24,9 +24,9 @@ function NotificationSettings({
   categories: readonly NotificationCategory[];
   onChange: (id: string, enabled: boolean) => void;
   permission: 'granted' | 'default' | 'denied';
-  title?: string;
+  title?: string | undefined;
   /** Category ids whose change is being saved; their switch is disabled. */
-  pending?: readonly string[];
+  pending?: readonly string[] | undefined;
 }) {
   const prefix = useId();
   const blocked = permission !== 'granted';

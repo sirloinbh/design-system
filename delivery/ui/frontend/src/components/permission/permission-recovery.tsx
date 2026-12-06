@@ -20,13 +20,13 @@ function PermissionRecovery({
   onDismiss,
   checking = false,
 }: {
-  title?: string;
+  title?: string | undefined;
   /** What does not work while blocked, such as "The morning briefing will not be pushed". */
   consequence: string;
-  steps?: readonly string[];
+  steps?: readonly string[] | undefined;
   onCheckAgain: () => void;
-  onDismiss?: () => void;
-  checking?: boolean;
+  onDismiss?: (() => void) | undefined;
+  checking?: boolean | undefined;
 }) {
   const titleId = useId();
   return (

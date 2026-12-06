@@ -49,8 +49,8 @@ function DialogContent({
   style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean;
-  layout?: keyof typeof mobileLayout;
+  showCloseButton?: boolean | undefined;
+  layout?: keyof typeof mobileLayout | undefined;
 }) {
   const keyboardInset = useKeyboardInset(layout !== 'center');
   return (

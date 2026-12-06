@@ -18,8 +18,8 @@ type InlineEditProps = {
   /** Returns a message when the value is not acceptable. */
   validate?: (value: string) => string | undefined;
   /** Shown when the value is empty. */
-  placeholder?: string;
-  className?: string;
+  placeholder?: string | undefined;
+  className?: string | undefined;
 };
 
 function InlineEdit({

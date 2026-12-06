@@ -10,9 +10,9 @@ export type LevelRow = {
   /** YYYY-MM-DD, exclusive (the next level's start). */
   end: string;
   target: string;
-  actual?: string | null;
-  status?: LevelStatus | null;
-  late?: boolean;
+  actual?: string | null | undefined;
+  status?: LevelStatus | null | undefined;
+  late?: boolean | undefined;
 };
 
 /**
@@ -29,7 +29,7 @@ export function LevelLadder({
   label: string;
   rows: LevelRow[];
   currentLevel: number;
-  className?: string;
+  className?: string | undefined;
 }) {
   return (
     <ol

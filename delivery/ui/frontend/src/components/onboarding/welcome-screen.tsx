@@ -18,11 +18,11 @@ function WelcomeScreen({
   /** One sentence on what the app is for. */
   description: string;
   /** Up to three short things the app does; more are cut. */
-  highlights?: readonly string[];
+  highlights?: readonly string[] | undefined;
   onStart: () => void;
-  onSkip?: () => void;
-  startLabel?: string;
-  skipLabel?: string;
+  onSkip?: (() => void) | undefined;
+  startLabel?: string | undefined;
+  skipLabel?: string | undefined;
 }) {
   const titleId = useId();
   return (

@@ -62,6 +62,6 @@ test('a radio card works the same way and marks the chosen card', () => {
   expect(screen.getByTestId('value')).toHaveTextContent('post');
   const cards = container.querySelectorAll('[data-slot="radio-card"]');
   expect(cards).toHaveLength(3);
-  expect(cards[1].querySelector('[data-state="checked"]')).not.toBeNull();
-  expect(cards[0].querySelector('[data-state="checked"]')).toBeNull();
+  expect(cards[1]?.querySelector('[data-state="checked"]')).not.toBeNull();
+  expect(cards[0]?.querySelector('[data-state="checked"]')).toBeNull();
 });

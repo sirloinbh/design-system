@@ -9,8 +9,8 @@ import { useCallback, useRef } from 'react';
 // browser's own touch callout is switched off on the element so it does not fight the press.
 type LongPressOptions = {
   onLongPress: (event: React.PointerEvent<HTMLElement>) => void;
-  delay?: number;
-  tolerance?: number;
+  delay?: number | undefined;
+  tolerance?: number | undefined;
 };
 
 function useLongPress({ onLongPress, delay = 500, tolerance = 10 }: LongPressOptions) {

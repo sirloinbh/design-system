@@ -22,12 +22,12 @@ function TagInput({
 }: {
   value: readonly string[];
   onValueChange: (value: string[]) => void;
-  placeholder?: string;
-  maxTags?: number;
-  disabled?: boolean;
-  id?: string;
-  className?: string;
-  'aria-label'?: string;
+  placeholder?: string | undefined;
+  maxTags?: number | undefined;
+  disabled?: boolean | undefined;
+  id?: string | undefined;
+  className?: string | undefined;
+  'aria-label'?: string | undefined;
 }) {
   const [draft, setDraft] = useState('');
   const generated = useId();

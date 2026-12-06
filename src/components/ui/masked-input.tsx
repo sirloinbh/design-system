@@ -27,12 +27,12 @@ function MaskedInput({
   value: string;
   onValueChange: (value: string) => void;
   /** Digits allowed after the dot; 0 means whole numbers only. */
-  decimals?: number;
-  allowNegative?: boolean;
+  decimals?: number | undefined;
+  allowNegative?: boolean | undefined;
   /** Shown after the number, outside the text you edit, for example `KRW` or `kg`. Read after the label. */
-  unit?: string;
+  unit?: string | undefined;
   /** Shown before the number, for example `₩`. */
-  prefix?: string;
+  prefix?: string | undefined;
 }) {
   const unitId = useId();
   const input = useRef<HTMLInputElement>(null);

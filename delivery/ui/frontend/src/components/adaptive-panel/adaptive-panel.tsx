@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { omitUndefined } from '../../lib/utils';
 import {
   Drawer,
   DrawerContent,
@@ -53,19 +54,19 @@ function AdaptivePanel({
   className,
 }: {
   title: string;
-  description?: React.ReactNode;
-  children?: React.ReactNode;
-  footer?: React.ReactNode;
-  trigger?: React.ReactElement;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  className?: string;
+  description?: React.ReactNode | undefined;
+  children?: React.ReactNode | undefined;
+  footer?: React.ReactNode | undefined;
+  trigger?: React.ReactElement | undefined;
+  open?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
+  className?: string | undefined;
 }) {
   const wide = useIsWide();
   const noDescription = description ? {} : { 'aria-describedby': undefined };
   if (wide) {
     return (
-      <Sheet open={open} onOpenChange={onOpenChange}>
+      <Sheet {...omitUndefined({ open, onOpenChange })}>
         {trigger ? <SheetTrigger asChild>{trigger}</SheetTrigger> : null}
         <SheetContent side="right" className={className} {...noDescription}>
           <SheetHeader>
@@ -79,7 +80,7 @@ function AdaptivePanel({
     );
   }
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
+    <Drawer {...omitUndefined({ open, onOpenChange })}>
       {trigger ? <DrawerTrigger asChild>{trigger}</DrawerTrigger> : null}
       <DrawerContent className={className} {...noDescription}>
         <DrawerHeader>

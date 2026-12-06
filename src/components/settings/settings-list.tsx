@@ -17,7 +17,7 @@ function SettingsGroup({
   ...props
 }: Omit<React.ComponentProps<'section'>, 'title'> & {
   title: string;
-  description?: string;
+  description?: string | undefined;
 }) {
   const titleId = useId();
   return (
@@ -46,11 +46,11 @@ function SettingsRow({
   className,
 }: {
   label: string;
-  description?: React.ReactNode;
+  description?: React.ReactNode | undefined;
   /** The `id` of the control in `children`; the label points at it. Leave it out for a plain value. */
-  controlId?: string;
-  children?: React.ReactNode;
-  className?: string;
+  controlId?: string | undefined;
+  children?: React.ReactNode | undefined;
+  className?: string | undefined;
 }) {
   const descriptionId = useId();
   return (

@@ -1,7 +1,7 @@
 import { Slider as SliderPrimitive } from 'radix-ui';
 import { type ComponentProps, useId } from 'react';
 
-import { cn } from '../../lib/utils';
+import { cn, omitUndefined } from '../../lib/utils';
 
 // Pick a value on a scale (#186). One value in `value` is a slider; two values are a range slider (a minimum and a
 // maximum that cannot cross). Use it when an approximate value is fine, such as effort from 1 to 10 or a price range; when
@@ -26,9 +26,9 @@ function Slider({
   value: number[];
   onValueChange: (value: number[]) => void;
   /** How a value reads in the text next to the label, for example `(v) => v + '%'`. */
-  format?: (value: number) => string;
+  format?: ((value: number) => string) | undefined;
   /** Show the value (or "from to") as text. Default true. */
-  showValue?: boolean;
+  showValue?: boolean | undefined;
 }) {
   const valueId = useId();
   const range = value.length > 1;
@@ -39,7 +39,7 @@ function Slider({
         <div className="flex items-baseline justify-between gap-2 text-body-sm">
           <span className="font-medium">{label}</span>
           <output id={valueId} className="text-muted-foreground tabular-nums">
-            {range ? `${format(value[0])} to ${format(value[1])}` : format(value[0])}
+            {range ? `${format(value[0] ?? 0)} to ${format(value[1] ?? 0)}` : format(value[0] ?? 0)}
           </output>
         </div>
       ) : null}
@@ -50,7 +50,7 @@ function Slider({
         min={min}
         max={max}
         step={step}
-        minStepsBetweenThumbs={range ? 0 : undefined}
+        {...omitUndefined({ minStepsBetweenThumbs: range ? 0 : undefined })}
         className="relative flex h-5 w-full touch-none items-center select-none data-[disabled]:opacity-50"
         {...props}
       >
@@ -61,7 +61,7 @@ function Slider({
           <SliderPrimitive.Thumb
             key={name}
             aria-label={name}
-            aria-valuetext={format(value[index])}
+            aria-valuetext={format(value[index] ?? 0)}
             className="relative block size-5 cursor-pointer rounded-full border border-primary bg-background shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed after:absolute after:-inset-3 after:content-['']"
           />
         ))}

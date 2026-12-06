@@ -41,10 +41,10 @@ export function UploadQueue({
   className,
 }: {
   items: readonly UploadItem[];
-  onRetry?: (id: string) => void;
+  onRetry?: ((id: string) => void) | undefined;
   onRemove: (id: string) => void;
-  label?: string;
-  className?: string;
+  label?: string | undefined;
+  className?: string | undefined;
 }) {
   if (items.length === 0) return null;
   return (

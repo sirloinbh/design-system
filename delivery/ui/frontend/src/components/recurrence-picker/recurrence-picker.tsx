@@ -31,11 +31,11 @@ export function RecurrencePicker({
   disabled,
   className,
 }: {
-  label?: string;
+  label?: string | undefined;
   value: Recurrence;
   onValueChange: (value: Recurrence) => void;
-  disabled?: boolean;
-  className?: string;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }) {
   const [intervalDraft, setIntervalDraft] = useState<string | null>(null);
   const [dayDraft, setDayDraft] = useState<string | null>(null);

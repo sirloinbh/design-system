@@ -11,8 +11,8 @@ function TagChip({
 }: {
   label: string;
   onRemove: () => void;
-  disabled?: boolean;
-  className?: string;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }) {
   return (
     <li

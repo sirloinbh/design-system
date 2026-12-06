@@ -23,11 +23,11 @@ function CoachMark({
   title: string;
   description: string;
   /** Position in a tour, such as `{ index: 1, total: 3 }`. */
-  step?: { index: number; total: number };
+  step?: { index: number; total: number } | undefined;
   /** Moves a tour on; without it the only button is "Got it". */
-  onNext?: () => void;
-  nextLabel?: string;
-  side?: 'top' | 'bottom' | 'left' | 'right';
+  onNext?: (() => void) | undefined;
+  nextLabel?: string | undefined;
+  side?: 'top' | 'bottom' | 'left' | 'right' | undefined;
   /** The control the tip points at. */
   children: React.ReactNode;
 }) {

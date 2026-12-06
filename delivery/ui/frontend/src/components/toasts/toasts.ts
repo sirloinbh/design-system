@@ -30,9 +30,9 @@ function toastWithUndo({
 }: {
   message: string;
   onUndo: () => void;
-  onExpire?: () => void;
-  duration?: number;
-  label?: string;
+  onExpire?: (() => void) | undefined;
+  duration?: number | undefined;
+  label?: string | undefined;
 }) {
   let undone = false;
   return toast(message, {

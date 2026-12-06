@@ -16,10 +16,10 @@ function AchievementBadge({
   ...props
 }: Omit<React.ComponentProps<'article'>, 'title'> & {
   title: string;
-  description?: string;
+  description?: string | undefined;
   earned: boolean;
   /** When it was earned, already formatted (for example "Dec 5"). Shown only for an earned badge. */
-  date?: string;
+  date?: string | undefined;
 }) {
   const Icon = earned ? AwardIcon : LockedIcon;
   return (

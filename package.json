@@ -12,6 +12,7 @@
     "lint": "npm run render:dev && eslint .",
     "format:check": "prettier --check .",
     "typecheck": "npm run render:dev && tsc --noEmit",
+    "typecheck:strictest": "tsc -p tsconfig.strictest.json --noEmit",
     "test": "npm run render:dev && vitest run",
     "storybook": "npm run render:dev && storybook dev -p 6006 --no-open --disable-telemetry",
     "storybook:build": "npm run render:dev && storybook build -o .local/storybook-static --disable-telemetry",

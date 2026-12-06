@@ -24,13 +24,13 @@ type TrashListProps = {
   onRestore: (item: TrashItem) => void | Promise<unknown>;
   onDeleteForever: (item: TrashItem) => void | Promise<unknown>;
   /** Present: shows Empty trash, which asks first and then calls it. */
-  onEmpty?: () => void | Promise<unknown>;
-  retentionDays?: number;
+  onEmpty?: (() => void | Promise<unknown>) | undefined;
+  retentionDays?: number | undefined;
   /** Used for the daily count, so a test or a story can fix the date. */
-  now?: Date;
-  'aria-label'?: string;
-  emptyTitle?: string;
-  className?: string;
+  now?: Date | undefined;
+  'aria-label'?: string | undefined;
+  emptyTitle?: string | undefined;
+  className?: string | undefined;
 };
 
 function TrashList({

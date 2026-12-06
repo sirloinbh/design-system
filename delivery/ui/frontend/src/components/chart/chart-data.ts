@@ -7,8 +7,8 @@ export type ChartStatus = 'normal' | 'warning' | 'destructive';
 export type ChartPoint = {
   label: string;
   value: number | null;
-  status?: ChartStatus;
-  note?: string;
+  status?: ChartStatus | undefined;
+  note?: string | undefined;
 };
 
 export type ChartSeries = { name: string; data: ChartPoint[] };
@@ -38,9 +38,9 @@ export function resolveSeries({
   series,
   valueLabel,
 }: {
-  data?: ChartPoint[];
-  series?: ChartSeries[];
-  valueLabel?: string;
+  data?: ChartPoint[] | undefined;
+  series?: ChartSeries[] | undefined;
+  valueLabel?: string | undefined;
 }) {
   const list = series ?? (data ? [{ name: valueLabel ?? 'Value', data }] : []);
   const count = Math.max(0, ...list.map((s) => s.data.length));
@@ -57,7 +57,10 @@ export type Axis = { lo: number; hi: number };
  * The value axis. By default it runs from 0 (or the lowest value, when negative) to a round top. `min` and `max` fix an end,
  * for example 0 to 100 for a percentage or 60 to 100 for a heart rate; a fixed end is used exactly as given.
  */
-export function axisOf(values: number[], { min, max }: { min?: number; max?: number } = {}): Axis {
+export function axisOf(
+  values: number[],
+  { min, max }: { min?: number | undefined; max?: number | undefined } = {},
+): Axis {
   const finite = values.filter(Number.isFinite);
   const lo = min ?? Math.min(0, ...finite);
   let hi = max ?? niceMax(finite);
@@ -92,7 +95,7 @@ export function totals(series: ChartSeries[], count: number) {
   );
 }
 
-export type Slice = { label: string; value: number; percent: number; note?: string };
+export type Slice = { label: string; value: number; percent: number; note?: string | undefined };
 
 /**
  * The slices of a whole (#158): negative, missing and zero values are left out, the rest are sorted largest first.
@@ -125,7 +128,7 @@ export function sliceShares(points: ChartPoint[], limit = 5): Slice[] {
   return merged.map((p, i) => ({
     label: p.label,
     value: p.value,
-    percent: percents[i],
+    percent: percents[i] ?? 0,
     note: p.note,
   }));
 }
@@ -141,7 +144,7 @@ export function largestRemainder(values: number[], total: number, parts: number)
     .sort((a, b) => b.rest - a.rest)
     .forEach(({ i }) => {
       if (left > 0) {
-        counts[i] += 1;
+        counts[i] = (counts[i] ?? 0) + 1;
         left -= 1;
       }
     });
@@ -153,7 +156,7 @@ export type WaterfallStep = {
   /** The change (negative for a loss), or for a `total` step the value the running sum is set to. */
   value: number;
   /** A subtotal or the end: drawn from zero, in the primary colour. */
-  total?: boolean;
+  total?: boolean | undefined;
 };
 
 export type WaterfallBar = {

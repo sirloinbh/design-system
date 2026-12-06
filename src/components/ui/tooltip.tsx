@@ -24,8 +24,8 @@ function Tooltip({
 }: Omit<React.ComponentProps<typeof TooltipPrimitive.Root>, 'children'> & {
   content: React.ReactNode;
   children: React.ReactElement;
-  side?: React.ComponentProps<typeof TooltipPrimitive.Content>['side'];
-  className?: string;
+  side?: React.ComponentProps<typeof TooltipPrimitive.Content>['side'] | undefined;
+  className?: string | undefined;
 }) {
   return (
     <TooltipPrimitive.Root data-slot="tooltip" {...props}>

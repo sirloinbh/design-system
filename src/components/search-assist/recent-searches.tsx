@@ -19,9 +19,9 @@ function RecentSearches({
 }: Omit<React.ComponentProps<'section'>, 'children' | 'onSelect'> & {
   items: string[];
   onSelect: (item: string) => void;
-  onRemove?: (item: string) => void;
-  onClear?: () => void;
-  label?: string;
+  onRemove?: ((item: string) => void) | undefined;
+  onClear?: (() => void) | undefined;
+  label?: string | undefined;
 }) {
   if (items.length === 0) return null;
   return (

@@ -33,11 +33,11 @@ function Confetti({
 }: {
   active: boolean;
   /** Number of pieces, 1 to 60. */
-  count?: number;
+  count?: number | undefined;
   /** Milliseconds from the start to the end of the burst. */
-  duration?: number;
-  onDone?: () => void;
-  className?: string;
+  duration?: number | undefined;
+  onDone?: (() => void) | undefined;
+  className?: string | undefined;
 }) {
   const reduced = useReducedMotion();
   const [flying, setFlying] = React.useState(false);

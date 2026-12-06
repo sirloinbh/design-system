@@ -17,10 +17,10 @@ function UnsavedChangesDialog({
   discardLabel = 'Discard',
   saveLabel = 'Save',
 }: UnsavedChangesDialogProps & {
-  title?: string;
-  keepLabel?: string;
-  discardLabel?: string;
-  saveLabel?: string;
+  title?: string | undefined;
+  keepLabel?: string | undefined;
+  discardLabel?: string | undefined;
+  saveLabel?: string | undefined;
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onKeepEditing()}>

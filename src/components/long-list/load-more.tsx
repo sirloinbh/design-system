@@ -19,13 +19,13 @@ function LoadMore({
   ...props
 }: Omit<React.ComponentProps<'div'>, 'children'> & {
   hasMore: boolean;
-  loading?: boolean;
+  loading?: boolean | undefined;
   /** A message when the last load failed. */
-  error?: string;
+  error?: string | undefined;
   /** Shown in the finished line: "All 120 loaded". */
-  loadedCount?: number;
+  loadedCount?: number | undefined;
   onLoadMore: () => void;
-  label?: string;
+  label?: string | undefined;
 }) {
   return (
     <div

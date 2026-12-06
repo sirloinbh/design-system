@@ -11,8 +11,8 @@ function Sparkline({
   className,
 }: {
   values: readonly number[];
-  label?: string;
-  className?: string;
+  label?: string | undefined;
+  className?: string | undefined;
 }) {
   const points = sparklinePoints(values);
   if (points.length === 0) return null;
@@ -41,7 +41,7 @@ function Sparkline({
           vectorEffect="non-scaling-stroke"
         />
       ) : null}
-      <circle cx={last.x} cy={last.y} r={2} fill="currentColor" />
+      {last ? <circle cx={last.x} cy={last.y} r={2} fill="currentColor" /> : null}
     </svg>
   );
 }
