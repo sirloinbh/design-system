@@ -540,6 +540,16 @@ Atlas patterns: [search-scope-tabs](https://ui-pattern-atlas.pages.dev/patterns/
 - Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
 - Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
 
+## Feedback form
+
+Not an Atlas pattern; it is the kit side of project-standards `features.feedback` (#1328, card #269).
+
+| Moment                             | Component                                          | Behaviour                                                                                                                                                            |
+| ---------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Let the owner send feedback in-app | `FeedbackButton` (`onSend({ category, message })`) | A button that opens a dialog: Bug, Idea or Other, a message of 1 to 2000 characters with a counter, Send; "sent" is a status, a failure an alert that keeps the text |
+
+- Pass the app's `sendFeedback` (from `frontend/src/lib/feedback.ts`) as `onSend`. The component stores nothing and adds no tracking.
+
 ## Version history and edit conflicts
 
 Atlas patterns: [version-history](https://ui-pattern-atlas.pages.dev/patterns/version-history) and [edit-conflict](https://ui-pattern-atlas.pages.dev/patterns/edit-conflict).
