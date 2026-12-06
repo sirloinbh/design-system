@@ -1816,6 +1816,17 @@ The message names the shared icon to import instead.
 - States: native select (focus ring and pointer cursor from NativeSelect); disabled/invalid/loading none
 - Differs from the spec: none.
 
+## SearchScopeTabs
+
+- Source: `src/components/search-filter/search-scope-tabs.tsx`
+- Size: tabs at least 44px tall (48px on touch); the row scrolls sideways when it is wider than its container
+- Padding / gap: tab `px-4`, label and count `gap-2`; tabs `gap-1`; list and status `gap-1`
+- Radius / border: a bottom border on the list; the chosen tab has a `border-b-2 border-primary`; the count is `rounded-full bg-muted`
+- Text: tab `text-body-sm font-medium`; count `text-caption text-muted-foreground`
+- Icon size: none
+- States: role `tablist` and `tab` with `aria-selected`; only the chosen tab is in the tab order; arrows, Home and End choose and focus a tab; focus ring `ring-[3px]`; a polite status names the chosen scope and its count; disabled/invalid none
+- Differs from the spec: none.
+
 ## ChatInterface
 
 - Source: `src/components/ai-chat/chat-interface.tsx`
