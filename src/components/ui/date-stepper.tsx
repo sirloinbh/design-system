@@ -45,7 +45,7 @@ export function DateStepper({
       <DateField
         label={label}
         required
-        className="w-52"
+        className="w-52 max-[359px]:w-40"
         value={draft ?? value}
         onValueChange={(next) => {
           if (isDate(next)) {
