@@ -885,6 +885,17 @@ The message names the shared icon to import instead.
 - Differs from the spec:
   - ai-shell.tsx:28 hard-coded `text-body-sm`/`text-caption` are fine; no raw sizes.
 
+## CapturePanel
+
+- Source: `src/components/layout/capture-panel.tsx` (Atlas pattern: quick capture / confirm before write; opened from the AI shell's "Quick capture" switch, #1313)
+- Size: Input and Buttons default (40 / 48 on touch); proposal row `p-3` with a Checkbox; fills the AI shell sheet below the mode switch
+- Padding / gap: panel `gap-3 px-4 pb-4`, form `gap-2`, proposal list `gap-2`, row `gap-3`, action row `gap-2`
+- Radius / border: proposal row `rounded-md border border-border`
+- Text: label from `Label`; proposal title `font-medium`; values `text-body-sm text-muted-foreground`; messages `text-body-sm` (error `text-destructive`); results `text-body-sm`, failed `text-destructive`
+- Icon size: none
+- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording; results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`)
+- Differs from the spec: none
+
 ## AppShell
 
 - Source: `src/components/layout/app-shell.tsx` (helper NavList; type `NavItem`)
