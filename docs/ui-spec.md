@@ -1827,6 +1827,28 @@ The message names the shared icon to import instead.
 - States: role `tablist` and `tab` with `aria-selected`; only the chosen tab is in the tab order; arrows, Home and End choose and focus a tab; focus ring `ring-[3px]`; a polite status names the chosen scope and its count; disabled/invalid none
 - Differs from the spec: none.
 
+## VersionHistory
+
+- Source: `src/components/edit-history/version-history.tsx`
+- Size: full width; rows at least as tall as their text, with 44px buttons on touch
+- Padding / gap: row `px-3 py-2`, `gap-x-3 gap-y-1`; section `gap-2`
+- Radius / border: list `rounded-md border` with `divide-y`
+- Text: heading and time `text-body-sm font-medium`; summary `text-caption text-muted-foreground`, wraps anywhere
+- Icon size: none
+- States: the current version carries a "Current version" badge and no buttons; other rows have Restore (and View when `onView` is set), each named with its time; `busyId` disables that Restore; an empty list says "No earlier versions yet."
+- Differs from the spec: none.
+
+## EditConflictNotice
+
+- Source: `src/components/edit-history/edit-conflict-notice.tsx`
+- Size: full width; wraps its two buttons under the text on a phone
+- Padding / gap: from AlertBanner; buttons `gap-2`
+- Radius / border: from AlertBanner (destructive tint with a left edge)
+- Text: `text-body-sm`, foreground colour
+- Icon size: none
+- States: role `alert` (read at once); "Load their version" and "Keep mine and overwrite" are both disabled while `busy`; nothing runs until one is pressed
+- Differs from the spec: none.
+
 ## ChatInterface
 
 - Source: `src/components/ai-chat/chat-interface.tsx`
