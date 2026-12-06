@@ -238,7 +238,7 @@ Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bot
 | 1280px and up      | The shell sidebar            | The full menu with labels.                                                                    |
 | Any bar on an edge | `SafeArea` (`layout/`)       | Pads the named edges by the device inset (notch, home indicator); needs `viewport-fit=cover`. |
 
-- Turn the set on with `<AppShell navigation="adaptive">`. The default (`sidebar`) keeps the sidebar from 768px and the menu sheet below it. In `adaptive` the header menu button is hidden; the "More" tab opens the same menu sheet.
+- Turn the set on with `<AppShell navigation="adaptive">`. The default (`sidebar`) keeps the sidebar from 768px and the menu sheet below it. In `adaptive` the header menu button is hidden; the "More" tab opens the same menu sheet. An app that mounts its own fixed bottom tab bar (3.5rem tall) uses `navigation="bottom-tabs"`: the shell keeps the sidebar from 768px, hides the header menu button below it and pads the content column by the bar's height plus the bottom inset, so a short page does not scroll. Both modes do this padding, and the footer drops its own bottom inset there.
 - Each bar is a navigation landmark named by `label`, its links carry `aria-current="page"`, and every item is at least 56px tall (touch targets, below).
 - Use `NavTabs` for the sections of one page and `SegmentedControl` for a view switch; these bars are for the app's own top-level places.
 
