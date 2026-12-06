@@ -69,7 +69,7 @@ function ScoreField({
                 className="absolute inset-0 cursor-pointer appearance-none rounded-md outline-none disabled:cursor-not-allowed"
               />
               <span>{n}</span>
-              {text ? <span className="text-caption font-normal">{text}</span> : null}
+              {text ? <span className="text-caption font-normal text-inherit">{text}</span> : null}
             </label>
           );
         })}
