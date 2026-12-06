@@ -71,7 +71,6 @@ Changes:
 - #239 Release v1.4.0: CHANGELOG (none; docs/changes/239-release-1-4-0.md)
 - #241 Restore the strict showcase screenshot check on main (none; docs/changes/241-strict-showcase.md)
 - #247 Fix the DateStepper overflow at 320px (patch; docs/changes/247-date-stepper-320.md)
-- #249 Make the kit compile under the strictest tsconfig preset (none; docs/changes/249-strictest-clean.md)
 
 ## 1.3.0
 
