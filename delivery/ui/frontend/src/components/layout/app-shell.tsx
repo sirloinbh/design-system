@@ -60,6 +60,8 @@ function AppShell({
   nav,
   pages,
   searchContent,
+  searchHighlight,
+  searchRecentKey,
   navigation = 'sidebar',
   actions,
   footer,
@@ -71,6 +73,10 @@ function AppShell({
   pages?: SearchPage[] | undefined;
   /** The app's own content search for the top bar search; it must stop when `signal` aborts. */
   searchContent?: SearchContent | undefined;
+  /** Mark the query words in the search results (#1486). */
+  searchHighlight?: boolean | undefined;
+  /** localStorage key for the search's recent searches, for example "study-log:search"; not set: none (#1486). */
+  searchRecentKey?: string | undefined;
   /**
    * `sidebar` (default): the sidebar from md, a menu sheet below it. `adaptive`: a bottom tab bar under md (768px), a
    * navigation rail from md up to xl (1280px) and the sidebar from xl; the menu sheet is the bar's "More" tab.
@@ -144,7 +150,7 @@ function AppShell({
           </div>
         </div>
       </header>
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent}
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent} highlight={searchHighlight} recentKey={searchRecentKey}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           searchOpener.current?.focus();
