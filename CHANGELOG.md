@@ -2,6 +2,16 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.6.0
+
+App changes: none needed (minor). An app turns on the new options itself: `searchHighlight` and `searchRecentKey` on `AppShell`.
+
+New components and options:
+
+- `AppShell` options `searchHighlight` (marks the query words in each search result) and `searchRecentKey` (recent searches while the box is empty, with Remove and Clear all) (sirloinbh/project-standards#1486) (minor; `docs/changes/1486-search-highlight-recent.md`)
+- `SearchScopeTabs`: result scopes with a count per tab and a polite status (#237) (minor; `docs/changes/237-search-scope-tabs.md`)
+- `VersionHistory` for the saved versions of a long text and `EditConflictNotice` for a save that found a newer version from elsewhere (#174) (minor; `docs/changes/174-version-history-conflict.md`)
+
 ## 1.5.0
 
 App changes: an app that mounts its own fixed bottom tab bar can set `navigation="bottom-tabs"` on `AppShell` and delete its spacer element after the sync; no other app change is needed (minor).
