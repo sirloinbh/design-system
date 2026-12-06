@@ -2,6 +2,15 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.7.0
+
+App changes: none needed (minor). An app turns on the new options itself: `group` on `NavItem`, `showFileName` on `FileField`, `valueLabels` on `ScoreField`, and the new `FeedbackButton`.
+
+- #262 `NavItem` option `group`: neighbouring items with the same group get one heading in the sidebar and the menu sheet (`docs/changes/262-nav-group-headings.md`)
+- #269 `FeedbackButton`: a dialog with a category and a message that calls the app's `sendFeedback` (sirloinbh/project-standards#1328) (`docs/changes/269-feedback-button.md`)
+- #270 `FileField` option `showFileName` shows the chosen file name (`docs/changes/270-filefield-name.md`)
+- #271 `ScoreField` option `valueLabels` names each value (`docs/changes/271-scorefield-labels.md`)
+
 ## 1.6.1
 
 App changes: none needed (patch).
