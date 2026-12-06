@@ -540,6 +540,18 @@ Atlas patterns: [search-scope-tabs](https://ui-pattern-atlas.pages.dev/patterns/
 - Show the result count (`ListToolbar` has one) so the owner sees what the filters did.
 - Use `ToggleChips` alone when the choices are not filters (a day or a split); use `SearchFilters` when applied filters must be visible and removable.
 
+## Version history and edit conflicts
+
+Atlas patterns: [version-history](https://ui-pattern-atlas.pages.dev/patterns/version-history) and [edit-conflict](https://ui-pattern-atlas.pages.dev/patterns/edit-conflict).
+
+| Moment                                      | Component                                                         | Behaviour                                                                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Show the saved versions of a long text      | `VersionHistory` (`versions`, `currentId`, `onRestore`, `onView`) | Newest first; the current version is marked in words; every other row has Restore (and View), named with its time; the app formats `at` |
+| A save found a newer version from elsewhere | `EditConflictNotice` (`changedAt`, `onLoadTheirs`, `onKeepMine`)  | An alert with two choices, Load their version and Keep mine and overwrite; nothing is overwritten until one is pressed                  |
+
+- The server detects the conflict (send the version or `updatedAt` you opened and answer 409 when it changed); the notice only asks the owner.
+- Restoring writes a new version, so the history is never rewritten. For plan changes with old and new values use `RevisionHistory`.
+
 ## AI chat
 
 Atlas patterns: [chat-interface](https://ui-pattern-atlas.pages.dev/patterns/chat-interface), [streaming-text](https://ui-pattern-atlas.pages.dev/patterns/streaming-text), [thinking-indicator](https://ui-pattern-atlas.pages.dev/patterns/thinking-indicator) and [prompt-input](https://ui-pattern-atlas.pages.dev/patterns/prompt-input) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-chat/`; the top bar button and panel (`layout/ai-shell`) is one use of them.
