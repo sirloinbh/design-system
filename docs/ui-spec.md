@@ -804,7 +804,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-input bg-background`
 - Text: `text-body-sm font-medium`
 - Icon size: none
-- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `has-focus-visible:ring-[3px] ring-ring/50`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading, selected none
+- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `has-focus-visible:ring-[3px] ring-ring/50`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; selected: with `showFileName` the chosen name (or "N files") shows beside the button in `text-body-sm text-muted-foreground` as a polite status (#270)
 - Differs from the spec: none; it copies the outline Button look by hand rather than reusing `Button` (inconsistent with BackupSection's export button only if tokens drift).
 
 ## LevelStatusBadge

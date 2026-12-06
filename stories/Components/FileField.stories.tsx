@@ -19,3 +19,5 @@ export const Default: Story = {};
 export const CustomLabel: Story = { args: { children: 'Import a backup', accept: '.json' } };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+export const ShowFileName: Story = { args: { showFileName: true } };
