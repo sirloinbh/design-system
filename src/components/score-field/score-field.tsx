@@ -63,7 +63,7 @@ function ScoreField({
                 type="radio"
                 name={group}
                 value={n}
-              aria-label={text ? `${n} ${text}` : undefined}
+                aria-label={text ? `${n} ${text}` : undefined}
                 checked={value === n}
                 onChange={() => onChange(n)}
                 className="absolute inset-0 cursor-pointer appearance-none rounded-md outline-none disabled:cursor-not-allowed"
