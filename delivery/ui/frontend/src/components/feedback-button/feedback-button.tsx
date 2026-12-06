@@ -23,7 +23,7 @@ import { Textarea } from '../ui/textarea';
 
 export type FeedbackCategory = 'bug' | 'idea' | 'other';
 
-export const FEEDBACK_MAX_LENGTH = 2000;
+const FEEDBACK_MAX_LENGTH = 2000;
 
 const CATEGORIES = [
   { value: 'bug', label: 'Bug' },
