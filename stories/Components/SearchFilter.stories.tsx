@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { FilterChip } from '../../src/components/search-filter/filter-chip';
 import { SearchFilters } from '../../src/components/search-filter/search-filters';
+import { SearchScopeTabs } from '../../src/components/search-filter/search-scope-tabs';
 import { SearchSort } from '../../src/components/search-filter/search-sort';
 
 const meta = {
@@ -70,5 +71,25 @@ export const Sort: Story = {
         { value: 'amount', label: 'Amount, high to low' },
       ]}
     />
+  ),
+};
+
+export const ScopeTabs: Story = {
+  render: () => (
+    <>
+      <SearchScopeTabs
+        panelId="scope-results"
+        value="pages"
+        onChange={() => {}}
+        scopes={[
+          { value: 'all', label: 'All', count: 12 },
+          { value: 'pages', label: 'Pages', count: 4 },
+          { value: 'content', label: 'Content', count: 8 },
+        ]}
+      />
+      <div id="scope-results" role="tabpanel" className="py-3 text-body-sm text-muted-foreground">
+        4 pages match.
+      </div>
+    </>
   ),
 };

@@ -4,7 +4,7 @@ Source: [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/) (React, TypeScri
 
 - **Counts.** The site lists 445 pattern pages in 35 categories (the epic quoted 362 patterns in 40 categories; the site has grown since). It has 11 more categories of reference material (Laws of UX, cognitive biases, habit and motivation, pricing psychology, dark patterns, design foundations, spacing, design style, typography style, icon names, UX research). Those are guidance, not components, and are out of this map; the selection rules (#129) may use them.
 - **Decisions.** **have**: a kit component already covers it (named). **build**: a card builds it (the card number). **skip**: not needed by these apps now, with the reason. `#186` is a card this map added under the input epic #120.
-- **Totals.** have 138, build 49, skip 258.
+- **Totals.** have 141, build 46, skip 258.
 - A skip is not a ban: reopen it when an app needs the pattern, and move it to build with a card.
 
 The kit's components are in [ui-components.md](ui-components.md); the cards belong to the epics #117 to #127.
@@ -190,7 +190,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `minimap`                | Minimap                  | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `interactive-transcript` | Interactive Transcript   | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
 | `breadcrumb`             | Breadcrumb               | skip     | -                                                  | No app screen needs it now (apps are small and flat) |
-| `pagination`             | Pagination               | build    | #148                                               | Part of the data table                               |
+| `pagination`             | Pagination               | have     | table/data-table                                   | Part of the data table                               |
 | `navbar`                 | Navbar                   | have     | layout/app-shell top bar                           | In the kit                                           |
 | `sidebar-navigation`     | Sidebar Navigation       | have     | layout/app-shell sidebar; rail and tab bar in #131 | In the kit                                           |
 | `bottom-tab-bar`         | Bottom Tab Bar           | build    | #131                                               | Phones                                               |
@@ -283,7 +283,7 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 | `fill-handle`       | Fill Handle        | skip     | -                             | Specialised table or list no app needs now |
 | `waypoint-reorder`  | Waypoint Reorder   | skip     | -                             | Specialised table or list no app needs now |
 | `list`              | List               | have     | list                          | In the kit                                 |
-| `data-table`        | Data Table         | build    | #148                          | table has no sorting, filtering or paging  |
+| `data-table`        | Data Table         | have     | table/data-table              | Sort, filter, columns, paging              |
 | `selectable-table`  | Selectable Table   | have     | table/data-table (selectable) | Row selection                              |
 | `description-list`  | Description List   | have     | description-list              | In the kit                                 |
 | `timeline`          | Timeline           | have     | list/timeline                 | History views                              |
@@ -531,18 +531,18 @@ The kit's components are in [ui-components.md](ui-components.md); the cards belo
 
 ## Search and discovery (`search-discovery`, 10)
 
-| Slug                    | Pattern               | Decision | Kit component or card               | Reason                 |
-| ----------------------- | --------------------- | -------- | ----------------------------------- | ---------------------- |
-| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now |
-| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now |
-| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit             |
-| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit             |
-| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now |
-| `search-filters`        | Search Filters        | have     | search-filter/search-filters        | In the kit             |
-| `search-sort`           | Search Sort           | have     | search-filter/search-sort           | In the kit             |
-| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit             |
-| `search-scope-tabs`     | Search Scope Tabs     | build    | #171                                | Filters                |
-| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now |
+| Slug                    | Pattern               | Decision | Kit component or card               | Reason                    |
+| ----------------------- | --------------------- | -------- | ----------------------------------- | ------------------------- |
+| `rule-builder`          | Rule Builder          | skip     | -                                   | No screen needs it now    |
+| `search-this-area`      | Search This Area      | skip     | -                                   | No screen needs it now    |
+| `search-suggestions`    | Search Suggestions    | have     | search-assist/search-suggestions    | In the kit                |
+| `recent-searches`       | Recent Searches       | have     | search-assist/recent-searches       | In the kit                |
+| `trending-searches`     | Trending Searches     | skip     | -                                   | No screen needs it now    |
+| `search-filters`        | Search Filters        | have     | search-filter/search-filters        | In the kit                |
+| `search-sort`           | Search Sort           | have     | search-filter/search-sort           | In the kit                |
+| `search-term-highlight` | Search Term Highlight | have     | search-assist/search-term-highlight | In the kit                |
+| `search-scope-tabs`     | Search Scope Tabs     | have     | search-filter/search-scope-tabs     | Count per scope, a status |
+| `recently-viewed`       | Recently Viewed       | skip     | -                                   | No screen needs it now    |
 
 ## Onboarding (`onboarding`, 14)
 
