@@ -2,6 +2,12 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.6.1
+
+App changes: none needed (patch).
+
+- #263 The kit's AI shell test compiles under the strictest tsconfig preset, with no change in behaviour (`docs/changes/263-ai-shell-test-strictest.md`)
+
 ## 1.6.0
 
 App changes: none needed (minor). An app turns on the new options itself: `searchHighlight` and `searchRecentKey` on `AppShell`.
