@@ -88,7 +88,7 @@ function SearchScopeTabs({
               {scope.label}
               {scope.count === undefined ? null : (
                 <span
-                  className="rounded-full bg-muted px-2 text-caption text-muted-foreground tabular-nums"
+                  className="rounded-full bg-muted px-2 text-caption text-foreground tabular-nums"
                   aria-hidden
                 >
                   {scope.count}
