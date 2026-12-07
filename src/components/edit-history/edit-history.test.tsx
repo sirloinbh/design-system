@@ -33,9 +33,9 @@ test('currentId moves the mark, onView adds View, and busyId disables that resto
       busyId="v1"
     />,
   );
-  expect(
-    within(screen.getAllByRole('listitem')[1]).getByText('Current version'),
-  ).toBeInTheDocument();
+  const currentRow = screen.getAllByRole('listitem')[1];
+  if (!currentRow) throw new Error('expected a second version row');
+  expect(within(currentRow).getByText('Current version')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'View version from Dec 1, 21:00' }));
   expect(onView).toHaveBeenCalledWith(versions[2]);
   expect(screen.getByRole('button', { name: 'Restore version from Dec 1, 21:00' })).toBeDisabled();

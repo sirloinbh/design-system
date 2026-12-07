@@ -10,6 +10,7 @@ App changes: none needed (minor). An app turns on the new options itself: `group
 - #269 `FeedbackButton`: a dialog with a category and a message that calls the app's `sendFeedback` (sirloinbh/project-standards#1328) (`docs/changes/269-feedback-button.md`)
 - #270 `FileField` option `showFileName` shows the chosen file name (`docs/changes/270-filefield-name.md`)
 - #271 `ScoreField` option `valueLabels` names each value (`docs/changes/271-scorefield-labels.md`)
+- #280 The kit's version history test compiles under the strictest tsconfig preset, with no change in behaviour (`docs/changes/280-strictest-edit-history-test.md`)
 
 ## 1.6.1
 
