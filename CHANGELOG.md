@@ -2,6 +2,14 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.8.0
+
+App changes: none needed (minor). An app turns on the new options itself: `renderOption` on `Combobox`, and `showTotal` and `variant="line"` on `BrushChart`.
+
+- #264 `BrushChart` options `showTotal={false}` (no sum in the status line) and `variant="line"` (brush a line chart) (`docs/changes/264-brush-line-no-total.md`)
+- #281 `Combobox` option `renderOption` draws each suggestion, for example with `SearchTermHighlight` (`docs/changes/281-combobox-render-option.md`)
+- #283 The hover card test waits instead of sleeping a fixed time, with no change in behaviour (`docs/changes/283-hover-card-test-timing.md`)
+
 ## 1.7.0
 
 App changes: none needed (minor). An app turns on the new options itself: `group` on `NavItem`, `showFileName` on `FileField`, `valueLabels` on `ScoreField`, and the new `FeedbackButton`.
