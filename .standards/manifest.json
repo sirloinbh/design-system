@@ -1,11 +1,11 @@
 {
-  "centralSha": "1ef99769184152e931fbef13040c1241ccc66dc7",
+  "centralSha": "bd38a968c108ae32db822b28e23f08a788136817",
   "profile": "design-system",
   "project": null,
   "files": {
     ".claude/hooks/block-forbidden-commands.mjs": {
       "mode": "full",
-      "sha256": "790b43ff72a29e9c9c47f29ddae893a93ab406613918f4833290cb8d1d599288",
+      "sha256": "9fc13864bd422f0912e90cb6a89939886cf6e644a829bb7a7bccd4aaae80519e",
       "source": "templates/common/.claude/hooks/block-forbidden-commands.mjs"
     },
     ".claude/hooks/block-package-installs.mjs": {
@@ -135,7 +135,7 @@
     },
     ".standards/lib/render.mjs": {
       "mode": "full",
-      "sha256": "4d6e68367c0d24b2d5771cd5cfad0bcb6e28a9d16efa975b01be7517f2ae1a93",
+      "sha256": "79c6a253da66075d2343b7b11e9ad7030d50ea51937c4029216614233a4ad7f0",
       "source": "scripts/lib/render.mjs"
     },
     ".standards/lib/screen-checks.mjs": {
@@ -200,9 +200,9 @@
     }
   },
   "packages": {
-    "@sirloinbh/eslint-config": "1.2.0",
+    "@sirloinbh/eslint-config": "1.3.0",
     "@sirloinbh/prettier-config": "1.0.0",
-    "@sirloinbh/tsconfig": "1.0.0"
+    "@sirloinbh/tsconfig": "1.1.0"
   },
   "registry": null
 }
