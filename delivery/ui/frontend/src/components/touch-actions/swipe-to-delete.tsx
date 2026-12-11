@@ -64,6 +64,12 @@ function SwipeToDelete({
         )}
         style={{ transform: `translateX(${-shown}px)`, touchAction: 'pan-y' }}
         onPointerDown={(event) => {
+          // Capture the pointer so a release outside the row still ends the drag (a mouse is not captured on its own).
+          try {
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+          } catch {
+            // The pointer is already gone; the drag then ends with pointercancel.
+          }
           drag.current = { x: event.clientX, from: offset };
           setDragging(true);
         }}
@@ -74,6 +80,7 @@ function SwipeToDelete({
         }}
         onPointerUp={release}
         onPointerCancel={release}
+        onLostPointerCapture={release}
       >
         {children}
       </div>
