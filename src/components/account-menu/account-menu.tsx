@@ -65,6 +65,10 @@ type AccountMenuProps = {
   /** Called when "Sign out" is picked. The app ends the session and navigates. */
   onSignOut: () => void;
   className?: string;
+  /** Open on first render. For the showcase and tests; apps leave it out. */
+  defaultOpen?: boolean;
+  /** Set to false to keep the page behind the menu readable by screen readers; the showcase uses it for the open story. */
+  modal?: boolean;
 };
 
 function AccountMenu({
@@ -78,7 +82,10 @@ function AccountMenu({
 }: AccountMenuProps) {
   const label = name.trim() || email;
   return (
-    <DropdownMenu>
+    <DropdownMenu
+      {...(defaultOpen !== undefined ? { defaultOpen } : {})}
+      {...(modal !== undefined ? { modal } : {})}
+    >
       <DropdownMenuTrigger asChild>
         <button
           type="button"

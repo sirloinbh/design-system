@@ -37,12 +37,7 @@ export const Closed: Story = { name: 'Initials' };
 
 export const Open: Story = {
   name: 'Open menu',
-  play: ({ canvasElement }) => {
-    const button = canvasElement.querySelector<HTMLButtonElement>(
-      '[data-slot="account-menu-trigger"]',
-    );
-    button?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-  },
+  args: { defaultOpen: true, modal: false },
 };
 
 export const WithPicture: Story = {
