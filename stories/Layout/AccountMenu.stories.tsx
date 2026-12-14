@@ -53,5 +53,7 @@ export const LongNames: Story = {
   args: {
     name: 'Bartholomew Featherstonehaugh-Cholmondeley',
     email: 'bartholomew.featherstonehaugh.cholmondeley@example-company.com',
+    defaultOpen: true,
+    modal: false,
   },
 };
