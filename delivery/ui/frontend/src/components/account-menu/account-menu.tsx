@@ -79,6 +79,8 @@ function AccountMenu({
   accountHref,
   onSignOut,
   className,
+  defaultOpen,
+  modal,
 }: AccountMenuProps) {
   const label = name.trim() || email;
   return (
