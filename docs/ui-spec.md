@@ -1245,6 +1245,17 @@ The message names the shared icon to import instead.
 - States: default; hover/focus inherited; current app `aria-current="page"` + CheckIcon; hidden when `APPS.length < 2`; others none
 - Differs from the spec: none in this file (item height is in `ui/dropdown-menu.tsx`, not checked here).
 
+## AccountMenu
+
+- Source: `src/components/account-menu/account-menu.tsx`
+- Size: trigger `size-10` 40 / `pointer-coarse:size-12` 48 round button; avatar `size-8` 32px in the button, `size-10` 40px in the menu header; menu `min-w-56`, at most 20rem
+- Padding / gap: header gap `gap-3`; other spacing inherited from DropdownMenu
+- Radius / border: avatar `rounded-full`; menu inherited
+- Text: name `text-body-sm font-medium`; email and plan `text-caption text-muted-foreground`, truncated; initials `text-caption font-medium`
+- Icon size: SignOutIcon `size-4` 16px
+- States: default; hover/focus inherited (trigger shows the focus ring); initials when there is no picture or it fails to load; no plan line without a plan; name line left out when the name is empty (the email names the button)
+- Differs from the spec: none.
+
 ## ThemeToggle
 
 - Source: `src/components/layout/theme-toggle.tsx`
