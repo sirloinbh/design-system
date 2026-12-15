@@ -2,6 +2,17 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.9.0
+
+App changes: none needed (minor). An app adds the new `AccountMenu` to its top bar itself (sirloinbh/project-standards#1597).
+
+- #289 #290 Two small fixes in the file helpers (patch; docs/changes/289-download-blob-revoke.md)
+- Make the feedback button reopen test independent of timing (#292) (patch; docs/changes/292-feedback-button-test-timing.md)
+- #295 Drag between stacked Kanban columns (none; docs/changes/295-kanban-stacked-drag.md)
+- #296 DataTable ignores selected rows that no longer exist (none; docs/changes/296-datatable-stale-selection.md)
+- #297 Touch actions: stuck swipe drag and long press after unmount (none; docs/changes/297-touch-actions-state.md)
+- #301 AccountMenu component (minor; docs/changes/301-account-menu.md)
+
 ## 1.8.0
 
 App changes: none needed (minor). An app turns on the new options itself: `renderOption` on `Combobox`, and `showTotal` and `variant="line"` on `BrushChart`.

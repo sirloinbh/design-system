@@ -4,6 +4,8 @@
 - Branch: `feat/301-account-menu`
 - Source card: sirloinbh/project-standards#1596 (ADR-0033 section 2)
 
+Release: minor
+
 ## Changes — 2026-12-15
 
 - New `AccountMenu` (`src/components/account-menu/`): an avatar button that opens a menu with the name, email and plan, a "My account" link and "Sign out". Props: `name`, `email`, `plan?`, `image?`, `accountHref`, `onSignOut`, `className?`.
