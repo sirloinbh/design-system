@@ -1,6 +1,5 @@
 import { APPS, CURRENT_APP } from '../../lib/apps';
 import { AppSwitcherIcon, ConfirmIcon } from '../../lib/icons';
-import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,6 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
+import { IconButton } from '../ui/icon-button';
 
 // The top bar menu that opens another app of the portfolio (#561). The list is rendered
 // from the registry at sync time (lib/apps.ts); with fewer than two apps there is nothing to switch to.
@@ -16,9 +16,9 @@ function AppSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Switch app">
+        <IconButton label="Switch app" side="bottom">
           <AppSwitcherIcon aria-hidden />
-        </Button>
+        </IconButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Apps</DropdownMenuLabel>

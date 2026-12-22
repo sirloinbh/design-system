@@ -8,6 +8,7 @@ import { ROOT_DOMAIN } from '../../lib/auth-config';
 import { AssistantIcon, RetryIcon, SendIcon } from '../../lib/icons';
 import { type ToolCallView, useAiChat } from '../../lib/use-ai-chat';
 import { Button } from '../ui/button';
+import { IconButton } from '../ui/icon-button';
 import { SegmentedControl } from '../ui/segmented-control';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { Textarea } from '../ui/textarea';
@@ -147,12 +148,12 @@ function ChatPanel({
             }
           }}
         />
-        <Button type="submit" size="icon" aria-label="Send" aria-disabled={busy || !draft.trim()}>
+        <IconButton type="submit" variant="default" label="Send" aria-disabled={busy || !draft.trim()}>
           <SendIcon aria-hidden />
-        </Button>
-        <Button type="button" size="icon" variant="ghost" aria-label="New conversation" onClick={reset}>
+        </IconButton>
+        <IconButton type="button" label="New conversation" onClick={reset}>
           <RetryIcon aria-hidden />
-        </Button>
+        </IconButton>
       </form>
     </>
   );
@@ -167,9 +168,9 @@ function AiShellPanel({ origin }: { origin: string }) {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="AI assistant">
+        <IconButton label="AI assistant" side="bottom">
           <AssistantIcon aria-hidden />
-        </Button>
+        </IconButton>
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-md">
         <SheetHeader className="border-b">

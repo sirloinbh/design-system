@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { DarkModeIcon, LightModeIcon, SystemModeIcon } from '../../lib/icons';
 import { applyTheme, readTheme, type ThemeChoice } from '../../lib/theme';
-import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,6 +10,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
+import { IconButton } from '../ui/icon-button';
 
 const LABELS: Record<ThemeChoice, string> = { system: 'System', light: 'Light', dark: 'Dark' };
 const ICONS = { system: SystemModeIcon, light: LightModeIcon, dark: DarkModeIcon };
@@ -21,9 +21,9 @@ function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={`Theme: ${LABELS[choice]}`}>
+        <IconButton label={`Theme: ${LABELS[choice]}`} side="bottom">
           <Icon aria-hidden />
-        </Button>
+        </IconButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Theme</DropdownMenuLabel>

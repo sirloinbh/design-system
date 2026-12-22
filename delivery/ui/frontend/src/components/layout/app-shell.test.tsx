@@ -296,6 +296,30 @@ test('the top bar icon buttons show a tooltip on keyboard focus and keep their n
   }
 });
 
+// The theme menu, the app switcher and the AI button depend on the app's config, so each is checked when it is there.
+test('the theme menu, the app switcher and the AI button show a tooltip and keep their names (#333)', async () => {
+  renderAt('/');
+  const names = [/^Theme: /, 'Switch app', 'AI assistant'];
+  let checked = 0;
+  for (const name of names) {
+    const button = screen.queryByRole('button', { name });
+    if (!button) continue;
+    checked += 1;
+    act(() => button.focus());
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(button.getAttribute('aria-label') ?? '');
+    act(() => button.blur());
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  }
+  // The theme menu is always there unless the app is dark only.
+  if (!DARK_ONLY) expect(checked).toBeGreaterThan(0);
+});
+
+test.skipIf(DARK_ONLY)('the theme menu still opens with its tooltip in place (#333)', () => {
+  renderAt('/');
+  fireEvent.keyDown(screen.getByRole('button', { name: /^Theme: / }), { key: 'Enter' });
+  expect(screen.getByRole('menu')).toBeInTheDocument();
+});
+
 test('the offline banner shows under the top bar while offline and is gone once back online (#321)', () => {
   vi.useFakeTimers();
   renderAt('/');
