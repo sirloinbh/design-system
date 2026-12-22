@@ -348,6 +348,7 @@ test('a page that sets its own title beats the menu label (#323)', () => {
     </MemoryRouter>,
   );
   expect(document.title).toBe('Entry 12 · Sample App');
+});
 
 test('the update prompt shows under the top bar when a new version is deployed (#322)', async () => {
   vi.useFakeTimers();
