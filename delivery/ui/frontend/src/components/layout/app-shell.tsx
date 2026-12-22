@@ -8,6 +8,7 @@ import { DARK_ONLY } from '../../lib/theme-config';
 import { cn } from '../../lib/utils';
 import { AppErrorBoundary } from '../error-screens/error-screens';
 import { ActivityIndicator } from '../load-state/load-state';
+import { OfflineBanner } from '../offline-banner/offline-banner';
 import { type SearchContent,SearchDialog } from '../search/search-dialog';
 import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
@@ -199,6 +200,8 @@ function AppShell({
           </TooltipProvider>
         </div>
       </header>
+      {/* Under the top bar while offline, so people know before they press Save (#321). */}
+      <OfflineBanner />
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent} highlight={searchHighlight} recentKey={searchRecentKey}
         onCloseAutoFocus={(event) => {
           event.preventDefault();

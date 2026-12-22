@@ -111,6 +111,10 @@ While loading, feature screens do not leave a blank screen or only text ("Loadin
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
+### Offline banner (#321)
+
+Every app on `AppShell` shows a thin banner under the top bar while the device is offline: `OfflineIcon` and "You are offline". When the connection returns it says "Back online" for four seconds and goes. It follows `useOnline()` (`lib/use-online`), so an app needs no code. It is a polite status (`role="status"`), not an alert, because it comes and goes. The failure screens (#312) still appear when a request fails; the banner tells people before they press Save. `OfflineBanner` (`components/offline-banner`) can also be placed by hand where there is no `AppShell`.
+
 ### A spinner for every request (#313)
 
 Every app on `AppShell` shows a small spinner in the top bar, next to the app icon, while any request runs, with no code in the screen. `requestJson` and `requestForm` (`lib/api`) count each request until it settles (success, failure, abort or timeout), and `ActivityIndicator` (`load-state`) shows a `DelayedSpinner` while the count is above zero: nothing for a wait under 300 ms, then at least 500 ms, announced once as "Loading".
