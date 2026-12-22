@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import {
+  ActivityIndicator,
   DelayedSpinner,
   LoadFailed,
   LoadingRegion,
@@ -9,6 +10,7 @@ import {
 import { useOptimistic } from '../../src/components/load-state/use-optimistic';
 import { Button } from '../../src/components/ui/button';
 import { Switch } from '../../src/components/ui/switch';
+import { trackActivity } from '../../src/lib/activity';
 
 const meta = {
   // The id keeps the story links and screenshot names stable; the title groups the story by Atlas category.
@@ -103,4 +105,26 @@ export const DelayedSpinnerDemo: Story = {
 export const OptimisticSwitch: Story = {
   name: 'Optimistic update',
   render: () => <OptimisticDemo />,
+};
+
+function ActivityDemo() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button
+        variant="outline"
+        onClick={() => {
+          void trackActivity(new Promise((resolve) => setTimeout(resolve, 1500)));
+        }}
+      >
+        Load entries
+      </Button>
+      <ActivityIndicator />
+    </div>
+  );
+}
+
+// The app-wide indicator: any request through lib/api, or work passed to trackActivity, shows it. AppShell puts it in the top bar.
+export const ActivityIndicatorDemo: Story = {
+  name: 'Activity indicator',
+  render: () => <ActivityDemo />,
 };

@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
 
+import { beginActivity } from '../../lib/activity';
 import { DayLogIcon, HomeIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
 import { AppShell, type NavItem } from './app-shell';
@@ -258,4 +259,27 @@ test('a page that throws shows the error screen inside the frame, and another pa
   expect(within(main).getByRole('heading', { name: 'Overview page' })).toBeInTheDocument();
   expect(within(main).queryByRole('alert')).toBeNull();
   quiet.mockRestore();
+});
+
+test('the top bar shows the loading spinner while a slow request runs (#313)', () => {
+  vi.useFakeTimers();
+  renderAt('/');
+  const header = screen.getByRole('banner');
+  expect(within(header).queryByRole('status', { name: 'Loading' })).toBeNull();
+  let end!: () => void;
+  act(() => {
+    end = beginActivity();
+  });
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(within(header).getByRole('status', { name: 'Loading' })).toBeInTheDocument();
+  act(() => {
+    end();
+  });
+  act(() => {
+    vi.advanceTimersByTime(500);
+  });
+  expect(within(header).queryByRole('status', { name: 'Loading' })).toBeNull();
+  vi.useRealTimers();
 });

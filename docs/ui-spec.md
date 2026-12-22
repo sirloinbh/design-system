@@ -1414,6 +1414,17 @@ The message names the shared icon to import instead.
 - States: hidden for the first 300 ms of a wait; then a Spinner (`role="status"`, `animate-spin motion-reduce:animate-none`) for at least 500 ms; `delayMs` and `minMs` can be set
 - Differs from the spec: none.
 
+## ActivityIndicator
+
+- Source: `src/components/load-state/load-state.tsx` (count in `lib/activity.ts`, fed by `lib/api.ts`, #313); `AppShell` shows it in the top bar after the app icon
+- Size: a `DelayedSpinner` `sm`: reserved `size-4` (16px) square
+- Padding / gap: none of its own; the top bar's `gap-1` (`gap-2` from 360px)
+- Radius / border: none
+- Text: none visible; label "Loading" (`aria-label`)
+- Icon size: `LoadingIcon` 16px, `text-muted-foreground`
+- States: hidden while nothing runs and for the first 300 ms of a wait; then spinning for at least 500 ms; `background` requests are not counted
+- Differs from the spec: none.
+
 ## Markdown
 
 - Source: `src/components/markdown/markdown.tsx` (parser: parse.ts; syntax: markdown.md)
