@@ -2039,6 +2039,14 @@ The message names the shared icon to import instead.
 - States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch and pen only; the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
 - Differs from the spec: none.
 
+## SessionTimeoutWarning
+
+- Source: `src/components/session-timeout/session-timeout-warning.tsx` (the timing is `use-session-timeout.ts`, #324)
+- Size, padding, radius: the `Dialog` box (`max-w-lg`, `p-6`, `gap-4`, `rounded-lg`)
+- Text: title "Your session is about to end" (`text-title`); description `text-body-sm text-muted-foreground`; countdown `m:ss` in `text-title tabular-nums` (`aria-hidden`); failure `text-body-sm text-destructive`
+- Icon size: none (a `Spinner` `sm` while "Stay signed in" runs)
+- States: hidden until `warnBeforeMs` (default 2 minutes) before `expiresAt`; then a modal dialog with the countdown, "Stay signed in" (calls `onExtend`; `aria-disabled` and `aria-busy` while it runs; a failure shows "Could not extend the session. Try again." with `role="alert"`) and "Sign out" (only with `onSignOut`); a polite `sr-only` status says "Your session ends in 2 minutes." and changes once a minute; Escape and an outside click do not close it; it closes when `expiresAt` moves later; at the end it renders `SessionExpired`; buttons 40 / 48px; disabled/invalid none
+
 ## RelativeTime
 
 - Source: `src/components/relative-time/relative-time.tsx`
