@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router';
 import { CurrentAppIcon } from '../../lib/apps';
 import { ICON_SIZE, MenuIcon, MoreIcon, SearchIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
+import { AppNameContext, useTitleEntry } from '../../lib/use-page-title';
 import { cn } from '../../lib/utils';
 import { AppErrorBoundary } from '../error-screens/error-screens';
 import { ActivityIndicator } from '../load-state/load-state';
@@ -19,7 +20,7 @@ import { UpdatePrompt } from '../update-prompt/update-prompt';
 import { AiShell } from './ai-shell';
 import { AppSwitcher } from './app-switcher';
 import { BottomTabBar } from './bottom-tab-bar';
-import { type NavItem, useNavActive } from './nav-item';
+import { currentNavItem, type NavItem, useNavActive } from './nav-item';
 import { NavigationRail } from './navigation-rail';
 import { ThemeToggle } from './theme-toggle';
 
@@ -136,6 +137,8 @@ function AppShell({
 }) {
   const { pathname } = useLocation();
   const adaptive = navigation === 'adaptive';
+  // The tab title is the current menu item's label unless the page sets its own with `usePageTitle` (#323).
+  useTitleEntry(currentNavItem(nav, pathname)?.label, appName, 0);
   // Both modes have a fixed bottom tab bar under md: the shell's own (adaptive) or the app's (bottom-tabs).
   const tabBar = adaptive || navigation === 'bottom-tabs';
   const [menuOpen, setMenuOpen] = useState(false);
@@ -150,6 +153,7 @@ function AppShell({
   }, []);
   useSearchShortcut(openSearch);
   return (
+    <AppNameContext.Provider value={appName}>
     <div data-slot="app-shell" className="min-h-dvh bg-background text-foreground">
       <a
         href="#main"
@@ -261,6 +265,7 @@ function AppShell({
         />
       ) : null}
     </div>
+    </AppNameContext.Provider>
   );
 }
 

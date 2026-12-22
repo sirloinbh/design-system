@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { beginActivity } from '../../lib/activity';
 import { DayLogIcon, HomeIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
+import { usePageTitle } from '../../lib/use-page-title';
 import { AppShell, type NavItem } from './app-shell';
 
 const nav: NavItem[] = [
@@ -317,6 +318,36 @@ test('the offline banner shows under the top bar while offline and is gone once 
   expect(banner()).toBeEmptyDOMElement();
   vi.restoreAllMocks();
   vi.useRealTimers();
+});
+
+test('the tab title is the current menu label and the app name; a page title wins (#323)', () => {
+  document.title = 'index';
+  const { unmount } = renderAt('/journal');
+  expect(document.title).toBe('Journal · Sample App');
+  unmount();
+  expect(document.title).toBe('Sample App');
+});
+
+test('a page that sets its own title beats the menu label (#323)', () => {
+  function Page() {
+    usePageTitle('Entry 12');
+    return <p>Entry</p>;
+  }
+  render(
+    <MemoryRouter initialEntries={['/journal']}>
+      <Routes>
+        <Route
+          path="*"
+          element={
+            <AppShell appName="Sample App" nav={nav}>
+              <Page />
+            </AppShell>
+          }
+        />
+      </Routes>
+    </MemoryRouter>,
+  );
+  expect(document.title).toBe('Entry 12 · Sample App');
 });
 
 test('the update prompt shows under the top bar when a new version is deployed (#322)', async () => {
