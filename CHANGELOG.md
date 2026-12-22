@@ -2,6 +2,20 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.11.0
+
+App changes: none needed (minor). Every app on `AppShell` gets these without code: an offline banner under the top bar, a "new version is ready" prompt with "Reload" after a deploy, the browser tab title from the current menu item (or the page's `PageHeader`), and tooltips on the top bar icon buttons. Apps can adopt the rest in their own screens: `IconButton` (one label for the accessible name and the tooltip) and `Tooltip`, which now work anywhere without a provider; `RelativeTime` and `formatRelative` ("3 min ago", full date on hover); `usePageTitle`; and `SessionTimeoutWarning` with `useSessionTimeout`, which needs the session expiry time that apps do not receive yet (follow-up outside this repository). A delay set on a `TooltipProvider` no longer reaches the tooltips under it; pass `delayDuration` on the `Tooltip` instead.
+
+- #321 Offline banner in every app (minor; docs/changes/321-offline-banner.md)
+- #322 Prompt to reload after a new version is deployed (minor; docs/changes/322-update-prompt.md)
+- #323 Browser tab title on every page (minor; docs/changes/323-page-title.md)
+- #324 Warning before the session ends, kit side (minor; docs/changes/324-session-timeout-warning.md)
+- #325 IconButton and tooltips on the top bar icon buttons (minor; docs/changes/325-icon-button-tooltip.md)
+- #326 Recent times as relative time (minor; docs/changes/326-relative-time.md)
+- #333 Tooltips on the remaining top bar icon buttons (patch; docs/changes/333-top-bar-tooltips.md)
+- #335 Tooltips and IconButton work without a TooltipProvider (patch; docs/changes/335-tooltip-provider.md)
+- #337 Release 1.11.0 (none; docs/changes/337-release-1-11-0.md)
+
 ## 1.10.0
 
 App changes: none needed (minor). Every app on `AppShell` gets two things without code: a page that throws while rendering shows "Something went wrong" with "Reload page" inside the app frame (`AppErrorBoundary`), and a small spinner in the top bar while any request through `lib/api` runs over 300 ms. Apps can then adopt the rest in their own screens: `RequestErrorScreen` to pick the failure screen from an error (with the new `SessionExpired` and `ServerError`), `background: true` on polling requests, `trackActivity` for other async work, and `useAction` with `toastError` for button actions.
