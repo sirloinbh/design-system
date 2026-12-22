@@ -283,3 +283,14 @@ test('the top bar shows the loading spinner while a slow request runs (#313)', (
   expect(within(header).queryByRole('status', { name: 'Loading' })).toBeNull();
   vi.useRealTimers();
 });
+
+test('the top bar icon buttons show a tooltip on keyboard focus and keep their names (#325)', async () => {
+  renderAt('/');
+  for (const name of ['Open menu', 'Search this app']) {
+    const button = screen.getByRole('button', { name });
+    act(() => button.focus());
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(name);
+    act(() => button.blur());
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  }
+});
