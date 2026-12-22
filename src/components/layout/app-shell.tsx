@@ -1,11 +1,12 @@
 import type * as React from 'react';
 import { useCallback, useId, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { CurrentAppIcon } from '../../lib/apps';
 import { ICON_SIZE, MenuIcon, MoreIcon, SearchIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
 import { cn } from '../../lib/utils';
+import { AppErrorBoundary } from '../error-screens/error-screens';
 import { type SearchContent,SearchDialog } from '../search/search-dialog';
 import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
@@ -129,6 +130,7 @@ function AppShell({
   footer?: React.ReactNode | undefined;
   children: React.ReactNode;
 }) {
+  const { pathname } = useLocation();
   const adaptive = navigation === 'adaptive';
   // Both modes have a fixed bottom tab bar under md: the shell's own (adaptive) or the app's (bottom-tabs).
   const tabBar = adaptive || navigation === 'bottom-tabs';
@@ -223,7 +225,8 @@ function AppShell({
             tabIndex={-1}
             className="mx-auto w-full max-w-[var(--content-max)] flex-1 px-[max(var(--page-x),env(safe-area-inset-left))] py-6 outline-none"
           >
-            {children}
+            {/* A page that throws shows the error screen inside the frame; another page clears it (#312). */}
+            <AppErrorBoundary resetKey={pathname}>{children}</AppErrorBoundary>
           </main>
           <footer
             className={cn(

@@ -144,8 +144,14 @@ When a failure replaces the content, use a screen from `src/components/error-scr
 | No connection                                        | `OfflineState onRetry={check}`                                                      | politely (`role="status"`) | Try again                                      |
 | The address leads nowhere                            | `NotFoundPage homeHref="/"`, or `onGoHome` with a router                            | politely                   | Go to home                                     |
 | Signed in but not allowed                            | `PermissionDenied onBack={back}`, or `action` for another way out                   | politely                   | Go back                                        |
+| The session ended (401)                              | `SessionExpired`, or `signInHref` / `onSignIn`                                      | politely                   | Sign in again (default: reload)                |
+| The server failed or did not answer (5xx, timeout)   | `ServerError onRetry={retry}`                                                       | at once                    | Try again                                      |
 
-Say what failed in the `title` ("Entries could not be loaded", not "Error"). Leave `onRetry` out when trying again cannot help. A signed-out person goes to the sign-in screen, not to `PermissionDenied`. The icons are `ErrorIcon`, `OfflineIcon`, `NotFoundIcon` and `LockedIcon` in `src/lib/icons.ts`.
+Say what failed in the `title` ("Entries could not be loaded", not "Error"). Leave `onRetry` out when trying again cannot help. A signed-out person goes to the sign-in screen, not to `PermissionDenied`. The icons are `ErrorIcon`, `OfflineIcon`, `NotFoundIcon`, `LockedIcon`, `SignInIcon` and `ServerErrorIcon` in `src/lib/icons.ts`.
+
+**Pick the screen from the error (#312).** For a failed request, render `RequestErrorScreen error={error} title="Entries could not be loaded" onRetry={retry} homeHref="/"` instead of choosing by hand. `errorSituation(error)` (`error-situation.ts`) reads a `RequestError` from `lib/api`: an offline device is `OfflineState` (it retries by itself when the connection returns, through `useOnline()` in `lib/use-online.ts`), 404 `NotFoundPage`, 403 `PermissionDenied`, 401 `SessionExpired`, 5xx, timeout or an unreachable server `ServerError`, and anything else `ErrorState` with your title.
+
+**Render crashes (#312).** `AppShell` wraps the page in `AppErrorBoundary` keyed by the path, so an exception while a page renders (or a lazy page that fails to load) shows "Something went wrong" with "Reload page" inside the app frame, and the menu still works; moving to another page clears it. An app without `AppShell` wraps its routes in `AppErrorBoundary resetKey={pathname}` itself. Pass `onError` to report the error.
 
 ## Empty screens after an action (#140)
 

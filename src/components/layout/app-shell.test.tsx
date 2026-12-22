@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
-import { afterEach, expect, test } from 'vitest';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { afterEach, expect, test, vi } from 'vitest';
 
 import { DayLogIcon, HomeIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
@@ -225,4 +225,37 @@ test('group headings label runs of items in the sidebar and the menu sheet, and 
   cleanup();
   renderAt('/');
   expect(screen.queryByRole('group')).toBeNull();
+});
+
+function Boom(): never {
+  throw new Error('render failed');
+}
+
+test('a page that throws shows the error screen inside the frame, and another page clears it (#312)', () => {
+  const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+  render(
+    <MemoryRouter initialEntries={['/journal']}>
+      <Routes>
+        <Route
+          path="*"
+          element={
+            <AppShell appName="Sample App" nav={nav}>
+              <Routes>
+                <Route path="/journal" element={<Boom />} />
+                <Route path="/" element={<h1>Overview page</h1>} />
+              </Routes>
+            </AppShell>
+          }
+        />
+      </Routes>
+    </MemoryRouter>,
+  );
+  const main = screen.getByRole('main');
+  expect(within(main).getByRole('alert')).toHaveTextContent('Something went wrong');
+  expect(within(main).getByRole('button', { name: 'Reload page' })).toBeInTheDocument();
+  // The frame still works: the menu leads to another page, which renders again.
+  fireEvent.click(within(screen.getByRole('navigation', { name: 'Main menu' })).getByRole('link', { name: 'Overview' }));
+  expect(within(main).getByRole('heading', { name: 'Overview page' })).toBeInTheDocument();
+  expect(within(main).queryByRole('alert')).toBeNull();
+  quiet.mockRestore();
 });

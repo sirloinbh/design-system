@@ -91,6 +91,8 @@ Every app shows the same icon for the same meaning, at the same size, from one m
 | No connection                 | `OfflineIcon`                                     | `WifiOff`                | `CloudOff`, `Unplug`                           |
 | Page not found                | `NotFoundIcon`                                    | `FileQuestionMark`       | `FileQuestion`, `FileSearch`, `SearchX`        |
 | No access, locked             | `LockedIcon`                                      | `Lock`                   | `LockKeyhole`, `ShieldAlert`, `Ban`            |
+| Sign in, session ended        | `SignInIcon`                                      | `LogIn`                  | `KeyRound`, `DoorClosed`                       |
+| Server failed or unavailable  | `ServerErrorIcon`                                 | `ServerCrash`            | `ServerOff`, `CloudAlert`                      |
 | Time                          | `TimeIcon`                                        | `Clock`                  | `Clock3`, `Timer`                              |
 | Light, dark, system mode      | `LightModeIcon`, `DarkModeIcon`, `SystemModeIcon` | `Sun`, `Moon`, `Monitor` | `SunMedium`, `MoonStar`, `Laptop`              |
 | Selected dot in a radio group | `RadioDotIcon`                                    | `Circle`                 | `CircleDot`                                    |
@@ -327,6 +329,39 @@ The message names the shared icon to import instead.
 - Icon size: `LockedIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
 - Text: title "You do not have access"; no description
 - States: static; announced politely (`role="status"`); one back button or a custom `action`; the next-step button is an outline `Button` (40 / 48px, focus ring, hover `bg-accent`)
+
+## SessionExpired
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`, #312)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `SignInIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "Your session has ended"; action "Sign in again"; no description
+- States: static; announced politely (`role="status"`); the action is a link (`signInHref`) or an outline `Button` (`onSignIn`, default reload), 40 / 48px, focus ring, hover `bg-accent`
+- Differs from the spec: none.
+
+## ServerError
+
+- Source: `src/components/error-screens/error-screens.tsx` (built on `ui/empty-state.tsx`, #312)
+- Size, padding, radius, text: inherited from `EmptyState` (`px-6 py-10`, `gap-3`, `rounded-xl border border-dashed`, title `text-body font-semibold`)
+- Icon size: `ServerErrorIcon` `[&_svg]:size-6` (24px) in the `size-12` circle, decorative
+- Text: title "The server is not available"; no description
+- States: static; announced at once (`role="alert"`); retry is `RetryButton` (stays focusable while pending)
+- Differs from the spec: none.
+
+## RequestErrorScreen
+
+- Source: `src/components/error-screens/error-screens.tsx` (helper: `error-situation.ts` with `errorSituation` and `ErrorSituation`; `lib/use-online.ts`, #312)
+- Size, padding, radius, text, icon: those of the screen it picks
+- Picks: offline device `OfflineState`; 404 `NotFoundPage`; 403 `PermissionDenied`; 401 `SessionExpired`; 5xx, timeout or unreachable server `ServerError`; anything else `ErrorState` with the given `title`
+- States: the picked screen's; while offline it calls `onRetry` once when the connection returns
+- Differs from the spec: none.
+
+## AppErrorBoundary
+
+- Source: `src/components/error-screens/error-screens.tsx` (#312); `AppShell` wraps its page content in it with the path as `resetKey`
+- Size, padding, radius, text, icon: `ErrorState` ("Something went wrong")
+- States: children, or after a render error the error screen with "Reload page" (`RetryButton`, reloads the page); a new `resetKey` renders the children again; `onError` receives the error
+- Differs from the spec: none.
 
 ## NoResults
 
