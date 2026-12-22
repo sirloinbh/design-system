@@ -111,6 +111,14 @@ While loading, feature screens do not leave a blank screen or only text ("Loadin
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
+### Offline banner (#321)
+
+Every app on `AppShell` shows a thin banner under the top bar while the device is offline: `OfflineIcon` and "You are offline". When the connection returns it says "Back online" for four seconds and goes. It follows `useOnline()` (`lib/use-online`), so an app needs no code. It is a polite status (`role="status"`), not an alert, because it comes and goes. The failure screens (#312) still appear when a request fails; the banner tells people before they press Save. `OfflineBanner` (`components/offline-banner`) can also be placed by hand where there is no `AppShell`.
+
+### New version prompt (#322)
+
+Every app on `AppShell` shows "A new version is ready" with "Reload" and "Later" under the top bar after a deploy, so an open tab does not run old code until a lazy page chunk is gone and the error screen (#312) appears. `useUpdateCheck({ intervalMs })` (`lib/use-update-check`) compares the build id of the running page with the one the server serves now. The build id is the list of module script addresses (`<script type="module" src>`): a Vite build puts a content hash in the entry script name, so it changes with every deploy and no app config is needed. The check runs every five minutes (`intervalMs`) and when the tab becomes visible, never while it is hidden, and a failed check (offline, server error) stays silent. It uses `fetch` directly, so the top bar spinner (#313) does not blink. "Later" hides the prompt for that version; the next deploy shows it again. A dev server always serves the same entry, so it never prompts. `AppErrorBoundary` already offers "Reload page", which also covers a lazy page that failed to load.
+
 ### A spinner for every request (#313)
 
 Every app on `AppShell` shows a small spinner in the top bar, next to the app icon, while any request runs, with no code in the screen. `requestJson` and `requestForm` (`lib/api`) count each request until it settles (success, failure, abort or timeout), and `ActivityIndicator` (`load-state`) shows a `DelayedSpinner` while the count is above zero: nothing for a wait under 300 ms, then at least 500 ms, announced once as "Loading".
@@ -247,6 +255,7 @@ All five sit on Radix primitives and share one look and layer (`ui/overlay-style
 
 - Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
 - `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- `IconButton` is the icon-only button: `<IconButton label="Search this app"><SearchIcon aria-hidden /></IconButton>`. The one `label` is the `aria-label` and the tooltip, so they cannot differ. Use it instead of a bare `Button size="icon"` with a `title`. AppShell's top bar mounts the `TooltipProvider` and uses it for the menu and search buttons; elsewhere mount `TooltipProvider` once at the app root.
 - The date and month pickers now take their panel look from the same file.
 
 ## Navigation bars
@@ -664,6 +673,12 @@ Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/sw
 - At `expiresAt` it renders the `SessionExpired` screen (`signInHref` or `onSignIn` go to it).
 - `useSessionTimeout({ expiresAt, warnBeforeMs, onExtend })` returns `{ status, remainingMs, extend, extending, failed }` for an app that wants its own banner; `status` is `active`, `warning` or `expired`.
 - The expiry time has to come from the shared sign-in. Until an app passes it, mount nothing; the 401 redirect in `session-watch.ts` keeps working as before.
+
+## Relative time
+
+`formatRelative(date, now?)` in `lib/format.ts` writes a recent moment in English: "just now" (under a minute), "3 min. ago", "2 hr. ago" (same Asia/Seoul day), "yesterday", then the date ("Dec 21, 2026"). A future moment mirrors it ("in 5 min.", "tomorrow"). `formatDateTime(date)` gives the full text, "Dec 23, 2026, 12:00 PM" in Seoul time. A value that is not a moment gives an empty string.
+
+`<RelativeTime date={comment.createdAt} />` (`components/relative-time`) renders it as a `<time dateTime>` that refreshes every minute, with the full date and time in a Tooltip on pointer hover and in `sr-only` text for screen readers. It is not a tab stop, so a long list keeps a short tab order; the tooltip never shows on touch, so keep the full date where a person needs it (a detail page).
 
 ## Verification results (2026-10-22)
 

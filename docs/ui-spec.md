@@ -999,13 +999,14 @@ The message names the shared icon to import instead.
 
 ## Tooltip
 
-- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; the icon button helper is in `src/components/ui/icon-button.tsx`: IconButton; look shared in `src/components/ui/overlay-styles.ts`)
 - Size: `max-w-xs` 320px; height by content
 - Padding / gap: `px-3 py-2`
 - Radius / border: `rounded-md`, no border; `bg-foreground text-background`
 - Text: `text-caption`
 - Icon size: none
-- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape and blur close; no controls inside
+- IconButton: a ghost `Button` of size `icon` (40px, 48px on touch) whose one `label` is its `aria-label` and its tooltip text. AppShell's top bar uses it for "Open menu" and "Search this app" and mounts the `TooltipProvider`.
 - Differs from the spec: none.
 
 ## HoverCard
@@ -1412,6 +1413,28 @@ The message names the shared icon to import instead.
 - Text: none visible (the spinner label is `aria-label`, default "Loading")
 - Icon size: Spinner `sm` 16px, `md` 24px, `lg` 32px
 - States: hidden for the first 300 ms of a wait; then a Spinner (`role="status"`, `animate-spin motion-reduce:animate-none`) for at least 500 ms; `delayMs` and `minMs` can be set
+- Differs from the spec: none.
+
+## OfflineBanner
+
+- Source: `src/components/offline-banner/offline-banner.tsx` (connection from `lib/use-online.ts`, #321); `AppShell` renders it right under the top bar
+- Size: full width, `min-h-8` (32px) while shown; nothing (no height) while online
+- Padding / gap: `px-[max(var(--page-x),env(safe-area-inset-left))] py-1`, `gap-2`
+- Radius / border: none; `border-b`
+- Text: `text-caption font-medium`, centred; "You are offline", then "Back online" for 4 s after reconnecting
+- Icon size: `OfflineIcon` `size-4` 16px, decorative
+- States: online hidden; offline `bg-muted text-foreground`; back online `bg-success text-success-foreground`; announced as a polite status (`role="status"`, always mounted so changes are read)
+- Differs from the spec: none.
+
+## UpdatePrompt
+
+- Source: `src/components/update-prompt/update-prompt.tsx` (check in `lib/use-update-check.ts`, #322); `AppShell` renders it under the top bar, after `OfflineBanner`
+- Size: full width, content height; nothing while no new version is found
+- Padding / gap: `px-[max(var(--page-x),env(safe-area-inset-left))] py-1`, `gap-x-3 gap-y-1`, wraps on a narrow screen
+- Radius / border: none; `border-b`
+- Text: `text-body-sm`, centred: "A new version is ready"; buttons "Reload" and "Later"
+- Icon size: `RetryIcon` `size-4` 16px, decorative; buttons `sm` (40px, 48px on touch)
+- States: hidden until the served build id differs from the running one; `bg-primary/10`; polite status (`role="status"`); "Later" hides it for that version; buttons focus and hover as `Button`
 - Differs from the spec: none.
 
 ## ActivityIndicator
@@ -2023,6 +2046,16 @@ The message names the shared icon to import instead.
 - Text: title "Your session is about to end" (`text-title`); description `text-body-sm text-muted-foreground`; countdown `m:ss` in `text-title tabular-nums` (`aria-hidden`); failure `text-body-sm text-destructive`
 - Icon size: none (a `Spinner` `sm` while "Stay signed in" runs)
 - States: hidden until `warnBeforeMs` (default 2 minutes) before `expiresAt`; then a modal dialog with the countdown, "Stay signed in" (calls `onExtend`; `aria-disabled` and `aria-busy` while it runs; a failure shows "Could not extend the session. Try again." with `role="alert"`) and "Sign out" (only with `onSignOut`); a polite `sr-only` status says "Your session ends in 2 minutes." and changes once a minute; Escape and an outside click do not close it; it closes when `expiresAt` moves later; at the end it renders `SessionExpired`; buttons 40 / 48px; disabled/invalid none
+
+## RelativeTime
+
+- Source: `src/components/relative-time/relative-time.tsx`
+- Size: inline, the height of its text
+- Padding / gap: none
+- Radius / border: none
+- Text: inherits from its context; the tooltip is `text-caption` (12px)
+- Icon size: none
+- States: a `<time>` with `dateTime` (ISO) showing `formatRelative`, refreshed every minute; pointer hover shows the full date and time in a Tooltip (not a tab stop; screen readers get the full date in `sr-only` text); an unreadable date renders nothing; disabled/invalid none
 - Differs from the spec: none.
 
 # Differences still open
