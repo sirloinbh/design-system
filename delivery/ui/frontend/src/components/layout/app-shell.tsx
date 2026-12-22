@@ -14,6 +14,7 @@ import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { UpdatePrompt } from '../update-prompt/update-prompt';
 import { AiShell } from './ai-shell';
 import { AppSwitcher } from './app-switcher';
 import { BottomTabBar } from './bottom-tab-bar';
@@ -199,6 +200,8 @@ function AppShell({
       </header>
       {/* Under the top bar while offline, so people know before they press Save (#321). */}
       <OfflineBanner />
+      {/* A new deploy is ready: "Reload" when it suits the person, before a lazy page fails to load (#322). */}
+      <UpdatePrompt />
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent} highlight={searchHighlight} recentKey={searchRecentKey}
         onCloseAutoFocus={(event) => {
           event.preventDefault();

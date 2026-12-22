@@ -1425,6 +1425,17 @@ The message names the shared icon to import instead.
 - States: online hidden; offline `bg-muted text-foreground`; back online `bg-success text-success-foreground`; announced as a polite status (`role="status"`, always mounted so changes are read)
 - Differs from the spec: none.
 
+## UpdatePrompt
+
+- Source: `src/components/update-prompt/update-prompt.tsx` (check in `lib/use-update-check.ts`, #322); `AppShell` renders it under the top bar, after `OfflineBanner`
+- Size: full width, content height; nothing while no new version is found
+- Padding / gap: `px-[max(var(--page-x),env(safe-area-inset-left))] py-1`, `gap-x-3 gap-y-1`, wraps on a narrow screen
+- Radius / border: none; `border-b`
+- Text: `text-body-sm`, centred: "A new version is ready"; buttons "Reload" and "Later"
+- Icon size: `RetryIcon` `size-4` 16px, decorative; buttons `sm` (40px, 48px on touch)
+- States: hidden until the served build id differs from the running one; `bg-primary/10`; polite status (`role="status"`); "Later" hides it for that version; buttons focus and hover as `Button`
+- Differs from the spec: none.
+
 ## ActivityIndicator
 
 - Source: `src/components/load-state/load-state.tsx` (count in `lib/activity.ts`, fed by `lib/api.ts`, #313); `AppShell` shows it in the top bar after the app icon
