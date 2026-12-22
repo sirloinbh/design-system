@@ -999,13 +999,14 @@ The message names the shared icon to import instead.
 
 ## Tooltip
 
-- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; the icon button helper is in `src/components/ui/icon-button.tsx`: IconButton; look shared in `src/components/ui/overlay-styles.ts`)
 - Size: `max-w-xs` 320px; height by content
 - Padding / gap: `px-3 py-2`
 - Radius / border: `rounded-md`, no border; `bg-foreground text-background`
 - Text: `text-caption`
 - Icon size: none
-- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape and blur close; no controls inside
+- IconButton: a ghost `Button` of size `icon` (40px, 48px on touch) whose one `label` is its `aria-label` and its tooltip text. AppShell's top bar uses it for "Open menu" and "Search this app" and mounts the `TooltipProvider`.
 - Differs from the spec: none.
 
 ## HoverCard
@@ -1412,6 +1413,17 @@ The message names the shared icon to import instead.
 - Text: none visible (the spinner label is `aria-label`, default "Loading")
 - Icon size: Spinner `sm` 16px, `md` 24px, `lg` 32px
 - States: hidden for the first 300 ms of a wait; then a Spinner (`role="status"`, `animate-spin motion-reduce:animate-none`) for at least 500 ms; `delayMs` and `minMs` can be set
+- Differs from the spec: none.
+
+## OfflineBanner
+
+- Source: `src/components/offline-banner/offline-banner.tsx` (connection from `lib/use-online.ts`, #321); `AppShell` renders it right under the top bar
+- Size: full width, `min-h-8` (32px) while shown; nothing (no height) while online
+- Padding / gap: `px-[max(var(--page-x),env(safe-area-inset-left))] py-1`, `gap-2`
+- Radius / border: none; `border-b`
+- Text: `text-caption font-medium`, centred; "You are offline", then "Back online" for 4 s after reconnecting
+- Icon size: `OfflineIcon` `size-4` 16px, decorative
+- States: online hidden; offline `bg-muted text-foreground`; back online `bg-success text-success-foreground`; announced as a polite status (`role="status"`, always mounted so changes are read)
 - Differs from the spec: none.
 
 ## ActivityIndicator
