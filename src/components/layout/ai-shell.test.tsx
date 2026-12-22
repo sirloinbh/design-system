@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { TooltipProvider } from '../ui/tooltip';
 import { AiShell } from './ai-shell';
 
 afterEach(() => {
@@ -17,9 +16,7 @@ function sseResponse(...events: unknown[]) {
 function openPanel() {
   render(
     <MemoryRouter initialEntries={['/workouts']}>
-      <TooltipProvider>
-        <AiShell origin="https://ai.daysofme.com" />
-      </TooltipProvider>
+      <AiShell origin="https://ai.daysofme.com" />
     </MemoryRouter>,
   );
   fireEvent.click(screen.getByRole('button', { name: 'AI assistant' }));
@@ -43,9 +40,7 @@ const addWorkout = {
 test('there is no button where no AI service exists', () => {
   render(
     <MemoryRouter>
-      <TooltipProvider>
-        <AiShell origin={null} />
-      </TooltipProvider>
+      <AiShell origin={null} />
     </MemoryRouter>,
   );
   expect(screen.queryByRole('button', { name: 'AI assistant' })).toBeNull();
@@ -273,9 +268,7 @@ const proposals = [
 function openCapture() {
   render(
     <MemoryRouter initialEntries={['/']}>
-      <TooltipProvider>
-        <AiShell origin="https://ai.daysofme.com" />
-      </TooltipProvider>
+      <AiShell origin="https://ai.daysofme.com" />
     </MemoryRouter>,
   );
   fireEvent.click(screen.getByRole('button', { name: 'AI assistant' }));

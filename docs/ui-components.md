@@ -249,16 +249,17 @@ Atlas patterns: [popover](https://ui-pattern-atlas.pages.dev/patterns/popover), 
 
 All five sit on Radix primitives and share one look and layer (`ui/overlay-styles.ts`: border, shadow, `--z-popover`, open and close motion), so they position, take focus and close the same way.
 
-| Need                                                   | Component (`ui/`)                  | Opens on                           | Notes                                                                                             |
-| ------------------------------------------------------ | ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
-| A panel the person can use: a short form, a filter     | `Popover`                          | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
-| A list of actions from a button                        | `DropdownMenu`                     | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
-| The same actions on a row or card                      | `ContextMenu`                      | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
-| A short name or hint for a control                     | `Tooltip` (`TooltipProvider` once) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
-| A preview of a person or record when the pointer rests | `HoverCard`                        | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
+| Need                                                   | Component (`ui/`)              | Opens on                           | Notes                                                                                             |
+| ------------------------------------------------------ | ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A panel the person can use: a short form, a filter     | `Popover`                      | Click or Enter                     | Keeps focus inside; Escape closes and returns focus. A decision goes in a dialog instead          |
+| A list of actions from a button                        | `DropdownMenu`                 | Click, Enter or arrows             | Arrows move, Enter picks                                                                          |
+| The same actions on a row or card                      | `ContextMenu`                  | Right click, long press, Shift+F10 | A shortcut only: the actions must also be in the row's `DropdownMenu` or buttons                  |
+| A short name or hint for a control                     | `Tooltip` (no provider needed) | Pointer hover or keyboard focus    | Never on touch, so it is never the only place a fact lives; an icon button keeps its `aria-label` |
+| A preview of a person or record when the pointer rests | `HoverCard`                    | Pointer hover or keyboard focus    | Pointer only; the same facts must be one tap away on the page; no controls inside                 |
 
 - Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
 - `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- `Tooltip` and `IconButton` need no `TooltipProvider` above them: `Tooltip` brings its own, so they work anywhere (page content, a dialog, a component used outside `AppShell`; #335). Mount `TooltipProvider` only to share one delay across many tooltips; `AppShell` does.
 - `IconButton` is the icon-only button: `<IconButton label="Search this app"><SearchIcon aria-hidden /></IconButton>`. The one `label` is the `aria-label` and the tooltip, so they cannot differ. Use it instead of a bare `Button size="icon"` with a `title`. AppShell's top bar mounts the `TooltipProvider` and uses it for the menu and search buttons; elsewhere mount `TooltipProvider` once at the app root.
 - The date and month pickers now take their panel look from the same file.
 
