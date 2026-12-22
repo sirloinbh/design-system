@@ -479,7 +479,7 @@ The message names the shared icon to import instead.
 - Radius / border: back link `rounded-md`
 - Text: `h1` (token h1: 24px, 30px from md, via tailwind.css base) ; eyebrow `text-caption font-semibold tracking-widest uppercase text-muted-foreground`; description `text-body text-muted-foreground`; back link `text-body-sm text-muted-foreground`
 - Icon size: back arrow `size-4` (16px)
-- States: back link default `text-muted-foreground`; hover `text-foreground underline`; focus `ring-[3px] ring-ring/50`; others none. Cursor `cursor-pointer`.
+- States: back link default `text-muted-foreground`; hover `text-foreground underline`; focus `ring-[3px] ring-ring/50`; others none. Cursor `cursor-pointer`. Sets the browser tab title from `title` (`usePageTitle`, #323) unless `tabTitle={false}`.
 - Differs from the spec:
   - `description` is the kind of explanatory text the screen text rule removes (docs/guidelines.md:36; page-header.tsx:50).
   - Back link is 44px on a pointer screen, above 40px; fine. It is a router `Link` styled by hand, not a Button (page-header.tsx:40).

@@ -111,6 +111,10 @@ While loading, feature screens do not leave a blank screen or only text ("Loadin
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
+### Browser tab titles (#323)
+
+Every page names its browser tab "<page> · <app name>" (for example "Entries · Study Log"), so tabs, history and screen readers say where you are. `AppShell` does it without code: the title is the label of the current menu item (the longest matching address, `activePaths` included), and just the app name where no item matches. A page with a better name calls `usePageTitle("Entry 12")` (`lib/use-page-title`); that title wins over the menu label whichever effect ran first, and the label comes back when the page unmounts. `PageHeader` sets it from its `title` too, so a page that uses `PageHeader` needs nothing more; pass `tabTitle={false}` when the h1 should not be the tab title. When no title is left (a page outside `AppShell` unmounts), the tab keeps the app name.
+
 ### Offline banner (#321)
 
 Every app on `AppShell` shows a thin banner under the top bar while the device is offline: `OfflineIcon` and "You are offline". When the connection returns it says "Back online" for four seconds and goes. It follows `useOnline()` (`lib/use-online`), so an app needs no code. It is a polite status (`role="status"`), not an alert, because it comes and goes. The failure screens (#312) still appear when a request fails; the banner tells people before they press Save. `OfflineBanner` (`components/offline-banner`) can also be placed by hand where there is no `AppShell`.
