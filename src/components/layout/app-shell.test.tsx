@@ -283,3 +283,27 @@ test('the top bar shows the loading spinner while a slow request runs (#313)', (
   expect(within(header).queryByRole('status', { name: 'Loading' })).toBeNull();
   vi.useRealTimers();
 });
+
+test('the offline banner shows under the top bar while offline and is gone once back online (#321)', () => {
+  vi.useFakeTimers();
+  renderAt('/');
+  const banner = () => document.querySelector('[data-slot="offline-banner"]') as HTMLElement;
+  expect(banner()).toBeEmptyDOMElement();
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+  act(() => {
+    window.dispatchEvent(new Event('offline'));
+  });
+  expect(banner()).toHaveTextContent('You are offline');
+  expect(screen.getByRole('banner').nextElementSibling).toBe(banner());
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+  act(() => {
+    window.dispatchEvent(new Event('online'));
+  });
+  expect(banner()).toHaveTextContent('Back online');
+  act(() => {
+    vi.advanceTimersByTime(4000);
+  });
+  expect(banner()).toBeEmptyDOMElement();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
