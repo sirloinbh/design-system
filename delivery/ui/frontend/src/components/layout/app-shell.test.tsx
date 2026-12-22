@@ -285,6 +285,17 @@ test('the top bar shows the loading spinner while a slow request runs (#313)', (
   vi.useRealTimers();
 });
 
+test('the top bar icon buttons show a tooltip on keyboard focus and keep their names (#325)', async () => {
+  renderAt('/');
+  for (const name of ['Open menu', 'Search this app']) {
+    const button = screen.getByRole('button', { name });
+    act(() => button.focus());
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(name);
+    act(() => button.blur());
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  }
+});
+
 test('the offline banner shows under the top bar while offline and is gone once back online (#321)', () => {
   vi.useFakeTimers();
   renderAt('/');
@@ -337,4 +348,26 @@ test('a page that sets its own title beats the menu label (#323)', () => {
     </MemoryRouter>,
   );
   expect(document.title).toBe('Entry 12 · Sample App');
+
+test('the update prompt shows under the top bar when a new version is deployed (#322)', async () => {
+  vi.useFakeTimers();
+  document.head.innerHTML = '<script type="module" src="/assets/index-aaa.js"></script>';
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() =>
+      Promise.resolve(
+        new Response('<html><head><script type="module" src="/assets/index-bbb.js"></script></head></html>'),
+      ),
+    ),
+  );
+  renderAt('/');
+  expect(document.querySelector('[data-slot="update-prompt"]')).toBeNull();
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+  });
+  expect(document.querySelector('[data-slot="update-prompt"]')).toHaveTextContent('A new version is ready');
+  expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+  document.head.innerHTML = '';
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
 });

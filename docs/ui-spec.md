@@ -999,13 +999,14 @@ The message names the shared icon to import instead.
 
 ## Tooltip
 
-- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; look shared in `src/components/ui/overlay-styles.ts`)
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; the icon button helper is in `src/components/ui/icon-button.tsx`: IconButton; look shared in `src/components/ui/overlay-styles.ts`)
 - Size: `max-w-xs` 320px; height by content
 - Padding / gap: `px-3 py-2`
 - Radius / border: `rounded-md`, no border; `bg-foreground text-background`
 - Text: `text-caption`
 - Icon size: none
-- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape closes; no controls inside
+- States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape and blur close; no controls inside
+- IconButton: a ghost `Button` of size `icon` (40px, 48px on touch) whose one `label` is its `aria-label` and its tooltip text. AppShell's top bar uses it for "Open menu" and "Search this app" and mounts the `TooltipProvider`.
 - Differs from the spec: none.
 
 ## HoverCard
@@ -1423,6 +1424,17 @@ The message names the shared icon to import instead.
 - Text: `text-caption font-medium`, centred; "You are offline", then "Back online" for 4 s after reconnecting
 - Icon size: `OfflineIcon` `size-4` 16px, decorative
 - States: online hidden; offline `bg-muted text-foreground`; back online `bg-success text-success-foreground`; announced as a polite status (`role="status"`, always mounted so changes are read)
+- Differs from the spec: none.
+
+## UpdatePrompt
+
+- Source: `src/components/update-prompt/update-prompt.tsx` (check in `lib/use-update-check.ts`, #322); `AppShell` renders it under the top bar, after `OfflineBanner`
+- Size: full width, content height; nothing while no new version is found
+- Padding / gap: `px-[max(var(--page-x),env(safe-area-inset-left))] py-1`, `gap-x-3 gap-y-1`, wraps on a narrow screen
+- Radius / border: none; `border-b`
+- Text: `text-body-sm`, centred: "A new version is ready"; buttons "Reload" and "Later"
+- Icon size: `RetryIcon` `size-4` 16px, decorative; buttons `sm` (40px, 48px on touch)
+- States: hidden until the served build id differs from the running one; `bg-primary/10`; polite status (`role="status"`); "Later" hides it for that version; buttons focus and hover as `Button`
 - Differs from the spec: none.
 
 ## ActivityIndicator

@@ -119,6 +119,10 @@ Every page names its browser tab "<page> · <app name>" (for example "Entries ·
 
 Every app on `AppShell` shows a thin banner under the top bar while the device is offline: `OfflineIcon` and "You are offline". When the connection returns it says "Back online" for four seconds and goes. It follows `useOnline()` (`lib/use-online`), so an app needs no code. It is a polite status (`role="status"`), not an alert, because it comes and goes. The failure screens (#312) still appear when a request fails; the banner tells people before they press Save. `OfflineBanner` (`components/offline-banner`) can also be placed by hand where there is no `AppShell`.
 
+### New version prompt (#322)
+
+Every app on `AppShell` shows "A new version is ready" with "Reload" and "Later" under the top bar after a deploy, so an open tab does not run old code until a lazy page chunk is gone and the error screen (#312) appears. `useUpdateCheck({ intervalMs })` (`lib/use-update-check`) compares the build id of the running page with the one the server serves now. The build id is the list of module script addresses (`<script type="module" src>`): a Vite build puts a content hash in the entry script name, so it changes with every deploy and no app config is needed. The check runs every five minutes (`intervalMs`) and when the tab becomes visible, never while it is hidden, and a failed check (offline, server error) stays silent. It uses `fetch` directly, so the top bar spinner (#313) does not blink. "Later" hides the prompt for that version; the next deploy shows it again. A dev server always serves the same entry, so it never prompts. `AppErrorBoundary` already offers "Reload page", which also covers a lazy page that failed to load.
+
 ### A spinner for every request (#313)
 
 Every app on `AppShell` shows a small spinner in the top bar, next to the app icon, while any request runs, with no code in the screen. `requestJson` and `requestForm` (`lib/api`) count each request until it settles (success, failure, abort or timeout), and `ActivityIndicator` (`load-state`) shows a `DelayedSpinner` while the count is above zero: nothing for a wait under 300 ms, then at least 500 ms, announced once as "Loading".
@@ -255,6 +259,7 @@ All five sit on Radix primitives and share one look and layer (`ui/overlay-style
 
 - Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
 - `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- `IconButton` is the icon-only button: `<IconButton label="Search this app"><SearchIcon aria-hidden /></IconButton>`. The one `label` is the `aria-label` and the tooltip, so they cannot differ. Use it instead of a bare `Button size="icon"` with a `title`. AppShell's top bar mounts the `TooltipProvider` and uses it for the menu and search buttons; elsewhere mount `TooltipProvider` once at the app root.
 - The date and month pickers now take their panel look from the same file.
 
 ## Navigation bars
