@@ -284,6 +284,17 @@ test('the top bar shows the loading spinner while a slow request runs (#313)', (
   vi.useRealTimers();
 });
 
+test('the top bar icon buttons show a tooltip on keyboard focus and keep their names (#325)', async () => {
+  renderAt('/');
+  for (const name of ['Open menu', 'Search this app']) {
+    const button = screen.getByRole('button', { name });
+    act(() => button.focus());
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(name);
+    act(() => button.blur());
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  }
+});
+
 test('the offline banner shows under the top bar while offline and is gone once back online (#321)', () => {
   vi.useFakeTimers();
   renderAt('/');

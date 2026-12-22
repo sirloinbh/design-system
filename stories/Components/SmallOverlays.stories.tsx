@@ -9,8 +9,10 @@ import {
   ContextMenuTrigger,
 } from '../../src/components/ui/context-menu';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '../../src/components/ui/hover-card';
+import { IconButton } from '../../src/components/ui/icon-button';
 import { Popover, PopoverContent, PopoverTrigger } from '../../src/components/ui/popover';
 import { Tooltip, TooltipProvider } from '../../src/components/ui/tooltip';
+import { SearchIcon } from '../../src/lib/icons';
 
 const meta = {
   id: 'components-smalloverlays',
@@ -48,6 +50,17 @@ export const TooltipOpen: Story = {
       <Tooltip content="Delete the entry" defaultOpen side="bottom">
         <Button variant="outline">Delete</Button>
       </Tooltip>
+    </TooltipProvider>
+  ),
+};
+
+export const IconButtonTooltip: Story = {
+  name: 'Icon button with tooltip',
+  render: () => (
+    <TooltipProvider>
+      <IconButton label="Search this app" defaultOpen side="bottom">
+        <SearchIcon aria-hidden />
+      </IconButton>
     </TooltipProvider>
   ),
 };

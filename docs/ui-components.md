@@ -255,6 +255,7 @@ All five sit on Radix primitives and share one look and layer (`ui/overlay-style
 
 - Pick by what is inside: plain text is a Tooltip, read-only detail is a HoverCard, something to use is a Popover, actions are a menu.
 - `Tooltip` takes `content` and one child element: `<Tooltip content="Delete"><Button aria-label="Delete" ... /></Tooltip>`.
+- `IconButton` is the icon-only button: `<IconButton label="Search this app"><SearchIcon aria-hidden /></IconButton>`. The one `label` is the `aria-label` and the tooltip, so they cannot differ. Use it instead of a bare `Button size="icon"` with a `title`. AppShell's top bar mounts the `TooltipProvider` and uses it for the menu and search buttons; elsewhere mount `TooltipProvider` once at the app root.
 - The date and month pickers now take their panel look from the same file.
 
 ## Navigation bars
