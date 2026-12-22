@@ -999,14 +999,14 @@ The message names the shared icon to import instead.
 
 ## Tooltip
 
-- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, TooltipProvider; the icon button helper is in `src/components/ui/icon-button.tsx`: IconButton; look shared in `src/components/ui/overlay-styles.ts`)
+- Source: `src/components/ui/tooltip.tsx` (parts: Tooltip, which wraps its own provider so no `TooltipProvider` is needed, and the optional TooltipProvider; the icon button helper is in `src/components/ui/icon-button.tsx`: IconButton; look shared in `src/components/ui/overlay-styles.ts`)
 - Size: `max-w-xs` 320px; height by content
 - Padding / gap: `px-3 py-2`
 - Radius / border: `rounded-md`, no border; `bg-foreground text-background`
 - Text: `text-caption`
 - Icon size: none
 - States: open and close motion; shows on pointer hover and keyboard focus, never on touch; Escape and blur close; no controls inside
-- IconButton: a ghost `Button` of size `icon` (40px, 48px on touch) whose one `label` is its `aria-label` and its tooltip text. AppShell's top bar uses it for "Open menu" and "Search this app" and mounts the `TooltipProvider`.
+- IconButton: a ghost `Button` of size `icon` (40px, 48px on touch) whose one `label` is its `aria-label` and its tooltip text. AppShell's top bar uses it for "Open menu" and "Search this app", the theme menu, the app switcher and the AI assistant; `AppShell` mounts one `TooltipProvider` around the whole shell.
 - Differs from the spec: none.
 
 ## HoverCard

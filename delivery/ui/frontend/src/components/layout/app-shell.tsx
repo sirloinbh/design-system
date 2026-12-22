@@ -154,6 +154,7 @@ function AppShell({
   useSearchShortcut(openSearch);
   return (
     <AppNameContext.Provider value={appName}>
+    <TooltipProvider>
     <div data-slot="app-shell" className="min-h-dvh bg-background text-foreground">
       <a
         href="#main"
@@ -163,7 +164,6 @@ function AppShell({
       </a>
       <header className="sticky top-0 z-[var(--z-sticky)] border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-14 items-center gap-1 min-[360px]:gap-2 pr-[max(env(safe-area-inset-right),var(--page-x))] pl-[max(env(safe-area-inset-left),var(--page-x))]">
-          <TooltipProvider>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <IconButton label="Open menu" side="bottom" className={tabBar ? 'hidden' : 'md:hidden'}>
@@ -202,7 +202,6 @@ function AppShell({
             {/* A dark-only app (ADR-0011) has no mode to choose. */}
             {!DARK_ONLY && <ThemeToggle />}
           </div>
-          </TooltipProvider>
         </div>
       </header>
       {/* Under the top bar while offline, so people know before they press Save (#321). */}
@@ -265,6 +264,7 @@ function AppShell({
         />
       ) : null}
     </div>
+    </TooltipProvider>
     </AppNameContext.Provider>
   );
 }

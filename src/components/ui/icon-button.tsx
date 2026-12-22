@@ -5,7 +5,7 @@ import { Tooltip } from './tooltip';
 
 // A button that shows only an icon. One `label` is both its accessible name (`aria-label`) and its tooltip, so the
 // two never differ. The tooltip shows on pointer hover and keyboard focus; on touch the name is still read by screen
-// readers. It needs a `TooltipProvider` above it (AppShell mounts one). The icon is the child: give it `aria-hidden`.
+// readers. It needs no `TooltipProvider` (`Tooltip` brings its own). The icon is the child: give it `aria-hidden`.
 
 function IconButton({
   label,

@@ -6,6 +6,7 @@ import { beginActivity } from '../../lib/activity';
 import { DayLogIcon, HomeIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
 import { usePageTitle } from '../../lib/use-page-title';
+import { IconButton } from '../ui/icon-button';
 import { AppShell, type NavItem } from './app-shell';
 
 const nav: NavItem[] = [
@@ -395,4 +396,21 @@ test('the update prompt shows under the top bar when a new version is deployed (
   document.head.innerHTML = '';
   vi.unstubAllGlobals();
   vi.useRealTimers();
+});
+
+test('an IconButton in the page content renders and shows its tooltip, with no error screen (#335)', async () => {
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <AppShell appName="Sample App" nav={nav}>
+        <IconButton label="Delete entry">
+          <span aria-hidden>x</span>
+        </IconButton>
+      </AppShell>
+    </MemoryRouter>,
+  );
+  const main = screen.getByRole('main');
+  expect(within(main).queryByRole('alert')).toBeNull();
+  const button = within(main).getByRole('button', { name: 'Delete entry' });
+  act(() => button.focus());
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Delete entry');
 });

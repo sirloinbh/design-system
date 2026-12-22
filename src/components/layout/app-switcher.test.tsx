@@ -1,17 +1,12 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, test } from 'vitest';
 
 import { APPS, CURRENT_APP } from '../../lib/apps';
-import { TooltipProvider } from '../ui/tooltip';
 import { AppSwitcher } from './app-switcher';
 
 // APPS is filled in from the registry at sync time, so the checks follow whatever list this app received.
 test.skipIf(APPS.length < 2)('the menu lists every app as a link and marks the current one', () => {
-  render(
-    <TooltipProvider>
-      <AppSwitcher />
-    </TooltipProvider>,
-  );
+  render(<AppSwitcher />);
   fireEvent.keyDown(screen.getByRole('button', { name: 'Switch app' }), { key: 'Enter' });
   const menu = screen.getByRole('menu');
   for (const { label, href } of APPS) {
@@ -24,10 +19,12 @@ test.skipIf(APPS.length < 2)('the menu lists every app as a link and marks the c
 });
 
 test.skipIf(APPS.length >= 2)('the menu is hidden when there is no other app', () => {
-  render(
-    <TooltipProvider>
-      <AppSwitcher />
-    </TooltipProvider>,
-  );
+  render(<AppSwitcher />);
   expect(screen.queryByRole('button', { name: 'Switch app' })).toBeNull();
+});
+
+test.skipIf(APPS.length < 2)('the switcher shows its tooltip with no TooltipProvider above it (#335)', async () => {
+  render(<AppSwitcher />);
+  act(() => screen.getByRole('button', { name: 'Switch app' }).focus());
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Switch app');
 });

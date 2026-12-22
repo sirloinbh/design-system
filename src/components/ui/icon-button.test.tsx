@@ -48,3 +48,15 @@ test('clicking still works and passes other props through', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Search this app' }));
   expect(onClick).toHaveBeenCalledTimes(1);
 });
+
+test('an IconButton needs no provider above it and still shows its tooltip on focus (#335)', async () => {
+  render(
+    <IconButton label="Search this app">
+      <span aria-hidden>?</span>
+    </IconButton>,
+  );
+  act(() => {
+    screen.getByRole('button', { name: 'Search this app' }).focus();
+  });
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Search this app');
+});
