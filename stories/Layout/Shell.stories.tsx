@@ -14,6 +14,7 @@ import { AppSwitcher } from '../../src/components/layout/app-switcher';
 import { ThemeToggle } from '../../src/components/layout/theme-toggle';
 import type { SearchResult } from '../../src/components/search/search-match';
 import { PageHeader } from '../../src/components/ui/page-header';
+import { TooltipProvider } from '../../src/components/ui/tooltip';
 
 const meta = {
   title: 'Layout/AppShell',
@@ -67,10 +68,12 @@ export const Controls: Story = {
   name: 'ThemeToggle and AppSwitcher',
   parameters: { layout: 'centered' },
   render: () => (
-    <div className="flex items-center gap-2">
-      <AppSwitcher />
-      <ThemeToggle />
-    </div>
+    <TooltipProvider>
+      <div className="flex items-center gap-2">
+        <AppSwitcher />
+        <ThemeToggle />
+      </div>
+    </TooltipProvider>
   ),
 };
 
