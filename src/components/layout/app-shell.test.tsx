@@ -318,3 +318,26 @@ test('the offline banner shows under the top bar while offline and is gone once 
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
+
+test('the update prompt shows under the top bar when a new version is deployed (#322)', async () => {
+  vi.useFakeTimers();
+  document.head.innerHTML = '<script type="module" src="/assets/index-aaa.js"></script>';
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() =>
+      Promise.resolve(
+        new Response('<html><head><script type="module" src="/assets/index-bbb.js"></script></head></html>'),
+      ),
+    ),
+  );
+  renderAt('/');
+  expect(document.querySelector('[data-slot="update-prompt"]')).toBeNull();
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+  });
+  expect(document.querySelector('[data-slot="update-prompt"]')).toHaveTextContent('A new version is ready');
+  expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+  document.head.innerHTML = '';
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
