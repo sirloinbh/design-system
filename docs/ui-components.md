@@ -287,9 +287,39 @@ Atlas patterns: [toast](https://ui-pattern-atlas.pages.dev/patterns/toast), [und
 | A save or other quick success             | `toastSaved(message)`                          | A success toast that closes by itself                                                                       |
 | A delete or a change that can be reverted | `toastWithUndo({ message, onUndo, onExpire })` | "Undo" for 6 seconds; `onExpire` runs when it goes away without an undo, so make the change permanent there |
 | A long job (export, import, sync)         | `toastProgress(message)`                       | One toast with a percentage; call `update(percent)`, then `done(message)` or `fail(message)`                |
+| An action failed                          | `toastError(error, { title, onRetry })`        | Stays 6 seconds; the reason from the error (the server's message) under the title, and "Try again"          |
+| A neutral notice                          | `toastInfo(message)`                           | Not a result of the person's action, for example "A new version is ready"                                   |
 
 - A toast confirms what already happened. Use `AlertBanner` for something that must stay on screen and a dialog for a decision.
 - Messages are short English sentences. The toaster is a named notification region, and the percentage is plain text, so screen readers hear it.
+
+### Messages after a button action (#314)
+
+Every button that changes something tells the person how it went. Run its action with `useAction()` (`toasts/use-action.ts`) instead of writing `try`, `catch` and toast calls by hand:
+
+```tsx
+const { busy, run } = useAction();
+<BusyButton
+  busy={busy}
+  busyLabel="Saving"
+  onClick={() =>
+    void run(() => saveEntry(entry), {
+      success: 'Entry saved',
+      error: 'Could not save the entry',
+      pending: 'Saving the entry',
+    })
+  }
+>
+  Save
+</BusyButton>;
+```
+
+- One run at a time: a second press while it runs does nothing, and keyboard focus comes back afterwards (it is built on `useBusy`).
+- `success` shows when the task works; it may be a function of the result ("Saved 3 entries"). Leave it out when the screen already shows the result clearly, such as a new row in the list.
+- A failure always shows a toast: `error` as the title with the server's reason under it, or the reason alone, and "Try again" unless `retry: false`. `run` resolves with the result, or `undefined` after a failure, so the caller can close a dialog only on success.
+- `pending` shows only when the task takes over a second, and the result replaces it, so a quick save shows one toast, not two.
+- Wording: success in the past tense ("Entry saved", "Goal deleted"); failure as "Could not save the entry"; no "Error:" prefix and no exclamation marks.
+- A failure inside a form field goes next to the field (`FieldError`), not into a toast; a failure that leaves nothing to show is a failure screen (`RequestErrorScreen`).
 
 ## KPI cards
 
