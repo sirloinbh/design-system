@@ -654,6 +654,17 @@ Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/sw
 - A long press must have a visible twin (a "More" button on the row). The same goes for refresh: keep the "Refresh" button reachable by keyboard.
 - Dragging is horizontal only for `SwipeToDelete` (`touch-action: pan-y`), so the page keeps scrolling.
 
+## Session timeout warning
+
+`<SessionTimeoutWarning expiresAt={session.expiresAt} onExtend={refreshSession} onSignOut={signOut} />` (`components/session-timeout`) warns before the session ends so a half-filled form is not lost. Mount it once near the app root.
+
+- `expiresAt` is when the session ends (a `Date`, a timestamp or an ISO string); `null` or `undefined` means unknown and nothing shows. `warnBeforeMs` is the warning window, 2 minutes by default.
+- In the window a dialog shows a countdown, "Stay signed in" and "Sign out" (only when `onSignOut` is given). A polite status line for screen readers changes once a minute.
+- "Stay signed in" calls `onExtend` (for example a request that refreshes the session). The dialog does not close by itself: it closes when the app passes a later `expiresAt`. If `onExtend` fails the dialog stays and says so.
+- At `expiresAt` it renders the `SessionExpired` screen (`signInHref` or `onSignIn` go to it).
+- `useSessionTimeout({ expiresAt, warnBeforeMs, onExtend })` returns `{ status, remainingMs, extend, extending, failed }` for an app that wants its own banner; `status` is `active`, `warning` or `expired`.
+- The expiry time has to come from the shared sign-in. Until an app passes it, mount nothing; the 401 redirect in `session-watch.ts` keeps working as before.
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
