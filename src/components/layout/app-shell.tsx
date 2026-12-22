@@ -7,6 +7,7 @@ import { ICON_SIZE, MenuIcon, MoreIcon, SearchIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
 import { cn } from '../../lib/utils';
 import { AppErrorBoundary } from '../error-screens/error-screens';
+import { ActivityIndicator } from '../load-state/load-state';
 import { type SearchContent,SearchDialog } from '../search/search-dialog';
 import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
@@ -179,6 +180,9 @@ function AppShell({
           >
             <CurrentAppIcon className={ICON_SIZE.feature} aria-hidden />
           </Link>
+          {/* Any slow request or tracked work shows a spinner here; the slot is reserved so the bar does not move (#313). */}
+          <ActivityIndicator />
+
           <div className="ml-auto flex items-center gap-1">
             <Button variant="ghost" size="icon" ref={searchButton}
               aria-label="Search this app" aria-keyshortcuts="Control+K Meta+K /" onClick={openSearch}>

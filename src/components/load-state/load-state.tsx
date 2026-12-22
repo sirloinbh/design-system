@@ -1,5 +1,6 @@
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
 
+import { useActivity } from '../../lib/activity';
 import { cn } from '../../lib/utils';
 import { AlertBanner } from '../ui/alert-banner';
 import { Button } from '../ui/button';
@@ -163,4 +164,27 @@ function DelayedSpinner({
   );
 }
 
-export { DelayedSpinner, LoadFailed, LoadingRegion, RetryButton };
+/**
+ * The app-wide loading sign (#313): a small `DelayedSpinner` while any request through `lib/api` or any work passed to
+ * `trackActivity` runs. It shows only for a wait over 300 ms and then stays at least 500 ms. `AppShell` puts it in the top bar,
+ * so an app needs no code for it.
+ */
+function ActivityIndicator({
+  label = 'Loading',
+  className,
+}: {
+  label?: string | undefined;
+  className?: string | undefined;
+}) {
+  const active = useActivity();
+  return (
+    <DelayedSpinner
+      active={active}
+      size="sm"
+      label={label}
+      className={cn('text-muted-foreground', className)}
+    />
+  );
+}
+
+export { ActivityIndicator, DelayedSpinner, LoadFailed, LoadingRegion, RetryButton };

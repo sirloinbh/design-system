@@ -111,6 +111,20 @@ While loading, feature screens do not leave a blank screen or only text ("Loadin
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
+### A spinner for every request (#313)
+
+Every app on `AppShell` shows a small spinner in the top bar, next to the app icon, while any request runs, with no code in the screen. `requestJson` and `requestForm` (`lib/api`) count each request until it settles (success, failure, abort or timeout), and `ActivityIndicator` (`load-state`) shows a `DelayedSpinner` while the count is above zero: nothing for a wait under 300 ms, then at least 500 ms, announced once as "Loading".
+
+| Work                                                                | What to do                                                                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| A request through `requestJson` or `requestForm`                    | Nothing: it is counted                                                                        |
+| Polling, prefetching or another request the person did not ask for  | `requestJson(path, { background: true })`, so the spinner does not blink on its own           |
+| Async work that is not a request (reading a file, a long local job) | `trackActivity(promise)` or `trackActivity(() => work())` from `lib/activity`                 |
+| A direct `fetch` (a stream, a third-party API)                      | Wrap it: `trackActivity(fetch(url))`, or `beginActivity()` and call the returned end function |
+| Your own indicator from the same count                              | `useActivity()` returns true while anything runs                                              |
+
+The top bar spinner says "the app is working". The place of the wait still gets its own sign: a skeleton for a first load, `BusyButton` for the pressed button, and `DelayedSpinner` next to a block that refreshes.
+
 ### Delayed spinner and optimistic updates (#139)
 
 Both live in `src/components/load-state/`. They follow the UI Pattern Atlas patterns [Delayed Spinner](https://uipatternatlas.com/) and Optimistic UI; the Atlas map ([docs/atlas-map.md](atlas-map.md)) keeps `skeleton` and `spinner` as they are and skips the top loading bar, because a skeleton and a spinner are enough.
