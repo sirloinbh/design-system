@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useRef } from 'react';
 
-import { toastProgress, toastSaved, toastWithUndo } from '../../src/components/toasts/toasts';
+import { BusyButton } from '../../src/components/busy-button/busy-button';
+import {
+  toastError,
+  toastProgress,
+  toastSaved,
+  toastWithUndo,
+} from '../../src/components/toasts/toasts';
+import { useAction } from '../../src/components/toasts/use-action';
 import { Button } from '../../src/components/ui/button';
 import { Toaster } from '../../src/components/ui/sonner';
 
@@ -73,4 +81,68 @@ export const Progress: Story = {
       Export
     </Button>
   ),
+};
+
+export const Failed: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A failure names what failed, shows the reason under it and offers "Try again".',
+      },
+    },
+  },
+  render: () => (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toastError(new Error('Cannot reach the server'), {
+          title: 'Could not save the entry',
+          onRetry: () => toastSaved('Entry saved'),
+        })
+      }
+    >
+      Save
+    </Button>
+  ),
+};
+
+function ActionDemo() {
+  const { busy, run } = useAction();
+  const attempt = useRef(0);
+  const save = () =>
+    new Promise<void>((resolve, reject) =>
+      setTimeout(
+        () =>
+          ++attempt.current % 2 === 1 ? reject(new Error('Cannot reach the server')) : resolve(),
+        1500,
+      ),
+    );
+  return (
+    <BusyButton
+      busy={busy}
+      busyLabel="Saving"
+      onClick={() =>
+        void run(save, {
+          success: 'Entry saved',
+          error: 'Could not save the entry',
+          pending: 'Saving the entry',
+        })
+      }
+    >
+      Save
+    </BusyButton>
+  );
+}
+
+export const Action: Story = {
+  name: 'Action with messages',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'useAction: the first save fails with a retry, the retry works. A save that takes over a second shows "Saving the entry" first.',
+      },
+    },
+  },
+  render: () => <ActionDemo />,
 };
