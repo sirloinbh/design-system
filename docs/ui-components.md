@@ -654,6 +654,12 @@ Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/sw
 - A long press must have a visible twin (a "More" button on the row). The same goes for refresh: keep the "Refresh" button reachable by keyboard.
 - Dragging is horizontal only for `SwipeToDelete` (`touch-action: pan-y`), so the page keeps scrolling.
 
+## Relative time
+
+`formatRelative(date, now?)` in `lib/format.ts` writes a recent moment in English: "just now" (under a minute), "3 min. ago", "2 hr. ago" (same Asia/Seoul day), "yesterday", then the date ("Dec 21, 2026"). A future moment mirrors it ("in 5 min.", "tomorrow"). `formatDateTime(date)` gives the full text, "Dec 23, 2026, 12:00 PM" in Seoul time. A value that is not a moment gives an empty string.
+
+`<RelativeTime date={comment.createdAt} />` (`components/relative-time`) renders it as a `<time dateTime>` that refreshes every minute, with the full date and time in a Tooltip on pointer hover and in `sr-only` text for screen readers. It is not a tab stop, so a long list keeps a short tab order; the tooltip never shows on touch, so keep the full date where a person needs it (a detail page).
+
 ## Verification results (2026-10-22)
 
 We connected workout-memo's installed copy and the packages above (installed in a temporary working folder with `--ignore-scripts`) to a virtual slot 99 app and verified.
