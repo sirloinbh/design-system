@@ -2,6 +2,15 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.10.0
+
+App changes: none needed (minor). Every app on `AppShell` gets two things without code: a page that throws while rendering shows "Something went wrong" with "Reload page" inside the app frame (`AppErrorBoundary`), and a small spinner in the top bar while any request through `lib/api` runs over 300 ms. Apps can then adopt the rest in their own screens: `RequestErrorScreen` to pick the failure screen from an error (with the new `SessionExpired` and `ServerError`), `background: true` on polling requests, `trackActivity` for other async work, and `useAction` with `toastError` for button actions.
+
+- #312 Error pages for each failure situation, and render crashes caught (minor; docs/changes/312-error-pages.md)
+- #313 A loading spinner for every request and async wait (minor; docs/changes/313-activity-spinner.md)
+- #314 Messages after button actions (minor; docs/changes/314-action-messages.md)
+- #318 Release 1.10.0 (none; docs/changes/318-release-1-10-0.md)
+
 ## 1.9.1
 
 App changes: none needed (patch).
