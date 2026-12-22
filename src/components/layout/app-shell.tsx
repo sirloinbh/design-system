@@ -12,8 +12,9 @@ import { OfflineBanner } from '../offline-banner/offline-banner';
 import { type SearchContent,SearchDialog } from '../search/search-dialog';
 import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
-import { Button } from '../ui/button';
+import { IconButton } from '../ui/icon-button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { TooltipProvider } from '../ui/tooltip';
 import { AiShell } from './ai-shell';
 import { AppSwitcher } from './app-switcher';
 import { BottomTabBar } from './bottom-tab-bar';
@@ -157,11 +158,12 @@ function AppShell({
       </a>
       <header className="sticky top-0 z-[var(--z-sticky)] border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-14 items-center gap-1 min-[360px]:gap-2 pr-[max(env(safe-area-inset-right),var(--page-x))] pl-[max(env(safe-area-inset-left),var(--page-x))]">
+          <TooltipProvider>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className={tabBar ? 'hidden' : 'md:hidden'} aria-label="Open menu">
+              <IconButton label="Open menu" side="bottom" className={tabBar ? 'hidden' : 'md:hidden'}>
                 <MenuIcon aria-hidden />
-              </Button>
+              </IconButton>
             </SheetTrigger>
             <SheetContent side="left" className="w-72 bg-sidebar p-0 text-sidebar-foreground">
               <SheetHeader className="border-b">
@@ -185,16 +187,17 @@ function AppShell({
           <ActivityIndicator />
 
           <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon" ref={searchButton}
-              aria-label="Search this app" aria-keyshortcuts="Control+K Meta+K /" onClick={openSearch}>
+            <IconButton label="Search this app" side="bottom" ref={searchButton}
+              aria-keyshortcuts="Control+K Meta+K /" onClick={openSearch}>
               <SearchIcon aria-hidden />
-            </Button>
+            </IconButton>
             {actions}
             <AiShell />
             <AppSwitcher />
             {/* A dark-only app (ADR-0011) has no mode to choose. */}
             {!DARK_ONLY && <ThemeToggle />}
           </div>
+          </TooltipProvider>
         </div>
       </header>
       {/* Under the top bar while offline, so people know before they press Save (#321). */}
