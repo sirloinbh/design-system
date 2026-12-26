@@ -77,7 +77,8 @@ function SessionTimeoutWarning({
             onClick={() => void extend()}
           >
             {extending ? <Spinner size="sm" label="Working" /> : null}
-            Stay signed in
+            {/* The label has its own element: page translation replaces bare text and React cannot insert before it (#339). */}
+            <span>Stay signed in</span>
           </Button>
           {onSignOut ? (
             <Button variant="outline" onClick={onSignOut}>

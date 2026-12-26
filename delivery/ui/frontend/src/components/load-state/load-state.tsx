@@ -97,6 +97,8 @@ function RetryButton({
       }}
     >
       {pending && <Spinner size="sm" label="Trying again" />}
+      {/* React inserts the spinner before this element: page translation replaces bare text, so the text cannot be the anchor (#339). */}
+      <span hidden />
       {children}
     </Button>
   );

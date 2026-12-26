@@ -102,12 +102,12 @@ Do not turn a long or open list into a plain select: more than about 15 options,
 
 While loading, feature screens do not leave a blank screen or only text ("Loading…"); they use the shared components (#312).
 
-| Situation                                            | What to use                                                                                                                         |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Loading a list or table for the first time           | `SkeletonList` (row shape), or `SkeletonCard` for a card list. Put `aria-busy="true"` and a name (`aria-label`) on the loading area |
-| A block of text                                      | `SkeletonText`                                                                                                                      |
-| Waiting for a save or delete after pressing a button | `Spinner size="sm"` inside the button, and `disabled`. `ConfirmDialog` does this by itself                                          |
-| When the whole screen would have to be blocked       | Do not use it. Show the existing content as is and mark only the parts that change                                                  |
+| Situation                                            | What to use                                                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Loading a list or table for the first time           | `SkeletonList` (row shape), or `SkeletonCard` for a card list. Put `aria-busy="true"` and a name (`aria-label`) on the loading area                     |
+| A block of text                                      | `SkeletonText`                                                                                                                                          |
+| Waiting for a save or delete after pressing a button | `Spinner size="sm"` inside the button, with the label in its own `<span>` (page translation, #339), and `disabled`. `ConfirmDialog` does this by itself |
+| When the whole screen would have to be blocked       | Do not use it. Show the existing content as is and mark only the parts that change                                                                      |
 
 - If loading fails, show the reason with `Notice` (`role="alert"`).
 
