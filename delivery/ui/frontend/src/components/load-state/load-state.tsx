@@ -96,7 +96,8 @@ function RetryButton({
         if (!pending) onRetry();
       }}
     >
-      {pending && <Spinner size="sm" label="Trying again" />}
+      {/* The spinner has its own slot: page translation replaces bare text and React cannot insert before it (#339). */}
+      <span className="contents">{pending && <Spinner size="sm" label="Trying again" />}</span>
       {children}
     </Button>
   );
