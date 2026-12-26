@@ -96,8 +96,9 @@ function RetryButton({
         if (!pending) onRetry();
       }}
     >
-      {/* The spinner has its own slot: page translation replaces bare text and React cannot insert before it (#339). */}
-      <span className="contents">{pending && <Spinner size="sm" label="Trying again" />}</span>
+      {pending && <Spinner size="sm" label="Trying again" />}
+      {/* React inserts the spinner before this element: page translation replaces bare text, so the text cannot be the anchor (#339). */}
+      <span hidden />
       {children}
     </Button>
   );

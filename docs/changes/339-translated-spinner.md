@@ -10,7 +10,7 @@ Release: patch
 
 - Fix: page translation replaces a bare text node with a `<font>` element. A button that then put its spinner in front of that text threw `NotFoundError`, and the whole app unmounted.
 - The label sits in its own `<span>` in `ConfirmDialog`, `TypeToConfirm`, `UnsavedChangesDialog`, `FeedbackButton`, `LoadMore` and `SessionTimeoutWarning`. The last two are not named in the issue but had the same pattern.
-- `BusyButton` and `RetryButton` take any children, for example an icon and text. A `<span>` around them would drop the gap between the two, so the spinner gets its own slot (`<span className="contents">`) instead. While busy, a text-only button keeps its normal side padding (16px) where it used to shrink to 12px.
+- `BusyButton` and `RetryButton` take any children, for example an icon and text. A `<span>` around them would drop the gap between the two, so an empty hidden `<span>` stands between the spinner and the children, and React inserts the spinner before that. No button looks different.
 - Docs: `docs/ui-components.md` says to put the label of a hand-made spinner button in its own element.
 
 ## Verification

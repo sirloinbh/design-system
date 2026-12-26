@@ -30,9 +30,10 @@ function BusyButton({
         onClick?.(event);
       }}
     >
-      {/* The spinner has its own slot, because page translation replaces bare text and React cannot insert before it (#339). The
-          children stay direct, so an icon next to the text keeps its gap. */}
-      <span className="contents">{busy && <Spinner size="sm" label={busyLabel} />}</span>
+      {busy && <Spinner size="sm" label={busyLabel} />}
+      {/* React inserts the spinner before this element. Page translation replaces bare text, so the text itself cannot be the anchor
+          (#339); a <span> around the children would drop the gap between an icon and its text. */}
+      <span hidden />
       {children}
     </Button>
   );
