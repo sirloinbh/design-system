@@ -50,13 +50,14 @@ function OfflineBanner({
         className,
       )}
     >
+      {/* Each text has its own element: page translation replaces bare text, and React cannot remove it then (#340). */}
       {offline ? (
         <>
           <OfflineIcon className="size-4 shrink-0" aria-hidden />
-          You are offline
+          <span>You are offline</span>
         </>
       ) : null}
-      {back ? 'Back online' : null}
+      {back ? <span>Back online</span> : null}
     </div>
   );
 }
