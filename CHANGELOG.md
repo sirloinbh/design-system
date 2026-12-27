@@ -2,6 +2,13 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.11.1
+
+App changes: none needed (patch). On a page the browser has translated, a shared button that shows its spinner (`ConfirmDialog`, `BusyButton`, `RetryButton`, `LoadMore` and four more) no longer blanks the app.
+
+- #339 Keep the page when a translated button shows its spinner (patch; docs/changes/339-translated-spinner.md)
+- #342 Release 1.11.1 with the translated button fix (none; docs/changes/342-release-1-11-1.md)
+
 ## 1.11.0
 
 App changes: none needed (minor). Every app on `AppShell` gets these without code: an offline banner under the top bar, a "new version is ready" prompt with "Reload" after a deploy, the browser tab title from the current menu item (or the page's `PageHeader`), and tooltips on the top bar icon buttons. Apps can adopt the rest in their own screens: `IconButton` (one label for the accessible name and the tooltip) and `Tooltip`, which now work anywhere without a provider; `RelativeTime` and `formatRelative` ("3 min ago", full date on hover); `usePageTitle`; and `SessionTimeoutWarning` with `useSessionTimeout`, which needs the session expiry time that apps do not receive yet (follow-up outside this repository). A delay set on a `TooltipProvider` no longer reaches the tooltips under it; pass `delayDuration` on the `Tooltip` instead.
