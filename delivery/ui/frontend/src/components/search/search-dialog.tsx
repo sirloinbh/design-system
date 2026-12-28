@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { plural } from '../../lib/format';
 import { SearchIcon } from '../../lib/icons';
 import { cn } from '../../lib/utils';
+import { safeWebUrl } from '../external-link/web-link';
 import { LoadFailed, LoadingRegion } from '../load-state/load-state';
 import { RecentSearches } from '../search-assist/recent-searches';
 import { SearchTermHighlight } from '../search-assist/search-term-highlight';
@@ -41,6 +42,20 @@ type ContentState =
   | { status: 'loading' }
   | { status: 'failed' }
   | { status: 'done'; query: string; results: SearchResult[] };
+
+// The absolute form of a result address, and whether it leaves the router (a full address or another origin).
+function webAddressOf(href: string): { url: string; elsewhere: boolean } | null {
+  let resolved: URL;
+  try {
+    resolved = new URL(href, window.location.href);
+  } catch {
+    return null;
+  }
+  const url = safeWebUrl(resolved.href);
+  if (!url) return null;
+  const full = /^\s*([a-z][a-z0-9+.-]*:|[/\\]{2})/i.test(href);
+  return { url, elsewhere: full || resolved.origin !== window.location.origin };
+}
 
 function SearchDialog({
   open,
@@ -139,8 +154,11 @@ function SearchDialog({
   function choose(result: SearchResult) {
     if (recentKey) recent.add(trimmed);
     onOpenChange(false);
-    if (/^[a-z][a-z0-9+.-]*:/i.test(result.href) || result.href.startsWith('//'))
-      window.location.assign(result.href);
+    // Results come from the app's data, so only web addresses are opened: a javascript: or data: address does nothing.
+    // Resolving first reads the address as the browser does (it drops spaces and line breaks inside a scheme).
+    const web = webAddressOf(result.href);
+    if (!web) return;
+    if (web.elsewhere) window.location.assign(web.url);
     else void navigate(result.href);
   }
 

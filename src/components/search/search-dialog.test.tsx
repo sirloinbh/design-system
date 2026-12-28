@@ -243,3 +243,40 @@ test('without a recentKey nothing is saved or shown', () => {
   openSearch();
   expect(screen.queryByRole('region', { name: 'Recent searches' })).toBeNull();
 });
+
+test('a result that is not a web address does not navigate; web and in-app addresses still do (#352)', async () => {
+  const assign = vi.fn();
+  const original = window.location;
+  Object.defineProperty(window, 'location', {
+    configurable: true,
+    value: { href: 'http://localhost/', origin: 'http://localhost', assign },
+  });
+  const open = async (href: string) => {
+    renderShell({
+      searchContent: () => Promise.resolve([{ title: 'Found', href, kind: 'content' }]),
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search this app' }));
+    fireEvent.change(searchBox(), { target: { value: 'found' } });
+    fireEvent.click(await screen.findByRole('option', { name: /Found/ }));
+    const where = screen.getByTestId('where').textContent;
+    cleanup();
+    return where;
+  };
+  try {
+    for (const href of [
+      'javascript:alert(1)',
+      ' JavaScript:alert(1)',
+      'java\tscript:alert(1)',
+      'data:text/html,x',
+    ]) {
+      expect(await open(href)).toBe('/');
+    }
+    expect(assign).not.toHaveBeenCalled();
+    expect(await open('/journal')).toBe('/journal');
+    await open('https://example.com/a');
+    await open('//example.org/b');
+    expect(assign.mock.calls).toEqual([['https://example.com/a'], ['http://example.org/b']]);
+  } finally {
+    Object.defineProperty(window, 'location', { configurable: true, value: original });
+  }
+});
