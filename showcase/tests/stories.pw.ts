@@ -30,7 +30,9 @@ for (const entry of entries) {
     for (const width of WIDTHS) {
       test(`${entry.id} ${theme} ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
-        const globals = encodeURIComponent(`theme:${theme}`);
+        // The accessibility addon scans each story by itself once it has rendered. Axe runs one scan at a time per page,
+        // so that scan is set to manual here and only the scan below runs (#401).
+        const globals = encodeURIComponent(`theme:${theme};a11y.manual:!true`);
         await page.goto(`/iframe.html?id=${entry.id}&viewMode=${entry.type}&globals=${globals}`);
         // Storybook marks the body once the story has rendered (an open dialog leaves the story root empty).
         await page.waitForSelector('body.sb-show-main, body.sb-show-errordisplay', {
