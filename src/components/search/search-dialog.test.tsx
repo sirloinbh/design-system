@@ -252,7 +252,9 @@ test('a result that is not a web address does not navigate; web and in-app addre
     value: { href: 'http://localhost/', origin: 'http://localhost', assign },
   });
   const open = async (href: string) => {
-    renderShell({ searchContent: () => Promise.resolve([{ title: 'Found', href }]) });
+    renderShell({
+      searchContent: () => Promise.resolve([{ title: 'Found', href, kind: 'content' }]),
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Search this app' }));
     fireEvent.change(searchBox(), { target: { value: 'found' } });
     fireEvent.click(await screen.findByRole('option', { name: /Found/ }));
