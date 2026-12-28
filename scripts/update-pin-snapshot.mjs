@@ -26,16 +26,24 @@ export async function pushSnapshot({ request, version, text }) {
   return true;
 }
 
+/** The environment of a child process: everything but the App id and key, which only this process uses (#348). */
+export function childEnv(extra = {}, env = process.env) {
+  const rest = { ...env };
+  delete rest.PIN_APP_ID;
+  delete rest.PIN_APP_PRIVATE_KEY;
+  return { ...rest, ...extra };
+}
+
 /** Runs the snapshot test of a project-standards checkout in update mode and returns the regenerated file text. */
 export function regenerate(dir, run = execFileSync) {
-  run(process.execPath, ['--test', '--test-name-pattern=matches the reviewed snapshot', 'scripts/test/sync.test.mjs'], { cwd: dir, env: { ...process.env, UPDATE_SNAPSHOT: '1' }, stdio: 'inherit' });
+  run(process.execPath, ['--test', '--test-name-pattern=matches the reviewed snapshot', 'scripts/test/sync.test.mjs'], { cwd: dir, env: childEnv({ UPDATE_SNAPSHOT: '1' }), stdio: 'inherit' });
   return fs.readFileSync(path.join(dir, SNAPSHOT), 'utf8');
 }
 
 /** Checks the pin branch out with the token passed as a git config environment, so it never appears in a command line. */
 export function checkout({ token, version, dir, run = execFileSync }) {
   const header = `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`;
-  const env = { ...process.env, GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0: header };
+  const env = childEnv({ GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0: header });
   run('git', ['clone', '--quiet', '--depth', '1', '--branch', `chore/design-system-${version}`, `https://github.com/${CENTRAL}.git`, dir], { env, stdio: ['ignore', 'ignore', 'inherit'] });
 }
 
