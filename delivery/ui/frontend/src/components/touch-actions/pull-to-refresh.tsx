@@ -88,7 +88,8 @@ function PullToRefresh({
               className={cn('size-4', refreshing && 'motion-safe:animate-spin')}
             />
           ) : null}
-          {text}
+          {/* The text has its own element: page translation replaces bare text, and React cannot insert the icon before it then (#340). */}
+          <span>{text}</span>
         </p>
       </div>
       <button
