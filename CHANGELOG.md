@@ -4,9 +4,10 @@ One section per release of this repository (the package `@sirloinbh/design-token
 
 ## 1.11.1
 
-App changes: none needed (patch). On a page the browser has translated, a shared button that shows its spinner (`ConfirmDialog`, `BusyButton`, `RetryButton`, `LoadMore` and four more) no longer blanks the app.
+App changes: none needed (patch). On a page the browser has translated, a shared button that shows its spinner (`ConfirmDialog`, `BusyButton`, `RetryButton`, `LoadMore` and four more) no longer blanks the app. The same goes for shared components whose text comes and goes, such as the offline banner in every app on `AppShell`, `AutosaveIndicator`, the `Textarea` counter and `UploadQueue`.
 
 - #339 Keep the page when a translated button shows its spinner (patch; docs/changes/339-translated-spinner.md)
+- #340 Keep the page when translated text is removed (patch; docs/changes/340-translated-text-removal.md)
 - #342 Release 1.11.1 with the translated button fix (none; docs/changes/342-release-1-11-1.md)
 
 ## 1.11.0
