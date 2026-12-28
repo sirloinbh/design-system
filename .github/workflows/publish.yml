@@ -8,8 +8,8 @@ on:
     tags: ['design-tokens/v*']
 
 permissions:
-  contents: write # create the Release
-  packages: write # publish to GitHub Packages (also reads the @sirloinbh dev packages)
+  contents: read
+  packages: read # npm ci installs the @sirloinbh dev packages
 
 concurrency:
   group: publish-${{ github.ref_name }}
@@ -18,9 +18,46 @@ concurrency:
 env:
   TAG: ${{ github.ref_name }}
 
+# Two jobs (#349): the checks run the installed dependencies with read access only. The publish job starts from a fresh
+# checkout, installs nothing, and is the only one that gets packages: write and contents: write.
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-24.04
+    steps:
+      - name: Check tag format and read package and version
+        id: tag
+        run: |
+          if [[ ! "$TAG" =~ ^([a-z][a-z0-9-]*)/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Tag format is not <package>/v<x.y.z>: $TAG" >&2
+            exit 1
+          fi
+          echo "package=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          echo "version=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.21.0'
+          package-manager-cache: false
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@sirloinbh'
+
+      - name: Checks (all of npm run check, tag matches version)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci
+          npm run check
+          node scripts/package-guard.mjs --tag "$TAG"
+
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # create the Release
+      packages: write # publish to GitHub Packages
     steps:
       - name: Check tag format and read package and version
         id: tag
@@ -40,27 +77,12 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
           scope: '@sirloinbh'
 
-      - name: Checks (all of npm run check, tag matches version)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          npm ci
-          npm run check
-          node scripts/package-guard.mjs --tag "$TAG"
-
+      # A rerun after the Release step failed must not stop here (#1031): an identical published version passes, another one fails (#349).
       - name: Publish
-        working-directory: packages/${{ steps.tag.outputs.package }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PACKAGE: ${{ steps.tag.outputs.package }}
-          VERSION: ${{ steps.tag.outputs.version }}
-        # A rerun after the Release step failed must not stop here: npm refuses to publish a version twice (#1031).
-        run: |
-          if [ "$(npm view "@sirloinbh/$PACKAGE@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
-            echo "@sirloinbh/$PACKAGE@$VERSION is already published, skipping npm publish"
-          else
-            npm publish --ignore-scripts
-          fi
+        run: node scripts/publish-package.mjs "$PACKAGE"
 
       - name: Record the release in the Release
         env:
