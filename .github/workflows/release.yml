@@ -10,7 +10,7 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write # create the Release
+  contents: read
   packages: read # npm ci installs the @sirloinbh shared packages (403 without it, run 46112657541)
 
 concurrency:
@@ -20,8 +20,10 @@ concurrency:
 env:
   TAG: ${{ github.ref_name }}
 
+# Two jobs (#348): the checks run the installed dependencies with read access only. The release job starts from a fresh
+# checkout, installs nothing, and is the only one that gets contents: write and the App key.
 jobs:
-  release:
+  check:
     runs-on: ubuntu-24.04
     steps:
       - name: Check the tag format
@@ -34,6 +36,8 @@ jobs:
           echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.21.0'
@@ -47,7 +51,26 @@ jobs:
           npm ci
           npm run check
           test "$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)" = "$VERSION" || { echo "CHANGELOG.md newest version is not $VERSION" >&2; exit 1; }
-          node scripts/release-plan.mjs --notes "$VERSION" > changes.md
+
+  release:
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # create the Release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.21.0'
+          package-manager-cache: false
+
+      # The check job accepted the tag format, so the version is the tag without its v.
+      - name: Release notes
+        id: tag
+        run: |
+          version="${TAG#v}"
+          node scripts/release-plan.mjs --notes "$version" > changes.md
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Create the Release
         env:
