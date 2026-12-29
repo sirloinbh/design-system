@@ -1482,7 +1482,7 @@ The message names the shared icon to import instead.
 - Radius / border: cell `rounded-md`; today `ring-1 ring-ring`
 - Text: day `text-body-sm`, number `tabular-nums`; month title `text-body-sm font-semibold`; weekday head `text-caption font-medium text-muted-foreground`
 - Icon size: ChevronLeft/Right `size-4` 16px (Button default)
-- States: default transparent; hover `bg-accent`; focus `ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; today `ring-1 ring-ring`; read-only (no `onSelect`) `div role="group"`, out-of-range `opacity-50`
+- States: default transparent; hover `bg-accent`; focus `ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; today `ring-1 ring-ring`; a day button is named by the full date and what `renderDay` draws ("November 12, 2026 3 entries"); read-only (no `onSelect`) `div role="group"`, out-of-range `opacity-50`
 - Differs from the spec: none. Month arrows are 40px on a pointer screen (meets 40, press area 44 not met by the visual box alone; inherited Button icon).
 
 ## NavTabs

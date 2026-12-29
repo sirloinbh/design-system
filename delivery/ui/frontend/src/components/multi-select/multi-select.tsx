@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { ConfirmIcon } from '../../lib/icons';
+import { useScrollActiveOption } from '../../lib/use-scroll-active-option';
 import { cn } from '../../lib/utils';
 import { looseText } from '../ui/combobox-filter';
 import { Input } from '../ui/input';
@@ -49,6 +50,8 @@ function MultiSelect({
   const shown = options.filter((option) => looseText(option).includes(typed));
   const activeIndex = Math.min(active, shown.length - 1);
   const optionId = (i: number) => `${listId}-${i}`;
+  const activeId = open && shown.length > 0 ? optionId(activeIndex) : undefined;
+  const scrollToActive = useScrollActiveOption(activeId);
   const toggle = (option: string) =>
     onValueChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
 
@@ -92,7 +95,7 @@ function MultiSelect({
           aria-autocomplete="list"
           aria-expanded={open && shown.length > 0}
           aria-controls={listId}
-          aria-activedescendant={open && shown.length > 0 ? optionId(activeIndex) : undefined}
+          aria-activedescendant={activeId}
           disabled={disabled}
           placeholder={placeholder}
           value={query}
@@ -108,6 +111,7 @@ function MultiSelect({
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
               event.preventDefault();
               if (!shown.length) return;
+              scrollToActive();
               const step = event.key === 'ArrowDown' ? 1 : -1;
               setActive(open ? (activeIndex + step + shown.length) % shown.length : activeIndex);
               setOpen(true);
