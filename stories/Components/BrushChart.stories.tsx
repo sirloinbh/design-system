@@ -42,3 +42,27 @@ function Linked() {
 }
 
 export const LinkedList: Story = { render: () => <Linked /> };
+
+const month = Array.from({ length: 30 }, (_, i) => ({
+  label: `11/${i + 1}`,
+  value: 62 + ((i * 7) % 5),
+}));
+
+function ManyPoints() {
+  const [range, setRange] = useState<BrushRange | null>(null);
+  return (
+    <div className="w-[min(32rem,calc(100vw-2rem))]">
+      <BrushChart
+        title="Weight in November"
+        data={month}
+        variant="line"
+        showTotal={false}
+        range={range}
+        onRangeChange={setRange}
+      />
+    </div>
+  );
+}
+
+// More points than fit: the chart scrolls sideways inside its own box and the page does not (#357).
+export const Many: Story = { render: () => <ManyPoints /> };

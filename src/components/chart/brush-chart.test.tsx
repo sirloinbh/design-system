@@ -184,7 +184,65 @@ test('a line chart brushes like bars, with points in the status line and the sam
   const mon = screen.getByRole('button', { name: 'Mon: 10' });
   fireEvent.keyDown(mon, { key: 'ArrowRight', shiftKey: true });
   expect(screen.getByRole('status')).toHaveTextContent('Mon to Tue: 2 points');
+  expect(screen.getByRole('button', { name: 'Tue: 20' })).toHaveFocus();
   fireEvent.keyDown(screen.getByRole('button', { name: 'Tue: 20' }), { key: 'Escape' });
   expect(onRange).toHaveBeenLastCalledWith(null);
   expect(screen.getByRole('status')).toHaveTextContent('All 4 points');
+});
+
+test('up to 11 points are all labelled; with more, long labels are thinned out and short ones are not (#357)', () => {
+  const points = (count: number, label: (i: number) => string) =>
+    Array.from({ length: count }, (_, i) => ({ label: label(i), value: i + 1 }));
+  const labels = (data: { label: string; value: number }[]) => {
+    const { container, unmount } = render(
+      <BrushChart title="Weight" data={data} range={null} onRangeChange={() => {}} />,
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(data.length);
+    const texts = [...container.querySelectorAll('[data-slot="brush-scroll"] .grid > span')].map(
+      (el) => el.textContent,
+    );
+    unmount();
+    return texts;
+  };
+  expect(labels(points(11, (i) => `12/${i + 10}`))).toHaveLength(11);
+  expect(labels(points(12, (i) => `M${i + 1}`))).toHaveLength(12);
+  expect(labels(points(12, (i) => `12/${i + 10}`))).toEqual([
+    '12/10',
+    '12/12',
+    '12/14',
+    '12/16',
+    '12/18',
+    '12/20',
+  ]);
+});
+
+test('in the line variant the arrows move one point each way, and Enter, Space and Shift+Enter pick (#354)', async () => {
+  const user = userEvent.setup();
+  function Line() {
+    const [range, setRange] = useState<BrushRange | null>(null);
+    return (
+      <BrushChart
+        title="Glucose"
+        variant="line"
+        data={data}
+        range={range}
+        onRangeChange={setRange}
+      />
+    );
+  }
+  render(<Line />);
+  const status = screen.getByRole('status');
+  act(() => bar('Mon: 10').focus());
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  expect(bar('Wed: 30')).toHaveFocus();
+  await user.keyboard('{ArrowLeft}');
+  expect(bar('Tue: 20')).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(status).toHaveTextContent('Tue to Tue: 1 point');
+  await user.keyboard('{ArrowRight}{ArrowRight}{Shift>}{Enter}{/Shift}');
+  expect(status).toHaveTextContent('Tue to Thu: 3 points');
+  await user.keyboard('{Escape} ');
+  expect(status).toHaveTextContent('Thu to Thu: 1 point');
+  await user.keyboard('{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}');
+  expect(status).toHaveTextContent('Tue to Thu: 3 points');
 });

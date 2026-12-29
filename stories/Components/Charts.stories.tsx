@@ -26,8 +26,12 @@ const meta = {
   args: { title: 'Minutes per day', valueLabel: 'Minutes', data: week },
   // The story canvas centres and shrink-wraps its content; a chart needs a width to draw in.
   decorators: [
-    (Story) => (
-      <div className="w-[36rem] max-w-full">
+    (Story, { parameters }) => (
+      <div
+        className={
+          parameters.phoneWidth ? 'w-[min(36rem,calc(100vw-2rem))]' : 'w-[36rem] max-w-full'
+        }
+      >
         <Story />
       </div>
     ),
@@ -39,6 +43,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Bars: Story = {};
+
+// 31 and 84 daily points (#357). `phoneWidth` lets the chart get as narrow as on a phone.
+const daily = (count: number) =>
+  Array.from({ length: count }, (_, i) => ({ label: `D${i + 1}`, value: 30 + ((i * 37) % 60) }));
+
+export const Month: Story = {
+  args: { title: 'Minutes per day, 31 days', data: daily(31) },
+  parameters: { phoneWidth: true },
+};
+
+export const TwelveWeeksDaily: Story = {
+  args: { title: 'Minutes per day, 84 days', data: daily(84) },
+  parameters: { phoneWidth: true },
+};
 
 export const Line: Story = { render: (args) => <LineChart {...args} title="Weight (kg)" /> };
 

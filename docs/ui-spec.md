@@ -629,7 +629,7 @@ The message names the shared icon to import instead.
 - Source: `src/components/chart/chart.tsx` (shares ChartFrame, Plot, ChartTable, helpers in chart-data.ts)
 - Use: compare values across labels; several `series` sit side by side in each column. `min` and `max` fix the axis; a `band` shades a range; a point `status` colours its bar and its `note` goes into the tooltip and the table.
 - Size: plot `h-44` 176px; width fills container; each column `flex-1 min-w-0`
-- Padding / gap: figure `gap-2` (8px); bars `gap-1`; label row `mt-1`
+- Padding / gap: figure `gap-2` (8px); 4px beside and between bars, less when many points make a column narrow, so a bar is never under 1px (#357); label row `mt-1`
 - Radius / border: bar `rounded-t-sm`; axis `border-b border-l border-border`
 - Text: caption `text-body-sm font-medium`; axis ticks, labels, legend and tooltip `text-meta` (12px); empty text `text-body-sm text-muted-foreground`
 - Icon size: none
@@ -1594,13 +1594,13 @@ The message names the shared icon to import instead.
 
 - Source: `src/components/chart/brush-chart.tsx` (helper `brushTotals` in chart-data.ts)
 - Use: narrow a bar chart to a period so a list and totals below it follow. The app owns `range` (`{ start, end }` bar positions, both included, or `null` for all) and `onRangeChange`, and filters its own list. Every bar is a `button` with `aria-pressed`: drag across bars, click one, Shift+click to extend, or focus a bar and press Shift with an arrow to extend (a bare arrow moves focus; Escape or the Clear button ends the brush). On a touch screen a swipe scrolls the page; a tap, or Enter on a focused bar, picks one and the next tap extends to it (#356). A status line (`role="status"`) writes the period out ("Mon to Wed: 3 bars, total 60"), so the selection does not depend on colour or on the drag. `showTotal={false}` leaves the sum out ("Mon to Wed: 3 bars") for values that cannot be added; `variant="line"` draws a line through one dot per position (status says "points") and brushes the same way.
-- Size: plot `h-48` (192px); bars share the width, `min-w-6` (24px), and each button spans the plot height; Clear is a Button `outline`
-- Padding / gap: bars `gap-1`; figure `gap-2`; status row `min-h-10`
+- Size: plot `h-48` (192px); bars share the width, `min-w-6` (24px), and each button spans the plot height; with more points than fit (about 11 on a phone) the plot and its labels scroll sideways inside the figure (#357); Clear is a Button `outline`
+- Padding / gap: bars `gap-1`; scroll box `px-1 pt-1` for the focus ring; figure `gap-2`; status row `min-h-10`
 - Radius / border: bars `rounded-t-sm` inside `rounded-sm` buttons; baseline `border-b border-border`
-- Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow; status `text-body-sm tabular-nums`
+- Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow, and with more than 11 points only every nth one when the text is long; status `text-body-sm tabular-nums`
 - Icon size: none
 - States: selected bars (or line columns) sit on `bg-accent`; line dots `size-2.5` (10px) `bg-primary` on a 2px `stroke-primary` line; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
-- Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters. A pen drags across bars only where the browser does not take it for scrolling (#356).
+- Differs from the spec: none. The bars are narrower than 40px on a phone (24px at least); use fewer bars (weeks, not days) when touch accuracy matters. A pen drags across bars only where the browser does not take it for scrolling (#356).
 
 ## DonutChart
 

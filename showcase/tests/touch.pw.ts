@@ -78,3 +78,24 @@ test('PullToRefresh leaves a drag on a scrolled page to the browser (#353)', asy
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(200);
   expect(await states()).toEqual([]);
 });
+
+test('a swipe on a BrushChart scrolls the page or the chart and picks nothing; taps pick a range (#356)', async ({
+  page,
+}) => {
+  await openStory(page, 'components-brush-chart--many');
+  await makePageTall(page);
+  const status = page.locator('figure [role="status"]');
+  const chart = page.locator('[data-slot="brush-scroll"]');
+  const box = await chart.boundingBox();
+  if (!box) throw new Error('the chart is not visible');
+  const start = { x: box.x + 200, y: box.y + 120 };
+  await drag(page, start, { x: start.x - 150, y: start.y });
+  await expect.poll(() => chart.evaluate((el) => el.scrollLeft)).toBeGreaterThan(50);
+  await drag(page, start, { x: start.x, y: start.y - 100 });
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(30);
+  await expect(status).toHaveText('All 30 points');
+
+  await page.getByRole('button', { name: /^11\/12:/ }).tap();
+  await page.getByRole('button', { name: /^11\/15:/ }).tap();
+  await expect(status).toHaveText('11/12 to 11/15: 4 points');
+});
