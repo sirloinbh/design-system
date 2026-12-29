@@ -720,7 +720,7 @@ The message names the shared icon to import instead.
 ## InlineEdit
 
 - Source: `src/components/inline-edit/inline-edit.tsx`
-- Use: one simple field edited in place and saved without a Save button. The value reads as text on a button named "Edit <label>"; pressing it opens an Input. Enter or leaving the field saves, Escape restores the old value, and an unchanged value sends nothing. `validate` keeps the field open with a message (`role="alert"`, linked by `aria-describedby`). An async `onSave` shows Saving, then Saved; a failure keeps the field open with "Could not save" and Retry. Use a form for several fields that belong together.
+- Use: one simple field edited in place and saved without a Save button. The value reads as text on a button named "Edit <label>"; pressing it opens an Input. Enter or leaving the field saves, Escape restores the old value, and an unchanged value sends nothing. `validate` keeps the field open with a message (`role="alert"`, linked by `aria-describedby`). An async `onSave` shows Saving, then Saved; a failure keeps the field open with "Could not save" and Retry. When the edit ends, focus returns to the edit button unless the person has already moved to another control (#371). Use a form for several fields that belong together.
 - Size: button and Input `min-h-10` (48px on touch); width fills the parent
 - Padding / gap: button `px-3 py-1`, `gap-2`; the parts stack with `gap-1`
 - Radius / border: button `rounded-md`; Input inherited
