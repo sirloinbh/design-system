@@ -289,7 +289,7 @@ Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/botto
 | A bottom sheet only, any width      | `Drawer` (`ui/drawer`)              | The draggable bottom panel the panel is built on                                                                         |
 | A side panel only (menus)           | `Sheet` (`ui/sheet`)                | Slides from any edge                                                                                                     |
 
-- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside.
+- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside. The layout is chosen when the panel opens and stays until it closes, so turning a phone sideways keeps a half-filled form (#362).
 - Pick it for content people read or edit at length; pick `ResponsiveModal` for decisions.
 
 ## Toasts
