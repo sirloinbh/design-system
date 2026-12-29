@@ -20,7 +20,8 @@ export function raisePin(text, { version, sha }) {
   return text.replace(PIN_LINE, `$1{ "repo": ${JSON.stringify(repo)}, "version": ${JSON.stringify(version)}, "sha": ${JSON.stringify(sha)} }$3`);
 }
 
-export function prBody({ version, sha, notes, runUrl }) {
+/** `tokensVersion` is the @sirloinbh/design-tokens version of the release commit: the lowest one the kit was tested with (#351). */
+export function prBody({ version, sha, notes, runUrl, tokensVersion }) {
   return `## What changed
 Raises the design-system pin to v${version} (\`${sha.slice(0, 7)}\`). The sync then delivers the release to the apps in waves.
 
@@ -30,11 +31,15 @@ Release flow (#1173): a design-system release reaches the apps through this pin 
 ## Release notes
 ${notes}
 
+## Token package
+This release needs \`@sirloinbh/design-tokens\` ${tokensVersion} or later. Classes of the kit that use newer tokens do nothing in an app with an older one.
+
 ## Verification
 - \`npm run check\` runs in this PR. Before merging, check the release against every app (#1178).
 - If the release changes the files the apps receive, a second commit \`test: update the sync snapshot\` holds the regenerated \`scripts/test/fixtures/sync-snapshot.json\`: review that file list.
 
 ## Check before merging
+- [ ] \`packages\` in \`versions.json\` has \`@sirloinbh/design-tokens\` ${tokensVersion} or later. If not, publish it first (tag \`design-tokens/v${tokensVersion}\` in design-system), then raise it.
 - [ ] A major release lists app changes in its notes; merge only together with them.
 
 ## Impact
@@ -47,7 +52,7 @@ Refs #1173
 }
 
 /** Calls the GitHub REST API through `request(method, path, body, options)`; returns the PR URL. */
-export async function openPinPr({ request, version, sha, notes, runUrl }) {
+export async function openPinPr({ request, version, sha, notes, runUrl, tokensVersion }) {
   const branch = `chore/design-system-${version}`;
   const main = await request('GET', `/repos/${CENTRAL}/git/ref/heads/main`);
   const file = await request('GET', `/repos/${CENTRAL}/contents/versions.json?ref=main`);
@@ -63,7 +68,7 @@ export async function openPinPr({ request, version, sha, notes, runUrl }) {
     sha: onBranch.sha,
     branch,
   });
-  const body = prBody({ version, sha, notes, runUrl });
+  const body = prBody({ version, sha, notes, runUrl, tokensVersion });
   const open = await request('GET', `/repos/${CENTRAL}/pulls?head=sirloinbh:${branch}&state=open`);
   if (open.length) {
     await request('PATCH', `/repos/${CENTRAL}/pulls/${open[0].number}`, { body });
@@ -105,7 +110,8 @@ if (isMain) {
   const [version, sha, notesFile] = process.argv.slice(2);
   try {
     const notes = fs.readFileSync(notesFile, 'utf8').trim();
-    console.log(await openPinPr({ request: githubRequest(await installationToken({ appId: process.env.PIN_APP_ID, privateKey: process.env.PIN_APP_PRIVATE_KEY })), version, sha, notes, runUrl: process.env.RUN_URL ?? '' }));
+    const { version: tokensVersion } = JSON.parse(fs.readFileSync(new URL('../packages/design-tokens/package.json', import.meta.url), 'utf8'));
+    console.log(await openPinPr({ request: githubRequest(await installationToken({ appId: process.env.PIN_APP_ID, privateKey: process.env.PIN_APP_PRIVATE_KEY })), version, sha, notes, runUrl: process.env.RUN_URL ?? '', tokensVersion }));
   } catch (error) {
     console.error(`open-pin-pr: ${error.message}`);
     process.exit(1);

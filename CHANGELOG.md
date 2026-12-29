@@ -7,6 +7,7 @@ One section per release of this repository (the package `@sirloinbh/design-token
 App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app can go from 1.11.0 straight to this release.
 
 - **Check the browser tests of an app at phone width.** Under 768px the theme and the app switcher are no longer in the top bar. They are in the menu, or behind "Apps and theme" when the app uses the bottom tab bar. A test that presses "Theme" or "Switch app" on a phone screen has to open that first.
+- **Needs `@sirloinbh/design-tokens` 1.2.0.** Publish and pin it before, or together with, this release. With 1.1.1 the text on destructive buttons and badges has the wrong color (#351); earlier kit releases have the same gap.
 - **New and optional:** `guardNavigation` lets an app ask before a search result leaves the page, for example with unsaved changes.
 - **Behaves differently without code:** a touch now scrolls a `BrushChart`, and a period is picked with two taps. `Sortable` and `KanbanBoard` call `onChange` once when a keyboard move is dropped, not on every arrow key. `SearchDialog` opens only http, https and in-app addresses.
 - **Fixed:** `PullToRefresh` on real touch screens, pasted decimals in `MaskedInput`, focus after an `InlineEdit` save, spaces in the list search, content lost by `AdaptivePanel` and Quick capture, and charts with many points on a phone.
@@ -25,6 +26,7 @@ App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app ca
 - A space typed in the list search stays (#386) (patch; docs/changes/386-list-search-space.md)
 - The top bar fits a phone with the account menu and the AI button (#389) (minor; docs/changes/389-top-bar-phone.md)
 - Sortable and KanbanBoard report a keyboard move once, on drop (#390) (patch; docs/changes/390-keyboard-drop-once.md)
+- design-tokens 1.2.0, and its content cannot change under a version (#351) (none; docs/changes/351-design-tokens-1-2-0.md)
 - One accessibility scan at a time in the showcase test (#401) (patch; docs/changes/401-showcase-axe-collision.md)
 - An app can guard the navigation of a search result (#404) (minor; docs/changes/404-guard-search-navigation.md)
 - #418 Release 1.12.0 (none; docs/changes/418-release-1-12-0.md)
