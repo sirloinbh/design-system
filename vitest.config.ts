@@ -3,7 +3,11 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}', 'scripts/test/**/*.test.mjs'],
+    include: [
+      'src/**/*.test.{ts,tsx}',
+      'showcase/**/*.test.{ts,tsx}',
+      'scripts/test/**/*.test.mjs',
+    ],
     setupFiles: ['./test/setup.ts'],
     // A device clock in UTC: screens must still use the Asia/Seoul service date.
     env: { TZ: 'UTC' },
