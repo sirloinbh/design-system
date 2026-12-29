@@ -228,9 +228,12 @@ test('recent searches are saved when a result is opened, shown while the box is 
   const recent = screen.getByRole('region', { name: 'Recent searches' });
   fireEvent.click(screen.getByRole('button', { name: 'journal' }));
   expect(searchBox()).toHaveValue('journal');
+  expect(searchBox()).toHaveFocus();
   expect(screen.queryByRole('region', { name: 'Recent searches' })).toBeNull();
   fireEvent.change(searchBox(), { target: { value: '' } });
+  screen.getByRole('button', { name: 'Remove journal' }).focus();
   fireEvent.click(screen.getByRole('button', { name: 'Remove journal' }));
+  expect(searchBox()).toHaveFocus();
   expect(window.localStorage.getItem('test:search')).toBe('[]');
   expect(recent).toBeDefined();
 });

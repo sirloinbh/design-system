@@ -1,6 +1,7 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { DeleteIcon, RetryIcon } from '../../lib/icons';
+import { cn } from '../../lib/utils';
 import { List, ListItem, ListItemActions } from '../list/list';
 import { Button } from '../ui/button';
 import { ConfirmDialog } from '../ui/confirm-dialog';
@@ -48,11 +49,9 @@ function TrashList({
   const [emptying, setEmptying] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  if (items.length === 0) {
-    return (
-      <EmptyState data-pattern="trash" role="status" icon={<DeleteIcon />} title={emptyTitle} />
-    );
-  }
+  // Where focus goes when a dialog closes: the button that opened it, or the whole trash once the record is gone (#374).
+  const root = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLElement>(null);
 
   const restore = (item: TrashItem) => {
     if (busyId) return;
@@ -91,7 +90,10 @@ function TrashList({
           variant="ghost"
           size="sm"
           aria-label={`Delete ${item.label} forever`}
-          onClick={() => setForever(item)}
+          onClick={(event) => {
+            returnTo.current = event.currentTarget;
+            setForever(item);
+          }}
         >
           <DeleteIcon aria-hidden />
           Delete forever
@@ -101,29 +103,63 @@ function TrashList({
   ));
 
   return (
-    <div data-pattern="trash" className={className}>
-      {onEmpty ? (
+    <div
+      ref={root}
+      data-pattern="trash"
+      role="group"
+      aria-label={ariaLabel}
+      tabIndex={-1}
+      className={cn(
+        'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        className,
+      )}
+    >
+      {onEmpty && items.length > 0 ? (
         <div className="mb-3 flex justify-end">
-          <Button type="button" variant="outline" size="sm" onClick={() => setEmptying(true)}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={(event) => {
+              returnTo.current = event.currentTarget;
+              setEmptying(true);
+            }}
+          >
             Empty trash
           </Button>
         </div>
       ) : null}
-      <List aria-label={ariaLabel}>{rows}</List>
+      {items.length > 0 ? (
+        <List aria-label={ariaLabel}>{rows}</List>
+      ) : (
+        <EmptyState role="status" icon={<DeleteIcon />} title={emptyTitle} />
+      )}
       <ConfirmDialog
         open={forever !== null}
         onOpenChange={(open) => !open && setForever(null)}
         title={forever ? `Delete ${forever.label} forever?` : 'Delete forever?'}
         confirmLabel="Delete forever"
-        onConfirm={() => (forever ? onDeleteForever(forever) : undefined)}
+        returnFocusRef={returnTo}
+        onConfirm={() => {
+          returnTo.current = root.current;
+          return forever ? onDeleteForever(forever) : undefined;
+        }}
       />
       {onEmpty ? (
         <ConfirmDialog
           open={emptying}
           onOpenChange={setEmptying}
-          title={`Delete ${items.length} ${items.length === 1 ? 'item' : 'items'} forever?`}
+          title={
+            items.length > 0
+              ? `Delete ${items.length} ${items.length === 1 ? 'item' : 'items'} forever?`
+              : 'Empty trash'
+          }
           confirmLabel="Empty trash"
-          onConfirm={onEmpty}
+          returnFocusRef={returnTo}
+          onConfirm={() => {
+            returnTo.current = root.current;
+            return onEmpty();
+          }}
         />
       ) : null}
     </div>

@@ -97,3 +97,24 @@ test('the arrow keys keep the highlighted option in view, the pointer does not s
   const active = field().getAttribute('aria-activedescendant');
   expect(scroll.mock.contexts[0]?.id).toBe(active);
 });
+
+test('removing a chip moves focus to the next chip, then the last one, then the field (#367)', () => {
+  render(<Harness initial={['Go', 'Rust', 'React']} />);
+  const press = (name: string) => {
+    const button = screen.getByRole('button', { name });
+    button.focus();
+    fireEvent.click(button);
+  };
+  press('Remove Go');
+  expect(screen.getByRole('button', { name: 'Remove Rust' })).toHaveFocus();
+  press('Remove React');
+  expect(screen.getByRole('button', { name: 'Remove Rust' })).toHaveFocus();
+  press('Remove Rust');
+  expect(field()).toHaveFocus();
+});
+
+test('a held Backspace removes no chip (#367)', () => {
+  render(<Harness initial={['Go', 'Rust']} />);
+  fireEvent.keyDown(field(), { key: 'Backspace', repeat: true });
+  expect(out()).toBe('Go|Rust');
+});
