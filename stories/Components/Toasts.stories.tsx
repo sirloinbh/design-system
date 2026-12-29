@@ -10,6 +10,21 @@ import {
 } from '../../src/components/toasts/toasts';
 import { useAction } from '../../src/components/toasts/use-action';
 import { Button } from '../../src/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '../../src/components/ui/dialog';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '../../src/components/ui/sheet';
 import { Toaster } from '../../src/components/ui/sonner';
 
 const meta = {
@@ -51,6 +66,57 @@ export const Undo: Story = {
     >
       Delete
     </Button>
+  ),
+};
+
+function DeleteSet() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toastWithUndo({ message: 'Set deleted', onUndo: () => toastSaved('Restored') })
+      }
+    >
+      Delete set
+    </Button>
+  );
+}
+
+export const UndoOverPanel: Story = {
+  name: 'Undo over a sheet or dialog',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Alt+T moves focus to the toasts, also while a sheet or dialog is open. Tab then reaches Undo, and focus returns to the panel after it.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex gap-2">
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="outline">Open sheet</Button>
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Edit workout</SheetTitle>
+            <SheetDescription>Delete a set, then undo it with the keyboard.</SheetDescription>
+            <DeleteSet />
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="outline">Open dialog</Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Edit workout</DialogTitle>
+          <DialogDescription>Delete a set, then undo it with the keyboard.</DialogDescription>
+          <DeleteSet />
+        </DialogContent>
+      </Dialog>
+    </div>
   ),
 };
 

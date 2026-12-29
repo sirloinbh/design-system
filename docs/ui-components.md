@@ -306,6 +306,7 @@ Atlas patterns: [toast](https://ui-pattern-atlas.pages.dev/patterns/toast), [und
 
 - A toast confirms what already happened. Use `AlertBanner` for something that must stay on screen and a dialog for a decision.
 - Messages are short English sentences. The toaster is a named notification region, and the percentage is plain text, so screen readers hear it.
+- Alt+T moves the keyboard to the toasts and stops their timer, also while a dialog or sheet is open (#446). Tab then reaches "Undo" or "Try again".
 
 ### Messages after a button action (#314)
 
