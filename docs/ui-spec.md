@@ -928,7 +928,7 @@ The message names the shared icon to import instead.
 - Radius / border: proposal row `rounded-md border border-border`
 - Text: label from `Label`; proposal title `font-medium`; values `text-body-sm text-muted-foreground`; messages `text-body-sm` (error `text-destructive`); results `text-body-sm`, failed `text-destructive`
 - Icon size: none
-- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording; results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`)
+- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording (Cancel `aria-disabled`); results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`). The state is held by the AI shell (`useCapture`), so all of it survives closing the panel (#363)
 - Differs from the spec: none
 
 ## AppShell
