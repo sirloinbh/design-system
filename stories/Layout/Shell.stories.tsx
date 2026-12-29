@@ -9,11 +9,14 @@ import {
 } from 'lucide-react';
 import { MemoryRouter } from 'react-router';
 
+import { AccountMenu } from '../../src/components/account-menu/account-menu';
 import { AppShell } from '../../src/components/layout/app-shell';
 import { AppSwitcher } from '../../src/components/layout/app-switcher';
 import { ThemeToggle } from '../../src/components/layout/theme-toggle';
 import type { SearchResult } from '../../src/components/search/search-match';
+import { IconButton } from '../../src/components/ui/icon-button';
 import { PageHeader } from '../../src/components/ui/page-header';
+import { AssistantIcon } from '../../src/lib/icons';
 
 const meta = {
   title: 'Layout/AppShell',
@@ -145,6 +148,41 @@ export const AdaptiveNavigation: Story = {
           description="Resize the window: the menu is a bottom bar, a rail or a sidebar."
         />
       </main>
+    </AppShell>
+  ),
+};
+
+// Every control an app can have in the bar (#389). The real AI button shows only on an app's own domain, so an icon button
+// of the same size stands in for it. showcase/tests/top-bar.pw.ts checks that this bar fits a phone.
+export const FullTopBar: StoryObj<{ navigation: 'sidebar' | 'adaptive' | 'bottom-tabs' }> = {
+  name: 'Full top bar',
+  args: { navigation: 'sidebar' },
+  argTypes: {
+    navigation: { control: 'select', options: ['sidebar', 'adaptive', 'bottom-tabs'] },
+  },
+  render: ({ navigation }) => (
+    <AppShell
+      appName="Workout memo"
+      nav={NAV}
+      navigation={navigation}
+      actions={
+        <>
+          <AccountMenu
+            name="Sam Lee"
+            email="sam@example.test"
+            accountHref="/account"
+            onSignOut={() => {}}
+          />
+          <IconButton label="AI assistant" side="bottom">
+            <AssistantIcon aria-hidden />
+          </IconButton>
+        </>
+      }
+    >
+      <PageHeader
+        title="Day log"
+        description="Under 768px the app switcher and the theme are in the menu."
+      />
     </AppShell>
   ),
 };

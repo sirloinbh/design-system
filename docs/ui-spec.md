@@ -933,7 +933,8 @@ The message names the shared icon to import instead.
 
 ## AppShell
 
-- Source: `src/components/layout/app-shell.tsx` (helper NavList; type `NavItem`)
+- Source: `src/components/layout/app-shell.tsx` (helpers NavList, AppsAndTheme; type `NavItem`)
+- Top bar under 768px: menu, home, search, the app's `actions` and the AI button. The app switcher and the theme are in the menu sheet, under the pages; with a bottom tab bar an "Apps and theme" icon button opens the sheet. With the account menu and the AI button the bar fits 320px on touch (#389)
 - Size: see "Page layout". Header row `h-14` 56px; sidebar 240px; mobile Sheet `w-72` 288px; icon buttons ghost `icon` 40 / 48; home link `min-h-11 min-w-11` 44px, touch `min-h-12 min-w-12` 48px, `cursor-pointer`
 - Padding / gap: header `gap-2`, actions `gap-1`, side `max(safe-area, --page-x)`; main `py-6` + `--page-x`; menu `p-2`, items `px-3 gap-3`, list `gap-1`
 - Radius / border: header `border-b`; sidebar `border-r`; footer `border-t`; menu item and home link `rounded-md`; skip link `rounded-md`
@@ -1278,7 +1279,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited
 - Text: inherited (label "Apps"; items link `flex-1`)
 - Icon size: LayoutGridIcon `size-4` 16px; CheckIcon (current app) inherited size
-- States: default; hover/focus inherited; current app `aria-current="page"` + CheckIcon; hidden when `APPS.length < 2`; others none
+- States: default; hover/focus inherited; current app `aria-current="page"` + CheckIcon; hidden when `APPS.length < 2`, and under 768px in AppShell, where the menu sheet lists the apps (#389); others none
 - Differs from the spec: none in this file (item height is in `ui/dropdown-menu.tsx`, not checked here).
 
 ## AccountMenu
@@ -1300,7 +1301,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited
 - Text: inherited; labels System / Light / Dark
 - Icon size: Monitor/Sun/Moon `size-4` 16px (Button default)
-- States: default; hover/focus inherited; selected radio item shows the dropdown's own indicator (inherited)
+- States: default; hover/focus inherited; selected radio item shows the dropdown's own indicator (inherited); hidden under 768px in AppShell, where the menu sheet has `ThemeSwitcher` (#389)
 - Differs from the spec: none.
 
 ## List

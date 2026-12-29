@@ -171,7 +171,7 @@ test('with more than 5 pages the More tab opens the full menu as a sheet', () =>
   renderAdaptive('/', many);
   fireEvent.click(screen.getByRole('button', { name: 'More' }));
   const sheet = screen.getByRole('dialog', { name: 'Sample App' });
-  expect(within(sheet).getAllByRole('link')).toHaveLength(7);
+  expect(within(within(sheet).getByRole('navigation', { name: 'Main menu' })).getAllByRole('link')).toHaveLength(7);
 });
 
 function renderBottomTabs() {
