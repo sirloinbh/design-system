@@ -2,8 +2,8 @@ import type * as React from 'react';
 import { useCallback, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
-import { CurrentAppIcon } from '../../lib/apps';
-import { ICON_SIZE, MenuIcon, MoreIcon, SearchIcon } from '../../lib/icons';
+import { APPS, CURRENT_APP, CurrentAppIcon } from '../../lib/apps';
+import { ConfirmIcon, ICON_SIZE, MenuIcon, MoreIcon, SearchIcon } from '../../lib/icons';
 import { DARK_ONLY } from '../../lib/theme-config';
 import { AppNameContext, useTitleEntry } from '../../lib/use-page-title';
 import { cn } from '../../lib/utils';
@@ -13,6 +13,7 @@ import { OfflineBanner } from '../offline-banner/offline-banner';
 import { type SearchContent,SearchDialog } from '../search/search-dialog';
 import type { SearchPage } from '../search/search-match';
 import { useSearchShortcut } from '../search/use-search-shortcut';
+import { ThemeSwitcher } from '../settings/theme-switcher';
 import { IconButton } from '../ui/icon-button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { TooltipProvider } from '../ui/tooltip';
@@ -27,9 +28,18 @@ import { ThemeToggle } from './theme-toggle';
 // The common app frame (docs/layout.md): top bar, main menu (LNB), content and footer.
 // From md (768px) the menu is a fixed sidebar; below it opens as a sheet from the left.
 // The header adds the top safe-area inset to its 3.5rem, so the sidebar's top and height add it too (#686).
+// Below md the bar has no room for every control on a 360px phone, so the app switcher and the theme choice are in that
+// sheet instead (#389).
 // Only the app name and icon differ between apps; menu items come from the app's own page list.
 
 export type { NavItem };
+
+const MENU_ITEM =
+  'flex min-h-10 items-center gap-3 rounded-md px-3 text-body-sm outline-none pointer-coarse:min-h-12 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50';
+
+/** Whether the app has an app switcher or a theme choice at all. */
+const HAS_APPS = APPS.length >= 2;
+const HAS_EXTRAS = HAS_APPS || !DARK_ONLY;
 
 function NavEntry({ to, label, icon: Icon, end, activePaths, onNavigate }: NavItem & { onNavigate?: (() => void) | undefined }) {
   const active = useNavActive({ to, end, activePaths });
@@ -39,7 +49,7 @@ function NavEntry({ to, label, icon: Icon, end, activePaths, onNavigate }: NavIt
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex min-h-10 items-center gap-3 rounded-md px-3 text-body-sm outline-none pointer-coarse:min-h-12 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50',
+        MENU_ITEM,
         active && 'bg-sidebar-accent font-medium text-sidebar-accent-foreground',
       )}
     >
@@ -101,6 +111,43 @@ function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate?: (() => 
   );
 }
 
+// The part of the menu sheet under the pages: the other apps and the theme, which the top bar shows from md up.
+function AppsAndTheme({ onThemeChange }: { onThemeChange: () => void }) {
+  if (!HAS_EXTRAS) return null;
+  return (
+    <div className="flex flex-col gap-3 border-t p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]">
+      {HAS_APPS ? (
+        <nav aria-label="Apps">
+          <p aria-hidden className="px-3 pb-1 text-caption font-medium text-muted-foreground">
+            Apps
+          </p>
+          <ul className="flex flex-col gap-1">
+            {APPS.map(({ name, label, href }) => {
+              const current = name === CURRENT_APP;
+              return (
+                <li key={name}>
+                  <a href={href} aria-current={current ? 'page' : undefined} className={cn(MENU_ITEM, current && 'font-medium')}>
+                    <span className="flex-1">{label}</span>
+                    {current ? <ConfirmIcon className={ICON_SIZE.menu} aria-hidden /> : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      ) : null}
+      {DARK_ONLY ? null : (
+        <div className="flex flex-col items-start gap-1 px-3">
+          <p aria-hidden className="text-caption font-medium text-muted-foreground">
+            Theme
+          </p>
+          <ThemeSwitcher onValueChange={onThemeChange} />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AppShell({
   appName,
   nav,
@@ -148,6 +195,14 @@ function AppShell({
   // Both modes have a fixed bottom tab bar under md: the shell's own (adaptive) or the app's (bottom-tabs).
   const tabBar = adaptive || navigation === 'bottom-tabs';
   const [menuOpen, setMenuOpen] = useState(false);
+  // In the bar the theme menu keeps its own state; a new key makes it read the choice made in the sheet.
+  const [themeKey, setThemeKey] = useState(0);
+  // What opened the sheet when it was not its own trigger, which is hidden while there is a bottom tab bar.
+  const menuOpener = useRef<HTMLElement | null>(null);
+  const openMenu = (event: React.MouseEvent<HTMLElement>) => {
+    menuOpener.current = event.currentTarget;
+    setMenuOpen(true);
+  };
   const [searchOpen, setSearchOpen] = useState(false);
   const searchButton = useRef<HTMLButtonElement>(null);
   const searchOpener = useRef<HTMLElement | null>(null);
@@ -176,14 +231,27 @@ function AppShell({
                 <MenuIcon aria-hidden />
               </IconButton>
             </SheetTrigger>
-            <SheetContent side="left" className="w-72 bg-sidebar p-0 text-sidebar-foreground">
+            <SheetContent
+              side="left"
+              className="w-72 bg-sidebar p-0 text-sidebar-foreground"
+              onCloseAutoFocus={(event) => {
+                const opener = menuOpener.current;
+                menuOpener.current = null;
+                if (!opener) return;
+                event.preventDefault();
+                opener.focus();
+              }}
+            >
               <SheetHeader className="border-b">
                 <SheetTitle>{appName}</SheetTitle>
                 <SheetDescription className="sr-only">Main menu</SheetDescription>
               </SheetHeader>
-              <nav aria-label="Main menu" className="overflow-y-auto">
-                <NavList items={nav} onNavigate={() => setMenuOpen(false)} />
-              </nav>
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <nav aria-label="Main menu">
+                  <NavList items={nav} onNavigate={() => setMenuOpen(false)} />
+                </nav>
+                <AppsAndTheme onThemeChange={() => setThemeKey((key) => key + 1)} />
+              </div>
             </SheetContent>
           </Sheet>
           <Link
@@ -204,9 +272,17 @@ function AppShell({
             </IconButton>
             {actions}
             <AiShell />
-            <AppSwitcher />
-            {/* A dark-only app (ADR-0011) has no mode to choose. */}
-            {!DARK_ONLY && <ThemeToggle />}
+            <div className="hidden items-center gap-1 md:flex">
+              <AppSwitcher />
+              {/* A dark-only app (ADR-0011) has no mode to choose. */}
+              {!DARK_ONLY && <ThemeToggle key={themeKey} />}
+            </div>
+            {/* With a bottom tab bar there is no menu button in the bar, so the sheet needs a way in. */}
+            {tabBar && HAS_EXTRAS ? (
+              <IconButton label="Apps and theme" side="bottom" className="md:hidden" onClick={openMenu}>
+                <MoreIcon aria-hidden />
+              </IconButton>
+            ) : null}
           </div>
         </div>
       </header>
@@ -265,7 +341,7 @@ function AppShell({
         <BottomTabBar
           label="Main menu"
           items={nav}
-          more={{ onClick: () => setMenuOpen(true), icon: MoreIcon }}
+          more={{ onClick: openMenu, icon: MoreIcon }}
           className="fixed inset-x-0 bottom-0 z-[var(--z-sticky)] md:hidden"
         />
       ) : null}

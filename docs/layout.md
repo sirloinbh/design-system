@@ -23,14 +23,14 @@ All 8 apps use the same screen skeleton and menu (#124). The only things that di
 
 ## Responsive rules
 
-| Width              | Layout                                                                                                                |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Below 768px (`md`) | The "Open menu" button on the left of the top bar opens the main menu as a left Sheet. Choosing a menu item closes it |
-| 768px and above    | The main menu is fixed as a 240px left sidebar. The body takes the remaining width up to `--content-max`              |
+| Width              | Layout                                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Below 768px (`md`) | The "Open menu" button on the left of the top bar opens the main menu as a left Sheet, with the other apps and the theme under it. Choosing a menu item closes it |
+| 768px and above    | The main menu is fixed as a 240px left sidebar. The body takes the remaining width up to `--content-max`                                                          |
 
 - **No bottom tabs.** The number of menu items differs per app, so they cannot be unified into bottom tabs (usually 3–5), while the Sheet menu works the same way regardless of the count. Frequently used actions are placed as buttons inside the page.
 - **Notch safe area:** The top bar is offset by `env(safe-area-inset-top)`, the left and right by `safe-area-inset-left/right`, and the footer and Sheet/Drawer by `safe-area-inset-bottom` only. This takes effect only when `viewport-fit=cover` is in `index.html`.
-- The top bar holds only the app icon (a link to the home screen, named and titled with the app name, at least 44px square), the search button, app-specific actions (`actions`), the app switcher, and the display mode menu. The switcher is a dropdown of links (`https://<subdomain>.<rootDomain>/`) that marks the current app; the sign-in account and sign-out stay in `actions` (`AccountActions`), so there is no separate user menu yet. Each page writes its own page title (`h1`).
+- The top bar holds only the app icon (a link to the home screen, named and titled with the app name, at least 44px square), the search button, app-specific actions (`actions`), the app switcher, and the display mode menu. Below `md` the app switcher and the display mode are in the menu sheet, under the pages, because a 360px phone has no room for every control (#389); with a bottom tab bar an "Apps and theme" button in the bar opens that sheet. The switcher is a dropdown of links (`https://<subdomain>.<rootDomain>/`) that marks the current app; the sign-in account and sign-out stay in `actions` (`AccountActions`), so there is no separate user menu yet. Each page writes its own page title (`h1`).
 - **Offline banner (#321):** `AppShell` renders `OfflineBanner` right under the top bar. It shows "You are offline" while the device has no connection and "Back online" for a few seconds after it returns; online it takes no space.
 - **Tab title (#323):** `AppShell` sets the browser tab title to "<current menu label> · <app name>"; a page overrides it with `usePageTitle(title)`, and `PageHeader` does so from its h1 text.
 - **New version prompt (#322):** `AppShell` renders `UpdatePrompt` under the top bar. After a deploy it shows "A new version is ready" with "Reload" and "Later"; it checks `/index.html` for a new hashed entry script every five minutes and when the tab becomes visible.
