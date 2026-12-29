@@ -928,7 +928,7 @@ The message names the shared icon to import instead.
 - Radius / border: proposal row `rounded-md border border-border`
 - Text: label from `Label`; proposal title `font-medium`; values `text-body-sm text-muted-foreground`; messages `text-body-sm` (error `text-destructive`); results `text-body-sm`, failed `text-destructive`
 - Icon size: none
-- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording; results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`)
+- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording (Cancel `aria-disabled`); results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`). The state is held by the AI shell (`useCapture`), so all of it survives closing the panel (#363)
 - Differs from the spec: none
 
 ## AppShell
@@ -984,7 +984,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited from Drawer (`rounded-t-lg`) and Sheet
 - Text: inherited (title, description)
 - Icon size: close button inherited (16px)
-- States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
+- States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none. The layout is chosen on opening and kept until it closes (#362)
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
 ## Popover
@@ -1370,7 +1370,7 @@ The message names the shared icon to import instead.
 - Text: labels `text-body-sm font-medium`; count `text-body-sm text-muted-foreground`
 - Icon size: NativeSelect chevron `size-4` 16px (inherited)
 - States: default; hover/focus/invalid/disabled inherited from Input, NativeSelect; Reset shown only when something differs from default; others none
-- Differs from the spec: none. Note: search is a `type="search"` free text field (needed; filters use NativeSelect, ok).
+- Differs from the spec: none. Note: the search field keeps the text as typed while the page's value differs only in spaces around it, so a trimmed URL value does not remove a typed space (#386). It is a `type="search"` free text field (needed; filters use NativeSelect, ok).
 
 ## LoadingRegion
 
@@ -1593,14 +1593,14 @@ The message names the shared icon to import instead.
 ## BrushChart
 
 - Source: `src/components/chart/brush-chart.tsx` (helper `brushTotals` in chart-data.ts)
-- Use: narrow a bar chart to a period so a list and totals below it follow. The app owns `range` (`{ start, end }` bar positions, both included, or `null` for all) and `onRangeChange`, and filters its own list. Every bar is a `button` with `aria-pressed`: drag across bars, click one, Shift+click to extend, or focus a bar and press Shift with an arrow to extend (a bare arrow moves focus; Escape or the Clear button ends the brush). A status line (`role="status"`) writes the period out ("Mon to Wed: 3 bars, total 60"), so the selection does not depend on colour or on the drag. `showTotal={false}` leaves the sum out ("Mon to Wed: 3 bars") for values that cannot be added; `variant="line"` draws a line through one dot per position (status says "points") and brushes the same way.
+- Use: narrow a bar chart to a period so a list and totals below it follow. The app owns `range` (`{ start, end }` bar positions, both included, or `null` for all) and `onRangeChange`, and filters its own list. Every bar is a `button` with `aria-pressed`: drag across bars, click one, Shift+click to extend, or focus a bar and press Shift with an arrow to extend (a bare arrow moves focus; Escape or the Clear button ends the brush). On a touch screen a swipe scrolls the page; a tap, or Enter on a focused bar, picks one and the next tap extends to it (#356). A status line (`role="status"`) writes the period out ("Mon to Wed: 3 bars, total 60"), so the selection does not depend on colour or on the drag. `showTotal={false}` leaves the sum out ("Mon to Wed: 3 bars") for values that cannot be added; `variant="line"` draws a line through one dot per position (status says "points") and brushes the same way.
 - Size: plot `h-48` (192px); bars share the width, `min-w-6` (24px), and each button spans the plot height; Clear is a Button `outline`
 - Padding / gap: bars `gap-1`; figure `gap-2`; status row `min-h-10`
 - Radius / border: bars `rounded-t-sm` inside `rounded-sm` buttons; baseline `border-b border-border`
 - Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow; status `text-body-sm tabular-nums`
 - Icon size: none
 - States: selected bars (or line columns) sit on `bg-accent`; line dots `size-2.5` (10px) `bg-primary` on a 2px `stroke-primary` line; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
-- Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters.
+- Differs from the spec: none. The bars are narrower than 40px on a phone with many bars; use fewer bars (weeks, not days) when touch accuracy matters. A pen drags across bars only where the browser does not take it for scrolling (#356).
 
 ## DonutChart
 
@@ -2038,7 +2038,7 @@ The message names the shared icon to import instead.
 - Radius / border: none
 - Text: status `text-caption text-muted-foreground`; the Refresh button `text-body-sm`
 - Icon size: 16px; spins only with `motion-safe` while refreshing
-- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch and pen only; the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
+- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch only, from the top of the nearest scroll area or the page; a downward pull is kept from the browser, an upward or sideways drag is not (#353); the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
 - Differs from the spec: none.
 
 ## SessionTimeoutWarning

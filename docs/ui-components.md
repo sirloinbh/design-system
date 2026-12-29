@@ -289,7 +289,7 @@ Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/botto
 | A bottom sheet only, any width      | `Drawer` (`ui/drawer`)              | The draggable bottom panel the panel is built on                                                                         |
 | A side panel only (menus)           | `Sheet` (`ui/sheet`)                | Slides from any edge                                                                                                     |
 
-- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside.
+- `AdaptivePanel` takes `title` (names it), `description`, `children`, `footer`, `trigger`, `open` and `onOpenChange`. Both layouts close with Escape or the close button and keep focus inside. The layout is chosen when the panel opens and stays until it closes, so turning a phone sideways keeps a half-filled form (#362).
 - Pick it for content people read or edit at length; pick `ResponsiveModal` for decisions.
 
 ## Toasts
@@ -530,9 +530,9 @@ Atlas patterns: [sortable-list](https://ui-pattern-atlas.pages.dev/patterns/sort
 | Put one list in order                      | `SortableList` (`sortable/`) | Exercises in a workout, routine steps, a priority list |
 | Move cards between columns and within them | `KanbanBoard` (`sortable/`)  | Status columns such as To do, Doing and Done           |
 
-- **Controlled.** Both take the items (or the columns) and call `onChange` with the new arrangement: on each key move and when a drag is dropped. They keep no copy of the data. `getLabel` names an item for the grip button and the announcements.
+- **Controlled.** Both take the items (or the columns) and call `onChange` once with the new arrangement, when an item is dropped by pointer or by key. Moves before the drop are a draft inside the component, so an app can save on each `onChange` (#390). `getLabel` names an item for the grip button and the announcements.
 - **Drag by the grip only.** The grip button (44px, 48px on touch) starts a drag, so the card's own links and buttons keep working and a page still scrolls by touch. No drag library is used.
-- **Keyboard.** On the grip: Space or Enter picks the item up, Up and Down move it, Left and Right move a card to the next column (board), Space or Enter drops it, Escape puts it back, and tabbing away drops it. Each step is announced in a polite live region ("Moved Squat, position 2 of 4"), and the grip keeps focus when a card changes column.
+- **Keyboard.** On the grip: Space or Enter picks the item up, Up and Down move it, Left and Right move a card to the next column (board), Space or Enter drops it, Escape puts it back without a change, and tabbing or clicking away drops it. Each step is announced in a polite live region ("Moved Squat, position 2 of 4"), and the grip keeps focus when a card changes column.
 - **Not for** long lists that need paging or a table's rows (use the data table), and not when the order is computed (sort by a field instead).
 - Save the order in the app: the components only report it.
 
