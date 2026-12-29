@@ -1,7 +1,16 @@
 import { useState } from 'react';
 
-import { type CaptureResult, confirmCapture, proposeCapture, type Proposed } from './ai-capture';
+import {
+  type CaptureProposal,
+  type CaptureResult,
+  confirmCapture,
+  proposeCapture,
+  type Proposed,
+} from './ai-capture';
 import { errorText } from './use-notice';
+
+/** A result with the proposal it came from, so a failed one can still show its values. */
+type Recorded = CaptureResult & { proposal: CaptureProposal | undefined };
 
 /**
  * The state of quick capture: the sentence, the proposals, and what a confirm did. AiShell holds it, as it holds
@@ -12,7 +21,9 @@ export function useCapture(origin: string) {
   const [text, setText] = useState('');
   const [proposed, setProposed] = useState<Proposed | undefined>(undefined);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
-  const [results, setResults] = useState<CaptureResult[] | undefined>(undefined);
+  // The sentence the proposals came from: the input is cleared only while it still holds it.
+  const [submitted, setSubmitted] = useState('');
+  const [results, setResults] = useState<Recorded[] | undefined>(undefined);
   const [message, setMessage] = useState<{ kind: 'status' | 'error'; text: string } | undefined>(
     undefined,
   );
@@ -37,7 +48,10 @@ export function useCapture(origin: string) {
           kind: 'status',
           text: answer.note || 'Nothing to record from that sentence.',
         });
-      else setProposed(answer);
+      else {
+        setSubmitted(sentence);
+        setProposed(answer);
+      }
     } catch (cause) {
       setMessage({ kind: 'error', text: errorText(cause) });
     } finally {
@@ -53,14 +67,21 @@ export function useCapture(origin: string) {
     setMessage(undefined);
     try {
       const answer = await confirmCapture(origin, proposed.captureId, approve);
-      setResults(answer.results);
+      const allOk = answer.results.every((r) => r.ok);
+      setResults(
+        answer.results.map((result) => ({
+          ...result,
+          proposal: proposed.proposals.find((p) => p.id === result.id),
+        })),
+      );
       setProposed(undefined);
-      setText('');
+      // Text typed while the records were written is kept, and so is a sentence that was not fully recorded.
+      if (allOk) setText((current) => (current.trim() === submitted ? '' : current));
       setMessage({
         kind: 'status',
-        text: answer.results.every((r) => r.ok)
+        text: allOk
           ? 'Recorded.'
-          : 'Some records could not be created. See the list.',
+          : 'Some records could not be created. Record only the failed ones again.',
       });
     } catch (cause) {
       setMessage({ kind: 'error', text: errorText(cause) });
