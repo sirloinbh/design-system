@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { cn } from '../../lib/utils';
 import { Button } from '../ui/button';
@@ -14,7 +14,8 @@ import {
 // Chart brushing (#160): a bar chart you narrow to a period, so the list and totals below it follow. The app owns the
 // range (`range` and `onRangeChange`) and filters its own list with it; `brushTotals` gives the count and sum. Each bar
 // is a button, so every way in works: drag across bars, click one (Shift+click extends), or focus a bar and press
-// Shift with an arrow key to extend; Escape or "Clear" ends the brush. The selected period is also written out in a
+// Shift with an arrow key to extend; Escape or "Clear" ends the brush. A finger that moves scrolls the page, as anywhere
+// else, so on a touch screen a tap picks a bar and a second tap extends to it (#356). The selected period is also written out in a
 // status line, so nothing depends on colour or on seeing the drag.
 
 const ordered = (a: number, b: number): BrushRange => ({
@@ -47,9 +48,32 @@ function BrushChart({
   const captionId = useId();
   const [anchor, setAnchor] = useState<number | null>(null);
   const dragging = useRef(false);
+  const touching = useRef(false);
+  // The bar picked by a tap that the next tap extends from.
+  const tapped = useRef<number | null>(null);
+  // A drag also ends when the button is released outside the chart, or when the browser takes the pointer for scrolling.
+  useEffect(() => {
+    const end = () => {
+      dragging.current = false;
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    return () => {
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+    };
+  }, []);
   const axisMax = niceMax(data.map((p) => p.value ?? 0));
   const { count, sum } = brushTotals(data, range);
   const select = (from: number, to: number) => onRangeChange(ordered(from, to));
+  const tap = (i: number) => {
+    const from = tapped.current;
+    // Only while that bar is still the whole range: after "Clear", a drag or a change by the app a tap starts again.
+    const extend = from !== null && range?.start === from && range.end === from;
+    tapped.current = extend ? null : i;
+    if (!extend) setAnchor(i);
+    select(extend ? from : i, i);
+  };
   const unit = variant === 'line' ? 'point' : 'bar';
   const noun = `${unit}${count === 1 ? '' : 's'}`;
   const totalText = showTotal ? `, total ${format(sum)}` : '';
@@ -84,9 +108,6 @@ function BrushChart({
       data-slot="brush-chart"
       aria-labelledby={captionId}
       className={cn('flex flex-col gap-2', className)}
-      onPointerUp={() => {
-        dragging.current = false;
-      }}
     >
       <figcaption id={captionId} className="text-body-sm font-medium">
         {title}
@@ -125,19 +146,27 @@ function BrushChart({
               aria-label={`${point.label}: ${point.value === null ? 'no value' : format(point.value)}`}
               data-index={i}
               className={cn(
-                'group relative flex h-full min-w-6 flex-1 touch-none items-end rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                'group relative flex h-full min-w-6 flex-1 touch-pan-x touch-pan-y items-end rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                 inside && 'bg-accent',
               )}
               onPointerDown={(event) => {
+                touching.current = event.pointerType === 'touch';
+                if (touching.current) return;
                 dragging.current = true;
-                // A touch pointer is captured by its first bar; release it so the drag can enter the others.
+                // A pen is captured by its first bar; release it so the drag can enter the others.
                 event.currentTarget.releasePointerCapture?.(event.pointerId);
                 const from = event.shiftKey && anchor !== null ? anchor : i;
                 if (!event.shiftKey || anchor === null) setAnchor(i);
                 select(from, i);
               }}
-              onPointerEnter={() => {
+              onPointerEnter={(event) => {
+                if (event.buttons === 0) dragging.current = false;
                 if (dragging.current && anchor !== null) select(anchor, i);
+              }}
+              onClick={(event) => {
+                // A mouse or pen has picked the bar on pointerdown. A tap, Enter, Space or a screen reader has not (`detail` is 0
+                // without a pointer), and a finger that scrolled sends no click.
+                if (touching.current || event.detail === 0) tap(i);
               }}
               onKeyDown={(event) => {
                 if (event.key === 'Escape') {
