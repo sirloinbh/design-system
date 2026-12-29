@@ -127,15 +127,25 @@ export function useAiChat(origin: string, context: ChatContext) {
         setError('This conversation has no ID yet. Start a new conversation and try again.');
         return;
       }
-      const patch = (status: ToolCallStatus) =>
+      setError(null);
+      setConsentUrl(undefined);
+      const patch = (from: ToolCallStatus, to: ToolCallStatus) =>
         setMessages((all) =>
-          all.map((m) => ({ ...m, calls: m.calls.map((c) => (c.id === callId ? { ...c, status } : c)) })),
+          all.map((m) => ({
+            ...m,
+            calls: m.calls.map((c) => (c.id === callId && c.status === from ? { ...c, status: to } : c)),
+          })),
         );
-      patch(approve ? 'running' : 'refused');
+      const answered = approve ? 'running' : 'refused';
+      patch('waiting', answered);
       try {
         await confirmToolCall({ origin, conversationId: id, callId, approve });
       } catch (caught) {
-        patch('failed');
+        // Only a refusal by the service is final. After a lost connection the answer may not have arrived, so the buttons
+        // come back; the service takes one answer per call, so a second one cannot run the change twice (#381).
+        // A result that came through the stream meanwhile stays.
+        const status = caught instanceof ChatError ? caught.status : undefined;
+        patch(answered, status !== undefined && status >= 400 && status < 500 ? 'failed' : 'waiting');
         fail(caught);
       }
     },
