@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'vitest';
 import { fileURLToPath } from 'node:url';
+import { contrastRatio, textPairs } from '../../showcase/foundations/contrast.ts';
 import { renderTokens } from '../build-token-docs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -51,22 +52,17 @@ test('light and dark both cover every shadcn/ui token with the same names and no
   assert.deepEqual(names(tokens.color.dark), names(tokens.color.light));
 });
 
-// WCAG contrast for achromatic oklch colors: with no chroma, linear sRGB = L^3 for all channels.
-const luminance = (value) => {
-  const m = /^oklch\(([\d.]+) 0 0\)$/.exec(value);
-  if (!m) throw new Error(`not an achromatic oklch color: ${value}`);
-  return Number(m[1]) ** 3;
-};
-const contrast = (a, b) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-
-test('text and background pairs meet WCAG AA in both modes', () => {
+test('every text and background pair meets WCAG AA in both modes (#377)', () => {
   for (const mode of ['light', 'dark']) {
     const c = Object.fromEntries(tokens.color[mode].map((x) => [x.name, x.value]));
-    for (const [fg, bg, min] of [['foreground', 'background', 7], ['muted-foreground', 'background', 4.5], ['primary-foreground', 'primary', 4.5], ['card-foreground', 'card', 7], ['sidebar-foreground', 'sidebar', 7], ['secondary-foreground', 'secondary', 4.5]]) {
-      assert.ok(contrast(c[fg], c[bg]) >= min, `${mode} ${fg} on ${bg}: ${contrast(c[fg], c[bg]).toFixed(2)} < ${min}`);
+    const pairs = [{ text: 'foreground', on: 'background' }, ...textPairs(Object.keys(c))];
+    for (const name of ['destructive', 'success', 'warning', 'accent', 'popover', 'muted', 'sidebar-accent']) {
+      assert.ok(pairs.some((p) => p.text === `${name}-foreground` && p.on === name), `${mode}: ${name} is checked`);
+    }
+    for (const { text, on } of pairs) {
+      const min = ['foreground', 'card-foreground', 'sidebar-foreground'].includes(text) ? 7 : 4.5;
+      const ratio = contrastRatio(c[text], c[on]);
+      assert.ok(ratio !== null && ratio >= min, `${mode} ${text} on ${on}: ${ratio?.toFixed(2)} < ${min}`);
     }
   }
 });
