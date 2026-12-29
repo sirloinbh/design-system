@@ -1,6 +1,8 @@
 // The top bar with every control an app can have fits a phone (#389): no sideways scroll, and no control cut off.
 import { expect, test } from '@playwright/test';
 
+import { pageReady } from './story-ready';
+
 for (const width of [320, 360, 375]) {
   for (const navigation of ['sidebar', 'adaptive', 'bottom-tabs']) {
     test(`the full top bar fits a ${width}px touch screen with ${navigation} navigation (#389)`, async ({
@@ -16,7 +18,7 @@ for (const width of [320, 360, 375]) {
         `/iframe.html?id=layout-appshell--full-top-bar&viewMode=story&args=navigation:${navigation}`,
       );
       await page.waitForSelector('body.sb-show-main');
-      await page.waitForLoadState('networkidle');
+      await pageReady(page, { id: 'layout-appshell--full-top-bar', type: 'story' });
       const header = page.getByRole('banner');
       await expect(header.getByRole('button', { name: 'Account menu for Sam Lee' })).toBeVisible();
       await expect(header.getByRole('button', { name: 'AI assistant' })).toBeVisible();

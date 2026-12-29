@@ -2,12 +2,14 @@
 // never show what the browser does with a drag: it scrolls the page and cancels the pointer (#353).
 import { expect, type Page, test } from '@playwright/test';
 
+import { pageReady } from './story-ready';
+
 test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
 
 async function openStory(page: Page, id: string) {
   await page.goto(`/iframe.html?id=${id}&viewMode=story`);
   await page.waitForSelector('body.sb-show-main');
-  await page.waitForLoadState('networkidle');
+  await pageReady(page, { id, type: 'story' });
 }
 
 /** Room above and below the story, so the page itself scrolls as it does in an app. */
@@ -34,6 +36,25 @@ async function drag(page: Page, from: { x: number; y: number }, to: { x: number;
   }
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await client.detach();
+}
+
+/** Resolves when neither the page nor an element in it has scrolled for 200 ms. */
+async function scrollingStopped(page: Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const stopped = () => {
+          document.removeEventListener('scroll', onScroll, true);
+          resolve();
+        };
+        let timer = setTimeout(stopped, 200);
+        const onScroll = () => {
+          clearTimeout(timer);
+          timer = setTimeout(stopped, 200);
+        };
+        document.addEventListener('scroll', onScroll, true);
+      }),
+  );
 }
 
 /** Every state PullToRefresh goes through from now on; `refreshing` appears only when `onRefresh` runs. */
@@ -95,6 +116,8 @@ test('a swipe on a BrushChart scrolls the page or the chart and picks nothing; t
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(30);
   await expect(status).toHaveText('All 30 points');
 
+  // The page glides on after a swipe, and a tap during that only stops it.
+  await scrollingStopped(page);
   await page.getByRole('button', { name: /^11\/12:/ }).tap();
   await page.getByRole('button', { name: /^11\/15:/ }).tap();
   await expect(status).toHaveText('11/12 to 11/15: 4 points');
