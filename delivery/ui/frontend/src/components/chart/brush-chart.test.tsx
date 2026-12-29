@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { expect, test, vi } from 'vitest';
 
@@ -45,8 +46,8 @@ test('dragging across bars narrows the range, and Clear ends it', () => {
   const onRange = vi.fn();
   render(<Linked onRange={onRange} />);
   fireEvent.pointerDown(screen.getByRole('button', { name: 'Mon: 10' }));
-  fireEvent.pointerEnter(screen.getByRole('button', { name: 'Tue: 20' }));
-  fireEvent.pointerEnter(screen.getByRole('button', { name: 'Wed: 30' }));
+  fireEvent.pointerEnter(screen.getByRole('button', { name: 'Tue: 20' }), { buttons: 1 });
+  fireEvent.pointerEnter(screen.getByRole('button', { name: 'Wed: 30' }), { buttons: 1 });
   fireEvent.pointerUp(screen.getByRole('figure', { name: 'Spending' }));
   fireEvent.pointerEnter(screen.getByRole('button', { name: 'Thu: no value' }));
   expect(onRange).toHaveBeenLastCalledWith({ start: 0, end: 2 });
@@ -54,6 +55,70 @@ test('dragging across bars narrows the range, and Clear ends it', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
   expect(onRange).toHaveBeenLastCalledWith(null);
   expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+});
+
+const bar = (name: string) => screen.getByRole('button', { name });
+const tap = (name: string) => {
+  fireEvent.pointerDown(bar(name), { pointerType: 'touch', buttons: 1 });
+  fireEvent.pointerUp(bar(name), { pointerType: 'touch' });
+  fireEvent.click(bar(name), { detail: 1 });
+};
+
+test('a drag released outside the chart is over: moving over bars changes nothing (#356)', () => {
+  const onRange = vi.fn();
+  render(<Linked onRange={onRange} />);
+  fireEvent.pointerDown(bar('Mon: 10'), { buttons: 1 });
+  fireEvent.pointerUp(document.body);
+  fireEvent.pointerEnter(bar('Wed: 30'), { buttons: 1 });
+  expect(onRange).toHaveBeenCalledTimes(1);
+  // Released outside the window, where no pointerup arrives: no button is down when the pointer is back.
+  fireEvent.pointerDown(bar('Mon: 10'), { buttons: 1 });
+  fireEvent.pointerEnter(bar('Wed: 30'), { buttons: 0 });
+  expect(onRange).toHaveBeenLastCalledWith({ start: 0, end: 0 });
+});
+
+test('a mouse click picks once, on pointerdown, and does not start a tap range (#356)', () => {
+  const onRange = vi.fn();
+  render(<Linked onRange={onRange} />);
+  for (const name of ['Mon: 10', 'Wed: 30']) {
+    fireEvent.pointerDown(bar(name), { pointerType: 'mouse', buttons: 1 });
+    fireEvent.pointerUp(bar(name), { pointerType: 'mouse' });
+    fireEvent.click(bar(name), { detail: 1 });
+  }
+  expect(onRange.mock.calls).toEqual([[{ start: 0, end: 0 }], [{ start: 2, end: 2 }]]);
+});
+
+test('a tap picks a bar, a second tap extends to it, and a third starts again (#356)', () => {
+  render(<Linked />);
+  tap('Wed: 30');
+  expect(screen.getByRole('status')).toHaveTextContent('Wed to Wed: 1 bar');
+  tap('Mon: 10');
+  expect(screen.getByRole('status')).toHaveTextContent('Mon to Wed: 3 bars');
+  tap('Tue: 20');
+  expect(screen.getByRole('status')).toHaveTextContent('Tue to Tue: 1 bar');
+  fireEvent.click(bar('Clear'));
+  tap('Wed: 30');
+  expect(screen.getByRole('status')).toHaveTextContent('Wed to Wed: 1 bar');
+});
+
+test('a touch swipe over the bars picks nothing and leaves scrolling to the browser (#356)', () => {
+  const onRange = vi.fn();
+  render(<Linked onRange={onRange} />);
+  fireEvent.pointerDown(bar('Mon: 10'), { pointerType: 'touch', buttons: 1 });
+  fireEvent.pointerEnter(bar('Tue: 20'), { pointerType: 'touch', buttons: 1 });
+  fireEvent.pointerCancel(bar('Tue: 20'), { pointerType: 'touch' });
+  expect(onRange).not.toHaveBeenCalled();
+  expect(bar('Mon: 10')).not.toHaveClass('touch-none');
+});
+
+test('Enter picks the focused bar and, on another bar, extends to it (#356)', async () => {
+  const user = userEvent.setup();
+  render(<Linked />);
+  act(() => bar('Mon: 10').focus());
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('status')).toHaveTextContent('Mon to Mon: 1 bar');
+  await user.keyboard('{ArrowRight}{ArrowRight}{Enter}');
+  expect(screen.getByRole('status')).toHaveTextContent('Mon to Wed: 3 bars');
 });
 
 test('the keyboard extends with Shift and an arrow, moves focus with a bare arrow, and Escape clears', () => {
