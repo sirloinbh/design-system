@@ -49,6 +49,11 @@ function CapturePanel({ capture }: { capture: ReturnType<typeof useCapture> }) {
           {message.text}
         </p>
       ) : null}
+      {message?.consentUrl ? (
+        <Button asChild size="sm" variant="outline" className="self-start">
+          <a href={message?.consentUrl}>Open the consent page</a>
+        </Button>
+      ) : null}
       {proposed ? (
         <section aria-label="Records to create" className="flex flex-col gap-3">
           <p className="text-body-sm text-muted-foreground">

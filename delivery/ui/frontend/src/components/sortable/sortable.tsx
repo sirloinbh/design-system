@@ -18,7 +18,36 @@ import {
 // inside a list or column, Left and Right to the next column), Space or Enter drops it, Escape puts it back. Every step is
 // announced politely. Both components are controlled: they call `onChange` with the new arrangement once, when the item is dropped by
 // pointer or by key. Until then the move is only a draft here, so an app can save each `onChange` (#390).
-const HELP = 'Press Space to pick up, the arrow keys to move, Space to drop, Escape to cancel.';
+/** One announced step of a move. `column` is set on a board. */
+type SortStep = {
+  step: 'picked' | 'moved' | 'dropped' | 'cancelled';
+  item: string;
+  position: number;
+  count: number;
+  column?: string | undefined;
+};
+/** Every text of the two components, for an app in another language. A text left out stays English. */
+type SortLabels = {
+  /** How to use the grip, read with its name. */
+  help?: string | undefined;
+  /** The name of an item's grip. */
+  grip?: ((item: string) => string) | undefined;
+  /** What is announced at each step of a move. */
+  announce?: ((step: SortStep) => string) | undefined;
+};
+
+const VERBS = {
+  picked: 'Picked up',
+  moved: 'Moved',
+  dropped: 'Dropped',
+  cancelled: 'Cancelled, back to',
+};
+const LABELS = {
+  help: 'Press Space to pick up, the arrow keys to move, Space to drop, Escape to cancel.',
+  grip: (item: string) => `Reorder ${item}`,
+  announce: ({ step, item, position, count, column }: SortStep) =>
+    `${VERBS[step]} ${item}, position ${position} of ${count}${column ? ` in ${column}` : ''}.`,
+};
 
 /** The shared behavior; the two public components differ only in layout. */
 function useBoard<T>({
@@ -27,12 +56,14 @@ function useBoard<T>({
   getLabel,
   onChange,
   horizontal,
+  labels,
 }: {
   columns: Column<T>[];
   getId: (item: T) => string;
   getLabel: (item: T) => string;
   onChange: (next: Column<T>[]) => void;
   horizontal: boolean;
+  labels: SortLabels | undefined;
 }) {
   const root = React.useRef<HTMLDivElement>(null);
   const [grabbed, setGrabbed] = React.useState<string | null>(null);
@@ -58,14 +89,20 @@ function useBoard<T>({
     if (grip && document.activeElement !== grip) grip.focus();
   });
 
-  const say = (id: string, arranged: Column<T>[], verb: string) => {
+  const say = (id: string, arranged: Column<T>[], step: SortStep['step']) => {
     const place = findItem(arranged, id, getId);
     const item = place ? arranged[place.column]?.items[place.index] : undefined;
     const column = place ? arranged[place.column] : undefined;
     if (!place || !item || !column) return;
-    const where = `position ${place.index + 1} of ${column.items.length}`;
-    const inColumn = arranged.length > 1 ? ` in ${column.title}` : '';
-    setMessage(`${verb} ${getLabel(item)}, ${where}${inColumn}.`);
+    setMessage(
+      (labels?.announce ?? LABELS.announce)({
+        step,
+        item: getLabel(item),
+        position: place.index + 1,
+        count: column.items.length,
+        column: arranged.length > 1 ? column.title : undefined,
+      }),
+    );
   };
 
   /** Ends a move. With `commit` a changed arrangement goes to `onChange`; it is returned when it was sent. */
@@ -79,7 +116,7 @@ function useBoard<T>({
     return result;
   };
 
-  const drop = (id: string) => say(id, settle(true) ?? latest.current.columns, 'Dropped');
+  const drop = (id: string) => say(id, settle(true) ?? latest.current.columns, 'dropped');
 
   const target = (id: string, x: number, y: number): Place | null => {
     const el = root.current;
@@ -116,7 +153,7 @@ function useBoard<T>({
           event.preventDefault();
           if (!picked) {
             setGrabbed(id);
-            say(id, columns, 'Picked up');
+            say(id, columns, 'picked');
           } else {
             focusId.current = id;
             drop(id);
@@ -125,7 +162,7 @@ function useBoard<T>({
           event.preventDefault();
           focusId.current = id;
           settle(false);
-          say(id, columns, 'Cancelled, back to');
+          say(id, columns, 'cancelled');
         } else if (picked && key.startsWith('Arrow')) {
           const current = draftRef.current ?? columns;
           const place = findItem(current, id, getId);
@@ -147,7 +184,7 @@ function useBoard<T>({
           draftRef.current = next;
           focusId.current = id;
           setDraft(next);
-          say(id, next, 'Moved');
+          say(id, next, 'moved');
         }
       },
       onBlur: (event: React.FocusEvent) => {
@@ -179,7 +216,7 @@ function useBoard<T>({
           window.removeEventListener('pointercancel', cancel);
           window.removeEventListener('keydown', escape, { capture: true });
           const result = settle(commit);
-          if (result) say(id, result, 'Dropped');
+          if (result) say(id, result, 'dropped');
         };
         const up = () => finish(true);
         const cancel = () => finish(false);
@@ -190,7 +227,7 @@ function useBoard<T>({
           e.stopPropagation();
           focusId.current = id;
           finish(false);
-          say(id, latest.current.columns, 'Cancelled, back to');
+          say(id, latest.current.columns, 'cancelled');
         };
         window.addEventListener('pointermove', move);
         window.addEventListener('pointerup', up);
@@ -208,7 +245,7 @@ function Grip({ label, className, ...props }: React.ComponentProps<'button'> & {
     <button
       type="button"
       data-slot="drag-handle"
-      aria-label={`Reorder ${label}`}
+      aria-label={label}
       className={cn(
         'inline-flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none select-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:cursor-grabbing aria-pressed:bg-accent aria-pressed:text-accent-foreground pointer-coarse:size-12',
         className,
@@ -220,11 +257,19 @@ function Grip({ label, className, ...props }: React.ComponentProps<'button'> & {
   );
 }
 
-function Status({ id, message }: { id: string; message: string }) {
+function Status({
+  id,
+  message,
+  help = LABELS.help,
+}: {
+  id: string;
+  message: string;
+  help: string | undefined;
+}) {
   return (
     <>
       <p id={id} className="sr-only">
-        {HELP}
+        {help}
       </p>
       <div role="status" aria-live="polite" className="sr-only">
         {message}
@@ -241,6 +286,7 @@ function SortableList<T>({
   renderItem,
   onChange,
   label,
+  labels,
   className,
 }: {
   items: T[];
@@ -251,6 +297,7 @@ function SortableList<T>({
   onChange: (items: T[]) => void;
   /** Names the list for screen readers. */
   label: string;
+  labels?: SortLabels | undefined;
   className?: string | undefined;
 }) {
   const board = useBoard<T>({
@@ -259,11 +306,12 @@ function SortableList<T>({
     getLabel,
     onChange: (next) => onChange(next[0]?.items ?? []),
     horizontal: false,
+    labels,
   });
   const list = board.shown[0]?.items ?? [];
   return (
     <div ref={board.root} data-slot="sortable-list" className={className}>
-      <Status id={board.helpId} message={board.message} />
+      <Status id={board.helpId} message={board.message} help={labels?.help} />
       <ul aria-label={label} data-column="list" className="m-0 grid list-none gap-2 p-0">
         {list.map((item) => {
           const id = getId(item);
@@ -278,7 +326,7 @@ function SortableList<T>({
                 board.grabbed === id && 'border-ring shadow-md',
               )}
             >
-              <Grip label={getLabel(item)} {...p} />
+              <Grip label={(labels?.grip ?? LABELS.grip)(getLabel(item))} {...p} />
               <div className="min-w-0 flex-1 text-body-sm">{renderItem(item)}</div>
             </li>
           );
@@ -296,6 +344,7 @@ function KanbanBoard<T>({
   renderCard,
   onChange,
   emptyText = 'Nothing here',
+  labels,
   className,
 }: {
   columns: Column<T>[];
@@ -306,16 +355,17 @@ function KanbanBoard<T>({
   onChange: (columns: Column<T>[]) => void;
   /** Shown in an empty column. */
   emptyText?: string | undefined;
+  labels?: SortLabels | undefined;
   className?: string | undefined;
 }) {
-  const board = useBoard<T>({ columns, getId, getLabel, onChange, horizontal: true });
+  const board = useBoard<T>({ columns, getId, getLabel, onChange, horizontal: true, labels });
   return (
     <div
       ref={board.root}
       data-slot="kanban-board"
       className={cn('grid gap-3 md:auto-cols-fr md:grid-flow-col', className)}
     >
-      <Status id={board.helpId} message={board.message} />
+      <Status id={board.helpId} message={board.message} help={labels?.help} />
       {board.shown.map((column) => (
         <section
           key={column.id}
@@ -346,7 +396,7 @@ function KanbanBoard<T>({
                     board.grabbed === id && 'border-ring shadow-md',
                   )}
                 >
-                  <Grip label={getLabel(item)} {...p} />
+                  <Grip label={(labels?.grip ?? LABELS.grip)(getLabel(item))} {...p} />
                   <div className="min-w-0 flex-1 py-2 text-body-sm">{renderCard(item)}</div>
                 </li>
               );
@@ -359,4 +409,4 @@ function KanbanBoard<T>({
 }
 
 export { KanbanBoard, SortableList };
-export type { Column };
+export type { Column, SortLabels, SortStep };
