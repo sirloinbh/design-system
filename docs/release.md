@@ -9,9 +9,9 @@ A release is how a change here reaches every app (ADR-0031, delivery model A). T
 
 ## Choosing the version
 
-Each change record (`docs/changes/<issue>-<slug>.md`) may carry one line `Release: major`, `minor`, `patch` or `none`; a record without it counts as `patch`. The bump levels are the ADR-0031 table (major = an app edit is needed, minor = backward-compatible addition, patch = fix).
+Each change record (`docs/changes/<issue>-<slug>.md`) may carry one line `Release: major`, `minor`, `patch` or `none`; a record without it counts as `patch`. The bump levels are the ADR-0031 table (major = an app edit is needed, minor = backward-compatible addition, patch = fix). Use `none` only for a change that touches no file in `delivery/`, such as docs, tests of the scripts or CI.
 
-`node scripts/release-plan.mjs` reads the records added since the last `v*` tag and prints the highest bump, the next version (`1.0.0` for the first release) and a CHANGELOG draft.
+`node scripts/release-plan.mjs` reads the records added since the last `v*` tag and prints the highest bump, the next version (`1.0.0` for the first release) and a CHANGELOG draft. When `delivery/` changed since that tag, it plans at least a patch and names the records if all of them say `none` (#350).
 
 ## Token package version
 
