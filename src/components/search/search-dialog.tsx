@@ -233,7 +233,7 @@ function SearchDialog({
         <DialogDescription className="sr-only">
           Search the menus, pages and content of this app
         </DialogDescription>
-        <div className="flex items-center gap-2 rounded-md border bg-background px-3 focus-within:ring-[3px] focus-within:ring-ring">
+        <div className="flex items-center gap-2 rounded-md border border-input bg-background px-3 focus-within:ring-[3px] focus-within:ring-ring">
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <input
             ref={input}
