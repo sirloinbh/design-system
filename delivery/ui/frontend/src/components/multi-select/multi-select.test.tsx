@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 
 import { MultiSelect } from './multi-select';
 
@@ -79,4 +79,21 @@ test('text that matches nothing shows the empty message in a status region', () 
   render(<Harness />);
   fireEvent.change(field(), { target: { value: 'zzz' } });
   expect(screen.getByText('No matches')).toHaveAttribute('role', 'status');
+});
+
+test('the arrow keys keep the highlighted option in view, the pointer does not scroll (#372)', () => {
+  // jsdom has no scrollIntoView (#372).
+  const scroll = vi.fn<(this: Element, options: unknown) => void>();
+  Element.prototype.scrollIntoView = scroll;
+  render(<Harness />);
+  fireEvent.click(field());
+  for (const option of screen.getAllByRole('option')) {
+    fireEvent.mouseEnter(option);
+    fireEvent.mouseMove(option);
+  }
+  expect(scroll).not.toHaveBeenCalled();
+  fireEvent.keyDown(field(), { key: 'ArrowDown' });
+  expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+  const active = field().getAttribute('aria-activedescendant');
+  expect(scroll.mock.contexts[0]?.id).toBe(active);
 });

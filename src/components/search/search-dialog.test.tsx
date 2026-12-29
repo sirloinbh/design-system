@@ -391,3 +391,21 @@ test('with useUnsavedChanges, staying returns focus to the edited field and leav
   fireEvent.click(await screen.findByRole('button', { name: 'Discard' }));
   await waitFor(() => expect(screen.getByTestId('where').textContent).toBe('/journal'));
 });
+
+test('the arrow keys keep the highlighted option in view, the pointer does not scroll (#372)', () => {
+  // jsdom has no scrollIntoView (#372).
+  const scroll = vi.fn<(this: Element, options: unknown) => void>();
+  Element.prototype.scrollIntoView = scroll;
+  renderShell();
+  openSearch();
+  fireEvent.change(searchBox(), { target: { value: 'o' } });
+  for (const option of screen.getAllByRole('option')) {
+    fireEvent.mouseEnter(option);
+    fireEvent.mouseMove(option);
+  }
+  expect(scroll).not.toHaveBeenCalled();
+  fireEvent.keyDown(searchBox(), { key: 'ArrowDown' });
+  expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+  const active = searchBox().getAttribute('aria-activedescendant');
+  expect(scroll.mock.contexts[0]?.id).toBe(active);
+});

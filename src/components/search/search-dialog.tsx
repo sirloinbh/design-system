@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 
 import { plural } from '../../lib/format';
 import { SearchIcon } from '../../lib/icons';
+import { useScrollActiveOption } from '../../lib/use-scroll-active-option';
 import { cn } from '../../lib/utils';
 import { safeWebUrl } from '../external-link/web-link';
 import { LoadFailed, LoadingRegion } from '../load-state/load-state';
@@ -155,6 +156,8 @@ function SearchDialog({
   useEffect(() => setActive(0), [results.length, trimmed]);
 
   const optionId = (index: number) => `${listId}-option-${index}`;
+  const activeId = results.length > 0 ? optionId(active) : undefined;
+  const scrollToActive = useScrollActiveOption(activeId);
   const waiting =
     Boolean(searchContent) &&
     trimmed !== '' &&
@@ -191,9 +194,11 @@ function SearchDialog({
     if (results.length === 0) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
+      scrollToActive();
       setActive((i) => (i + 1) % results.length);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      scrollToActive();
       setActive((i) => (i - 1 + results.length) % results.length);
     } else if (event.key === 'Enter') {
       event.preventDefault();
@@ -235,7 +240,7 @@ function SearchDialog({
             aria-label="Search this app"
             aria-expanded={results.length > 0}
             aria-controls={listId}
-            aria-activedescendant={results.length > 0 ? optionId(active) : undefined}
+            aria-activedescendant={activeId}
             aria-autocomplete="list"
             autoComplete="off"
             value={query}
