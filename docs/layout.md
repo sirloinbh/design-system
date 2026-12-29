@@ -23,10 +23,10 @@ All 8 apps use the same screen skeleton and menu (#124). The only things that di
 
 ## Responsive rules
 
-| Width              | Layout                                                                                                                |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Width              | Layout                                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Below 768px (`md`) | The "Open menu" button on the left of the top bar opens the main menu as a left Sheet, with the other apps and the theme under it. Choosing a menu item closes it |
-| 768px and above    | The main menu is fixed as a 240px left sidebar. The body takes the remaining width up to `--content-max`              |
+| 768px and above    | The main menu is fixed as a 240px left sidebar. The body takes the remaining width up to `--content-max`                                                          |
 
 - **No bottom tabs.** The number of menu items differs per app, so they cannot be unified into bottom tabs (usually 3–5), while the Sheet menu works the same way regardless of the count. Frequently used actions are placed as buttons inside the page.
 - **Notch safe area:** The top bar is offset by `env(safe-area-inset-top)`, the left and right by `safe-area-inset-left/right`, and the footer and Sheet/Drawer by `safe-area-inset-bottom` only. This takes effect only when `viewport-fit=cover` is in `index.html`.
