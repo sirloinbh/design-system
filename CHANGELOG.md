@@ -10,7 +10,7 @@ App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app ca
 - **Needs `@sirloinbh/design-tokens` 1.2.0.** Publish and pin it before, or together with, this release. With 1.1.1 the text on destructive buttons and badges has the wrong color (#351); earlier kit releases have the same gap.
 - **New and optional:** `guardNavigation` lets an app ask before a search result leaves the page, for example with unsaved changes.
 - **Behaves differently without code:** a touch now scrolls a `BrushChart`, and a period is picked with two taps. `Sortable` and `KanbanBoard` call `onChange` once when a keyboard move is dropped, not on every arrow key. `SearchDialog` opens only http, https and in-app addresses.
-- **Fixed:** `PullToRefresh` on real touch screens, pasted decimals in `MaskedInput`, focus after an `InlineEdit` save, spaces in the list search, content lost by `AdaptivePanel` and Quick capture, and charts with many points on a phone.
+- **Fixed:** `PullToRefresh` on real touch screens, pasted decimals in `MaskedInput`, focus after an `InlineEdit` save, spaces in the list search, content lost by `AdaptivePanel` and Quick capture, Quick capture input that was cleared when a record failed, and charts with many points on a phone.
 
 - The release checks run apart from the App key (#348) (none; docs/changes/348-release-jobs.md)
 - The package checks run without the write token (#349) (none; docs/changes/349-publish-jobs.md)
@@ -29,6 +29,7 @@ App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app ca
 - design-tokens 1.2.0, and its content cannot change under a version (#351) (none; docs/changes/351-design-tokens-1-2-0.md)
 - One accessibility scan at a time in the showcase test (#401) (patch; docs/changes/401-showcase-axe-collision.md)
 - An app can guard the navigation of a search result (#404) (minor; docs/changes/404-guard-search-navigation.md)
+- Quick capture keeps what was not recorded (project-standards#1870) (patch; docs/changes/1870-capture-failed-input.md)
 - #418 Release 1.12.0 (none; docs/changes/418-release-1-12-0.md)
 
 ## 1.11.1
