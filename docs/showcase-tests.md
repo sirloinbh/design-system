@@ -3,8 +3,8 @@
 CI runs browser checks over the built Storybook (`.github/workflows/showcase-tests.yml`, job `showcase`). For every story and docs page, in light and dark at 360px and 1280px, it checks:
 
 - **Accessibility**: an axe scan of the page; no serious or critical issue.
-- **Text size**: no visible text under 12px (the floor in `AGENTS.project.md`).
-- **English only**: no Hangul in the rendered text, except a line that contains `korean-ok`.
+- **Text size**: no visible text under 12px (the floor in `AGENTS.project.md`). This and the next check read the whole page, so they also see dialogs, menus and toasts, which open outside the story, and docs pages (#383). A page without any text fails, unless `NO_TEXT` in `showcase/tests/stories.pw.ts` lists it.
+- **English only**: no Hangul in the rendered text, except a paragraph, list item, table cell, heading or code block that contains `korean-ok`.
 - **Screenshot** (stories only, not docs pages: a docs page is markdown and editing it would change its baseline in every parallel pull request, #226): the page matches the stored baseline in `showcase/tests/__screenshots__/`. A changed or missing baseline fails CI, so a component change shows up as a reviewed image diff in the pull request.
 
 ## Run it locally
