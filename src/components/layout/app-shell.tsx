@@ -156,6 +156,7 @@ function AppShell({
   searchHighlight,
   searchRecentKey,
   guardNavigation,
+  onError,
   navigation = 'sidebar',
   actions,
   footer,
@@ -176,6 +177,8 @@ function AppShell({
    * Pass `guard` from `useUnsavedChanges` while a form has unsaved changes (#404).
    */
   guardNavigation?: ((leave: () => void) => void) | undefined;
+  /** Called when a page throws while it renders, for example to send the error to the app's log. The error screen shows either way (#382). */
+  onError?: React.ComponentProps<typeof AppErrorBoundary>['onError'];
   /**
    * `sidebar` (default): the sidebar from md, a menu sheet below it. `adaptive`: a bottom tab bar under md (768px), a
    * navigation rail from md up to xl (1280px) and the sidebar from xl; the menu sheet is the bar's "More" tab.
@@ -324,7 +327,7 @@ function AppShell({
             className="mx-auto w-full max-w-[var(--content-max)] flex-1 px-[max(var(--page-x),env(safe-area-inset-left))] py-6 outline-none"
           >
             {/* A page that throws shows the error screen inside the frame; another page clears it (#312). */}
-            <AppErrorBoundary resetKey={pathname}>{children}</AppErrorBoundary>
+            <AppErrorBoundary resetKey={pathname} onError={onError}>{children}</AppErrorBoundary>
           </main>
           <footer
             className={cn(
