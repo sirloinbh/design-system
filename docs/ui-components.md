@@ -177,7 +177,7 @@ Say what failed in the `title` ("Entries could not be loaded", not "Error"). Lea
 
 **Pick the screen from the error (#312).** For a failed request, render `RequestErrorScreen error={error} title="Entries could not be loaded" onRetry={retry} homeHref="/"` instead of choosing by hand. `errorSituation(error)` (`error-situation.ts`) reads a `RequestError` from `lib/api`: an offline device is `OfflineState` (it retries by itself when the connection returns, through `useOnline()` in `lib/use-online.ts`), 404 `NotFoundPage`, 403 `PermissionDenied`, 401 `SessionExpired`, 5xx, timeout or an unreachable server `ServerError`, and anything else `ErrorState` with your title.
 
-**Render crashes (#312).** `AppShell` wraps the page in `AppErrorBoundary` keyed by the path, so an exception while a page renders (or a lazy page that fails to load) shows "Something went wrong" with "Reload page" inside the app frame, and the menu still works; moving to another page clears it. An app without `AppShell` wraps its routes in `AppErrorBoundary resetKey={pathname}` itself. Pass `onError` to report the error.
+**Render crashes (#312).** `AppShell` wraps the page in `AppErrorBoundary` keyed by the path, so an exception while a page renders (or a lazy page that fails to load) shows "Something went wrong" with "Reload page" inside the app frame, and the menu still works; moving to another page clears it. An app without `AppShell` wraps its routes in `AppErrorBoundary resetKey={pathname}` itself. Pass `onError={(error, info) => ...}` to either one to report the error, for example to the server log; without it a crash reaches only the browser console (#382).
 
 ## Empty screens after an action (#140)
 
@@ -415,7 +415,7 @@ Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi
 | Free-form tags the person types                  | `TagInput`         | Enter or a comma adds a tag (pasted lists too); duplicates and blanks are skipped; `maxTags` limits it; Backspace removes the last |
 | 2 to 5 options, one at a time                    | `SegmentedControl` | Always exactly one chosen                                                                                                          |
 
-- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons.
+- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons; focus then moves to the next chip, or to the field when none is left. Holding Backspace removes no chip. At `maxTags` the field is read-only and a status line says so (`limitMessage`) (#367).
 
 ## Repeating schedules
 
@@ -567,11 +567,11 @@ Atlas patterns: [suggested-prompts](https://ui-pattern-atlas.pages.dev/patterns/
 
 Atlas patterns: [tool-approval](https://ui-pattern-atlas.pages.dev/patterns/tool-approval) and [agent-steps](https://ui-pattern-atlas.pages.dev/patterns/agent-steps) (the map is [atlas-map.md](atlas-map.md)). The parts live in `ai-agent/`.
 
-| Moment                         | Component                                     | Behaviour                                                                                                                                         |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A tool wants to change data    | `ToolApproval` (`tool`, `summary`, `changes`) | Names the tool and app, lists what will change, asks Allow or Refuse; focus starts on Allow; after the answer the buttons give way to the outcome |
-| A change that cannot be undone | `ToolApproval` with `destructive`             | Red border and a destructive Allow button; set `approveLabel` to the verb ("Delete")                                                              |
-| A turn that uses several tools | `AgentSteps` (`steps`)                        | A numbered list with an icon and the state in words for each step, and a status line "2 of 4 steps done"                                          |
+| Moment                         | Component                                     | Behaviour                                                                                                                                                                                                                                    |
+| ------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A tool wants to change data    | `ToolApproval` (`tool`, `summary`, `changes`) | Names the tool and app, lists what will change, asks Allow or Refuse; focus starts on Allow, but stays in a field the person is typing in, and the request is announced instead (#373); after the answer the buttons give way to the outcome |
+| A change that cannot be undone | `ToolApproval` with `destructive`             | Red border and a destructive Allow button; focus starts on Refuse; set `approveLabel` to the verb ("Delete")                                                                                                                                 |
+| A turn that uses several tools | `AgentSteps` (`steps`)                        | A numbered list with an icon and the state in words for each step, and a status line "2 of 4 steps done"                                                                                                                                     |
 
 - Read-only tools need no approval; show them as an `AgentSteps` item. Ask only for tools that change data.
 - Escape does not answer a request: the owner decides with a button.

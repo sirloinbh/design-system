@@ -1172,7 +1172,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited from Input and TagChip
 - Text: inherited
 - Icon size: none (chips carry their own)
-- States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
+- States: field disabled when `disabled`; read-only at `maxTags`, with a status line `text-caption text-muted-foreground`; removing a chip moves focus to the next chip or the field; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
 ## WelcomeScreen
@@ -1829,7 +1829,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-lg border`; `destructive` uses `border-destructive/50`; change list `rounded-md bg-muted/40`
 - Text: title `text-body-sm font-medium`; summary and changes `text-body-sm`; outcome `text-caption`
 - Icon size: none
-- States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow; `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
+- States: `waiting` shows Allow and Refuse (Button `sm`, 40px, 48px on touch) and focuses Allow, or Refuse when `destructive`; focus stays in a text field in use and the request is announced (`role="alert"`); `approved` and `refused` replace them with a status line; `destructive` makes Allow a destructive button; Escape is not an answer; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## SearchSuggestions

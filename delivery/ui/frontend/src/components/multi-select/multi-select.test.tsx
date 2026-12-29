@@ -80,3 +80,24 @@ test('text that matches nothing shows the empty message in a status region', () 
   fireEvent.change(field(), { target: { value: 'zzz' } });
   expect(screen.getByText('No matches')).toHaveAttribute('role', 'status');
 });
+
+test('removing a chip moves focus to the next chip, then the last one, then the field (#367)', () => {
+  render(<Harness initial={['Go', 'Rust', 'React']} />);
+  const press = (name: string) => {
+    const button = screen.getByRole('button', { name });
+    button.focus();
+    fireEvent.click(button);
+  };
+  press('Remove Go');
+  expect(screen.getByRole('button', { name: 'Remove Rust' })).toHaveFocus();
+  press('Remove React');
+  expect(screen.getByRole('button', { name: 'Remove Rust' })).toHaveFocus();
+  press('Remove Rust');
+  expect(field()).toHaveFocus();
+});
+
+test('a held Backspace removes no chip (#367)', () => {
+  render(<Harness initial={['Go', 'Rust']} />);
+  fireEvent.keyDown(field(), { key: 'Backspace', repeat: true });
+  expect(out()).toBe('Go|Rust');
+});
