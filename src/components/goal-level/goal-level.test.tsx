@@ -289,6 +289,14 @@ const entryLevels = [
   { level: 2, start: '2028-01-01', end: '2029-01-01' },
 ];
 
+test('the measured day has a visible label that names the field once (#454)', () => {
+  render(
+    <LevelResultEntry metric="Total" level={1} unit="kg" onSubmit={vi.fn()} today="2026-11-20" />,
+  );
+  const date = screen.getByRole('textbox', { name: 'Measured on' });
+  expect(screen.getByText('Measured on')).toHaveAttribute('for', date.id);
+});
+
 test('the level follows the measured day until one is chosen, and a saved form starts again (#424)', async () => {
   const onSubmit = vi.fn(() => Promise.resolve());
   const previewStatus = vi.fn(() => 'met' as const);
