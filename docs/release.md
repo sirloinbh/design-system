@@ -13,6 +13,14 @@ Each change record (`docs/changes/<issue>-<slug>.md`) may carry one line `Releas
 
 `node scripts/release-plan.mjs` reads the records added since the last `v*` tag and prints the highest bump, the next version (`1.0.0` for the first release) and a CHANGELOG draft.
 
+## Token package version
+
+The kit uses tokens from `@sirloinbh/design-tokens`, which has its own version and tag. **A kit release needs at least the token version in `packages/design-tokens/package.json` at its tag** (now 1.2.0; kit 1.1.0 to 1.11.0 already used tokens that 1.1.1 does not have). The pin PR says that version. With an older package the newer classes do nothing: the text of a destructive badge was unreadable in the apps that way (#351).
+
+- When a token, a utility or a font file changes: raise the version, add the entry to `packages/design-tokens/CHANGELOG.md` and run `node scripts/package-guard.mjs --record`. `npm run check` fails when the shipped files change under a recorded version. The hashes are in `scripts/package-hashes.json`.
+- The user pushes `design-tokens/v<version>` before the `v<version>` tag of a kit release that needs it. `publish.yml` publishes the package.
+- Then raise `@sirloinbh/design-tokens` under `packages` in `versions.json` of project-standards. The sync changes `frontend/package.json` in each app but not the lockfile, so every sync PR needs a lockfile commit (project-standards `docs/dependency-policy.md`, "Pin-bump checklist").
+
 ## Steps
 
 1. Open a release PR: run `node scripts/release-plan.mjs`, paste the draft as the newest `## <version>` section of `CHANGELOG.md`, and name the app changes a **major** release needs under it. `npm run check` and review as usual.

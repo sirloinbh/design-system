@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'vitest';
 import { renderTailwindCss, renderTokensCss } from '../build-tokens.mjs';
 import { changelogSection } from '../changelog-section.mjs';
-import { checkAll, checkTag } from '../package-guard.mjs';
+import { checkAll, checkContent, checkTag, contentHash, recordContent } from '../package-guard.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -16,6 +17,42 @@ const tokens = json('tokens/tokens.json');
 test('the design-tokens package passes package-guard and is the only package', () => {
   assert.deepEqual(checkAll(root), []);
   assert.deepEqual(fs.readdirSync(path.join(root, 'packages')).sort(), ['design-tokens']);
+});
+
+test('shipped content cannot change under a recorded version (#351)', () => {
+  const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'package-guard-')), 'demo');
+  const write = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), text);
+  };
+  const pkg = (version) => write('package.json', JSON.stringify({ version, exports: { './a.css': './a.css' }, files: ['a.css', 'fonts/', 'README.md'] }));
+  try {
+    pkg('1.0.0');
+    write('a.css', ':root { --a: 1; }');
+    write('fonts/x.woff2', 'x');
+    write('README.md', 'one');
+    assert.match(checkContent(dir, {})[0], /no hash for 1\.0\.0/);
+    const hashes = recordContent(dir, {}, () => false);
+    assert.deepEqual(checkContent(dir, hashes), []);
+
+    write('README.md', 'two');
+    assert.deepEqual(checkContent(dir, hashes), [], 'the README does not count');
+
+    write('fonts/x.woff2', 'y');
+    assert.match(checkContent(dir, hashes)[0], /changed under version 1\.0\.0/);
+    write('fonts/x.woff2', 'x');
+    write('a.css', ':root { --a: 2; }');
+    assert.match(checkContent(dir, hashes)[0], /changed under version 1\.0\.0/);
+    assert.throws(() => recordContent(dir, hashes, (tag) => tag === 'demo/v1.0.0'), /already tagged/);
+
+    pkg('1.1.0');
+    const raised = recordContent(dir, hashes, (tag) => tag === 'demo/v1.0.0');
+    assert.deepEqual(checkContent(dir, raised), []);
+    assert.equal(raised.demo['1.0.0'], hashes.demo['1.0.0'], 'the old version keeps its hash');
+    assert.equal(raised.demo['1.1.0'], contentHash(dir));
+  } finally {
+    fs.rmSync(path.dirname(dir), { recursive: true, force: true });
+  }
 });
 
 test('a release tag must match the package version', () => {

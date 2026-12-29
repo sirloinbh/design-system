@@ -93,7 +93,7 @@ function fakeGithub({ branchExists = false, openPr = false } = {}) {
 
 test('the pin PR is created on a new branch, or updated when it is already open', async () => {
   const fresh = fakeGithub();
-  assert.equal(await openPinPr({ request: fresh.request, version: '1.0.0', sha: SHA, notes: '- A', runUrl: 'https://run' }), 'https://pr/8');
+  assert.equal(await openPinPr({ request: fresh.request, version: '1.0.0', sha: SHA, notes: '- A', runUrl: 'https://run', tokensVersion: '1.2.0' }), 'https://pr/8');
   assert.deepEqual(fresh.calls.map(([m, p]) => `${m} ${p.replace('/repos/sirloinbh/project-standards', '')}`), [
     'GET /git/ref/heads/main',
     'GET /contents/versions.json',
@@ -108,15 +108,16 @@ test('the pin PR is created on a new branch, or updated when it is already open'
   assert.match(Buffer.from(put.content, 'base64').toString(), /"version": "1\.0\.0"/);
 
   const again = fakeGithub({ branchExists: true, openPr: true });
-  assert.equal(await openPinPr({ request: again.request, version: '1.0.0', sha: SHA, notes: '- A', runUrl: '' }), 'https://pr/7');
+  assert.equal(await openPinPr({ request: again.request, version: '1.0.0', sha: SHA, notes: '- A', runUrl: '', tokensVersion: '1.2.0' }), 'https://pr/7');
   assert.ok(!again.calls.some(([m, p]) => m === 'POST' && p.endsWith('/git/refs')));
   assert.ok(again.calls.some(([m]) => m === 'PATCH'));
 });
 
 test('the pin PR body carries the release notes and the template headings', () => {
-  const body = prBody({ version: '2.0.0', sha: SHA, notes: '- Removed Foo', runUrl: '' });
+  const body = prBody({ version: '2.0.0', sha: SHA, notes: '- Removed Foo', runUrl: '', tokensVersion: '1.2.0' });
   for (const heading of ['## What changed', '## Why', '## Release notes', '## Verification', '## Check before merging', '## Impact']) assert.ok(body.includes(heading), heading);
   assert.ok(body.includes('- Removed Foo'));
+  assert.match(body, /needs `@sirloinbh\/design-tokens` 1\.2\.0 or later/);
 });
 
 test('an installation token is requested for project-standards only', async () => {

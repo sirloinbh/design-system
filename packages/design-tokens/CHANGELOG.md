@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+Only additions; no existing value changed. An app needs this version for the shared UI since design-system 1.1.0 (colors, text styles) and 1.4.0 (motion). With 1.1.1 these names are missing, so for example the text of a destructive button or badge took the color around it and could not be read on the red.
+
+- Colors: `--destructive-foreground` (`text-destructive-foreground`), the text on `--destructive`, and `--overlay` (`bg-overlay`), the layer behind dialogs and sheets (#69).
+- Text styles: the utilities `text-stat` for a large number and `text-title` for a card title (#69).
+- Motion: `--ease-in`, `--ease-out`, `--ease-in-out`, `--ease-spring`, `--stagger-step` (0ms with reduced motion) and `--slide-distance` (#163).
+
 ## 1.1.1
 
 - The package is now built and released from `sirloinbh/design-system` (moved from `sirloinbh/project-standards`, source commit 25f5651; #1165). The token values, the fonts and the exports are unchanged; only the repository link in `package.json`, the description (now English) and the "Generated file" comment at the top of `tokens.css` and `tailwind.css` changed.
