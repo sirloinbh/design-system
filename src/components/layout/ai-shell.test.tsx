@@ -376,6 +376,7 @@ test('a confirm that finishes while the panel is closed shows its result, and Ca
   expect(cancel).toHaveAttribute('aria-disabled', 'true');
   fireEvent.click(cancel);
   expect(screen.getByRole('button', { name: 'Recording…' })).toBeInTheDocument();
+  for (const box of screen.getAllByRole('checkbox')) expect(box).toBeDisabled();
 
   const reopen = await closeAndReopen();
   answer(
@@ -389,7 +390,39 @@ test('a confirm that finishes while the panel is closed shows its result, and Ca
   await settlePromises();
   reopen();
   expect(await screen.findByText('Done: Added Bench')).toBeInTheDocument();
-  expect(screen.getByText('Failed: Kimchi stew was refused')).toBeInTheDocument();
-  expect(screen.getByText('Some records could not be created. See the list.')).toBeInTheDocument();
+  // The sentence and the values that were not recorded stay, so nothing has to be typed from memory (project-standards#1870).
+  const list = screen.getByRole('list', { name: 'What was recorded' });
+  expect(list).toHaveTextContent('Failed: Kimchi stew was refused');
+  expect(list).toHaveTextContent('Health log: Add meal · Name: Kimchi stew · Amount: 9000');
+  expect(list).not.toHaveTextContent('Weight: 60');
+  expect(screen.getByText('Some records could not be created. Record only the failed ones again.')).toBeInTheDocument();
+  expect(screen.getByLabelText('What did you do?')).toHaveValue('bench and lunch');
   expect(screen.queryByRole('button', { name: /Record/ })).toBeNull();
+});
+
+test('a full record clears the sentence, but not text typed meanwhile (project-standards#1870)', async () => {
+  const results = proposals.map(({ id }) => ({ id, ok: true, summary: `Added ${id}` }));
+  let answer!: (response: Response) => void;
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(json({ captureId: 'c1', proposals, note: '' }))
+    .mockResolvedValueOnce(json({ results }))
+    .mockResolvedValueOnce(json({ captureId: 'c2', proposals, note: '' }))
+    .mockReturnValueOnce(new Promise<Response>((resolve) => (answer = resolve)));
+  vi.stubGlobal('fetch', fetchMock);
+  openCapture();
+  const field = screen.getByLabelText('What did you do?');
+  fireEvent.change(field, { target: { value: 'bench and lunch ' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Review' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Record 2 items' }));
+  expect(await screen.findByText('Recorded.')).toBeInTheDocument();
+  expect(field).toHaveValue('');
+
+  fireEvent.change(field, { target: { value: 'bench and lunch' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Review' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Record 2 items' }));
+  fireEvent.change(field, { target: { value: 'the next thing' } });
+  answer(json({ results }));
+  expect(await screen.findByText('Recorded.')).toBeInTheDocument();
+  expect(field).toHaveValue('the next thing');
 });

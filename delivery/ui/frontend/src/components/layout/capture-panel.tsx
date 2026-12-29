@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-import { nameText, valueLines } from '../../lib/ai-capture';
+import { type CaptureProposal, nameText, valueLines } from '../../lib/ai-capture';
 import type { useCapture } from '../../lib/use-capture';
 import { Button } from '../ui/button';
 import { Checkbox } from '../ui/checkbox';
@@ -11,6 +11,9 @@ import { Label } from '../ui/label';
 // Step 1 asks shared-ai what the sentence would record (nothing runs); step 2 lists the proposals, each can be left
 // out, and only the approved ones run. The panel then lists what each one did.
 // The state lives in AiShell (`useCapture`), not here: the panel unmounts when it closes (#363).
+
+/** "Workout memo: Add workout". */
+const proposalName = (proposal: CaptureProposal) => `${nameText(proposal.app)}: ${nameText(proposal.tool)}`;
 
 function CapturePanel({ capture }: { capture: ReturnType<typeof useCapture> }) {
   const inputId = useId();
@@ -59,12 +62,11 @@ function CapturePanel({ capture }: { capture: ReturnType<typeof useCapture> }) {
                   <Checkbox
                     id={id}
                     checked={!skipped.has(proposal.id)}
+                    disabled={busy}
                     onCheckedChange={(checked) => toggle(proposal.id, checked === true)}
                   />
                   <Label htmlFor={id} className="flex min-w-0 flex-col items-start gap-1 font-normal">
-                    <span className="font-medium">
-                      {nameText(proposal.app)}: {nameText(proposal.tool)}
-                    </span>
+                    <span className="font-medium">{proposalName(proposal)}</span>
                     <span className="text-body-sm break-words text-muted-foreground">{valueLines(proposal.input).join(' · ')}</span>
                   </Label>
                 </li>
@@ -87,6 +89,11 @@ function CapturePanel({ capture }: { capture: ReturnType<typeof useCapture> }) {
             <li key={result.id} className={result.ok ? 'text-foreground' : 'text-destructive'}>
               {result.ok ? 'Done: ' : 'Failed: '}
               {result.summary}
+              {!result.ok && result.proposal ? (
+                <span className="block break-words text-muted-foreground">
+                  {[proposalName(result.proposal), ...valueLines(result.proposal.input)].join(' · ')}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
