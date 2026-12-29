@@ -4,6 +4,8 @@ import { afterEach, expect, test, vi } from 'vitest';
 
 import { DayLogIcon, HomeIcon } from '../../lib/icons';
 import { AppShell, type NavItem } from '../layout/app-shell';
+import { UnsavedChangesDialog } from '../unsaved-changes/unsaved-changes-dialog';
+import { useUnsavedChanges } from '../unsaved-changes/use-unsaved-changes';
 import type { SearchResult } from './search-match';
 
 const nav: NavItem[] = [
@@ -279,4 +281,99 @@ test('a result that is not a web address does not navigate; web and in-app addre
   } finally {
     Object.defineProperty(window, 'location', { configurable: true, value: original });
   }
+});
+
+test('guardNavigation gets the navigation, and the page changes only when it calls leave (#404)', async () => {
+  const guardNavigation = vi.fn<(leave: () => void) => void>();
+  renderShell({ guardNavigation });
+  openSearch();
+  fireEvent.change(searchBox(), { target: { value: 'journal' } });
+  fireEvent.keyDown(searchBox(), { key: 'Enter' });
+  expect(screen.queryByRole('combobox', { name: 'Search this app' })).toBeNull();
+  await waitFor(() => expect(guardNavigation).toHaveBeenCalledTimes(1));
+  expect(screen.getByTestId('where').textContent).toBe('/');
+  act(() => guardNavigation.mock.calls[0]?.[0]());
+  expect(screen.getByTestId('where').textContent).toBe('/journal');
+});
+
+test('closing the search without choosing a result does not call guardNavigation (#404)', async () => {
+  const guardNavigation = vi.fn<(leave: () => void) => void>();
+  renderShell({ guardNavigation });
+  const button = screen.getByRole('button', { name: 'Search this app' });
+  button.focus();
+  fireEvent.click(button);
+  fireEvent.keyDown(searchBox(), { key: 'Escape' });
+  await waitFor(() => expect(button).toHaveFocus());
+  expect(guardNavigation).not.toHaveBeenCalled();
+});
+
+test('guardNavigation also holds back a result on another site, and never sees a refused address (#404)', async () => {
+  const assign = vi.fn();
+  const original = window.location;
+  Object.defineProperty(window, 'location', {
+    configurable: true,
+    value: { href: 'http://localhost/', origin: 'http://localhost', assign },
+  });
+  const guardNavigation = vi.fn<(leave: () => void) => void>();
+  const choose = async (href: string) => {
+    renderShell({
+      guardNavigation,
+      searchContent: () => Promise.resolve([{ title: 'Found', href, kind: 'content' }]),
+    });
+    const button = screen.getByRole('button', { name: 'Search this app' });
+    button.focus();
+    fireEvent.click(button);
+    fireEvent.change(searchBox(), { target: { value: 'found' } });
+    fireEvent.click(await screen.findByRole('option', { name: /Found/ }));
+    await waitFor(() => expect(button).toHaveFocus());
+    cleanup();
+  };
+  try {
+    await choose('javascript:alert(1)');
+    expect(guardNavigation).not.toHaveBeenCalled();
+    await choose('https://example.com/a');
+    expect(guardNavigation).toHaveBeenCalledTimes(1);
+    expect(assign).not.toHaveBeenCalled();
+    guardNavigation.mock.calls[0]?.[0]();
+    expect(assign).toHaveBeenCalledWith('https://example.com/a');
+  } finally {
+    Object.defineProperty(window, 'location', { configurable: true, value: original });
+  }
+});
+
+function EditingApp() {
+  const { guard, dialogProps } = useUnsavedChanges({ dirty: true });
+  return (
+    <AppShell appName="Sample App" nav={nav} guardNavigation={guard}>
+      <Where />
+      <textarea aria-label="Entry" defaultValue="Typed text" />
+      <UnsavedChangesDialog {...dialogProps} />
+    </AppShell>
+  );
+}
+
+test('with useUnsavedChanges, staying returns focus to the edited field and leaving opens the result (#404)', async () => {
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <EditingApp />
+    </MemoryRouter>,
+  );
+  const entry = screen.getByRole('textbox', { name: 'Entry' });
+  const chooseJournal = () => {
+    fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true });
+    fireEvent.change(searchBox(), { target: { value: 'journal' } });
+    fireEvent.keyDown(searchBox(), { key: 'Enter' });
+  };
+  entry.focus();
+  chooseJournal();
+  const keep = await screen.findByRole('button', { name: 'Keep editing' });
+  await waitFor(() => expect(keep).toHaveFocus());
+  fireEvent.click(keep);
+  await waitFor(() => expect(entry).toHaveFocus());
+  expect(entry).toHaveValue('Typed text');
+  expect(screen.getByTestId('where').textContent).toBe('/');
+
+  chooseJournal();
+  fireEvent.click(await screen.findByRole('button', { name: 'Discard' }));
+  await waitFor(() => expect(screen.getByTestId('where').textContent).toBe('/journal'));
 });

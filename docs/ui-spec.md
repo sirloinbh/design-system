@@ -1548,6 +1548,7 @@ The message names the shared icon to import instead.
 - Text: input `text-body` (16px); options `text-body-sm`; snippet and group label `text-caption` (`text-muted-foreground`); empty text `text-body-sm text-muted-foreground`
 - Icon size: SearchIcon `size-4` 16px
 - States: option default; hover and keyboard-active `bg-accent text-accent-foreground` (mouse move sets active); focus stays in the input (combobox, `aria-activedescendant`); loading `LoadingRegion`; failed `LoadFailed`; empty text; disabled/invalid none
+- Leaving: with `guardNavigation` a chosen result closes the search, returns focus, then hands the navigation to the app's guard; without it the result opens at once (#404)
 - Differs from the spec:
   - search-dialog.tsx:222-225 option `min-h-10` (40) while ListItem rows are `min-h-11` (44): inconsistent row height (still within the 40 rule).
   - search-dialog.tsx:189 input has `outline-none` and shows its focus ring on the wrapper; fine.
