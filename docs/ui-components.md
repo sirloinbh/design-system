@@ -296,13 +296,13 @@ Atlas patterns: [bottom-sheet](https://ui-pattern-atlas.pages.dev/patterns/botto
 
 Atlas patterns: [toast](https://ui-pattern-atlas.pages.dev/patterns/toast), [undo](https://ui-pattern-atlas.pages.dev/patterns/undo) and [progress-toast](https://ui-pattern-atlas.pages.dev/patterns/progress-toast) (the map is [atlas-map.md](atlas-map.md)). Mount `Toaster` (`ui/sonner`) once; these helpers (`toasts/toasts.ts`) wrap it.
 
-| Moment                                    | Helper                                         | Behaviour                                                                                                   |
-| ----------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| A save or other quick success             | `toastSaved(message)`                          | A success toast that closes by itself                                                                       |
-| A delete or a change that can be reverted | `toastWithUndo({ message, onUndo, onExpire })` | "Undo" for 6 seconds; `onExpire` runs when it goes away without an undo, so make the change permanent there |
-| A long job (export, import, sync)         | `toastProgress(message)`                       | One toast with a percentage; call `update(percent)`, then `done(message)` or `fail(message)`                |
-| An action failed                          | `toastError(error, { title, onRetry })`        | Stays 6 seconds; the reason from the error (the server's message) under the title, and "Try again"          |
-| A neutral notice                          | `toastInfo(message)`                           | Not a result of the person's action, for example "A new version is ready"                                   |
+| Moment                                    | Helper                                         | Behaviour                                                                                                                                                                               |
+| ----------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A save or other quick success             | `toastSaved(message)`                          | A success toast that closes by itself                                                                                                                                                   |
+| A delete or a change that can be reverted | `toastWithUndo({ message, onUndo, onExpire })` | "Undo" for 6 seconds; delete first, then show it, and restore in `onUndo` ([trash recipe](trash-recipe.md)). `onExpire` is for local cleanup only: it does not run when the page closes |
+| A long job (export, import, sync)         | `toastProgress(message)`                       | One toast with a percentage; call `update(percent)`, then `done(message)` or `fail(message)`                                                                                            |
+| An action failed                          | `toastError(error, { title, onRetry })`        | Stays 6 seconds; the reason from the error (the server's message) under the title, and "Try again"                                                                                      |
+| A neutral notice                          | `toastInfo(message)`                           | Not a result of the person's action, for example "A new version is ready"                                                                                                               |
 
 - A toast confirms what already happened. Use `AlertBanner` for something that must stay on screen and a dialog for a decision.
 - Messages are short English sentences. The toaster is a named notification region, and the percentage is plain text, so screen readers hear it.
