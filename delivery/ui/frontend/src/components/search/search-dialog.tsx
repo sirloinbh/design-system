@@ -95,6 +95,7 @@ function SearchDialog({
   const trimmed = query.trim();
   // The navigation of a chosen result that waits for the dialog to close, when `guardNavigation` is set.
   const pendingLeave = useRef<(() => void) | null>(null);
+  const input = useRef<HTMLInputElement>(null);
   const recent = useRecentSearches(recentKey ?? 'search-dialog:unused');
 
   // A closed dialog starts empty next time.
@@ -230,6 +231,7 @@ function SearchDialog({
         <div className="flex items-center gap-2 rounded-md border bg-background px-3 focus-within:ring-[3px] focus-within:ring-ring/50">
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <input
+            ref={input}
             type="text"
             role="combobox"
             aria-label="Search this app"
@@ -306,9 +308,19 @@ function SearchDialog({
         {recentKey && trimmed === '' ? (
           <RecentSearches
             items={recent.items}
-            onSelect={setQuery}
-            onRemove={recent.remove}
-            onClear={recent.clear}
+            // Each of these removes the pressed button, so focus goes back to the field first (#374).
+            onSelect={(item) => {
+              input.current?.focus();
+              setQuery(item);
+            }}
+            onRemove={(item) => {
+              input.current?.focus();
+              recent.remove(item);
+            }}
+            onClear={() => {
+              input.current?.focus();
+              recent.clear();
+            }}
           />
         ) : null}
         {waiting ? <LoadingRegion label="Searching content" rows={2} /> : null}

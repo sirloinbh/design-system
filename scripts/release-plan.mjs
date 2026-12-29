@@ -1,5 +1,6 @@
 // Plans a design-system release from the change records (#1173, ADR-0031 "Versioning").
 // Every docs/changes/<issue>-<slug>.md may carry one line `Release: major|minor|patch|none`; a record without it counts as patch.
+// When the files in delivery/ changed since the last tag, the bump is at least patch, also when every record says none (#350).
 // Usage: node scripts/release-plan.mjs                  prints { from, bump, next, records, changelog } for the records added since the last v* tag
 //        node scripts/release-plan.mjs --notes <version>  prints the root CHANGELOG.md section of that version (release notes)
 import { execFileSync } from 'node:child_process';
@@ -40,10 +41,13 @@ export function nextVersion(current, bump) {
   return `${major}.${minor}.${patch + 1}`;
 }
 
-/** Plan from the records added since the last release (`last` is a version or null). `records` is [{ file, text }]. */
-export function planRelease({ last, records }) {
+/**
+ * Plan from the records added since the last release (`last` is a version or null). `records` is [{ file, text }]. `delivered` says
+ * whether the files the apps receive changed since then: such a change is released even when every record says `none` (#350).
+ */
+export function planRelease({ last, records, delivered = false }) {
   const bumps = records.map((r) => parseBump(r.text));
-  const bump = highestBump(bumps);
+  const bump = highestBump([...bumps, delivered ? 'patch' : 'none']);
   const next = bump === 'none' ? null : last ? nextVersion(last, bump) : FIRST_VERSION;
   const lines = records.map((r, i) => `- ${recordTitle(r.text, r.file)} (${bumps[i]}; ${r.file})`);
   return { from: last, bump, next, records: records.map((r) => r.file), changelog: next ? `## ${next}\n\n${lines.join('\n')}\n` : '' };
@@ -85,7 +89,12 @@ if (isMain) {
       const last = lastVersion(root);
       const listing = last ? git(root, 'diff', '--name-only', '--diff-filter=A', `v${last}..HEAD`, '--', 'docs/changes') : git(root, 'ls-files', 'docs/changes');
       const records = listing.split('\n').filter((f) => f.endsWith('.md')).map((file) => ({ file, text: fs.readFileSync(path.join(root, file), 'utf8') }));
-      console.log(JSON.stringify(planRelease({ last, records }), null, 2));
+      const delivered = last !== null && git(root, 'diff', '--name-only', `v${last}..HEAD`, '--', 'delivery') !== '';
+      const plan = planRelease({ last, records, delivered });
+      if (delivered && records.every((r) => parseBump(r.text) === 'none')) {
+        console.error(`release-plan: delivery/ changed since v${last}, but no record asks for a release; planning a patch. Records: ${plan.records.join(', ') || 'none'}`);
+      }
+      console.log(JSON.stringify(plan, null, 2));
     }
   } catch (error) {
     console.error(`release-plan: ${error.message}`);
