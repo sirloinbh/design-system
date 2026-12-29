@@ -1,6 +1,6 @@
 # Showcase tests
 
-CI runs browser checks over the built Storybook (`.github/workflows/showcase-tests.yml`, job `showcase`). For every story and docs page, in light and dark at 360px and 1280px, it checks:
+CI runs browser checks over the built Storybook (`.github/workflows/showcase-tests.yml`, job `showcase`, in two shards that each run half of the tests, #403). For every story and docs page, in light and dark at 360px and 1280px, it checks:
 
 - **Accessibility**: an axe scan of the page; no serious or critical issue.
 - **Text size**: no visible text under 12px (the floor in `AGENTS.project.md`). This and the next check read the whole page, so they also see dialogs, menus and toasts, which open outside the story, and docs pages (#383). A page without any text fails, unless `NO_TEXT` in `showcase/tests/stories.pw.ts` lists it.
