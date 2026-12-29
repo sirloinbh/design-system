@@ -150,7 +150,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border` (border-transparent except `outline`)
 - Text: `text-caption font-medium` (14px)
 - Icon size: `[&>svg]:size-3` (12px)
-- States: default per variant: default `bg-primary text-primary-foreground`, secondary `bg-secondary text-secondary-foreground`, destructive `bg-destructive text-destructive-foreground` (dark `bg-destructive/60`), success `bg-success text-success-foreground`, warning `bg-warning text-warning-foreground`, outline `text-foreground`. hover (only when `asChild` renders an `<a>`): `[a&]:hover:bg-primary/90`, secondary `/90`, destructive `/90`, outline `bg-accent text-accent-foreground`; success and warning none. active none. focus `focus-visible:border-ring ring-[3px] ring-ring/50`. disabled none. invalid none. loading none. selected none.
+- States: default per variant: default `bg-primary text-primary-foreground`, secondary `bg-secondary text-secondary-foreground`, destructive `bg-destructive text-destructive-foreground`, success `bg-success text-success-foreground`, warning `bg-warning text-warning-foreground`, outline `text-foreground`. hover (only when `asChild` renders an `<a>`): `[a&]:hover:bg-primary/90`, secondary `/90`, destructive `/90`, outline `bg-accent text-accent-foreground`; success and warning none. active none. focus `focus-visible:border-ring ring-[3px] ring-ring/50`. disabled none. invalid none. loading none. selected none.
 - Differs from the spec:
   - success and warning have no hover while the others do (badge.tsx:15-16).
 
@@ -162,7 +162,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md`; `outline` variant `border border-input`; no border otherwise
 - Text: `text-body-sm font-medium` (14px)
 - Icon size: `size-4` (16px) unless the svg sets its own `size-*`
-- States: default per variant: default `bg-primary text-primary-foreground`, destructive `bg-destructive text-destructive-foreground` (dark `bg-destructive/60`), outline `bg-background`, secondary `bg-secondary text-secondary-foreground`, ghost none, link `text-primary`. hover: default `bg-primary/90`, destructive `bg-destructive/90`, outline and ghost `bg-accent text-accent-foreground`, secondary `bg-secondary/80`, link `underline`. active none. focus `ring-[3px] ring-ring/50` (destructive `ring-destructive/20`, dark `/40`), `outline-none`. disabled `opacity-50 cursor-not-allowed`. aria-disabled `opacity-50 pointer-events-none`. invalid `border-destructive ring-destructive/20`. loading none (callers put a Spinner inside). selected none.
+- States: default per variant: default `bg-primary text-primary-foreground`, destructive `bg-destructive text-destructive-foreground`, outline `bg-background`, secondary `bg-secondary text-secondary-foreground`, ghost none, link `text-primary`. hover: default `bg-primary/90`, destructive `bg-destructive/90`, outline and ghost `bg-accent text-accent-foreground`, secondary `bg-secondary/80`, link `underline`. active none. focus `ring-[3px] ring-ring/50` (destructive `ring-destructive/20`, dark `/40`), `outline-none`. disabled `opacity-50 cursor-not-allowed`. aria-disabled `opacity-50 pointer-events-none`. invalid `border-destructive ring-destructive/20`. loading none (callers put a Spinner inside). selected none.
 - Differs from the spec:
   - `aria-disabled:pointer-events-none` (button.tsx:11) removes the `cursor-not-allowed` look for the aria-disabled state that ConfirmDialog and NumberInput rely on; the guidelines say disabled controls show `cursor-not-allowed`.
   - `lg` has no `pointer-coarse:` rule, harmless because it is already 48px (button.tsx:26).
@@ -916,7 +916,7 @@ The message names the shared icon to import instead.
 - Radius / border: tool call `rounded-md border bg-muted/40`; limit and error `rounded-md border border-destructive/50 p-2`
 - Text: `text-body-sm` body; `text-caption text-muted-foreground` for role, status, JSON; error `text-destructive`
 - Icon size: BotIcon / SendIcon / RotateCcwIcon default Button svg `size-4` 16px
-- States: default; hover inherited; focus inherited; waiting shows Allow/Refuse; failed `border-destructive/50`; Send `aria-disabled` while busy or empty -> `opacity-50`; others inherited
+- States: default; hover inherited; focus inherited; waiting shows Allow/Refuse; failed `border-destructive/50`; a refusal for missing consent adds an outline link "Open the consent page" under the error (#399); Send `aria-disabled` while busy or empty -> `opacity-50`; others inherited
 - Differs from the spec:
   - ai-shell.tsx:28 hard-coded `text-body-sm`/`text-caption` are fine; no raw sizes.
 

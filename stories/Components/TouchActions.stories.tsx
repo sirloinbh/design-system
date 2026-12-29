@@ -33,6 +33,20 @@ export const SwipeRows: Story = {
   ),
 };
 
+// Focus slides a row open, so the browser scan and the screenshot see the Delete button (#377).
+export const OpenRow: Story = {
+  render: () => (
+    <div className="rounded-md border">
+      <SwipeToDelete itemLabel="Lunch 12 USD" onDelete={() => {}}>
+        <p className="px-3 py-3 text-body-sm">Lunch 12 USD</p>
+      </SwipeToDelete>
+    </div>
+  ),
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('button')?.focus();
+  },
+};
+
 export const PullList: Story = {
   render: () => (
     <PullToRefresh onRefresh={() => Promise.resolve()} className="rounded-md border">

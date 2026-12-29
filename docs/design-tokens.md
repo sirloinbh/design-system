@@ -145,11 +145,11 @@ Values are in oklch. No app has its own colors. All 8 apps use the same black-an
 | `--secondary` | `oklch(0.97 0 0)` | `oklch(0.269 0 0)` | Secondary button background |
 | `--secondary-foreground` | `oklch(0.205 0 0)` | `oklch(0.985 0 0)` | Secondary button text |
 | `--muted` | `oklch(0.97 0 0)` | `oklch(0.269 0 0)` | Disabled and faint surfaces |
-| `--muted-foreground` | `oklch(0.556 0 0)` | `oklch(0.708 0 0)` | Secondary and caption text (4.5:1 or more against a white background) |
+| `--muted-foreground` | `oklch(0.54 0 0)` | `oklch(0.708 0 0)` | Secondary and caption text (4.5:1 or more against a white background) |
 | `--accent` | `oklch(0.97 0 0)` | `oklch(0.269 0 0)` | Hovered and selected menu background |
 | `--accent-foreground` | `oklch(0.205 0 0)` | `oklch(0.985 0 0)` | Hovered and selected menu text |
 | `--destructive` | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` | Delete and error |
-| `--destructive-foreground` | `oklch(1 0 0)` | `oklch(1 0 0)` | Text on a destructive background |
+| `--destructive-foreground` | `oklch(1 0 0)` | `oklch(0.145 0 0)` | Text on a destructive background |
 | `--success` | `oklch(0.527 0.154 150.069)` | `oklch(0.723 0.219 149.579)` | Success and completion (Tailwind green-700, 4.5:1 or more against white text) |
 | `--success-foreground` | `oklch(1 0 0)` | `oklch(0.145 0 0)` | Text on the success color |
 | `--warning` | `oklch(0.828 0.189 84.429)` | `oklch(0.828 0.189 84.429)` | Warning (Tailwind amber-400) |

@@ -8,7 +8,7 @@ The design system lives in this repository ([ADR-0031](https://github.com/sirloi
 
 - Import `@sirloinbh/design-tokens/tailwind.css` in the app's main CSS. Apps without Tailwind import only `tokens.css`. Usage examples are in the package README.
 - Use colors by token name: `bg-primary`, `text-muted-foreground`, `border-border`. Do not write color codes directly.
-- Do not override tokens (colors, fonts, sizes, spacing, corners, shadows) in an app. If one must change, edit `design/tokens.json` in the central repo.
+- Do not override tokens (colors, fonts, sizes, spacing, corners, shadows) in an app. If one must change, edit `tokens/tokens.json` in this repository and run `npm run tokens`.
 - Tokens handle dark mode. Do not write colors separately per mode; use only token names. Use the `dark:` utility only when truly necessary.
 
 ## Light and dark modes

@@ -1,6 +1,8 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { onUnauthorized, RequestError, requestForm, requestJson } from './api';
+import { proposeCapture } from './ai-capture';
+import { streamChat } from './ai-chat';
+import { onUnauthorized, reportUnauthorized, RequestError, requestForm, requestJson } from './api';
 
 const reply = (status: number, body?: unknown) =>
   vi.fn(() =>
@@ -197,4 +199,27 @@ test('the removal function of an older handler leaves a newer handler in place',
   expect(first).not.toHaveBeenCalled();
   expect(second).toHaveBeenCalledOnce();
   offSecond();
+});
+
+test('a 401 from the AI clients, which call fetch directly, reaches the handler too (#387)', async () => {
+  const handler = vi.fn();
+  const off = onUnauthorized(handler);
+  const origin = 'https://ai.example.test';
+  const chat = {
+    origin,
+    message: 'Hi',
+    context: { app: 'sample', page: '/' },
+    onEvent: () => {},
+  };
+  vi.stubGlobal('fetch', reply(401, { error: 'Sign in' }));
+  await expect(streamChat(chat)).rejects.toMatchObject({ status: 401, message: 'Sign in' });
+  await expect(proposeCapture(origin, 'Lunch 12')).rejects.toThrow('Sign in');
+  expect(handler).toHaveBeenCalledTimes(2);
+  vi.stubGlobal('fetch', reply(403, { error: 'No' }));
+  await expect(streamChat(chat)).rejects.toMatchObject({ status: 403 });
+  await expect(proposeCapture(origin, 'Lunch 12')).rejects.toThrow('No');
+  expect(handler).toHaveBeenCalledTimes(2);
+  off();
+  reportUnauthorized();
+  expect(handler).toHaveBeenCalledTimes(2);
 });

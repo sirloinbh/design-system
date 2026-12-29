@@ -17,13 +17,17 @@ design-system is the source. The project-standards sync delivers the UI files to
 
 ## Work here
 
-| Command                                             | What it does                                                                                                                      |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `npm ci`                                            | Install the pinned dev dependencies. Needs `NODE_AUTH_TOKEN` with `read:packages` for the `@sirloinbh/*` packages                 |
-| `npm run check`                                     | Lint, format check, typecheck, unit tests, secret scan, supply-chain scan, relative links in the Markdown files. CI runs the same |
-| `npm run lint`, `format:check`, `typecheck`, `test` | The parts of `check` (`lint`, `typecheck` and `test` run `render:dev` first)                                                      |
+| Command                                             | What it does                                                                                                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm ci`                                            | Install the pinned dev dependencies. Needs `NODE_AUTH_TOKEN` with `read:packages` for the `@sirloinbh/*` packages                                      |
+| `npm run check`                                     | Lint, format check, typecheck, unit tests, secret scan, supply-chain scan, relative links in the Markdown files. CI runs the same                      |
+| `npm run lint`, `format:check`, `typecheck`, `test` | The parts of `check` (`lint`, `typecheck` and `test` run `render:dev` first)                                                                           |
+| `npm run storybook`                                 | Open the showcase on port 6006                                                                                                                         |
+| `npm run showcase:test`                             | Build the showcase and run the browser checks. Screenshots are compared only in CI or the container ([docs/showcase-tests.md](docs/showcase-tests.md)) |
+| `npm run delivery`                                  | Copy the files the apps receive from `src/` to `delivery/ui/`. Run it after a change in `src/`; stage new files first                                  |
+| `npm run tokens`, `tokens:docs`                     | Build the token package files and docs from `tokens/tokens.json`                                                                                       |
 
-Showcase (Storybook, #1179): not set up yet. Release process: not set up yet (version scheme in ADR-0031, card #1160).
+A change reaches the apps through a release: [docs/release.md](docs/release.md).
 
 ## Documents
 
