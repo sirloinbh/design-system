@@ -65,14 +65,22 @@ let unauthorizedHandler: (() => void) | undefined;
 /**
  * Registers the one function called whenever a request answers 401 (#669): the sign-in gate uses it to send
  * a visitor whose session ended to sign-in. The request still rejects with its RequestError. Returns a
- * function that removes the handler again. Only requestJson and requestForm report here; code that calls
- * `fetch` directly is not watched.
+ * function that removes the handler again. requestJson, requestForm and the AI clients report here; other code
+ * that calls `fetch` directly calls `reportUnauthorized` itself.
  */
 export function onUnauthorized(handler: () => void): () => void {
   unauthorizedHandler = handler;
   return () => {
     if (unauthorizedHandler === handler) unauthorizedHandler = undefined;
   };
+}
+
+/**
+ * Tells the sign-in gate that a request answered 401. For code that calls `fetch` directly (#387):
+ * `if (response.status === 401) reportUnauthorized();`
+ */
+export function reportUnauthorized(): void {
+  unauthorizedHandler?.();
 }
 
 async function send<T>(
@@ -115,7 +123,7 @@ async function send<T>(
       }
       throw new RequestError('Cannot reach the server', undefined, 'network');
     }
-    if (response.status === 401) unauthorizedHandler?.();
+    if (response.status === 401) reportUnauthorized();
     if (response.status === 204) return undefined as T;
     let data: unknown;
     let readable = true;
