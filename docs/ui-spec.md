@@ -928,7 +928,7 @@ The message names the shared icon to import instead.
 - Radius / border: proposal row `rounded-md border border-border`
 - Text: label from `Label`; proposal title `font-medium`; values `text-body-sm text-muted-foreground`; messages `text-body-sm` (error `text-destructive`); results `text-body-sm`, failed `text-destructive`
 - Icon size: none
-- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording; results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`)
+- States: idle; reading (Review shows "Reading…", `aria-disabled` while busy or empty); proposals listed (each can be unchecked; Record N items `aria-disabled` at 0; Cancel); recording (Cancel `aria-disabled`); results (Done / Failed in words, not colour alone); status or error message (`role="status"` / `role="alert"`). The state is held by the AI shell (`useCapture`), so all of it survives closing the panel (#363)
 - Differs from the spec: none
 
 ## AppShell
@@ -1369,7 +1369,7 @@ The message names the shared icon to import instead.
 - Text: labels `text-body-sm font-medium`; count `text-body-sm text-muted-foreground`
 - Icon size: NativeSelect chevron `size-4` 16px (inherited)
 - States: default; hover/focus/invalid/disabled inherited from Input, NativeSelect; Reset shown only when something differs from default; others none
-- Differs from the spec: none. Note: search is a `type="search"` free text field (needed; filters use NativeSelect, ok).
+- Differs from the spec: none. Note: the search field keeps the text as typed while the page's value differs only in spaces around it, so a trimmed URL value does not remove a typed space (#386). It is a `type="search"` free text field (needed; filters use NativeSelect, ok).
 
 ## LoadingRegion
 
