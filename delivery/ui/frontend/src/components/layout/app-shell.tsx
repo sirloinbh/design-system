@@ -108,6 +108,7 @@ function AppShell({
   searchContent,
   searchHighlight,
   searchRecentKey,
+  guardNavigation,
   navigation = 'sidebar',
   actions,
   footer,
@@ -123,6 +124,11 @@ function AppShell({
   searchHighlight?: boolean | undefined;
   /** localStorage key for the search's recent searches, for example "study-log:search"; not set: none (#1486). */
   searchRecentKey?: string | undefined;
+  /**
+   * Asked before a search result opens another page: it gets the navigation and calls it when the person may leave.
+   * Pass `guard` from `useUnsavedChanges` while a form has unsaved changes (#404).
+   */
+  guardNavigation?: ((leave: () => void) => void) | undefined;
   /**
    * `sidebar` (default): the sidebar from md, a menu sheet below it. `adaptive`: a bottom tab bar under md (768px), a
    * navigation rail from md up to xl (1280px) and the sidebar from xl; the menu sheet is the bar's "More" tab.
@@ -208,7 +214,7 @@ function AppShell({
       <OfflineBanner />
       {/* A new deploy is ready: "Reload" when it suits the person, before a lazy page fails to load (#322). */}
       <UpdatePrompt />
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent} highlight={searchHighlight} recentKey={searchRecentKey}
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} nav={nav} pages={pages} searchContent={searchContent} highlight={searchHighlight} recentKey={searchRecentKey} guardNavigation={guardNavigation}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           searchOpener.current?.focus();

@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { plural } from '../../lib/format';
@@ -65,6 +65,7 @@ function SearchDialog({
   searchContent,
   highlight = false,
   recentKey,
+  guardNavigation,
   onCloseAutoFocus,
 }: {
   open: boolean;
@@ -76,6 +77,11 @@ function SearchDialog({
   highlight?: boolean | undefined;
   /** Keep recent searches under this localStorage key and show them while the box is empty. Off when not set. */
   recentKey?: string | undefined;
+  /**
+   * Ask before a chosen result opens, for example `guard` from `useUnsavedChanges`: it gets the navigation and calls it
+   * when the person may leave (#404). It runs after the search has closed and focus is back where the search was opened.
+   */
+  guardNavigation?: ((leave: () => void) => void) | undefined;
   /** Where focus goes when the dialog closes; the dialog has no trigger of its own, so the opener decides. */
   onCloseAutoFocus?: ((event: Event) => void) | undefined;
 }) {
@@ -87,10 +93,14 @@ function SearchDialog({
   const [content, setContent] = useState<ContentState>({ status: 'idle' });
   const [retry, setRetry] = useState(0);
   const trimmed = query.trim();
+  // The navigation of a chosen result that waits for the dialog to close, when `guardNavigation` is set.
+  const pendingLeave = useRef<(() => void) | null>(null);
   const recent = useRecentSearches(recentKey ?? 'search-dialog:unused');
 
   // A closed dialog starts empty next time.
   useEffect(() => {
+    // Opened again before it had finished closing: the earlier choice no longer counts.
+    if (open) pendingLeave.current = null;
     if (!open) {
       setQuery('');
       setDebounced('');
@@ -158,8 +168,23 @@ function SearchDialog({
     // Resolving first reads the address as the browser does (it drops spaces and line breaks inside a scheme).
     const web = webAddressOf(result.href);
     if (!web) return;
-    if (web.elsewhere) window.location.assign(web.url);
-    else void navigate(result.href);
+    const leave = () => {
+      if (web.elsewhere) window.location.assign(web.url);
+      else void navigate(result.href);
+    };
+    // The app's question opens only after this dialog is gone. Asked now, it would remember the search box as the place
+    // to return focus to, and that box is about to disappear.
+    if (guardNavigation) pendingLeave.current = leave;
+    else leave();
+  }
+
+  function onClosed(event: Event) {
+    onCloseAutoFocus?.(event);
+    const leave = pendingLeave.current;
+    pendingLeave.current = null;
+    if (!leave) return;
+    if (guardNavigation) guardNavigation(leave);
+    else leave();
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -196,7 +221,7 @@ function SearchDialog({
         layout="full"
         className="sm:top-[20%] sm:translate-y-0"
         aria-describedby={undefined}
-        onCloseAutoFocus={onCloseAutoFocus}
+        onCloseAutoFocus={onClosed}
       >
         <DialogTitle className="sr-only">Search</DialogTitle>
         <DialogDescription className="sr-only">
