@@ -2,6 +2,33 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.12.0
+
+App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app can go from 1.11.0 straight to this release.
+
+- **Check the browser tests of an app at phone width.** Under 768px the theme and the app switcher are no longer in the top bar. They are in the menu, or behind "Apps and theme" when the app uses the bottom tab bar. A test that presses "Theme" or "Switch app" on a phone screen has to open that first.
+- **New and optional:** `guardNavigation` lets an app ask before a search result leaves the page, for example with unsaved changes.
+- **Behaves differently without code:** a touch now scrolls a `BrushChart`, and a period is picked with two taps. `Sortable` and `KanbanBoard` call `onChange` once when a keyboard move is dropped, not on every arrow key. `SearchDialog` opens only http, https and in-app addresses.
+- **Fixed:** `PullToRefresh` on real touch screens, pasted decimals in `MaskedInput`, focus after an `InlineEdit` save, spaces in the list search, content lost by `AdaptivePanel` and Quick capture, and charts with many points on a phone.
+
+- The release checks run apart from the App key (#348) (none; docs/changes/348-release-jobs.md)
+- The package checks run without the write token (#349) (none; docs/changes/349-publish-jobs.md)
+- SearchDialog opens only web addresses (#352) (patch; docs/changes/352-search-result-addresses.md)
+- PullToRefresh works on a real touch screen (#353) (patch; docs/changes/353-pull-to-refresh-touch.md)
+- MaskedInput cuts pasted decimals and passes its ref on (#355) (patch; docs/changes/355-masked-input-decimals.md)
+- BrushChart lets a touch scroll, and a drag ends wherever it is released (#356) (patch; docs/changes/356-brush-chart-touch.md)
+- BarChart and BrushChart stay readable with many points (#357) (patch; docs/changes/357-many-points.md)
+- AdaptivePanel keeps its content when the screen crosses 768px (#362) (patch; docs/changes/362-adaptive-panel-breakpoint.md)
+- Quick capture keeps its state when the AI panel closes (#363) (patch; docs/changes/363-capture-state.md)
+- The showcase unit tests run in npm test (#370) (none; docs/changes/370-showcase-unit-tests.md)
+- InlineEdit leaves focus where the person moved it (#371) (patch; docs/changes/371-inline-edit-focus.md)
+- A space typed in the list search stays (#386) (patch; docs/changes/386-list-search-space.md)
+- The top bar fits a phone with the account menu and the AI button (#389) (minor; docs/changes/389-top-bar-phone.md)
+- Sortable and KanbanBoard report a keyboard move once, on drop (#390) (patch; docs/changes/390-keyboard-drop-once.md)
+- One accessibility scan at a time in the showcase test (#401) (patch; docs/changes/401-showcase-axe-collision.md)
+- An app can guard the navigation of a search result (#404) (minor; docs/changes/404-guard-search-navigation.md)
+- #418 Release 1.12.0 (none; docs/changes/418-release-1-12-0.md)
+
 ## 1.11.1
 
 App changes: none needed (patch). On a page the browser has translated, a shared button that shows its spinner (`ConfirmDialog`, `BusyButton`, `RetryButton`, `LoadMore` and four more) no longer blanks the app. The same goes for shared components whose text comes and goes, such as the offline banner in every app on `AppShell`, `AutosaveIndicator`, the `Textarea` counter and `UploadQueue`.
