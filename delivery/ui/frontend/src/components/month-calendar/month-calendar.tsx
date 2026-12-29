@@ -133,7 +133,7 @@ function MonthCalendar({
                         onClick={() => onSelect(day)}
                         className={cn(
                           cell,
-                          'relative cursor-pointer outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-primary aria-pressed:text-primary-foreground',
+                          'relative cursor-pointer outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-primary aria-pressed:text-primary-foreground',
                         )}
                       >
                         {face}

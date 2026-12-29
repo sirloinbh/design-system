@@ -47,7 +47,7 @@ function DrawerContent({
         {showCloseButton ? (
           <DrawerPrimitive.Close
             data-slot="drawer-close-button"
-            className="absolute top-3 right-3 flex size-10 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 pointer-coarse:size-12 [&_svg]:size-4"
+            className="absolute top-3 right-3 flex size-10 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring pointer-coarse:size-12 [&_svg]:size-4"
           >
             <CloseIcon aria-hidden />
             <span className="sr-only">Close</span>

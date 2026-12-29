@@ -2,10 +2,12 @@
 
 ## 1.3.0
 
-Two text colors changed so that every text and background pair reaches 4.5:1. No name was added or removed.
+Some colors changed so that every text and background pair reaches 4.5:1, and the focus ring and control borders reach 3:1. No name was added or removed.
 
 - Dark `--destructive-foreground` is now near-black, like the text on success and warning: 6.84:1 on `--destructive` instead of 2.89:1 (design-system#377). The shared Button and Badge no longer dim their red in dark mode, so the design-system release after 1.12.0 needs this version.
 - Light `--muted-foreground` is slightly darker: 4.64:1 on `--muted` instead of 4.34:1 (design-system#377).
+- `--ring` and `--sidebar-ring` are stronger, and the default outline of the page uses them at full strength instead of 50 % (design-system#375).
+- `--input`, the border of a control, reaches 3:1 in both modes and is no longer transparent in dark mode. Dividers and cards keep the light `--border`. An app that used `bg-input/30` as a fill gets a lighter fill; use `bg-foreground/5` (design-system#375).
 
 ## 1.2.0
 

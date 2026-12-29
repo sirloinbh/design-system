@@ -80,3 +80,27 @@ test('the generated document lists every token and the workout-memo mapping', ()
   const committed = fs.readFileSync(path.join(root, 'docs/design-tokens.md'), 'utf8').replace(/\r\n/g, '\n');
   assert.equal(committed, text, 'run `npm run tokens:docs` after editing tokens/tokens.json');
 });
+
+test('the focus ring and the control border reach 3:1 on every surface in both modes (WCAG 1.4.11, #375)', () => {
+  const surfaces = ['background', 'card', 'popover', 'secondary', 'muted', 'accent', 'sidebar', 'sidebar-accent'];
+  for (const mode of ['light', 'dark']) {
+    const c = Object.fromEntries(tokens.color[mode].map((x) => [x.name, x.value]));
+    for (const line of ['ring', 'sidebar-ring', 'input', 'destructive']) {
+      for (const on of surfaces) {
+        const ratio = contrastRatio(c[line], c[on]);
+        assert.ok(ratio !== null && ratio >= 3, `${mode}: ${line} on ${on} is ${ratio?.toFixed(2)}:1`);
+      }
+    }
+    // The ring touches the filled button it belongs to.
+    assert.ok(contrastRatio(c.ring, c.primary) >= 3, `${mode}: ring on primary`);
+    assert.ok(contrastRatio(c['destructive-foreground'], c.destructive) >= 3, `${mode}: inset ring on destructive`);
+  }
+});
+
+test('no component fades the focus ring or the control border (#375)', () => {
+  const faded = fs
+    .readdirSync(path.join(root, 'src'), { recursive: true })
+    .filter((f) => /\.tsx?$/.test(f))
+    .flatMap((f) => (fs.readFileSync(path.join(root, 'src', f), 'utf8').match(/(?:ring-(?:ring|sidebar-ring|destructive)|border-input)\/\d+/g) ?? []).map((m) => `${f}: ${m}`));
+  assert.deepEqual(faded, []);
+});

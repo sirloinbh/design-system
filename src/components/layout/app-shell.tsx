@@ -35,7 +35,7 @@ import { ThemeToggle } from './theme-toggle';
 export type { NavItem };
 
 const MENU_ITEM =
-  'flex min-h-10 items-center gap-3 rounded-md px-3 text-body-sm outline-none pointer-coarse:min-h-12 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50';
+  'flex min-h-10 items-center gap-3 rounded-md px-3 text-body-sm outline-none pointer-coarse:min-h-12 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring';
 
 /** Whether the app has an app switcher or a theme choice at all. */
 const HAS_APPS = APPS.length >= 2;
@@ -261,7 +261,7 @@ function AppShell({
             to="/"
             aria-label={appName}
             title={appName}
-            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center pointer-coarse:min-h-12 pointer-coarse:min-w-12 max-[359px]:min-w-0 rounded-md px-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center pointer-coarse:min-h-12 pointer-coarse:min-w-12 max-[359px]:min-w-0 rounded-md px-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             <CurrentAppIcon className={ICON_SIZE.feature} aria-hidden />
           </Link>

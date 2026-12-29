@@ -49,7 +49,7 @@ function SheetContent({
         {/* A bottom sheet starts below the status bar, so only the other sides offset the button by the inset (#686). */}
         <SheetPrimitive.Close
           className={cn(
-            'absolute right-3 flex size-10 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 pointer-coarse:size-12 [&_svg]:size-4',
+            'absolute right-3 flex size-10 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring pointer-coarse:size-12 [&_svg]:size-4',
             side === 'bottom' ? 'top-3' : 'top-[calc(env(safe-area-inset-top)+0.75rem)]',
           )}
         >

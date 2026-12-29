@@ -156,8 +156,8 @@ Values are in oklch. No app has its own colors. All 8 apps use the same black-an
 | `--warning-foreground` | `oklch(0.279 0.077 45.635)` | `oklch(0.279 0.077 45.635)` | Text on the warning color (Tailwind amber-950) |
 | `--overlay` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 50%)` | Backdrop behind a dialog, sheet or drawer |
 | `--border` | `oklch(0.922 0 0)` | `oklch(1 0 0 / 10%)` | Dividers, card borders |
-| `--input` | `oklch(0.922 0 0)` | `oklch(1 0 0 / 15%)` | Input field border |
-| `--ring` | `oklch(0.708 0 0)` | `oklch(0.556 0 0)` | Keyboard focus indicator |
+| `--input` | `oklch(0.64 0 0)` | `oklch(0.55 0 0)` | Border of a control: field, checkbox, radio, outline button (at least 3:1) |
+| `--ring` | `oklch(0.556 0 0)` | `oklch(0.6 0 0)` | Keyboard focus indicator (at least 3:1, used at full strength) |
 | `--sidebar` | `oklch(0.985 0 0)` | `oklch(0.205 0 0)` | LNB background |
 | `--sidebar-foreground` | `oklch(0.145 0 0)` | `oklch(0.985 0 0)` | LNB text |
 | `--sidebar-primary` | `oklch(0.205 0 0)` | `oklch(0.922 0 0)` | LNB selected item highlight |
@@ -165,7 +165,7 @@ Values are in oklch. No app has its own colors. All 8 apps use the same black-an
 | `--sidebar-accent` | `oklch(0.97 0 0)` | `oklch(0.269 0 0)` | LNB hover background |
 | `--sidebar-accent-foreground` | `oklch(0.205 0 0)` | `oklch(0.985 0 0)` | LNB hover text |
 | `--sidebar-border` | `oklch(0.922 0 0)` | `oklch(1 0 0 / 10%)` | LNB divider |
-| `--sidebar-ring` | `oklch(0.708 0 0)` | `oklch(0.556 0 0)` | LNB focus indicator |
+| `--sidebar-ring` | `oklch(0.556 0 0)` | `oklch(0.6 0 0)` | LNB focus indicator |
 
 ## workout-memo legacy token mapping
 

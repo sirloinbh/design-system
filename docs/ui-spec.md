@@ -4,22 +4,23 @@ The exact spec of every UI element the kit exports (with the icon map from #70),
 
 Rules the spec holds every element to ([guidelines](guidelines.md), `AGENTS.project.md`):
 
-| Rule                    | Value                                                                                                                                                                                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Control height          | 40px on a pointer screen, 48px on touch (`pointer-coarse:`); a small visual control (checkbox, switch, icon) keeps a 44px press area on every screen                                                                                               |
-| Text size               | 12px minimum; sizes come from the type scale tokens (`text-body` 16, `text-body-sm` 14, `text-caption` 14 muted, `text-meta` 12 muted, `h1` to `h4`), never a raw `text-sm`, `text-xs`, `text-lg` or pixel size                                    |
-| Cursor                  | `cursor-pointer` on every control that acts on click; `cursor-not-allowed` on a disabled one                                                                                                                                                       |
-| Focus                   | Visible ring `ring-[3px] ring-ring/50`, never removed, the same strength on every control                                                                                                                                                          |
-| Invalid                 | `border-destructive` plus `ring-destructive/20`, announced with `aria-invalid`                                                                                                                                                                     |
-| Disabled                | `opacity-50`                                                                                                                                                                                                                                       |
-| Colors, spacing, radius | Tokens from `@sirloinbh/design-tokens` only: no color codes, no `text-white`, no `bg-black/50`, no arbitrary radius or width                                                                                                                       |
-| Spacing steps           | 4px steps (`1` = 4px); half steps such as `px-3.5` are not used for padding, margin or gap (#108); positions and sizes such as the `Switch` thumb offset `translate-x-0.5`, its press area `after:-inset-3.5` or a `size-3.5` icon are not spacing |
-| Radius                  | `--radius` is 10px: `rounded-sm` 6, `rounded-md` 8 (controls, fields, menus), `rounded-lg` 10 (dialog, sheet, drawer), `rounded-xl` 14 (card, empty state), `rounded-full` (chips, avatars, switch)                                                |
-| Motion                  | Every animation turns off under `motion-reduce:`                                                                                                                                                                                                   |
+| Rule                    | Value                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Control height          | 40px on a pointer screen, 48px on touch (`pointer-coarse:`); a small visual control (checkbox, switch, icon) keeps a 44px press area on every screen                                                                                                                                                                     |
+| Text size               | 12px minimum; sizes come from the type scale tokens (`text-body` 16, `text-body-sm` 14, `text-caption` 14 muted, `text-meta` 12 muted, `h1` to `h4`), never a raw `text-sm`, `text-xs`, `text-lg` or pixel size                                                                                                          |
+| Cursor                  | `cursor-pointer` on every control that acts on click; `cursor-not-allowed` on a disabled one                                                                                                                                                                                                                             |
+| Focus                   | Visible ring `ring-[3px] ring-ring`, never removed, the same full strength on every control, also on a destructive button; the ring reaches 3:1 on every surface in both modes (#375). The Delete button of `SwipeToDelete` is clipped by its row, so it draws a 2px line in `destructive-foreground` 4px inside the red |
+| Invalid                 | `border-destructive` plus `ring-destructive`, announced with `aria-invalid`                                                                                                                                                                                                                                              |
+| Control border          | `border-input` on anything the person can press or type in: at least 3:1 in both modes (#375). Dividers, cards and chips keep the light `border-border`                                                                                                                                                                  |
+| Disabled                | `opacity-50`                                                                                                                                                                                                                                                                                                             |
+| Colors, spacing, radius | Tokens from `@sirloinbh/design-tokens` only: no color codes, no `text-white`, no `bg-black/50`, no arbitrary radius or width                                                                                                                                                                                             |
+| Spacing steps           | 4px steps (`1` = 4px); half steps such as `px-3.5` are not used for padding, margin or gap (#108); positions and sizes such as the `Switch` thumb offset `translate-x-0.5`, its press area `after:-inset-3.5` or a `size-3.5` icon are not spacing                                                                       |
+| Radius                  | `--radius` is 10px: `rounded-sm` 6, `rounded-md` 8 (controls, fields, menus), `rounded-lg` 10 (dialog, sheet, drawer), `rounded-xl` 14 (card, empty state), `rounded-full` (chips, avatars, switch)                                                                                                                      |
+| Motion                  | Every animation turns off under `motion-reduce:`                                                                                                                                                                                                                                                                         |
 
 How to read a section: "pointer" is the default screen, "touch" is `pointer-coarse:`; 1 Tailwind unit is 4px; "inherited" names the component the value comes from. States not listed are not styled.
 
-Shared field look (Input, Textarea, NativeSelect, `src/components/ui/input-styles.ts`): `w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-body shadow-xs md:text-body-sm md:pointer-coarse:text-body dark:bg-input/30`; hover none; focus `border-ring ring-[3px] ring-ring/50`; invalid `border-destructive ring-destructive/20`; disabled `opacity-50 cursor-not-allowed pointer-events-none`; placeholder `text-muted-foreground`.
+Shared field look (Input, Textarea, NativeSelect, `src/components/ui/input-styles.ts`): `w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-body shadow-xs md:text-body-sm md:pointer-coarse:text-body dark:bg-foreground/5`; hover none; focus `border-ring ring-[3px] ring-ring`; invalid `border-destructive ring-destructive`; disabled `opacity-50 cursor-not-allowed pointer-events-none`; placeholder `text-muted-foreground`.
 
 # Page layout
 
@@ -150,7 +151,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border` (border-transparent except `outline`)
 - Text: `text-caption font-medium` (14px)
 - Icon size: `[&>svg]:size-3` (12px)
-- States: default per variant: default `bg-primary text-primary-foreground`, secondary `bg-secondary text-secondary-foreground`, destructive `bg-destructive text-destructive-foreground`, success `bg-success text-success-foreground`, warning `bg-warning text-warning-foreground`, outline `text-foreground`. hover (only when `asChild` renders an `<a>`): `[a&]:hover:bg-primary/90`, secondary `/90`, destructive `/90`, outline `bg-accent text-accent-foreground`; success and warning none. active none. focus `focus-visible:border-ring ring-[3px] ring-ring/50`. disabled none. invalid none. loading none. selected none.
+- States: default per variant: default `bg-primary text-primary-foreground`, secondary `bg-secondary text-secondary-foreground`, destructive `bg-destructive text-destructive-foreground`, success `bg-success text-success-foreground`, warning `bg-warning text-warning-foreground`, outline `text-foreground`. hover (only when `asChild` renders an `<a>`): `[a&]:hover:bg-primary/90`, secondary `/90`, destructive `/90`, outline `bg-accent text-accent-foreground`; success and warning none. active none. focus `focus-visible:border-ring ring-[3px] ring-ring`. disabled none. invalid none. loading none. selected none.
 - Differs from the spec:
   - success and warning have no hover while the others do (badge.tsx:15-16).
 
@@ -162,7 +163,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md`; `outline` variant `border border-input`; no border otherwise
 - Text: `text-body-sm font-medium` (14px)
 - Icon size: `size-4` (16px) unless the svg sets its own `size-*`
-- States: default per variant: default `bg-primary text-primary-foreground`, destructive `bg-destructive text-destructive-foreground`, outline `bg-background`, secondary `bg-secondary text-secondary-foreground`, ghost none, link `text-primary`. hover: default `bg-primary/90`, destructive `bg-destructive/90`, outline and ghost `bg-accent text-accent-foreground`, secondary `bg-secondary/80`, link `underline`. active none. focus `ring-[3px] ring-ring/50` (destructive `ring-destructive/20`, dark `/40`), `outline-none`. disabled `opacity-50 cursor-not-allowed`. aria-disabled `opacity-50 pointer-events-none`. invalid `border-destructive ring-destructive/20`. loading none (callers put a Spinner inside). selected none.
+- States: default per variant: default `bg-primary text-primary-foreground`, destructive `bg-destructive text-destructive-foreground`, outline `bg-background`, secondary `bg-secondary text-secondary-foreground`, ghost none, link `text-primary`. hover: default `bg-primary/90`, destructive `bg-destructive/90`, outline and ghost `bg-accent text-accent-foreground`, secondary `bg-secondary/80`, link `underline`. active none. focus `ring-[3px] ring-ring` (destructive `ring-destructive`, dark `/40`), `outline-none`. disabled `opacity-50 cursor-not-allowed`. aria-disabled `opacity-50 pointer-events-none`. invalid `border-destructive ring-destructive`. loading none (callers put a Spinner inside). selected none.
 - Differs from the spec:
   - `aria-disabled:pointer-events-none` (button.tsx:11) removes the `cursor-not-allowed` look for the aria-disabled state that ConfirmDialog and NumberInput rely on; the guidelines say disabled controls show `cursor-not-allowed`.
   - `lg` has no `pointer-coarse:` rule, harmless because it is already 48px (button.tsx:26).
@@ -188,7 +189,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-sm border border-input`, `shadow-xs`
 - Text: none
 - Icon size: check `size-3.5` (14px)
-- States: default `dark:bg-input/30`; hover none; active none; focus `focus-visible:border-ring ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; invalid `aria-invalid:border-destructive` (no ring); loading none; selected (checked) `border-primary bg-primary text-primary-foreground` (dark `bg-primary`). Cursor `cursor-pointer`.
+- States: default `dark:bg-foreground/5`; hover none; active none; focus `focus-visible:border-ring ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; invalid `aria-invalid:border-destructive` (no ring); loading none; selected (checked) `border-primary bg-primary text-primary-foreground` (dark `bg-primary`). Cursor `cursor-pointer`.
 - Differs from the spec: none.
 
 ## Combobox
@@ -223,7 +224,7 @@ The message names the shared icon to import instead.
 - Radius / border: popover `rounded-md border`, `shadow-md`; day cell `rounded-md`
 - Text: field as Input plus `md:pointer-coarse:text-base` (16px on touch at md and up); day cell `text-body-sm`; month title `text-body-sm font-semibold`; weekday heads `text-caption font-medium text-muted-foreground`
 - Icon size: Calendar 16px (Button default), chevrons 16px
-- States: day cell default none; hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled (outside min/max) `opacity-50 pointer-events-none`; selected `group-aria-selected:bg-primary text-primary-foreground`; today `font-semibold underline` (`aria-[current=date]`); days of other months `text-muted-foreground`. Field states from Input; trigger Button disabled when the field is disabled or readOnly. Popover `bg-popover text-popover-foreground`.
+- States: day cell default none; hover `bg-accent`; focus `ring-[3px] ring-ring`; disabled (outside min/max) `opacity-50 pointer-events-none`; selected `group-aria-selected:bg-primary text-primary-foreground`; today `font-semibold underline` (`aria-[current=date]`); days of other months `text-muted-foreground`. Field states from Input; trigger Button disabled when the field is disabled or readOnly. Popover `bg-popover text-popover-foreground`.
 - Differs from the spec: none.
 
 ## TimeField
@@ -234,7 +235,7 @@ The message names the shared icon to import instead.
 - Radius / border: as DateField
 - Text: cells `text-body-sm`; group labels `text-caption font-medium text-muted-foreground`
 - Icon size: Clock 16px
-- States: cell hover `bg-accent`; focus `ring-[3px] ring-ring/50`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; disabled `opacity-50` (inherited cell class); others as DateField.
+- States: cell hover `bg-accent`; focus `ring-[3px] ring-ring`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; disabled `opacity-50` (inherited cell class); others as DateField.
 - Differs from the spec: none.
 
 ## DateStepper
@@ -245,7 +246,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited from Button and DateField
 - Text: inherited from DateField
 - Icon size: chevrons 16px (Button default), `text-muted-foreground`
-- States: arrows Button ghost: hover `bg-accent text-accent-foreground`, focus `ring-[3px] ring-ring/50`, disabled `opacity-50`; field states from DateField; draft (half typed) text kept until blur.
+- States: arrows Button ghost: hover `bg-accent text-accent-foreground`, focus `ring-[3px] ring-ring`, disabled `opacity-50`; field states from DateField; draft (half typed) text kept until blur.
 - Differs from the spec: none.
 
 ## RangeSummary
@@ -267,7 +268,7 @@ The message names the shared icon to import instead.
 - Radius / border: content `rounded-lg border` (10px; `sheet` `max-sm:rounded-b-none`, `full` `rounded-none border-0`), `shadow-lg`; close button `rounded-sm`
 - Text: DialogTitle `text-title` (16px, 18px from md); DialogDescription `text-body-sm text-muted-foreground`; header `text-center sm:text-left`; close label `sr-only` "Close"
 - Icon size: close X `[&_svg]:size-4` (16px)
-- States: content `bg-background`; overlay `bg-overlay`; open/closed fade and zoom animations (off with `motion-reduce:animate-none`); close button default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring/50`, disabled none; invalid none; loading none; selected none.
+- States: content `bg-background`; overlay `bg-overlay`; open/closed fade and zoom animations (off with `motion-reduce:animate-none`); close button default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`, disabled none; invalid none; loading none; selected none.
 - Differs from the spec: none.
 
 ## Drawer
@@ -278,7 +279,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-t-lg border-t` (10px top); handle `rounded-full`; close `rounded-sm`
 - Text: DrawerTitle `font-semibold text-foreground` (no size); DrawerDescription `text-body-sm text-muted-foreground`; header `text-center sm:text-left`
 - Icon size: close X 16px
-- States: content `bg-background`; handle `bg-muted`; overlay `bg-overlay`; close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring/50`; others none.
+- States: content `bg-background`; handle `bg-muted`; overlay `bg-overlay`; close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`; others none.
 - Differs from the spec:
   - Radius `rounded-t-lg` consistent with Dialog; footer is always `flex-col` while DialogFooter goes `sm:flex-row` (drawer.tsx:66 vs dialog.tsx:92).
 
@@ -410,7 +411,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-l-4 border-destructive/40 border-l-destructive bg-destructive/10` (as `AlertBanner`)
 - Text: `text-body-sm` in the foreground colour (destructive text on its tint is under the 4.5:1 AA minimum); heading `font-semibold` (`h2` default, `headingLevel` h2/h3/h4); links underlined
 - Icon size: none
-- States: not shown without errors; takes keyboard focus when it appears and when `focusKey` changes (`tabIndex=-1`, focus ring `ring-[3px] ring-ring/50`); link focus ring; hover none
+- States: not shown without errors; takes keyboard focus when it appears and when `focusKey` changes (`tabIndex=-1`, focus ring `ring-[3px] ring-ring`); link focus ring; hover none
 - Differs from the spec: none.
 
 ## FieldError
@@ -432,7 +433,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-input` (8px), `shadow-xs`
 - Text: `text-base` (16px) below md, `md:text-body-sm` (14px) from md; file button `file:text-body-sm file:font-medium`
 - Icon size: none
-- States: see fieldClasses (default `bg-transparent`, dark `bg-input/30`; hover none; active none; focus `border-ring ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; invalid `border-destructive ring-destructive/20`; loading none; selected `selection:bg-primary selection:text-primary-foreground`)
+- States: see fieldClasses (default `bg-transparent`, dark `bg-foreground/5`; hover none; active none; focus `border-ring ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; invalid `border-destructive ring-destructive`; loading none; selected `selection:bg-primary selection:text-primary-foreground`)
 - Differs from the spec: none.
 
 ## Label
@@ -479,7 +480,7 @@ The message names the shared icon to import instead.
 - Radius / border: back link `rounded-md`
 - Text: `h1` (token h1: 24px, 30px from md, via tailwind.css base) ; eyebrow `text-caption font-semibold tracking-widest uppercase text-muted-foreground`; description `text-body text-muted-foreground`; back link `text-body-sm text-muted-foreground`
 - Icon size: back arrow `size-4` (16px)
-- States: back link default `text-muted-foreground`; hover `text-foreground underline`; focus `ring-[3px] ring-ring/50`; others none. Cursor `cursor-pointer`. Sets the browser tab title from `title` (`usePageTitle`, #323) unless `tabTitle={false}`.
+- States: back link default `text-muted-foreground`; hover `text-foreground underline`; focus `ring-[3px] ring-ring`; others none. Cursor `cursor-pointer`. Sets the browser tab title from `title` (`usePageTitle`, #323) unless `tabTitle={false}`.
 - Differs from the spec:
   - `description` is the kind of explanatory text the screen text rule removes (docs/guidelines.md:36; page-header.tsx:50).
   - Back link is 44px on a pointer screen, above 40px; fine. It is a router `Link` styled by hand, not a Button (page-header.tsx:40).
@@ -492,7 +493,7 @@ The message names the shared icon to import instead.
 - Radius / border: group `rounded-md` (8px); item `rounded-sm` (6px); no border
 - Text: `text-body-sm` (14px), `text-foreground/70`
 - Icon size: none
-- States: group `bg-muted`; item default `text-foreground/70`; hover `text-foreground`; active none; focus `ring-[3px] ring-ring` (not `/50`); disabled none; invalid none; loading none; selected (`data-[state=on]`) `bg-card font-medium text-foreground`. Cursor `cursor-pointer`. Clicking the selected item keeps it and calls `onReselect`.
+- States: group `bg-muted`; item default `text-foreground/70`; hover `text-foreground`; active none; focus `ring-[3px] ring-ring`; disabled none; invalid none; loading none; selected (`data-[state=on]`) `bg-card font-medium text-foreground`. Cursor `cursor-pointer`. Clicking the selected item keeps it and calls `onReselect`.
 - Differs from the spec: none.
 
 ## Select
@@ -503,7 +504,7 @@ The message names the shared icon to import instead.
 - Radius / border: trigger `rounded-md border border-input`, `shadow-xs`; content `rounded-md border`, `shadow-md`; item `rounded-sm`
 - Text: trigger, item `text-body-sm` (14px); label `text-caption text-muted-foreground`
 - Icon size: trigger chevron `size-4` `opacity-50`; item check `size-4`; scroll buttons `size-4`
-- States: trigger default `bg-transparent`, dark `bg-input/30`; hover dark `bg-input/50` only; focus `border-ring ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; invalid `border-destructive` (no ring); placeholder `text-muted-foreground`; item hover/focus `bg-accent text-accent-foreground`; item disabled `opacity-50 pointer-events-none`; selected item shows the check. Cursor `cursor-pointer` on trigger and items.
+- States: trigger default `bg-transparent`, dark `bg-foreground/5`; hover dark `bg-foreground/8` only; focus `border-ring ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; invalid `border-destructive` (no ring); placeholder `text-muted-foreground`; item hover/focus `bg-accent text-accent-foreground`; item disabled `opacity-50 pointer-events-none`; selected item shows the check. Cursor `cursor-pointer` on trigger and items.
 - Differs from the spec:
   - Trigger is `w-fit` while Input and NativeSelect are `w-full` (select.tsx:30).
   - Scroll buttons use `cursor-default` (select.tsx:62, 74), expected for hover scroll.
@@ -527,7 +528,7 @@ The message names the shared icon to import instead.
 - Radius / border: no radius; `border-l` / `border-r` / `border-b` / `border-t` by side; `shadow-lg`; close `rounded-sm`
 - Text: SheetTitle `font-semibold text-foreground` (no size); SheetDescription `text-body-sm text-muted-foreground`
 - Icon size: close X 16px
-- States: content `bg-background`; overlay `bg-overlay`; slide animations 300ms close / 500ms open (off with `motion-reduce:animate-none`); close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring/50`; others none.
+- States: content `bg-background`; overlay `bg-overlay`; slide animations 300ms close / 500ms open (off with `motion-reduce:animate-none`); close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`; others none.
 - Differs from the spec: none.
 
 ## Skeleton
@@ -584,7 +585,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-full border border-transparent`
 - Text: none
 - Icon size: thumb 16px (no icon)
-- States: unchecked `bg-muted-foreground`; checked `bg-primary`; thumb `bg-background`; hover none; active none; focus `ring-[3px] ring-ring` (not `/50`); disabled `opacity-50 cursor-not-allowed`; invalid none; loading none. Cursor `cursor-pointer`.
+- States: unchecked `bg-muted-foreground`; checked `bg-primary`; thumb `bg-background`; hover none; active none; focus `ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; invalid none; loading none. Cursor `cursor-pointer`.
 - Differs from the spec: none.
 
 ## Textarea
@@ -595,7 +596,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-input`, `shadow-xs`
 - Text: `text-base md:text-body-sm` (fieldClasses); counter `text-caption text-muted-foreground`, over the limit `font-medium text-destructive` with " · N over the limit"
 - Icon size: none
-- States: fieldClasses states; over the limit `aria-invalid` is set (`border-destructive ring-destructive/20`); loading none; selected none.
+- States: fieldClasses states; over the limit `aria-invalid` is set (`border-destructive ring-destructive`); loading none; selected none.
 - Differs from the spec: `md:text-body-sm` with no `pointer-coarse:text-base` (see Input).
 
 # Feature components
@@ -621,7 +622,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited (`rounded-md`)
 - Text: inherited (`text-body-sm font-medium`)
 - Icon size: Spinner `size="sm"` = `size-4` 16px (busy-button.tsx:33)
-- States: default per variant; hover per variant; focus ring `ring-ring/50`; disabled inherited; loading `aria-busy`, `aria-disabled` -> `opacity-50 pointer-events-none`, Spinner shown, click ignored; invalid `aria-invalid:border-destructive`; selected none
+- States: default per variant; hover per variant; focus ring `ring-ring`; disabled inherited; loading `aria-busy`, `aria-disabled` -> `opacity-50 pointer-events-none`, Spinner shown, click ignored; invalid `aria-invalid:border-destructive`; selected none
 - Differs from the spec: none.
 
 ## BarChart
@@ -726,7 +727,7 @@ The message names the shared icon to import instead.
 - Radius / border: button `rounded-md`; Input inherited
 - Text: value `text-body`, empty placeholder `text-muted-foreground`; indicator and message `text-caption`
 - Icon size: edit icon `size-4`; Spinner `sm` while saving (decorative)
-- States: hover `bg-accent`; focus `ring-[3px] ring-ring/50`; the field is disabled while saving; the indicator is a polite `role="status"` that is always in the page (idle is empty); error text uses `text-destructive`
+- States: hover `bg-accent`; focus `ring-[3px] ring-ring`; the field is disabled while saving; the indicator is a polite `role="status"` that is always in the page (idle is empty); error text uses `text-destructive`
 - Differs from the spec: none.
 
 ## AutosaveIndicator
@@ -771,7 +772,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-border bg-card text-card-foreground`; summary `rounded-md`
 - Text: summary `text-body-sm font-medium`; content `text-body-sm`
 - Icon size: ChevronDown `size-4` 16px, `text-muted-foreground`, rotates 180deg when open (`group-open:rotate-180`)
-- States: default; hover none; focus summary `ring-[3px] ring-ring/50` (`outline-none`); open chevron rotated; disabled/invalid/loading/selected none
+- States: default; hover none; focus summary `ring-[3px] ring-ring` (`outline-none`); open chevron rotated; disabled/invalid/loading/selected none
 - Differs from the spec: summary has `cursor-pointer` (ok). Hover is not styled (siblings List/Button show `hover:bg-accent`): inconsistent (disclosure.tsx:38).
 
 ## Motion (Reveal, Stagger, PageTransition, Collapse)
@@ -817,7 +818,7 @@ The message names the shared icon to import instead.
 - Radius / border: rows `rounded-md border bg-card`; column `rounded-lg bg-muted/40`; grip `rounded-md`
 - Text: item `text-body-sm`; column heading `text-body-sm font-semibold` with the count in `text-muted-foreground`
 - Icon size: grip `size-4`, hidden from screen readers
-- States: default; grip hover `bg-accent`; focus `ring-[3px] ring-ring/50`; picked up `aria-pressed` (grip `bg-accent`, grabbing cursor, row `border-ring shadow-md`); empty column text; disabled/invalid/loading none
+- States: default; grip hover `bg-accent`; focus `ring-[3px] ring-ring`; picked up `aria-pressed` (grip `bg-accent`, grabbing cursor, row `border-ring shadow-md`); empty column text; disabled/invalid/loading none
 - Differs from the spec: none. The grip uses `touch-none` so a drag does not scroll the page.
 
 ## ExternalLink
@@ -828,7 +829,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-sm`
 - Text: inherits parent size; `text-primary underline underline-offset-4`; sr-only suffix "(opens in a new tab)"
 - Icon size: `size-3.5` 14px (external-link.tsx:31)
-- States: default `text-primary` underlined; hover none; focus `ring-[3px] ring-ring/50`; unsafe URL renders a plain `<span>`; others none
+- States: default `text-primary` underlined; hover none; focus `ring-[3px] ring-ring`; unsafe URL renders a plain `<span>`; others none
 - Differs from the spec: no hover style (Markdown link and PageHeader link also have none, but Button variant link has `hover:underline`); unsafe-URL span ignores `data-slot` and other props (external-link.tsx:17).
 
 ## FileField
@@ -839,7 +840,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border border-input bg-background`
 - Text: `text-body-sm font-medium`
 - Icon size: none
-- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `has-focus-visible:ring-[3px] ring-ring/50`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; selected: with `showFileName` the chosen name (or "N files") shows beside the button in `text-body-sm text-muted-foreground` as a polite status (#270)
+- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `has-focus-visible:ring-[3px] ring-ring`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; selected: with `showFileName` the chosen name (or "N files") shows beside the button in `text-body-sm text-muted-foreground` as a polite status (#270)
 - Differs from the spec: none; it copies the outline Button look by hand rather than reusing `Button` (inconsistent with BackupSection's export button only if tokens drift).
 
 ## LevelStatusBadge
@@ -872,7 +873,7 @@ The message names the shared icon to import instead.
 - Radius / border: from `Card`
 - Text: title `text-title` (`h2` default, `headingLevel`); description `text-body-sm text-muted-foreground`; linked goal links `text-body-sm text-primary`, kind `text-caption`
 - Icon size: none
-- States: no result (indeterminate `ProgressBar`, "No result yet", "Not recorded"); the bar is capped at 100 % and its value text gives the real rate; link focus `ring-[3px] ring-ring/50`, `min-h-10` / `pointer-coarse:min-h-12`, `cursor-pointer`
+- States: no result (indeterminate `ProgressBar`, "No result yet", "Not recorded"); the bar is capped at 100 % and its value text gives the real rate; link focus `ring-[3px] ring-ring`, `min-h-10` / `pointer-coarse:min-h-12`, `cursor-pointer`
 - Differs from the spec: none
 
 ## LevelResultEntry
@@ -940,7 +941,7 @@ The message names the shared icon to import instead.
 - Radius / border: header `border-b`; sidebar `border-r`; footer `border-t`; menu item and home link `rounded-md`; skip link `rounded-md`
 - Text: menu item `text-body-sm`, active `font-medium`; footer `text-caption text-muted-foreground`; skip link inherited
 - Icon size: menu item icon `size-4` 16px; app icon `size-6` 24px; top bar icon buttons svg `size-4` (Button default)
-- States: menu item default `text-body-sm`; hover `bg-sidebar-accent text-sidebar-accent-foreground`; active (current page) `bg-sidebar-accent font-medium text-sidebar-accent-foreground`; focus `ring-[3px] ring-sidebar-ring/50`; header `bg-background/95` (`/80` with backdrop-filter); skip link visible on focus `bg-primary text-primary-foreground`; disabled/invalid/loading none
+- States: menu item default `text-body-sm`; hover `bg-sidebar-accent text-sidebar-accent-foreground`; active (current page) `bg-sidebar-accent font-medium text-sidebar-accent-foreground`; focus `ring-[3px] ring-sidebar-ring`; header `bg-background/95` (`/80` with backdrop-filter); skip link visible on focus `bg-primary text-primary-foreground`; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## BottomTabBar
@@ -951,7 +952,7 @@ The message names the shared icon to import instead.
 - Radius / border: bar `border-t`; no radius
 - Text: `text-caption`, label `truncate`
 - Icon size: `ICON_SIZE.menu` 16px
-- States: default `text-muted-foreground`; hover `text-foreground`; current `aria-current="page"` `font-medium text-primary`; focus `ring-[3px] ring-ring/50` inset; disabled/invalid/loading none
+- States: default `text-muted-foreground`; hover `text-foreground`; current `aria-current="page"` `font-medium text-primary`; focus `ring-[3px] ring-ring` inset; disabled/invalid/loading none
 - Differs from the spec: none. Tabs are 56px, above the 48px touch target.
 
 ## NavigationRail
@@ -962,7 +963,7 @@ The message names the shared icon to import instead.
 - Radius / border: item `rounded-md`; icon pill `rounded-full`
 - Text: `text-caption`, label `truncate`
 - Icon size: `ICON_SIZE.menu` 16px
-- States: default `text-muted-foreground`; hover `text-foreground`, pill `bg-sidebar-accent/60`; current `aria-current="page"` `font-medium`, pill `bg-sidebar-accent`; focus `ring-[3px] ring-sidebar-ring/50`; disabled/invalid/loading none
+- States: default `text-muted-foreground`; hover `text-foreground`, pill `bg-sidebar-accent/60`; current `aria-current="page"` `font-medium`, pill `bg-sidebar-accent`; focus `ring-[3px] ring-sidebar-ring`; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## SafeArea
@@ -1082,7 +1083,7 @@ The message names the shared icon to import instead.
 - Radius / border: area `rounded-sm`
 - Text: inherited
 - Icon size: none
-- States: shadow opacity 0 or 100 by scroll position (`transition-opacity`, none with reduced motion); focus `ring-[3px] ring-ring/50`; disabled/invalid/loading none
+- States: shadow opacity 0 or 100 by scroll position (`transition-opacity`, none with reduced motion); focus `ring-[3px] ring-ring`; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## BackToTop
@@ -1103,7 +1104,7 @@ The message names the shared icon to import instead.
 - Radius / border: field box `rounded-md border`; option `rounded-md`; shortcut `rounded-sm border bg-background`
 - Text: option `text-body-sm`; group label `text-caption font-medium text-muted-foreground`; shortcut `text-caption`
 - Icon size: search icon `size-4` 16px
-- States: active option `bg-accent text-accent-foreground`; focus stays in the field (`ring-[3px] ring-ring/50` on the box); empty text; disabled/invalid/loading none
+- States: active option `bg-accent text-accent-foreground`; focus stays in the field (`ring-[3px] ring-ring` on the box); empty text; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## ShortcutsModal
@@ -1158,10 +1159,10 @@ The message names the shared icon to import instead.
 - Source: `src/components/multi-select/tag-chip.tsx`
 - Size: `min-h-8` 32px; remove button `size-8` 32px
 - Padding / gap: `pr-1 pl-3`, `gap-1`
-- Radius / border: `rounded-full border border-input`, `bg-muted`
+- Radius / border: `rounded-full border`, `bg-muted`
 - Text: `text-body-sm`, label `break-all`
 - Icon size: close icon `size-4` 16px
-- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `cursor-not-allowed` with reduced opacity; invalid/loading none
+- States: remove hover `bg-accent`; focus `ring-[3px] ring-ring`; disabled `cursor-not-allowed` with reduced opacity; invalid/loading none
 - Differs from the spec: the remove target is 32px, smaller than the 44px touch minimum; the chip row is a secondary control next to a 40/48px field.
 
 ## TagInput
@@ -1457,7 +1458,7 @@ The message names the shared icon to import instead.
 - Radius / border: quote `border-l-4 border-border`; code block `rounded-md bg-muted`; inline code `rounded-sm bg-muted`; rule `border-border`
 - Text: container `text-body` (16px); code `font-mono text-body-sm`; quote `text-muted-foreground`; strong `font-semibold`; headings h2-h4 use the global heading styles (h2 20/24px, h3 18/20, h4 16/18; `headingStart` stops at h4)
 - Icon size: none
-- States: link default `text-primary underline underline-offset-4`; focus `ring-[3px] ring-ring/50`; hover none; others none
+- States: link default `text-primary underline underline-offset-4`; focus `ring-[3px] ring-ring`; hover none; others none
 - Differs from the spec:
   - markdown.tsx:121 link has no hover style; link markup is a copy of `ExternalLink` (external-link.tsx:25) but without the icon: inconsistent look.
 
@@ -1469,7 +1470,7 @@ The message names the shared icon to import instead.
 - Radius / border: cell `rounded-sm`; region `rounded-md`
 - Text: caption `text-body-sm font-medium`; weekday, month and legend `text-meta text-muted-foreground` (12px)
 - Icon size: none (14px squares)
-- States: shades `bg-accent` (0), `bg-primary/25`, `/50`, `/75`, `bg-primary` (top); region focus `ring-[3px] ring-ring/50`; others none
+- States: shades `bg-accent` (0), `bg-primary/25`, `/50`, `/75`, `bg-primary` (top); region focus `ring-[3px] ring-ring`; others none
 - Pickable (`onSelect`, #156): days become `button`s (`aria-pressed` for `selected`, ring `ring-2 ring-foreground`), one tab stop (roving `tabindex`: the picked day, else the last day), arrows move by day and week, Home and End jump to the ends. The day under the pointer or focus is read out in a `text-body-sm` line under the grid (`data-slot="heatmap-readout"`). The scroll region is then not a tab stop.
 - Differs from the spec: none for the read-only grid (cells are `role="img"`). Shade 0 `bg-accent` and `bg-primary/25` have low contrast in light mode; the legend carries the meaning. Pickable days are 14px squares, below the 40/48 press size: the grid is dense on purpose (as in a contribution graph); use the MonthCalendar when days must be easy to hit by touch.
 
@@ -1481,7 +1482,7 @@ The message names the shared icon to import instead.
 - Radius / border: cell `rounded-md`; today `ring-1 ring-ring`
 - Text: day `text-body-sm`, number `tabular-nums`; month title `text-body-sm font-semibold`; weekday head `text-caption font-medium text-muted-foreground`
 - Icon size: ChevronLeft/Right `size-4` 16px (Button default)
-- States: default transparent; hover `bg-accent`; focus `ring-[3px] ring-ring/50`; disabled `opacity-50 cursor-not-allowed`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; today `ring-1 ring-ring`; a day button is named by the full date and what `renderDay` draws ("November 12, 2026 3 entries"); read-only (no `onSelect`) `div role="group"`, out-of-range `opacity-50`
+- States: default transparent; hover `bg-accent`; focus `ring-[3px] ring-ring`; disabled `opacity-50 cursor-not-allowed`; selected (`aria-pressed`) `bg-primary text-primary-foreground`; today `ring-1 ring-ring`; a day button is named by the full date and what `renderDay` draws ("November 12, 2026 3 entries"); read-only (no `onSelect`) `div role="group"`, out-of-range `opacity-50`
 - Differs from the spec: none. Month arrows are 40px on a pointer screen (meets 40, press area 44 not met by the visual box alone; inherited Button icon).
 
 ## NavTabs
@@ -1492,7 +1493,7 @@ The message names the shared icon to import instead.
 - Radius / border: nav `border-b border-border`; tab `border-b-2 -mb-px`; no radius
 - Text: `text-body-sm font-medium whitespace-nowrap`
 - Icon size: none
-- States: default `border-transparent text-muted-foreground`; hover `text-foreground`; active (current) `border-primary text-foreground`; focus `ring-[3px] ring-ring/50`; disabled/invalid/loading none
+- States: default `border-transparent text-muted-foreground`; hover `text-foreground`; active (current) `border-primary text-foreground`; focus `ring-[3px] ring-ring`; disabled/invalid/loading none
 - Differs from the spec: none. Tab height 44px vs `SegmentedControl` item `min-h-10` (40px) / touch `min-h-12` (ui/segmented-control.tsx:39).
 
 ## PeriodNav
@@ -1536,7 +1537,7 @@ The message names the shared icon to import instead.
 - Radius / border: option `rounded-md border border-input bg-background`
 - Text: option `text-body-sm font-medium`; legend `text-body-sm font-medium`; hint `text-caption text-muted-foreground`
 - Icon size: none
-- States: default `bg-background`; hover `bg-accent`; focus `has-focus-visible:ring-[3px] ring-ring/50`; selected `has-checked:border-primary bg-primary text-primary-foreground`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; `valueLabels` puts a `text-caption` text under each number, part of the radio's name (#271)
+- States: default `bg-background`; hover `bg-accent`; focus `has-focus-visible:ring-[3px] ring-ring`; selected `has-checked:border-primary bg-primary text-primary-foreground`; disabled `has-disabled:opacity-50 cursor-not-allowed`; invalid, loading none; `valueLabels` puts a `text-caption` text under each number, part of the radio's name (#271)
 - Differs from the spec:
   - score-field.tsx:53 option label `px-3` vs ToggleChips `px-4`, `rounded-md` vs `rounded-full`: same job (pick a value), different shape.
 
@@ -1545,7 +1546,7 @@ The message names the shared icon to import instead.
 - Source: `src/components/search/search-dialog.tsx` (helpers: search-match.ts, use-search-shortcut.ts)
 - Size: Dialog `layout="full"` (full screen below 640px; `sm:top-[20%] sm:translate-y-0`, `sm:max-w-lg` inherited); input `h-10` 40 / `pointer-coarse:h-12` 48; option `min-h-10` 40 / `pointer-coarse:min-h-12` 48; results `max-h-[60dvh]` scrolling
 - Padding / gap: input box `px-3 gap-2`; results `gap-3`; group `gap-1`; option `px-3 py-1`; group label `px-2`
-- Radius / border: input box `rounded-md border bg-background`, `focus-within:ring-[3px] ring-ring/50`; option `rounded-md`
+- Radius / border: input box `rounded-md border border-input bg-background`, `focus-within:ring-[3px] ring-ring`; option `rounded-md`
 - Text: input `text-body` (16px); options `text-body-sm`; snippet and group label `text-caption` (`text-muted-foreground`); empty text `text-body-sm text-muted-foreground`
 - Icon size: SearchIcon `size-4` 16px
 - States: option default; hover and keyboard-active `bg-accent text-accent-foreground` (mouse move sets active); focus stays in the input (combobox, `aria-activedescendant`); loading `LoadingRegion`; failed `LoadFailed`; empty text; disabled/invalid none
@@ -1563,7 +1564,7 @@ The message names the shared icon to import instead.
 - Radius / border: wrapper `rounded-md border border-border`; header `border-b border-border bg-muted`; body `divide-y divide-border`
 - Text: table `text-body-sm`; caption `text-left font-medium`; head `font-medium`; numeric `text-right tabular-nums`; align left otherwise
 - Icon size: none
-- States: wrapper focus `ring-[3px] ring-ring/50`; sticky first column `sticky left-0 bg-card` (`bg-muted` in thead); hover/selected none (rows not interactive)
+- States: wrapper focus `ring-[3px] ring-ring`; sticky first column `sticky left-0 bg-card` (`bg-muted` in thead); hover/selected none (rows not interactive)
 - Differs from the spec: none. Row hover is not styled; if rows become clickable they must meet 40/48 heights.
 
 ## BulletChart
@@ -1599,7 +1600,7 @@ The message names the shared icon to import instead.
 - Radius / border: bars `rounded-t-sm` inside `rounded-sm` buttons; baseline `border-b border-border`
 - Text: caption `text-body-sm font-medium`; bar labels `text-meta text-muted-foreground`, cut with an ellipsis when narrow, and with more than 11 points only every nth one when the text is long; status `text-body-sm tabular-nums`
 - Icon size: none
-- States: selected bars (or line columns) sit on `bg-accent`; line dots `size-2.5` (10px) `bg-primary` on a 2px `stroke-primary` line; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring/50`; empty data shows "No data to show."; no motion
+- States: selected bars (or line columns) sit on `bg-accent`; line dots `size-2.5` (10px) `bg-primary` on a 2px `stroke-primary` line; bars outside a range fade to 40 %; focus `ring-[3px] ring-ring`; empty data shows "No data to show."; no motion
 - Differs from the spec: none. The bars are narrower than 40px on a phone (24px at least); use fewer bars (weeks, not days) when touch accuracy matters. A pen drags across bars only where the browser does not take it for scrolling (#356).
 
 ## DonutChart
@@ -1728,7 +1729,7 @@ The message names the shared icon to import instead.
 - Radius / border: circle `rounded-full border border-input`; checked `border-primary` with a 8px primary dot (`RadioDotIcon`)
 - Text: label `font-medium`; description `text-muted-foreground`
 - Icon size: dot `size-2` (8px) inside the circle
-- States: checked, focus ring `ring-[3px] ring-ring/50`, disabled muted text with `cursor-not-allowed` (the circle `opacity-50`), `aria-invalid`
+- States: checked, focus ring `ring-[3px] ring-ring`, disabled muted text with `cursor-not-allowed` (the circle `opacity-50`), `aria-invalid`
 - Differs from the spec: none.
 
 ## RadioCard
@@ -1763,7 +1764,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-full border border-input bg-background`
 - Text: `text-body-sm font-medium`
 - Icon size: none
-- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring/50`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
+- States: default `bg-background`; hover `bg-accent text-accent-foreground`; focus `ring-[3px] ring-ring`; selected `data-[state=on]:border-primary bg-primary text-primary-foreground`; disabled `opacity-50 cursor-not-allowed`; invalid, loading none
 - Differs from the spec: none. Pill shape `rounded-full` differs from `rounded-md` of Button, FileField and ScoreField options.
 
 ## SuggestedPrompts
@@ -1774,7 +1775,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-full border border-input`
 - Text: `text-body-sm`
 - Icon size: none
-- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring`; pointer cursor; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## ContextPills
@@ -1840,7 +1841,7 @@ The message names the shared icon to import instead.
 - Radius / border: row `rounded-md`
 - Text: `text-body-sm`; matched words `font-semibold`
 - Icon size: 16px (`size-4`)
-- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring/50`; pointer cursor; Up, Down, Home and End move focus; empty shows `emptyMessage` in `text-body-sm text-muted-foreground`; disabled/invalid/loading none
+- States: hover `bg-accent`; focus ring `ring-[3px] ring-ring`; pointer cursor; Up, Down, Home and End move focus; empty shows `emptyMessage` in `text-body-sm text-muted-foreground`; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## RecentSearches
@@ -1873,7 +1874,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-full border bg-secondary`
 - Text: `text-body-sm text-secondary-foreground`
 - Icon size: the close icon 12px (`size-3`)
-- States: hover `bg-accent` on the remove button; focus ring `ring-[3px] ring-ring/50`; pointer cursor; disabled/invalid/loading none
+- States: hover `bg-accent` on the remove button; focus ring `ring-[3px] ring-ring`; pointer cursor; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## SearchFilters
@@ -1994,7 +1995,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-md border`
 - Text: set by the row content
 - Icon size: none
-- States: a focusable scroll region (focus ring `ring-[3px] ring-ring/50`) that the keyboard scrolls; drawn rows have `aria-posinset` and `aria-setsize`; empty draws no rows; disabled/invalid/loading none
+- States: a focusable scroll region (focus ring `ring-[3px] ring-ring`) that the keyboard scrolls; drawn rows have `aria-posinset` and `aria-setsize`; empty draws no rows; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## InfiniteScroll
@@ -2083,8 +2084,8 @@ The user confirmed these on 2026-11-28 (option A) and #69 applied them.
 | 3   | Menu, select and combobox row height, pointer / touch                               | about 32px / 44px                              | 40px / 48px                                                |
 | 4   | Dialog, Drawer, Sheet close button, pointer / touch                                 | 32px / 44px                                    | 40px / 48px                                                |
 | 5   | AppShell menu item, pointer / touch                                                 | 36px / 44px                                    | 40px / 48px (#99)                                          |
-| 6   | Focus ring on Switch and SegmentedControl                                           | `ring-ring` full strength                      | `ring-ring/50`                                             |
-| 7   | Invalid look on Select, Checkbox, Switch                                            | border only or none                            | border plus `ring-destructive/20`                          |
+| 6   | Focus ring on Switch and SegmentedControl                                           | `ring-ring` full strength                      | the same ring as every control                             |
+| 7   | Invalid look on Select, Checkbox, Switch                                            | border only or none                            | border plus the invalid ring                               |
 | 8   | DateField disabled cell                                                             | `opacity-40`                                   | `opacity-50`                                               |
 | 9   | Text size on touch from 768px: Input, Textarea, NativeSelect, NumberInput, Combobox | 14px                                           | 16px                                                       |
 | 10  | Select trigger text below 768px                                                     | 14px                                           | 16px                                                       |
