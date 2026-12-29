@@ -18,7 +18,7 @@ import { errorSituation } from './error-situation';
 // what happened and offers one next step; none carries explanatory text (docs/guidelines.md, "Screen text rule"). A notice that sits next to
 // working content is an `AlertBanner`, and a failed load inside a block is `LoadFailed`; these screens are for when there is nothing else to show.
 
-type Common = { headingLevel?: 'h2' | 'h3' | 'h4'; className?: string };
+type Common = { headingLevel?: 'h2' | 'h3' | 'h4'; className?: string | undefined };
 
 /**
  * Something failed and the content could not be shown. Announced at once (`role="alert"`). The retry keeps keyboard focus while it runs

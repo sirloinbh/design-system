@@ -1,4 +1,13 @@
 {
-  "extends": ["@sirloinbh/tsconfig/react-app.json", "@sirloinbh/tsconfig/strictest.json"],
+  // The options of @sirloinbh/tsconfig/strictest.json (1.1.0), which the installed 1.0.0 does not have. Once the package is
+  // raised (#379), extend that file instead.
+  "extends": "@sirloinbh/tsconfig/react-app.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
   "include": ["src", "test"]
 }
