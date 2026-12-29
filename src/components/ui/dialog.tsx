@@ -8,12 +8,13 @@ import { useKeyboardInset } from './keyboard-inset';
 // Modal dialog. Focus stays inside while open; Escape and the close button close it.
 // `layout` says what the dialog looks like below 640px (from 640px up it is always the centered box): 'center' (the
 // default) keeps the box, 'sheet' sticks it to the bottom edge, 'full' fills the screen. In 'sheet' and 'full' the
-// dialog stays above the on-screen keyboard (see useKeyboardInset).
+// dialog stays above the on-screen keyboard (see useKeyboardInset). 'full' is taller than most content, so its rows stay
+// at the top instead of sharing the spare height, and its column is never wider than the screen (#447).
 const mobileLayout = {
   center: '',
   sheet:
     'max-sm:top-auto max-sm:bottom-[var(--keyboard-inset,0px)] max-sm:left-0 max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none',
-  full: 'max-sm:inset-0 max-sm:h-[calc(100dvh-var(--keyboard-inset,0px))] max-sm:max-h-none max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:border-0',
+  full: 'max-sm:inset-0 max-sm:grid-cols-[minmax(0,1fr)] max-sm:content-start max-sm:h-[calc(100dvh-var(--keyboard-inset,0px))] max-sm:max-h-none max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:border-0',
 } as const;
 
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
