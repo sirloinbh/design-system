@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+Two text colors changed so that every text and background pair reaches 4.5:1. No name was added or removed.
+
+- Dark `--destructive-foreground` is now near-black, like the text on success and warning: 6.84:1 on `--destructive` instead of 2.89:1 (design-system#377). The shared Button and Badge no longer dim their red in dark mode, so the design-system release after 1.12.0 needs this version.
+- Light `--muted-foreground` is slightly darker: 4.64:1 on `--muted` instead of 4.34:1 (design-system#377).
+
 ## 1.2.0
 
 Only additions; no existing value changed. An app needs this version for the shared UI since design-system 1.1.0 (colors, text styles) and 1.4.0 (motion). With 1.1.1 these names are missing, so for example the text of a destructive button or badge took the color around it and could not be read on the red.
