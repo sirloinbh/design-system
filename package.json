@@ -26,7 +26,7 @@
     "tokens:docs": "node scripts/build-token-docs.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check && node scripts/build-token-docs.mjs --check",
     "package:check": "node scripts/package-guard.mjs",
-    "check": "npm run render:dev && npm run lint && npm run format:check && npm run typecheck && npm run test && npm run tokens:check && npm run delivery:check && npm run package:check && npm run secrets:check && npm run ioc:check && npm run links:check && npm run storybook:build"
+    "check": "npm run render:dev && npm run lint && npm run format:check && npm run typecheck && npm run typecheck:strictest && npm run test && npm run tokens:check && npm run delivery:check && npm run package:check && npm run secrets:check && npm run ioc:check && npm run links:check && npm run storybook:build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

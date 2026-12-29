@@ -1,5 +1,6 @@
 import type * as React from 'react';
 
+import { omitUndefined } from '../../lib/utils';
 import { Button } from './button';
 import { Tooltip } from './tooltip';
 
@@ -21,7 +22,7 @@ function IconButton({
   defaultOpen?: boolean | undefined;
 }) {
   return (
-    <Tooltip content={label} side={side} defaultOpen={defaultOpen}>
+    <Tooltip content={label} side={side} {...omitUndefined({ defaultOpen })}>
       <Button data-slot="icon-button" aria-label={label} size={size} variant={variant} {...props} />
     </Tooltip>
   );

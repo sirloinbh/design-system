@@ -30,6 +30,7 @@ App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app ca
 - One accessibility scan at a time in the showcase test (#401) (patch; docs/changes/401-showcase-axe-collision.md)
 - An app can guard the navigation of a search result (#404) (minor; docs/changes/404-guard-search-navigation.md)
 - Quick capture keeps what was not recorded (project-standards#1870) (patch; docs/changes/1870-capture-failed-input.md)
+- The kit compiles under the strictest preset again, and check tests it (#379) (patch; docs/changes/379-strictest-kit-types.md)
 - #418 Release 1.12.0 (none; docs/changes/418-release-1-12-0.md)
 
 ## 1.11.1

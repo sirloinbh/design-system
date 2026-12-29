@@ -251,7 +251,14 @@ test('a result that is not a web address does not navigate; web and in-app addre
   const original = window.location;
   Object.defineProperty(window, 'location', {
     configurable: true,
-    value: { href: 'http://localhost/', origin: 'http://localhost', assign },
+    // An app with the AI panel also reads the protocol and the host name.
+    value: {
+      href: 'http://localhost/',
+      origin: 'http://localhost',
+      protocol: 'http:',
+      hostname: 'localhost',
+      assign,
+    },
   });
   const open = async (href: string) => {
     renderShell({
@@ -312,7 +319,14 @@ test('guardNavigation also holds back a result on another site, and never sees a
   const original = window.location;
   Object.defineProperty(window, 'location', {
     configurable: true,
-    value: { href: 'http://localhost/', origin: 'http://localhost', assign },
+    // An app with the AI panel also reads the protocol and the host name.
+    value: {
+      href: 'http://localhost/',
+      origin: 'http://localhost',
+      protocol: 'http:',
+      hostname: 'localhost',
+      assign,
+    },
   });
   const guardNavigation = vi.fn<(leave: () => void) => void>();
   const choose = async (href: string) => {
