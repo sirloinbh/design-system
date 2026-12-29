@@ -63,6 +63,7 @@ function BlockView({ block, headingStart }: { block: Block; headingStart: number
       const List = block.ordered ? 'ol' : 'ul';
       return (
         <List
+          {...(block.start === undefined ? {} : { start: block.start })}
           className={cn('flex flex-col gap-1 pl-6', block.ordered ? 'list-decimal' : 'list-disc')}
         >
           {block.items.map((item, index) => (
