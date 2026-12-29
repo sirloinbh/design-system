@@ -1,6 +1,7 @@
 // Client for the AI shell (#612, ADR-0017): talks to shared-ai at https://ai.<root domain> with the shared
 // session cookie. The answer is a server-sent event stream; every event is one JSON object.
 
+import { reportUnauthorized } from './api';
 import { omitUndefined } from './utils';
 
 /** The AI service origin for this address: workout-memo.daysofme.com → https://ai.daysofme.com. Null on local, IP, apex and foreign hosts, where the shell is hidden. */
@@ -43,10 +44,13 @@ export type ChatEvent =
 
 export class ChatError extends Error {
   readonly status: number | undefined;
-  constructor(message: string, status?: number) {
+  /** Where the person accepts the current terms, when the service refused for that reason (#399). */
+  readonly consentUrl: string | undefined;
+  constructor(message: string, status?: number, consentUrl?: string) {
     super(message);
     this.name = 'ChatError';
     this.status = status;
+    this.consentUrl = consentUrl;
   }
 }
 
@@ -71,15 +75,38 @@ export function parseEventBlock(block: string): ChatEvent | null {
     : null;
 }
 
-async function errorFrom(response: Response): Promise<ChatError> {
-  let message = 'Could not reach the AI service';
+// The consent page of a `consent_required` answer. It becomes a link, so only an https address of the sign-in service that
+// belongs to this AI service counts: https://ai.example.com → https://auth.example.com.
+function consentUrlOf(data: { code?: unknown; consentUrl?: unknown } | null, origin: string) {
+  if (data?.code !== 'consent_required' || typeof data.consentUrl !== 'string') return undefined;
+  const signIn = origin.replace('://ai.', '://auth.');
   try {
-    const data = (await response.json()) as { error?: unknown };
-    if (typeof data?.error === 'string' && data.error) message = data.error;
+    const url = new URL(data.consentUrl);
+    return url.protocol === 'https:' && signIn !== origin && url.origin === signIn
+      ? url.href
+      : undefined;
   } catch {
-    // keep the default message
+    return undefined;
   }
-  return new ChatError(message, response.status);
+}
+
+/** The error of a failed answer from the AI service: its own message, or `fallback`. */
+export async function errorFrom(
+  response: Response,
+  origin: string,
+  fallback = 'Could not reach the AI service',
+): Promise<ChatError> {
+  if (response.status === 401) reportUnauthorized();
+  const data = (await response.json().catch(() => null)) as {
+    error?: unknown;
+    code?: unknown;
+    consentUrl?: unknown;
+  } | null;
+  return new ChatError(
+    typeof data?.error === 'string' && data.error ? data.error : fallback,
+    response.status,
+    consentUrlOf(data, origin),
+  );
 }
 
 /** Streams one chat turn. Calls `onEvent` for each event; rejects with a ChatError when the request fails. */
@@ -108,7 +135,7 @@ export async function streamChat(options: {
     if (options.signal?.aborted) throw new ChatError('The request was cancelled');
     throw new ChatError('Cannot reach the AI service');
   }
-  if (!response.ok) throw await errorFrom(response);
+  if (!response.ok) throw await errorFrom(response, options.origin);
   if (!response.body) throw new ChatError('The AI service sent no answer');
 
   const reader = response.body.getReader();
@@ -167,5 +194,5 @@ export async function confirmToolCall(options: {
   } catch {
     throw new ChatError('Cannot reach the AI service');
   }
-  if (!response.ok) throw await errorFrom(response);
+  if (!response.ok) throw await errorFrom(response, options.origin);
 }

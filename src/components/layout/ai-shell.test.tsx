@@ -426,3 +426,39 @@ test('a full record clears the sentence, but not text typed meanwhile (project-s
   expect(await screen.findByText('Recorded.')).toBeInTheDocument();
   expect(field).toHaveValue('the next thing');
 });
+
+// The answer of shared-ai to a person who has not accepted the current terms (#399).
+const consentUrl = 'https://auth.daysofme.com/consent?returnTo=https%3A%2F%2Fmemo.daysofme.com%2F';
+const refusal = (body: object) => json({ error: 'Accept the terms first', ...body }, 403);
+
+test('a refusal for missing consent links to the consent page, in the chat and in Quick capture (#399)', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(refusal({ code: 'consent_required', consentUrl }))),
+  );
+  openPanel();
+  ask('Hi');
+  expect(await screen.findByRole('link', { name: 'Open the consent page' })).toHaveAttribute('href', consentUrl);
+  expect(screen.getByRole('alert')).toHaveTextContent('Accept the terms first');
+  fireEvent.click(screen.getByRole('button', { name: 'New conversation' }));
+  expect(screen.queryByRole('link', { name: 'Open the consent page' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('radio', { name: 'Quick capture' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'What did you do?' }), { target: { value: 'Lunch 12' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Review' }));
+  expect(await screen.findByRole('link', { name: 'Open the consent page' })).toHaveAttribute('href', consentUrl);
+});
+
+test.each([
+  ['no address', { code: 'consent_required' }],
+  ['another reason', { code: 'forbidden', consentUrl }],
+  ['another site', { code: 'consent_required', consentUrl: 'https://auth.example.com/consent' }],
+  ['plain http', { code: 'consent_required', consentUrl: 'http://auth.daysofme.com/consent' }],
+  ['a script', { code: 'consent_required', consentUrl: 'javascript:alert(1)' }],
+])('a refusal with %s stays plain text (#399)', async (_name, body) => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(refusal(body)));
+  openPanel();
+  ask('Hi');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Accept the terms first');
+  expect(screen.queryByRole('link')).toBeNull();
+});

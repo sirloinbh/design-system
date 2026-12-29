@@ -2,6 +2,8 @@
 // approved ones. `POST /api/chat/capture` answers `{ captureId, proposals, note }` and `POST /api/chat/capture/confirm`
 // answers `{ results }`. Same cookie and guard header as the AI chat. Proposals expire after 10 minutes.
 
+import { errorFrom } from './ai-chat';
+
 export type CaptureProposal = { id: string; app: string; tool: string; input: unknown };
 export type Proposed = { captureId: string; proposals: CaptureProposal[]; note: string };
 export type CaptureResult = { id: string; ok: boolean; summary: string };
@@ -18,14 +20,7 @@ async function post<T>(origin: string, path: string, body: unknown): Promise<T> 
   } catch {
     throw new Error('Cannot reach the AI service');
   }
-  if (!response.ok) {
-    const data = (await response.json().catch(() => null)) as { error?: unknown } | null;
-    throw new Error(
-      typeof data?.error === 'string' && data.error
-        ? data.error
-        : 'The AI service could not do that',
-    );
-  }
+  if (!response.ok) throw await errorFrom(response, origin, 'The AI service could not do that');
   return (await response.json()) as T;
 }
 

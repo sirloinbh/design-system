@@ -48,12 +48,6 @@ export const Default: Story = {
     <AppShell
       appName="Workout memo"
       nav={NAV}
-      actions={
-        <>
-          <AppSwitcher />
-          <ThemeToggle />
-        </>
-      }
       footer={<p className="px-4 py-2 text-caption text-muted-foreground">Version 1.0</p>}
     >
       <main id="main" className="px-(--page-x) py-6">
@@ -131,17 +125,7 @@ export const AdaptiveNavigation: Story = {
     },
   },
   render: () => (
-    <AppShell
-      appName="Workout memo"
-      nav={NAV}
-      navigation="adaptive"
-      actions={
-        <>
-          <AppSwitcher />
-          <ThemeToggle />
-        </>
-      }
-    >
+    <AppShell appName="Workout memo" nav={NAV} navigation="adaptive">
       <main id="main" className="px-(--page-x) py-6">
         <PageHeader
           title="Day log"

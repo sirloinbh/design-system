@@ -56,6 +56,8 @@ export function useAiChat(origin: string, context: ChatContext) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set with an error that the person can clear by accepting the current terms (#399).
+  const [consentUrl, setConsentUrl] = useState<string | undefined>(undefined);
   const [limit, setLimit] = useState<string | null>(null);
   const conversationId = useRef<string | undefined>(undefined);
   const nextId = useRef(1);
@@ -64,6 +66,11 @@ export function useAiChat(origin: string, context: ChatContext) {
   contextRef.current = context;
 
   useEffect(() => () => abort.current?.abort(), []);
+
+  const fail = useCallback((caught: unknown) => {
+    setError(caught instanceof ChatError ? caught.message : 'Something went wrong');
+    setConsentUrl(caught instanceof ChatError ? caught.consentUrl : undefined);
+  }, []);
 
   const updateLast = useCallback((fn: (message: ChatMessage) => ChatMessage) => {
     setMessages((all) => {
@@ -77,6 +84,7 @@ export function useAiChat(origin: string, context: ChatContext) {
       const message = text.trim();
       if (!message || busy) return;
       setError(null);
+      setConsentUrl(undefined);
       setLimit(null);
       setBusy(true);
       setMessages((all) => [
@@ -102,15 +110,13 @@ export function useAiChat(origin: string, context: ChatContext) {
           },
         });
       } catch (caught) {
-        if (!controller.signal.aborted) {
-          setError(caught instanceof ChatError ? caught.message : 'Something went wrong');
-        }
+        if (!controller.signal.aborted) fail(caught);
       } finally {
         // A turn that reset() cancelled settles later: it must not clear the busy state of the turn that replaced it.
         if (abort.current === controller) setBusy(false);
       }
     },
-    [busy, origin, updateLast],
+    [busy, fail, origin, updateLast],
   );
 
   const answer = useCallback(
@@ -130,10 +136,10 @@ export function useAiChat(origin: string, context: ChatContext) {
         await confirmToolCall({ origin, conversationId: id, callId, approve });
       } catch (caught) {
         patch('failed');
-        setError(caught instanceof ChatError ? caught.message : 'Something went wrong');
+        fail(caught);
       }
     },
-    [origin],
+    [fail, origin],
   );
 
   const reset = useCallback(() => {
@@ -141,9 +147,10 @@ export function useAiChat(origin: string, context: ChatContext) {
     conversationId.current = undefined;
     setMessages([]);
     setError(null);
+    setConsentUrl(undefined);
     setLimit(null);
     setBusy(false);
   }, []);
 
-  return { messages, busy, error, limit, send, answer, reset };
+  return { messages, busy, error, consentUrl, limit, send, answer, reset };
 }

@@ -16,7 +16,7 @@ const patterns = JSON.parse(
       '-e',
       `const { default: vitest } = await import('./vitest.config.ts');
        const { default: playwright } = await import('./playwright.config.ts');
-       console.log(JSON.stringify([...vitest.test.include, playwright.testDir + '/' + playwright.testMatch]));`,
+       console.log(JSON.stringify([...vitest.test.projects.flatMap((p) => p.test.include), playwright.testDir + '/' + playwright.testMatch]));`,
     ],
     { cwd: root, encoding: 'utf8' },
   ),
