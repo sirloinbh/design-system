@@ -31,6 +31,17 @@ test('versions are raised by the ADR-0031 levels', () => {
   assert.throws(() => nextVersion('v1.4', 'patch'), /not a version/);
 });
 
+test('delivered files that changed are released even when every record says none (#350)', () => {
+  const records = [{ file: 'docs/changes/1-a.md', text: '# Fix the drag\n\nRelease: none (goes into the next patch)\n' }];
+  assert.equal(planRelease({ last: '1.2.3', records, delivered: false }).next, null);
+  const plan = planRelease({ last: '1.2.3', records, delivered: true });
+  assert.deepEqual([plan.bump, plan.next], ['patch', '1.2.4']);
+  assert.match(plan.changelog, /Fix the drag \(none; docs\/changes\/1-a\.md\)/);
+  assert.equal(planRelease({ last: '1.2.3', records: [], delivered: true }).next, '1.2.4', 'a change without a record');
+  const minor = [...records, { file: 'docs/changes/2-b.md', text: 'Release: minor' }];
+  assert.equal(planRelease({ last: '1.2.3', records: minor, delivered: true }).next, '1.3.0', 'a higher bump stays');
+});
+
 test('the plan takes the highest bump of the records since the last release', () => {
   const records = [
     { file: 'docs/changes/1-a.md', text: '# Add a badge variant\n\nRelease: minor\n' },
