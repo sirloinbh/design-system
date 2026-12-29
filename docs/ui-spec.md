@@ -884,7 +884,7 @@ The message names the shared icon to import instead.
 - Radius / border: from `NumberInput`, `DateField`, `Button`
 - Text: field caption `text-body-sm font-medium`; preview `text-body-sm text-muted-foreground` (`aria-live="polite"`); errors from `FieldError`
 - Icon size: from `NumberInput` and `DateField`
-- States: invalid value or date (`aria-invalid` and `aria-describedby` to the message), busy (submit disabled), preview badge once a number is typed
+- States: invalid value or date (`aria-invalid` and `aria-describedby` to the message), busy (`BusyButton`: keeps focus, ignores presses), preview badge once a number is typed; with `levels` a "For level" `NativeSelect` that follows the measured day until it is changed
 - Differs from the spec: none
 
 ## RevisionHistory
@@ -895,7 +895,7 @@ The message names the shared icon to import instead.
 - Radius / border: item `rounded-lg border`
 - Text: heading `text-title`; item title `text-body-sm font-medium`; date `text-meta text-muted-foreground`; old value `del` muted, new value `ins` without underline; reason `text-caption text-muted-foreground`
 - Icon size: none
-- States: empty ("No changes yet"); with `onReplan` an outline `Button`, disabled while `busy`
+- States: empty ("No changes yet"); with `onReplan` an outline `BusyButton`
 - Differs from the spec: none
 
 ## SubGoalList
@@ -905,8 +905,8 @@ The message names the shared icon to import instead.
 - Padding / gap: groups `gap-4`; group `gap-1`; item `py-2 gap-x-3 gap-y-1`; measured line `pl-7 gap-2`
 - Radius / border: items divided by `divide-y`
 - Text: group title `text-body-sm font-medium`; count `text-meta`; item label from `Label`; done items `text-muted-foreground line-through`
-- Icon size: from `Checkbox`
-- States: done, not done, read-only (checkbox disabled without `onToggle`), empty group ("No sub-goals yet."); item row `min-h-10` / `pointer-coarse:min-h-12`
+- Icon size: from `Checkbox` and `IconButton`
+- States: `onEdit` and `onDelete` add an `IconButton` each at the end of the row; done, not done, read-only (checkbox disabled without `onToggle`), empty group ("No sub-goals yet."); item row `min-h-10` / `pointer-coarse:min-h-12`
 - Differs from the spec: none
 
 ## AiShell

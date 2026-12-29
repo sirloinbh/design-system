@@ -1,6 +1,6 @@
 import { formatDate } from '../../lib/format';
 import { cn } from '../../lib/utils';
-import { Button } from '../ui/button';
+import { BusyButton } from '../busy-button/busy-button';
 import { levelName } from './level-format';
 
 /** One plan change. `from` and `to` are formatted values, for example "160 kg" and "170 kg". */
@@ -45,9 +45,9 @@ export function RevisionHistory({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-title">Plan changes</h3>
         {onReplan && (
-          <Button variant="outline" onClick={onReplan} disabled={busy}>
+          <BusyButton variant="outline" onClick={onReplan} busy={busy}>
             {replanLabel}
-          </Button>
+          </BusyButton>
         )}
       </div>
       {revisions.length === 0 ? (
