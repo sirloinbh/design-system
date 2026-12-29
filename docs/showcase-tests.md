@@ -7,6 +7,8 @@ CI runs browser checks over the built Storybook (`.github/workflows/showcase-tes
 - **English only**: no Hangul in the rendered text, except a paragraph, list item, table cell, heading or code block that contains `korean-ok`.
 - **Screenshot** (stories only, not docs pages: a docs page is markdown and editing it would change its baseline in every parallel pull request, #226): the page matches the stored baseline in `showcase/tests/__screenshots__/`. A changed or missing baseline fails CI, so a component change shows up as a reviewed image diff in the pull request.
 
+Each test starts when the story is ready: Storybook reports its render as finished and its opening animations have ended (`showcase/tests/story-ready.ts`, #368). A page that loads something after that, as the search page does, must be added to `LOADS_LATER` in that file, or its checks may run too early.
+
 ## Run it locally
 
 Screenshots are compared only in the pinned Playwright container, so fonts and Chromium match CI. Build Storybook first, then run the tests in the container (the repository is mounted, so the installed Playwright package is used):

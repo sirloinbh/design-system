@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { pageReady } from './story-ready';
+
 type IndexEntry = { id: string; title: string; type: 'story' | 'docs' };
 
 const index = JSON.parse(fs.readFileSync('.local/storybook-static/index.json', 'utf8')) as {
@@ -54,13 +56,11 @@ for (const entry of entries) {
         await page.waitForSelector('body.sb-show-main, body.sb-show-errordisplay', {
           state: 'attached',
         });
+        await pageReady(page, entry);
         await expect(
           page.locator('body.sb-show-errordisplay'),
           'the story failed to render',
         ).toHaveCount(0);
-        await page.evaluate(() => document.fonts.ready);
-        // Let content that loads after the first render (for example the search index) settle.
-        await page.waitForLoadState('networkidle');
 
         // Accessibility: no serious or critical issues.
         // The whole page: open dialogs render in a portal outside the story root.
@@ -140,7 +140,7 @@ test('layout-appshell--default has no horizontal overflow at 320px on a touch sc
   const page = await context.newPage();
   await page.goto('/iframe.html?id=layout-appshell--default&viewMode=story');
   await page.waitForSelector('body.sb-show-main');
-  await page.waitForLoadState('networkidle');
+  await pageReady(page, { id: 'layout-appshell--default', type: 'story' });
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
