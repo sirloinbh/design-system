@@ -244,3 +244,37 @@ test('without onToggle the sub-goals are read-only', () => {
   );
   expect(screen.getByRole('checkbox', { name: 'Read' })).toBeDisabled();
 });
+
+test('LevelResultEntry refuses typed values the pickers do not offer (#360)', () => {
+  const onSubmit = vi.fn();
+  render(
+    <LevelResultEntry
+      metric="Total"
+      level={2}
+      unit="kg"
+      min={10}
+      today="2028-06-01"
+      onSubmit={onSubmit}
+    />,
+  );
+  const value = screen.getByRole('textbox', { name: 'Total in kg' });
+  const date = screen.getByRole('textbox', { name: 'Measured on' });
+  const save = () => fireEvent.click(screen.getByRole('button', { name: 'Save result' }));
+
+  fireEvent.change(value, { target: { value: '0x10' } });
+  save();
+  expect(screen.getByText('Enter a number.')).toBeInTheDocument();
+  fireEvent.change(value, { target: { value: '9' } });
+  save();
+  expect(screen.getByText('Enter 10 or more.')).toBeInTheDocument();
+  fireEvent.change(value, { target: { value: '10' } });
+  fireEvent.change(date, { target: { value: '2028-06-02' } });
+  save();
+  expect(screen.getByText('Enter today or an earlier date.')).toBeInTheDocument();
+  expect(date).toHaveAttribute('aria-invalid', 'true');
+  expect(onSubmit).not.toHaveBeenCalled();
+
+  fireEvent.change(date, { target: { value: '2028-05-31' } });
+  save();
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ value: 10, date: '2028-05-31' });
+});
