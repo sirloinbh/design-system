@@ -2036,7 +2036,7 @@ The message names the shared icon to import instead.
 - Radius / border: none
 - Text: status `text-caption text-muted-foreground`; the Refresh button `text-body-sm`
 - Icon size: 16px; spins only with `motion-safe` while refreshing
-- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch and pen only; the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
+- States: idle, pulling, ready (past 64px), refreshing (a promise from `onRefresh`); touch only, from the top of the nearest scroll area or the page; a downward pull is kept from the browser, an upward or sideways drag is not (#353); the "Refresh" button is hidden until it has focus (40px tall, focus ring from the browser's default plus `border`); disabled/invalid none
 - Differs from the spec: none.
 
 ## SessionTimeoutWarning
