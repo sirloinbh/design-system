@@ -1369,7 +1369,7 @@ The message names the shared icon to import instead.
 - Text: labels `text-body-sm font-medium`; count `text-body-sm text-muted-foreground`
 - Icon size: NativeSelect chevron `size-4` 16px (inherited)
 - States: default; hover/focus/invalid/disabled inherited from Input, NativeSelect; Reset shown only when something differs from default; others none
-- Differs from the spec: none. Note: search is a `type="search"` free text field (needed; filters use NativeSelect, ok).
+- Differs from the spec: none. Note: the search field keeps the text as typed while the page's value differs only in spaces around it, so a trimmed URL value does not remove a typed space (#386). It is a `type="search"` free text field (needed; filters use NativeSelect, ok).
 
 ## LoadingRegion
 
