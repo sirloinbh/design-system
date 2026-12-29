@@ -109,15 +109,65 @@ export async function errorFrom(
   );
 }
 
-/** Streams one chat turn. Calls `onEvent` for each event; rejects with a ChatError when the request fails. */
-export async function streamChat(options: {
+// shared-ai answers a confirmation at once, and writes to an open chat stream every 15 seconds, also while a change waits
+// for its answer. Longer silence means the connection is dead (#381).
+const CONFIRM_TIMEOUT_MS = 30_000;
+const STREAM_IDLE_MS = 60_000;
+
+/**
+ * Runs `task` with a signal that aborts after `ms`, or when `outer` aborts. Each call of `alive` starts the time again.
+ * When the time ran out it rejects with `message`, whatever the task made of the abort.
+ */
+export async function withTimeout<T>(
+  ms: number,
+  message: string,
+  task: (signal: AbortSignal, alive: () => void) => Promise<T>,
+  outer?: AbortSignal,
+): Promise<T> {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  let timedOut = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const alive = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timedOut = true;
+      cancel();
+    }, ms);
+  };
+  if (outer?.aborted) cancel();
+  outer?.addEventListener('abort', cancel, { once: true });
+  alive();
+  try {
+    return await task(controller.signal, alive);
+  } catch (cause) {
+    throw timedOut ? new ChatError(message) : cause;
+  } finally {
+    clearTimeout(timer);
+    outer?.removeEventListener('abort', cancel);
+  }
+}
+
+type StreamOptions = {
   origin: string;
   conversationId?: string | undefined;
   message: string;
   context: ChatContext;
   signal?: AbortSignal | undefined;
   onEvent: (event: ChatEvent) => void;
-}): Promise<void> {
+};
+
+/** Streams one chat turn. Calls `onEvent` for each event; rejects with a ChatError when the request fails. */
+export function streamChat(options: StreamOptions): Promise<void> {
+  return withTimeout(
+    STREAM_IDLE_MS,
+    'The AI service stopped answering. Try again.',
+    (signal, alive) => readStream({ ...options, signal }, alive),
+    options.signal,
+  );
+}
+
+async function readStream(options: StreamOptions, alive: () => void): Promise<void> {
   let response: Response;
   try {
     response = await fetch(`${options.origin}/api/chat`, {
@@ -152,6 +202,7 @@ export async function streamChat(options: {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
+      alive();
       buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
       let end = buffer.indexOf('\n\n');
       while (end !== -1) {
@@ -171,28 +222,35 @@ export async function streamChat(options: {
 }
 
 /** Answers the confirmation of a tool call that changes data. */
-export async function confirmToolCall(options: {
+export function confirmToolCall(options: {
   origin: string;
   conversationId: string;
   callId: string;
   approve: boolean;
   signal?: AbortSignal | undefined;
 }): Promise<void> {
-  let response: Response;
-  try {
-    response = await fetch(`${options.origin}/api/chat/confirm`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { ...GUARD, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        conversationId: options.conversationId,
-        callId: options.callId,
-        approve: options.approve,
-      }),
-      ...omitUndefined({ signal: options.signal }),
-    });
-  } catch {
-    throw new ChatError('Cannot reach the AI service');
-  }
-  if (!response.ok) throw await errorFrom(response, options.origin);
+  return withTimeout(
+    CONFIRM_TIMEOUT_MS,
+    'The AI service did not answer in time. Try again.',
+    async (signal) => {
+      let response: Response;
+      try {
+        response = await fetch(`${options.origin}/api/chat/confirm`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { ...GUARD, 'content-type': 'application/json' },
+          body: JSON.stringify({
+            conversationId: options.conversationId,
+            callId: options.callId,
+            approve: options.approve,
+          }),
+          signal,
+        });
+      } catch {
+        throw new ChatError('Cannot reach the AI service');
+      }
+      if (!response.ok) throw await errorFrom(response, options.origin);
+    },
+    options.signal,
+  );
 }
