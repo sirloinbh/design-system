@@ -177,7 +177,7 @@ Say what failed in the `title` ("Entries could not be loaded", not "Error"). Lea
 
 **Pick the screen from the error (#312).** For a failed request, render `RequestErrorScreen error={error} title="Entries could not be loaded" onRetry={retry} homeHref="/"` instead of choosing by hand. `errorSituation(error)` (`error-situation.ts`) reads a `RequestError` from `lib/api`: an offline device is `OfflineState` (it retries by itself when the connection returns, through `useOnline()` in `lib/use-online.ts`), 404 `NotFoundPage`, 403 `PermissionDenied`, 401 `SessionExpired`, 5xx, timeout or an unreachable server `ServerError`, and anything else `ErrorState` with your title.
 
-**Render crashes (#312).** `AppShell` wraps the page in `AppErrorBoundary` keyed by the path, so an exception while a page renders (or a lazy page that fails to load) shows "Something went wrong" with "Reload page" inside the app frame, and the menu still works; moving to another page clears it. An app without `AppShell` wraps its routes in `AppErrorBoundary resetKey={pathname}` itself. Pass `onError` to report the error.
+**Render crashes (#312).** `AppShell` wraps the page in `AppErrorBoundary` keyed by the path, so an exception while a page renders (or a lazy page that fails to load) shows "Something went wrong" with "Reload page" inside the app frame, and the menu still works; moving to another page clears it. An app without `AppShell` wraps its routes in `AppErrorBoundary resetKey={pathname}` itself. Pass `onError={(error, info) => ...}` to either one to report the error, for example to the server log; without it a crash reaches only the browser console (#382).
 
 ## Empty screens after an action (#140)
 
