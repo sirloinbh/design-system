@@ -10,7 +10,11 @@ Release: none
 - The trace part of the card was already done in #403.
 - `check` keeps the Storybook build. It takes 11 seconds of about 110 in CI, and `check` is the only required check: without it a broken Storybook build could be merged.
 
-| Showcase job in CI | Before (#450) | After            |
-| ------------------ | ------------- | ---------------- |
-| Shard 1, tests     | 5.7 min       | not measured yet |
-| Shard 2, tests     | 4.7 min       | not measured yet |
+Run time of the showcase step in CI (Storybook build and tests), in seconds:
+
+| Runs                                  | Shard 1    | Shard 2    | Both together                |
+| ------------------------------------- | ---------- | ---------- | ---------------------------- |
+| Before: 12 successful runs since #403 | 240 to 363 | 251 to 363 | 522 to 701, median about 598 |
+| After: first full run of #455         | 254        | 322        | 576                          |
+
+The time saved is not visible in CI. The first run is a little under the old median, but the same code differs by more than that from run to run. On a PC the wait itself is about 380 ms shorter per story. The certain gain is that a test no longer depends on the network being quiet.
