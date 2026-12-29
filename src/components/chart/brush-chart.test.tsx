@@ -215,3 +215,34 @@ test('up to 11 points are all labelled; with more, long labels are thinned out a
     '12/20',
   ]);
 });
+
+test('in the line variant the arrows move one point each way, and Enter, Space and Shift+Enter pick (#354)', async () => {
+  const user = userEvent.setup();
+  function Line() {
+    const [range, setRange] = useState<BrushRange | null>(null);
+    return (
+      <BrushChart
+        title="Glucose"
+        variant="line"
+        data={data}
+        range={range}
+        onRangeChange={setRange}
+      />
+    );
+  }
+  render(<Line />);
+  const status = screen.getByRole('status');
+  act(() => bar('Mon: 10').focus());
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  expect(bar('Wed: 30')).toHaveFocus();
+  await user.keyboard('{ArrowLeft}');
+  expect(bar('Tue: 20')).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(status).toHaveTextContent('Tue to Tue: 1 point');
+  await user.keyboard('{ArrowRight}{ArrowRight}{Shift>}{Enter}{/Shift}');
+  expect(status).toHaveTextContent('Tue to Thu: 3 points');
+  await user.keyboard('{Escape} ');
+  expect(status).toHaveTextContent('Thu to Thu: 1 point');
+  await user.keyboard('{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}');
+  expect(status).toHaveTextContent('Tue to Thu: 3 points');
+});

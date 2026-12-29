@@ -66,7 +66,12 @@ function BrushChart({
   const axisMax = niceMax(data.map((p) => p.value ?? 0));
   const { count, sum } = brushTotals(data, range);
   const select = (from: number, to: number) => onRangeChange(ordered(from, to));
-  const tap = (i: number) => {
+  const tap = (i: number, shift: boolean) => {
+    if (shift && anchor !== null) {
+      tapped.current = null;
+      select(anchor, i);
+      return;
+    }
     const from = tapped.current;
     // Only while that bar is still the whole range: after "Clear", a drag or a change by the app a tap starts again.
     const extend = from !== null && range?.start === from && range.end === from;
@@ -174,7 +179,7 @@ function BrushChart({
                   onClick={(event) => {
                     // A mouse or pen has picked the bar on pointerdown. A tap, Enter, Space or a screen reader has not (`detail` is 0
                     // without a pointer), and a finger that scrolled sends no click.
-                    if (touching.current || event.detail === 0) tap(i);
+                    if (touching.current || event.detail === 0) tap(i, event.shiftKey);
                   }}
                   onKeyDown={(event) => {
                     if (event.key === 'Escape') {
