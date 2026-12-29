@@ -916,7 +916,7 @@ The message names the shared icon to import instead.
 - Radius / border: tool call `rounded-md border bg-muted/40`; limit and error `rounded-md border border-destructive/50 p-2`
 - Text: `text-body-sm` body; `text-caption text-muted-foreground` for role, status, JSON; error `text-destructive`
 - Icon size: BotIcon / SendIcon / RotateCcwIcon default Button svg `size-4` 16px
-- States: default; hover inherited; focus inherited; waiting shows Allow/Refuse; failed `border-destructive/50`; Send `aria-disabled` while busy or empty -> `opacity-50`; others inherited
+- States: default; hover inherited; focus inherited; waiting shows Allow/Refuse; failed `border-destructive/50`; a refusal for missing consent adds an outline link "Open the consent page" under the error (#399); Send `aria-disabled` while busy or empty -> `opacity-50`; others inherited
 - Differs from the spec:
   - ai-shell.tsx:28 hard-coded `text-body-sm`/`text-caption` are fine; no raw sizes.
 
