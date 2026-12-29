@@ -15,7 +15,11 @@ export const SAMPLE = {
   'project.features.darkOnly': 'false',
   'project.features.aiShell': 'false',
   'platform.rootDomain': 'example.test',
-  'apps.list': "  { name: 'design-system', label: 'Design system', href: 'https://design.example.test/' },",
+  // Two apps, so the app switcher shows and its tests run; one is this project, so the current-app mark shows too (#385).
+  'apps.list': [
+    "  { name: 'design-system', label: 'Design system', href: 'https://design.example.test/' },",
+    "  { name: 'memo', label: 'Memo', href: 'https://memo.example.test/' },",
+  ].join('\n'),
 };
 
 export const renderTemplate = (text, values = SAMPLE) =>
