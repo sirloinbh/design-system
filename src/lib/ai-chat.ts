@@ -1,6 +1,7 @@
 // Client for the AI shell (#612, ADR-0017): talks to shared-ai at https://ai.<root domain> with the shared
 // session cookie. The answer is a server-sent event stream; every event is one JSON object.
 
+import { reportUnauthorized } from './api';
 import { omitUndefined } from './utils';
 
 /** The AI service origin for this address: workout-memo.daysofme.com → https://ai.daysofme.com. Null on local, IP, apex and foreign hosts, where the shell is hidden. */
@@ -72,6 +73,7 @@ export function parseEventBlock(block: string): ChatEvent | null {
 }
 
 async function errorFrom(response: Response): Promise<ChatError> {
+  if (response.status === 401) reportUnauthorized();
   let message = 'Could not reach the AI service';
   try {
     const data = (await response.json()) as { error?: unknown };
