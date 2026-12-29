@@ -177,14 +177,25 @@ function useBoard<T>({
           window.removeEventListener('pointermove', move);
           window.removeEventListener('pointerup', up);
           window.removeEventListener('pointercancel', cancel);
+          window.removeEventListener('keydown', escape, { capture: true });
           const result = settle(commit);
           if (result) say(id, result, 'Dropped');
         };
         const up = () => finish(true);
         const cancel = () => finish(false);
+        // Escape ends the drag, so the release that follows changes nothing (#358). Caught before a dialog around the list sees it.
+        const escape = (e: KeyboardEvent) => {
+          if (e.key !== 'Escape') return;
+          e.preventDefault();
+          e.stopPropagation();
+          focusId.current = id;
+          finish(false);
+          say(id, latest.current.columns, 'Cancelled, back to');
+        };
         window.addEventListener('pointermove', move);
         window.addEventListener('pointerup', up);
         window.addEventListener('pointercancel', cancel);
+        window.addEventListener('keydown', escape, { capture: true });
       },
     };
   };

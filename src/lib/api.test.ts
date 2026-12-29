@@ -138,6 +138,23 @@ test('a hung request rejects with kind timeout after the timeout', async () => {
   await result;
 });
 
+test('a form upload has 10 minutes by default, and its own timeoutMs still counts (#380)', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('fetch', hung());
+  const settled = vi.fn();
+  const upload = requestForm('/api/upload', new FormData());
+  const result = expect(upload.finally(settled)).rejects.toMatchObject({ kind: 'timeout' });
+  await vi.advanceTimersByTimeAsync(9 * 60_000);
+  expect(settled).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(60_000);
+  await result;
+  const short = expect(
+    requestForm('/api/upload', new FormData(), { timeoutMs: 1000 }),
+  ).rejects.toMatchObject({ kind: 'timeout' });
+  await vi.advanceTimersByTimeAsync(1000);
+  await short;
+});
+
 test('extra headers are sent, and requestForm sends the form without a content type', async () => {
   const fetch = reply(200, { ok: true });
   vi.stubGlobal('fetch', fetch);
