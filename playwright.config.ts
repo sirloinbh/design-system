@@ -9,7 +9,8 @@ export default defineConfig({
   testDir: 'showcase/tests',
   testMatch: '**/*.pw.ts',
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 1,
+  // The CI runner has 4 cores (#403).
+  workers: process.env.CI ? 4 : 1,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   // One baseline set made in Linux, so no platform suffix in the file name.
