@@ -23,7 +23,8 @@ export default defineConfig({
     channel: visual ? undefined : 'chrome',
     timezoneId: 'UTC',
     locale: 'en-US',
-    trace: 'retain-on-failure',
+    // Recording a trace slows every test down, so only the retry of a failed test has one (#403).
+    trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
   },
   webServer: {
     command: `node showcase/tests/serve-static.mjs .local/storybook-static ${port}`,

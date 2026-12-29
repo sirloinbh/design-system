@@ -18,6 +18,11 @@ concurrency:
 
 jobs:
   showcase:
+    # Each shard runs half of the tests (#403). One failing shard does not stop the other, so every changed screenshot is in a report.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     runs-on: ubuntu-24.04
     container:
       # Keep this digest equal to images.playwright in project-standards versions.json; @playwright/test must match it.
@@ -30,11 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: npm ci
-      - run: npm run showcase:test
+      - run: npm run showcase:test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: showcase-test-report
+          name: showcase-test-report-${{ matrix.shard }}
           path: |
             playwright-report
             test-results
