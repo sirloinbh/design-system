@@ -27,4 +27,6 @@ jobs:
           node-version: '24.21.0'
           package-manager-cache: false
       - run: npm ci
+      # The centrally managed files match .standards/manifest.json (#456). They are changed in project-standards, not here.
+      - run: node .standards/check.mjs
       - run: npm run check
