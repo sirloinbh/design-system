@@ -415,7 +415,7 @@ Atlas patterns: [multi-select](https://ui-pattern-atlas.pages.dev/patterns/multi
 | Free-form tags the person types                  | `TagInput`         | Enter or a comma adds a tag (pasted lists too); duplicates and blanks are skipped; `maxTags` limits it; Backspace removes the last |
 | 2 to 5 options, one at a time                    | `SegmentedControl` | Always exactly one chosen                                                                                                          |
 
-- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons.
+- `TagInput` never submits the form when Enter is pressed. Chips are removed with their "Remove <value>" buttons; focus then moves to the next chip, or to the field when none is left. Holding Backspace removes no chip. At `maxTags` the field is read-only and a status line says so (`limitMessage`) (#367).
 
 ## Repeating schedules
 

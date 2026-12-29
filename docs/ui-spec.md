@@ -1172,7 +1172,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited from Input and TagChip
 - Text: inherited
 - Icon size: none (chips carry their own)
-- States: field disabled when `disabled` or `maxTags` is reached; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
+- States: field disabled when `disabled`; read-only at `maxTags`, with a status line `text-caption text-muted-foreground`; removing a chip moves focus to the next chip or the field; Enter or comma adds a tag, Backspace on an empty draft removes the last, blur adds a pending draft; invalid/loading none
 - Differs from the spec: none.
 
 ## WelcomeScreen

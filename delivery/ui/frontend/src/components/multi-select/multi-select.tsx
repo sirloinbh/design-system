@@ -5,6 +5,7 @@ import { cn } from '../../lib/utils';
 import { looseText } from '../ui/combobox-filter';
 import { Input } from '../ui/input';
 import { TagChip } from './tag-chip';
+import { useChipFocus } from './use-chip-focus';
 
 // Several choices from a fixed list (Atlas: multi-select). The chosen values show as removable chips; the field filters
 // the list, and picking an option toggles it and keeps the list open so you can pick more. It follows the WAI-ARIA
@@ -42,6 +43,7 @@ function MultiSelect({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const chips = useChipFocus(value, input);
 
   const typed = looseText(query);
   const shown = options.filter((option) => looseText(option).includes(typed));
@@ -66,9 +68,17 @@ function MultiSelect({
   return (
     <div data-slot="multi-select" className={cn('flex flex-col gap-2', className)}>
       {value.length > 0 ? (
-        <ul aria-label="Selected" className="flex flex-wrap gap-2">
-          {value.map((item) => (
-            <TagChip key={item} label={item} disabled={disabled} onRemove={() => toggle(item)} />
+        <ul ref={chips.list} aria-label="Selected" className="flex flex-wrap gap-2">
+          {value.map((item, i) => (
+            <TagChip
+              key={item}
+              label={item}
+              disabled={disabled}
+              onRemove={() => {
+                chips.removing(i);
+                toggle(item);
+              }}
+            />
           ))}
         </ul>
       ) : null}
@@ -106,7 +116,13 @@ function MultiSelect({
               event.preventDefault();
               const option = shown[activeIndex];
               if (option !== undefined) toggle(option);
-            } else if (event.key === 'Backspace' && query === '' && value.length > 0) {
+            } else if (
+              // A held key clears the text and stops there.
+              event.key === 'Backspace' &&
+              !event.repeat &&
+              query === '' &&
+              value.length > 0
+            ) {
               onValueChange(value.slice(0, -1));
             }
           }}
