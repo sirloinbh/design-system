@@ -148,3 +148,51 @@ export const SubGoals: Story = {
     />
   ),
 };
+
+export const ResultEntryLevels: Story = {
+  name: 'Result entry with a level choice',
+  parameters: {
+    docs: {
+      description: { story: 'The level follows the measured day until it is chosen by hand.' },
+    },
+  },
+  render: () => (
+    <LevelResultEntry
+      metric="Total"
+      level={2}
+      levels={rows.slice(0, 3)}
+      unit="kg"
+      step={5}
+      today="2028-01-01"
+      onSubmit={() => {}}
+    />
+  ),
+};
+
+export const SubGoalActions: Story = {
+  name: 'Sub-goals with row actions',
+  render: () => (
+    <SubGoalList
+      onToggle={() => {}}
+      onEdit={() => {}}
+      onDelete={() => {}}
+      groups={[
+        {
+          key: 'plan1',
+          title: 'Plan 1 · Jan 1 to Mar 24',
+          goals: [
+            { id: 'a', title: 'Train 3 times a week, also on travel days', done: true },
+            {
+              id: 'b',
+              title: 'Total 135 kg',
+              done: false,
+              target: '135 kg',
+              actual: '132 kg',
+              status: 'partial',
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+};
