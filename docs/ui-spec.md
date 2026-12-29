@@ -983,7 +983,7 @@ The message names the shared icon to import instead.
 - Radius / border: inherited from Drawer (`rounded-t-lg`) and Sheet
 - Text: inherited (title, description)
 - Icon size: close button inherited (16px)
-- States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none
+- States: closed; open; Escape or the close button closes; drag down closes the bottom sheet; disabled/invalid/loading none. The layout is chosen on opening and kept until it closes (#362)
 - Differs from the spec: none. The switch is at 768px (md), not 640px like ResponsiveModal.
 
 ## Popover
