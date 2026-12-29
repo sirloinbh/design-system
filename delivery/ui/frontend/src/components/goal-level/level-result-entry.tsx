@@ -123,7 +123,9 @@ export function LevelResultEntry({
         <FieldError name={valueName}>{errors.value}</FieldError>
       </div>
       <div className="flex flex-col gap-2">
+        <Label htmlFor={`${id}-measured`}>Measured on</Label>
         <DateField
+          id={`${id}-measured`}
           label="Measured on"
           value={date}
           onValueChange={setDate}

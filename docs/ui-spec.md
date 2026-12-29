@@ -268,7 +268,7 @@ The message names the shared icon to import instead.
 - Radius / border: content `rounded-lg border` (10px; `sheet` `max-sm:rounded-b-none`, `full` `rounded-none border-0`), `shadow-lg`; close button `rounded-sm`
 - Text: DialogTitle `text-title` (16px, 18px from md); DialogDescription `text-body-sm text-muted-foreground`; header `text-center sm:text-left`; close label `sr-only` "Close"
 - Icon size: close X `[&_svg]:size-4` (16px)
-- States: content `bg-background`; overlay `bg-overlay`; open/closed fade and zoom animations (off with `motion-reduce:animate-none`); close button default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`, disabled none; invalid none; loading none; selected none.
+- States: content `bg-background`; overlay `bg-overlay`; open/closed fade and zoom animations (off with `motion-reduce:animate-none!`); close button default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`, disabled none; invalid none; loading none; selected none.
 - Differs from the spec: none.
 
 ## Drawer
@@ -528,7 +528,7 @@ The message names the shared icon to import instead.
 - Radius / border: no radius; `border-l` / `border-r` / `border-b` / `border-t` by side; `shadow-lg`; close `rounded-sm`
 - Text: SheetTitle `font-semibold text-foreground` (no size); SheetDescription `text-body-sm text-muted-foreground`
 - Icon size: close X 16px
-- States: content `bg-background`; overlay `bg-overlay`; slide animations 300ms close / 500ms open (off with `motion-reduce:animate-none`); close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`; others none.
+- States: content `bg-background`; overlay `bg-overlay`; slide animations 300ms close / 500ms open (off with `motion-reduce:animate-none!`); close default `opacity-70`, hover `opacity-100`, focus `ring-[3px] ring-ring`; others none.
 - Differs from the spec: none.
 
 ## Skeleton
@@ -882,7 +882,7 @@ The message names the shared icon to import instead.
 - Size: width fills container
 - Padding / gap: form `gap-4`; field groups `gap-2`; actions `gap-3`
 - Radius / border: from `NumberInput`, `DateField`, `Button`
-- Text: field caption `text-body-sm font-medium`; preview `text-body-sm text-muted-foreground` (`aria-live="polite"`); errors from `FieldError`
+- Text: visible labels `text-body-sm font-medium` over every field ("Measured on" over the date); preview `text-body-sm text-muted-foreground` (`aria-live="polite"`); errors from `FieldError`
 - Icon size: from `NumberInput` and `DateField`
 - States: invalid value or date (`aria-invalid` and `aria-describedby` to the message), busy (`BusyButton`: keeps focus, ignores presses), preview badge once a number is typed; with `levels` a "For level" `NativeSelect` that follows the measured day until it is changed
 - Differs from the spec: none
@@ -1526,7 +1526,7 @@ The message names the shared icon to import instead.
 - Radius / border: `rounded-lg border`; full layout `rounded-none border-0`
 - Text: DialogTitle / DialogDescription (inherited)
 - Icon size: close button `size-10` 40px, touch `size-12` 48px (`[&_svg]:size-4` 16px)
-- States: open/closed animations (`motion-reduce:animate-none`); others inherited
+- States: open/closed animations (`motion-reduce:animate-none!`); others inherited
 - Differs from the spec: none.
 
 ## ScoreField

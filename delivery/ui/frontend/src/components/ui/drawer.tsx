@@ -32,12 +32,12 @@ function DrawerContent({
     <DrawerPrimitive.Portal data-slot="drawer-portal">
       <DrawerPrimitive.Overlay
         data-slot="drawer-overlay"
-        className="fixed inset-0 z-[var(--z-drawer)] bg-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+        className="fixed inset-0 z-[var(--z-drawer)] bg-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
       />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
         className={cn(
-          'group/drawer-content fixed inset-x-0 bottom-0 z-[var(--z-drawer)] mt-24 flex max-h-[80dvh] flex-col rounded-t-lg border-t bg-background pb-[env(safe-area-inset-bottom)]',
+          'group/drawer-content fixed inset-x-0 bottom-0 z-[var(--z-drawer)] mt-24 flex max-h-[80dvh] flex-col rounded-t-lg border-t bg-background pb-[env(safe-area-inset-bottom)] motion-reduce:animate-none! motion-reduce:transition-none!',
           className,
         )}
         {...props}
