@@ -1,6 +1,6 @@
 # Common Layout
 
-All 8 apps use the same screen skeleton and menu (#124). The only things that differ per app are the **app name and menu items**. The source is `templates/ui/`, and it is synced, together with the [common UI components](ui-components.md), to apps that have `features.ui` turned on.
+All 8 apps use the same screen skeleton and menu (#124). The only things that differ per app are the **app name and menu items**. The source is `src/components/layout/` in this repository. A release delivers it through the project-standards sync, together with the [common UI components](ui-components.md), to apps that have `features.ui` turned on.
 
 ## Structure
 
