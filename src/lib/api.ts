@@ -34,6 +34,8 @@ export class RequestError extends Error {
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000;
+// The limit covers sending the body, and a photo or backup on a slow phone connection takes minutes (#380).
+const UPLOAD_TIMEOUT_MS = 10 * 60_000;
 
 // The `fields` of an error body, keeping only well-formed entries (an older server sends none).
 function fieldErrors(data: unknown): FieldError[] {
@@ -50,7 +52,7 @@ export type RequestOptions = {
   headers?: Record<string, string> | undefined;
   /** Aborting rejects with a RequestError of kind `abort`. */
   signal?: AbortSignal | undefined;
-  /** Milliseconds before the request is cancelled (kind `timeout`). Default 30 s; 0 disables it. */
+  /** Milliseconds before the request is cancelled (kind `timeout`). Default 30 s, 10 minutes for `requestForm`; 0 disables it. */
   timeoutMs?: number | undefined;
   /** Leave the request out of the app's loading indicator (polling, prefetching). Default false (#313). */
   background?: boolean | undefined;
@@ -172,5 +174,9 @@ export function requestForm<T>(
   form: FormData,
   init: RequestOptions = {},
 ): Promise<T> {
-  return send<T>(path, { method: init.method ?? 'POST', headers: init.headers, body: form }, init);
+  return send<T>(
+    path,
+    { method: init.method ?? 'POST', headers: init.headers, body: form },
+    { ...init, timeoutMs: init.timeoutMs ?? UPLOAD_TIMEOUT_MS },
+  );
 }

@@ -24,6 +24,22 @@ function isKnownIssue(rule: string, target: string): boolean {
 
 const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/;
 const MIN_TEXT_PX = 12;
+// Stories that show no text at all. Every other page must have some, or the two text checks would pass on nothing.
+const NO_TEXT = new Set([
+  'components-button--icon-only',
+  'components-date-range-and-month--month',
+  'components-feedback--skeletons',
+  'components-feedback--spinners',
+  'components-kpicard--sparkline-only',
+  'components-loadstate--card',
+  'components-loadstate--cards',
+  'components-loadstate--rows',
+  'components-pickers--date-field-default',
+  'components-pickers--number-input-default',
+  'components-pickers--time-field-default',
+  'layout-accountmenu--with-picture',
+  'layout-appshell--controls',
+]);
 
 for (const entry of entries) {
   for (const theme of THEMES) {
@@ -46,8 +62,6 @@ for (const entry of entries) {
         // Let content that loads after the first render (for example the search index) settle.
         await page.waitForLoadState('networkidle');
 
-        const root = '#storybook-root, #storybook-docs';
-
         // Accessibility: no serious or critical issues.
         // The whole page: open dialogs render in a portal outside the story root.
         const axe = await new AxeBuilder({ page }).analyze();
@@ -63,34 +77,44 @@ for (const entry of entries) {
           'serious or critical accessibility issues',
         ).toEqual([]);
 
+        // Every text a person can see: the story or docs page and what it opens in a portal on the body (dialogs, menus,
+        // toasts). Storybook's own messages are in the body too, but hidden (#383).
+        const texts = await page.evaluate(() => {
+          const out: { text: string; line: string; px: number }[] = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.textContent?.trim();
+            const el = node.parentElement;
+            if (!text || !el || el.closest('script, style, noscript, template')) continue;
+            // Also false inside a hidden parent, which the element's own style does not tell.
+            if (!el.checkVisibility({ visibilityProperty: true })) continue;
+            out.push({
+              text,
+              // The block around the text, where a `korean-ok` mark may stand.
+              line: el.closest('p, li, td, th, pre, h1, h2, h3, h4')?.textContent ?? text,
+              px: parseFloat(getComputedStyle(el).fontSize),
+            });
+          }
+          return out;
+        });
+        if (!NO_TEXT.has(entry.id))
+          expect(texts.length, 'texts found on the page').toBeGreaterThan(0);
+
         // 12px floor: no visible text smaller than 12px.
-        const small = await page.evaluate(
-          ({ min, selector }) => {
-            const out: string[] = [];
-            const container = document.querySelector(selector);
-            if (!container) return out;
-            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-              const text = node.textContent?.trim();
-              const el = node.parentElement;
-              if (!text || !el) continue;
-              const style = getComputedStyle(el);
-              if (style.display === 'none' || style.visibility === 'hidden') continue;
-              if (parseFloat(style.fontSize) < min)
-                out.push(`${text.slice(0, 40)} (${style.fontSize})`);
-            }
-            return out;
-          },
-          { min: MIN_TEXT_PX, selector: root.split(',')[0] },
-        );
-        expect(small, 'text under 12px').toEqual([]);
+        const small = texts.filter(({ px }) => px < MIN_TEXT_PX);
+        expect(
+          small.map(({ text, px }) => `${text.slice(0, 40)} (${px}px)`),
+          'text under 12px',
+        ).toEqual([]);
 
         // English only: no Hangul in rendered text, except content marked korean-ok.
-        const text = await page.locator(root).first().innerText();
-        const hangul = text
-          .split('\n')
-          .filter((line) => HANGUL.test(line) && !line.includes('korean-ok'));
-        expect(hangul, 'Hangul in the rendered page').toEqual([]);
+        const hangul = texts.filter(
+          ({ text, line }) => HANGUL.test(text) && !line.includes('korean-ok'),
+        );
+        expect(
+          hangul.map(({ text }) => text),
+          'Hangul in the rendered page',
+        ).toEqual([]);
 
         // Docs pages are markdown with no visual logic of their own, and editing one would change its baseline in every parallel PR (#226).
         // Their checks above still run; the component stories carry the visuals.
