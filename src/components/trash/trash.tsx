@@ -110,7 +110,7 @@ function TrashList({
       aria-label={ariaLabel}
       tabIndex={-1}
       className={cn(
-        'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
         className,
       )}
     >

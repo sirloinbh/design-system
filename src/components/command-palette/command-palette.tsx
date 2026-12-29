@@ -86,7 +86,7 @@ function CommandPalette({
         <DialogDescription className="sr-only">
           Type to find a command, then press Enter to run it
         </DialogDescription>
-        <div className="flex items-center gap-2 rounded-md border bg-background px-3 focus-within:ring-[3px] focus-within:ring-ring/50">
+        <div className="flex items-center gap-2 rounded-md border bg-background px-3 focus-within:ring-[3px] focus-within:ring-ring">
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <input
             type="text"

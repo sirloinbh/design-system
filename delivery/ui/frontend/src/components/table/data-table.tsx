@@ -336,7 +336,7 @@ function DataTable<Row>({
                           <button
                             type="button"
                             className={cn(
-                              'inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 pointer-coarse:min-h-12',
+                              'inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring pointer-coarse:min-h-12',
                               c.numeric && 'flex-row-reverse',
                             )}
                             onClick={() => {

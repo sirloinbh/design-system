@@ -102,7 +102,7 @@ export function renderTailwindCss(t) {
     '@layer base {',
     '  * {',
     '    border-color: var(--color-border);',
-    '    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);',
+    '    outline-color: var(--color-ring);',
     '  }',
     '  body {',
     '    background-color: var(--color-background);',

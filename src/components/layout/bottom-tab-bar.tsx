@@ -9,7 +9,7 @@ import { SafeArea } from './safe-area';
 const MAX_TABS = 5;
 
 const TAB =
-  'flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-caption outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset';
+  'flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-caption outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset';
 
 function Tab({ to, label, icon: Icon, end, activePaths }: NavItem) {
   const active = useNavActive({ to, end, activePaths });

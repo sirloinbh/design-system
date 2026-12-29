@@ -53,7 +53,7 @@ function SwipeToDelete({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           aria-label={`${deleteLabel} ${itemLabel}`}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 bg-destructive text-body-sm font-medium text-destructive-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 bg-destructive text-body-sm font-medium text-destructive-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-destructive-foreground focus-visible:ring-inset"
         >
           <DeleteIcon aria-hidden className="size-4" />
           {deleteLabel}
