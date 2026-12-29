@@ -8,6 +8,7 @@ import { isDate } from '../ui/date-fields';
 import { FieldError } from '../ui/field';
 import { invalidProps } from '../ui/field-props';
 import { NumberInput } from '../ui/number-input';
+import { optionalNumber } from '../ui/number-step';
 import { levelName, type LevelStatus } from './level-format';
 import { LevelStatusBadge } from './level-status';
 
@@ -47,8 +48,8 @@ export function LevelResultEntry({
   const [errors, setErrors] = useState<{ value?: string | undefined; date?: string | undefined }>(
     {},
   );
-  const number = value.trim() === '' ? Number.NaN : Number(value);
-  const valid = Number.isFinite(number);
+  const number = optionalNumber(value) ?? Number.NaN;
+  const valid = Number.isFinite(number) && (min === undefined || number >= min);
   const preview = valid && previewStatus ? previewStatus(number) : null;
   const valueName = `${id}-value`;
   const dateName = `${id}-date`;
@@ -56,8 +57,17 @@ export function LevelResultEntry({
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const next = {
-      value: valid ? undefined : 'Enter a number.',
-      date: isDate(date) ? undefined : 'Enter a date as YYYY-MM-DD.',
+      value: valid
+        ? undefined
+        : Number.isFinite(number)
+          ? `Enter ${min} or more.`
+          : 'Enter a number.',
+      // Both are YYYY-MM-DD, so text order is date order.
+      date: !isDate(date)
+        ? 'Enter a date as YYYY-MM-DD.'
+        : date > today
+          ? 'Enter today or an earlier date.'
+          : undefined,
     };
     setErrors(next);
     if (next.value || next.date) return;

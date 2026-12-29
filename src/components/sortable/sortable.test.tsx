@@ -219,6 +219,28 @@ test('dragging a grip down reorders live and commits once on release', () => {
   expect(grip('Task a')).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('Escape during a pointer drag cancels it, and moving on or releasing changes nothing (#358)', () => {
+  const onChange = vi.fn();
+  rows({ a: 0, b: 50, c: 100 });
+  render(<List onChange={onChange} />);
+  const move = (clientY: number) =>
+    act(() => {
+      window.dispatchEvent(new MouseEvent('pointermove', { clientX: 10, clientY }));
+    });
+  fireEvent.pointerDown(grip('Task a'), { button: 0, pointerId: 1, clientX: 10, clientY: 20 });
+  move(135);
+  expect(names()).toEqual(['b', 'c', 'a']);
+  key(grip('Task a'), 'Escape');
+  expect(names()).toEqual(['a', 'b', 'c']);
+  expect(status()).toBe('Cancelled, back to Task a, position 1 of 3.');
+  move(140);
+  act(() => {
+    window.dispatchEvent(new MouseEvent('pointerup'));
+  });
+  expect(names()).toEqual(['a', 'b', 'c']);
+  expect(onChange).not.toHaveBeenCalled();
+});
+
 test('a drag that ends where it started, or is cancelled, changes nothing', () => {
   const onChange = vi.fn();
   rows({ a: 0, b: 50, c: 100 });
