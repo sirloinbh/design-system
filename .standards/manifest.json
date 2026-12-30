@@ -1,5 +1,5 @@
 {
-  "centralSha": "61eb77338aae15b4a045159c0693bd7f70d43bf7",
+  "centralSha": "1833146afe653acd8d6855d3377cfaf03ab6743e",
   "profile": "design-system",
   "project": null,
   "files": {
@@ -166,7 +166,7 @@
     "package.json": {
       "mode": "fields",
       "fields": {
-        "devDependencies.@sirloinbh/eslint-config": "1.3.0",
+        "devDependencies.@sirloinbh/eslint-config": "1.3.1",
         "devDependencies.@sirloinbh/prettier-config": "1.0.0",
         "devDependencies.@sirloinbh/tsconfig": "1.1.0"
       },
@@ -214,7 +214,7 @@
     }
   },
   "packages": {
-    "@sirloinbh/eslint-config": "1.3.0",
+    "@sirloinbh/eslint-config": "1.3.1",
     "@sirloinbh/prettier-config": "1.0.0",
     "@sirloinbh/tsconfig": "1.1.0"
   },
