@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { confirmCapture, nameText, proposeCapture, valueRows } from './ai-capture';
+import { confirmCapture, nameText, proposeCapture, valueLines, valueRows } from './ai-capture';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -63,4 +63,10 @@ test('a stalled capture request ends with an error, and a confirm warns about sa
   );
   await vi.advanceTimersByTimeAsync(120_000);
   await Promise.all([asked, confirmed]);
+});
+
+test('valueLines still gives the texts home was built with (#468)', () => {
+  expect(
+    valueLines({ name: 'Bench press', weightKg: 60, set_count: 5, sets: [{ reps: 5 }], note: '' }),
+  ).toEqual(['Name: Bench press', 'WeightKg: 60', 'Set count: 5', 'Sets: [{"reps":5}]']);
 });
