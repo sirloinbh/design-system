@@ -289,6 +289,52 @@ const entryLevels = [
   { level: 2, start: '2028-01-01', end: '2029-01-01' },
 ];
 
+test('a refused save moves focus to the first wrong field, every time (#471)', () => {
+  render(
+    <LevelResultEntry metric="Total" level={2} unit="kg" today="2028-06-01" onSubmit={vi.fn()} />,
+  );
+  const value = screen.getByRole('textbox', { name: 'Total in kg' });
+  const date = screen.getByRole('textbox', { name: 'Measured on' });
+  const save = screen.getByRole('button', { name: 'Save result' });
+  const press = () => {
+    save.focus();
+    fireEvent.click(save);
+  };
+  expect(value).not.toHaveFocus();
+
+  fireEvent.change(date, { target: { value: '2028-06-02' } });
+  press();
+  expect(value).toHaveFocus();
+  expect(value).toHaveAccessibleDescription('Enter a number.');
+  press();
+  expect(value).toHaveFocus();
+
+  fireEvent.change(value, { target: { value: '150' } });
+  press();
+  expect(date).toHaveFocus();
+  expect(date).toHaveAccessibleDescription('Enter today or an earlier date.');
+
+  fireEvent.change(date, { target: { value: '2028-06-01' } });
+  press();
+  expect(save).toHaveFocus();
+});
+
+test('the status hint shows only with previewStatus (#471)', () => {
+  const view = (previewStatus?: () => 'met') => (
+    <LevelResultEntry
+      metric="Total"
+      level={2}
+      unit="kg"
+      previewStatus={previewStatus}
+      onSubmit={vi.fn()}
+    />
+  );
+  const { rerender } = render(view());
+  expect(screen.queryByText('Enter a value to see its status.')).toBeNull();
+  rerender(view(() => 'met'));
+  expect(screen.getByText('Enter a value to see its status.')).toBeInTheDocument();
+});
+
 test('the measured day has a visible label that names the field once (#454)', () => {
   render(
     <LevelResultEntry metric="Total" level={1} unit="kg" onSubmit={vi.fn()} today="2026-11-20" />,
