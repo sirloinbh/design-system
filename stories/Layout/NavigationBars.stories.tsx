@@ -73,6 +73,29 @@ export const BottomBarWithMore: Story = {
   ),
 };
 
+export const BottomBarWithCount: Story = {
+  name: 'Bottom tab bar with a count and an open More',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A count is part of the spoken name ("Day log, 3 due"). `more.always` shows More with few places, and `more.active` marks it while its menu is open.',
+      },
+    },
+  },
+  render: () => (
+    <div className="max-w-sm overflow-hidden rounded-md border">
+      <BottomTabBar
+        label="Main menu"
+        items={FOUR.map((item) =>
+          item.to === '/' ? { ...item, count: 3, countLabel: 'due' } : item,
+        )}
+        more={{ onClick: () => undefined, icon: MoreIcon, always: true, active: true }}
+      />
+    </div>
+  ),
+};
+
 export const Rail: Story = {
   name: 'Navigation rail',
   parameters: {

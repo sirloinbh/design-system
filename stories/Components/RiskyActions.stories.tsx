@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { BrowserRouter, Link, useNavigate } from 'react-router';
 
 import { TypeToConfirm } from '../../src/components/type-to-confirm/type-to-confirm';
 import { Button } from '../../src/components/ui/button';
@@ -60,4 +61,26 @@ export const UnsavedChanges: Story = {
 
 export const UnsavedChangesWithSave: Story = {
   render: () => <Guarded withSave />,
+};
+
+function GuardedPage() {
+  const { dialogProps } = useUnsavedChanges({ dirty: true, navigate: useNavigate() });
+  return (
+    <div className="grid gap-3 p-6">
+      <p className="text-body-sm text-muted-foreground">The form has unsaved changes.</p>
+      <Link to="/other" className="text-body-sm underline">
+        Another page
+      </Link>
+      <UnsavedChangesDialog {...dialogProps} />
+    </div>
+  );
+}
+
+/** With `navigate` the link and the Back button ask too; showcase/tests/unsaved-changes.pw.ts presses both. */
+export const UnsavedChangesLinkAndBack: Story = {
+  render: () => (
+    <BrowserRouter>
+      <GuardedPage />
+    </BrowserRouter>
+  ),
 };

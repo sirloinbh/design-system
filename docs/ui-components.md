@@ -259,6 +259,8 @@ Atlas patterns: [bottom-tab-bar](https://ui-pattern-atlas.pages.dev/patterns/bot
 | Any bar on an edge | `SafeArea` (`layout/`)       | Pads the named edges by the device inset (notch, home indicator); needs `viewport-fit=cover`. |
 
 - Turn the set on with `<AppShell navigation="adaptive">`. The default (`sidebar`) keeps the sidebar from 768px and the menu sheet below it. In `adaptive` the header menu button is hidden; the "More" tab opens the same menu sheet. An app that mounts its own fixed bottom tab bar (3.5rem tall) uses `navigation="bottom-tabs"`: the shell keeps the sidebar from 768px, hides the header menu button below it and pads the content column by the bar's height plus the bottom inset, so a short page does not scroll. Both modes do this padding, and the footer drops its own bottom inset there.
+- `BottomTabBar` items take a `count` with an optional `countLabel` (#460): `{ to: '/reviews', label: 'Reviews', count: 3, countLabel: 'due' }` shows a badge and reads "Reviews, 3 due". A count of 0 shows none.
+- `more={{ onClick, always: true }}` shows the "More" button with 5 places or fewer, for a menu that holds pages without a tab; it takes one of the 5 tabs. It has the current look on the pages of `items` without a tab. Pass `active` when the app knows better: true while the sheet is open or shows the current page. The button announces a dialog, so open a sheet or dialog from it.
 - Each bar is a navigation landmark named by `label`, its links carry `aria-current="page"`, and every item is at least 56px tall (touch targets, below).
 - Use `NavTabs` for the sections of one page and `SegmentedControl` for a view switch; these bars are for the app's own top-level places.
 
@@ -645,15 +647,25 @@ Atlas patterns: [virtualized-list](https://ui-pattern-atlas.pages.dev/patterns/v
 
 Atlas patterns: [swipe-to-delete](https://ui-pattern-atlas.pages.dev/patterns/swipe-to-delete), [long-press](https://ui-pattern-atlas.pages.dev/patterns/long-press) and [pull-to-refresh](https://ui-pattern-atlas.pages.dev/patterns/pull-to-refresh) (the map is [atlas-map.md](atlas-map.md)). The parts live in `touch-actions/`. Each one is a shortcut for touch, never the only way: the same action stays reachable with a visible control.
 
-| Moment                     | Component                                            | Behaviour                                                                                                                                                |
-| -------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Remove a row with a drag   | `SwipeToDelete` (`itemLabel`, `onDelete`)            | Drag left to show a Delete button (88px); past half keeps it open; the button is always in the page, named "Delete Lunch", and focusing it opens the row |
-| Extra actions on a row     | `useLongPress` (`onLongPress`, `delay`, `tolerance`) | Spread on the row; fires after 500ms of holding; moving more than 10px (a scroll) cancels it; the browser's touch callout is off                         |
-| Reload a list from the top | `PullToRefresh` (`onRefresh`)                        | Touch only, from the top of the scroll area; says "Pull to refresh", "Release to refresh" and "Refreshing"; a "Refresh" button appears on focus          |
+| Moment                     | Component                                            | Behaviour                                                                                                                                                                                                               |
+| -------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remove a row with a drag   | `SwipeToDelete` (`itemLabel`, `onDelete`)            | Drag left to show a Delete button (88px); past half keeps it open; the button is always in the page, named "Delete Lunch", and focusing it opens the row. `hasOwnDelete` leaves that button out while the row is closed |
+| Extra actions on a row     | `useLongPress` (`onLongPress`, `delay`, `tolerance`) | Spread on the row; fires after 500ms of holding; moving more than 10px (a scroll) cancels it; the browser's touch callout is off                                                                                        |
+| Reload a list from the top | `PullToRefresh` (`onRefresh`)                        | Touch only, from the top of the scroll area; says "Pull to refresh", "Release to refresh" and "Refreshing"; a "Refresh" button appears on focus                                                                         |
 
+- Set `hasOwnDelete` on a `SwipeToDelete` only when the row content shows a Delete button of its own (#463). A keyboard or screen reader user then meets one Delete per row instead of two; a drag still opens the row. Without a visible Delete in the row, leave it off: the button behind the row is the only one.
 - After `SwipeToDelete` deletes, call `toastWithUndo` so a slip is cheap to undo.
 - A long press must have a visible twin (a "More" button on the row). The same goes for refresh: keep the "Refresh" button reachable by keyboard.
 - Dragging is horizontal only for `SwipeToDelete` (`touch-action: pan-y`), so the page keeps scrolling.
+
+## Leaving a changed form
+
+`const { guard, dialogProps } = useUnsavedChanges({ dirty, navigate: useNavigate() })` with `<UnsavedChangesDialog {...dialogProps} />` (`components/unsaved-changes`) asks before typed text is lost. Closing or reloading the tab shows the browser's own prompt.
+
+- With `navigate` it also asks when a link inside the app is clicked and when Back is pressed (#460). For Back it keeps one extra history entry on top of the page while the form is dirty, and takes it off when the form is clean. Use one such hook per page.
+- Without `navigate` nothing touches links or the history; the app then asks itself with `guard(() => navigate('/'))`.
+- A navigation made by code always goes through `guard`, also a search result (`guardNavigation`, #404).
+- A form that opens another page after its save calls `navigate(path, { replace: onUnsavedEntry() })` in the same step as it turns clean. Otherwise Back stops at the form twice.
 
 ## Session timeout warning
 

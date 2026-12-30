@@ -6,21 +6,28 @@ test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true
 for (const [story, count] of [
   ['month', 31],
   ['twelve-weeks-daily', 84],
+  ['stacked-month', 30],
 ] as const) {
-  test(`BarChart draws ${count} bars you can see, inside its box (#357)`, async ({ page }) => {
+  test(`the ${story} chart draws ${count} columns you can see, inside its box (#357, #460)`, async ({
+    page,
+  }) => {
     await page.goto(`/iframe.html?id=components-charts--${story}&viewMode=story`);
     await page.waitForSelector('[data-slot="chart-bar"]');
-    const { widths, inside, pageWidth } = await page.evaluate(() => {
+    const { widths, columns, inside, pageWidth } = await page.evaluate(() => {
       const bars = [...document.querySelectorAll('[data-slot="chart-bar"]')];
       const figure = document.querySelector('figure')?.getBoundingClientRect();
       const boxes = bars.map((bar) => bar.getBoundingClientRect());
+      const columns = new Set(boxes.map((box) => Math.round(box.left * 10)));
       return {
         widths: boxes.map((box) => box.width),
+        columns: columns.size,
         inside: boxes.every((b) => figure && b.left >= figure.left && b.right <= figure.right),
         pageWidth: document.documentElement.scrollWidth,
       };
     });
-    expect(widths).toHaveLength(count);
+    // `daily` has days without a value, which a stacked column leaves empty.
+    if (story === 'stacked-month') expect(Math.min(...widths)).toBeGreaterThan(5);
+    else expect(columns).toBe(count);
     expect(Math.min(...widths)).toBeGreaterThanOrEqual(1);
     expect(inside).toBe(true);
     expect(pageWidth).toBeLessThanOrEqual(360);

@@ -344,7 +344,7 @@ function AppShell({
         <BottomTabBar
           label="Main menu"
           items={nav}
-          more={{ onClick: openMenu, icon: MoreIcon }}
+          more={{ onClick: openMenu, icon: MoreIcon, active: menuOpen || undefined }}
           className="fixed inset-x-0 bottom-0 z-[var(--z-sticky)] md:hidden"
         />
       ) : null}
