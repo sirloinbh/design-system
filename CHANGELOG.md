@@ -2,6 +2,52 @@
 
 One section per release of this repository (the package `@sirloinbh/design-tokens` has its own changelog in `packages/design-tokens/`). Add the section in the release PR, newest first, using `node scripts/release-plan.mjs` for the version and the draft. How a release works: [docs/release.md](docs/release.md).
 
+## 1.13.0
+
+App changes: none needed (minor).
+
+- **Needs `@sirloinbh/design-tokens` 1.3.0.** Publish it first and pin it together with this release. With 1.2.0 a destructive button in dark mode has white text on a lighter red (2.89:1), and the focus ring and control borders stay faint.
+- **Looks different without code:** a stronger focus ring and control borders, dark text on red in dark mode, no motion in overlays when the device asks for less, and a "More" tab that looks current on a page without a tab. An app that used `bg-input/30` as a fill now gets a lighter one; use `bg-foreground/5`.
+- **Behaves differently without code:** an upload may take 10 minutes instead of 30 seconds. AI requests end after a time limit. A destructive AI approval starts on Refuse. `LevelResultEntry` refuses a value or date outside its limits. At its limit the `TagInput` field is read-only instead of disabled.
+- **Check the tests of an app** that look up a day with content in `MonthCalendar` by its date alone: the name now includes the content. The names of AI proposal values changed from "WeightKg" to "Weight kg" in Quick capture.
+- **New and optional:** `reportUnauthorized()` for direct `fetch` calls, `onError` on `AppShell`, an idempotency key in `useAction`, `hasOwnDelete` on `SwipeToDelete`, `count`, `more.always` and `more.active` on `BottomTabBar`, `navigate` on `useUnsavedChanges`, text props on four components, and row actions on `SubGoalList`.
+- **Deprecated:** `valueLines` in `lib/ai-capture`; use `valueRows`.
+
+- The release plan does not miss a kit fix marked none (#350) (none; docs/changes/350-release-plan-none.md)
+- Escape cancels a pointer drag in Sortable (#358) (patch; docs/changes/358-sortable-escape-drag.md)
+- Month range, Markdown numbers and faster tables (#359, #361, #366) (patch; docs/changes/359-kit-details.md)
+- LevelResultEntry checks what was typed (#360) (patch; docs/changes/360-level-result-validation.md)
+- toastWithUndo: delete first, restore on undo (#364) (patch; docs/changes/364-undo-guidance.md)
+- A retried write keeps its own key (#365) (minor; docs/changes/365-retry-safe-writes.md)
+- TagInput and MultiSelect keep focus and chips (#367) (minor; docs/changes/367-chip-focus.md)
+- Showcase tests wait for the story, not for a quiet network (#368) (none; docs/changes/368-showcase-waits.md)
+- One component list, and a declared test package (#369, #378) (none; docs/changes/369-component-table.md)
+- The highlighted option stays in view (#372) (patch; docs/changes/372-scroll-active-option.md)
+- A stray key press no longer approves a permanent change (#373) (patch; docs/changes/373-tool-approval-focus.md)
+- Focus returns after a recent search and a closed confirm dialog (#374) (patch; docs/changes/374-return-focus.md)
+- The focus ring and control borders reach 3:1 (#375) (minor; docs/changes/375-focus-ring-contrast.md)
+- A calendar day says what it holds (#376) (patch; docs/changes/376-calendar-day-name.md)
+- Every text color is readable on its background (#377) (patch; docs/changes/377-dark-destructive-contrast.md)
+- The strictest type check uses the shared preset (#379) (none; docs/changes/379-strictest-preset.md)
+- Uploads get 10 minutes instead of 30 seconds (#380) (minor; docs/changes/380-upload-timeout.md)
+- AI requests that end, and proposals people can read (#381, #388) (minor; docs/changes/381-ai-requests.md)
+- AppShell reports a page crash (#382) (minor; docs/changes/382-shell-on-error.md)
+- The text checks see overlays and docs pages (#383) (none; docs/changes/383-overlay-text-checks.md)
+- Correct stale paths and statements in the docs (#384) (none; docs/changes/384-stale-docs.md)
+- The app switcher and the dark-only variant run in tests and the showcase (#385) (patch; docs/changes/385-app-switcher-dark-only.md)
+- Direct fetch calls can report a 401 (#387) (minor; docs/changes/387-report-unauthorized.md)
+- An app can set every text of four components (#391) (minor; docs/changes/391-label-props.md)
+- The AI shell links to the consent page (#399) (minor; docs/changes/399-consent-link.md)
+- The showcase check runs in two shards with 4 workers (#403) (none; docs/changes/403-faster-showcase.md)
+- Row actions, a level choice and focus-safe buttons for goal levels (#424) (minor; docs/changes/424-goal-level-actions.md)
+- Undo by keyboard over a panel, and a palette that fits a phone (#446, #447) (patch; docs/changes/446-overlay-toast-and-palette.md)
+- Overlays open and close without motion when the device asks for it (#449) (patch; docs/changes/449-reduced-motion.md)
+- The date in the result form has a visible label (#454) (patch; docs/changes/454-date-label.md)
+- Current lint and TypeScript packages, and the managed files checked in CI (#456) (none; docs/changes/456-lint-type-packages.md)
+- Packages without known vulnerabilities (#457) (none; docs/changes/457-package-warnings.md)
+- Tab counts, an always-there More, and a leave guard for links and Back (#460) (minor; docs/changes/460-study-log-shared-parts.md)
+- One Delete button in a swipe row that has its own (#463) (minor; docs/changes/463-one-delete-per-swipe-row.md)
+
 ## 1.12.0
 
 App changes: none needed (minor). Contains the fixes of 1.11.1 too, so an app can go from 1.11.0 straight to this release.

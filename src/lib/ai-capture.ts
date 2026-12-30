@@ -99,3 +99,18 @@ export function valueRows(input: unknown): ValueRow[] {
             : [lineOf(value)],
     }));
 }
+
+/**
+ * The values as "label: value" texts, as before `valueRows`. home still builds its own list from them, so an update
+ * of the kit must not take them away. Use `valueRows` for new code.
+ * @deprecated
+ */
+export function valueLines(input: unknown): string[] {
+  if (!isGroup(input)) return [String(input)];
+  return Object.entries(input)
+    .filter(([, value]) => value !== null && value !== undefined && value !== '')
+    .map(
+      ([key, value]) =>
+        `${key.charAt(0).toUpperCase()}${key.slice(1).replace(/[_-]+/g, ' ')}: ${isGroup(value) ? JSON.stringify(value) : String(value)}`,
+    );
+}
