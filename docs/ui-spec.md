@@ -884,7 +884,7 @@ The message names the shared icon to import instead.
 - Radius / border: from `NumberInput`, `DateField`, `Button`
 - Text: visible labels `text-body-sm font-medium` over every field ("Measured on" over the date); preview `text-body-sm text-muted-foreground` (`aria-live="polite"`); errors from `FieldError`
 - Icon size: from `NumberInput` and `DateField`
-- States: invalid value or date (`aria-invalid` and `aria-describedby` to the message), busy (`BusyButton`: keeps focus, ignores presses), preview badge once a number is typed; with `levels` a "For level" `NativeSelect` that follows the measured day until it is changed
+- States: invalid value or date (`aria-invalid` and `aria-describedby` to the message; a refused save focuses the first one), busy (`BusyButton`: keeps focus, ignores presses), with `previewStatus` a hint and a preview badge once a number is typed; with `levels` a "For level" `NativeSelect` that follows the measured day until it is changed
 - Differs from the spec: none
 
 ## RevisionHistory

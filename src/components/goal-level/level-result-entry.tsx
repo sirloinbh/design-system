@@ -1,4 +1,4 @@
-import { type FormEvent, useId, useState } from 'react';
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { serviceToday } from '../../lib/format';
 import { cn } from '../../lib/utils';
@@ -20,7 +20,8 @@ export type EntryLevel = { level: number; start: string; end: string };
 /**
  * Records one actual value of a metric at a level, with the day it was measured (#109). Over and under results are
  * both kept: the app stores the value and its date, and computes the status from the current plan (ADR-0032).
- * `previewStatus` shows the status the value would get before it is saved.
+ * `previewStatus` shows the status the value would get before it is saved; without it the form says nothing about a status.
+ * A save that is refused moves focus to the first wrong field, so a screen reader reads its message (#471).
  *
  * With `levels` the person can choose the level. It follows the measured day until it is chosen by hand, so a value
  * measured on December 31 and entered on January 1 lands on the level it belongs to (#424).
@@ -73,6 +74,14 @@ export function LevelResultEntry({
   const valueName = `${id}-value`;
   const dateName = `${id}-date`;
 
+  // Each refused save sets a new object, so a second try with the same mistake moves focus again.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (errors.value || errors.date) {
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (busy) return;
@@ -102,6 +111,7 @@ export function LevelResultEntry({
 
   return (
     <form
+      ref={form}
       data-slot="level-result-entry"
       aria-label={levels ? `Record a result of ${metric}` : `Record a ${levelName(level)} result`}
       noValidate
@@ -151,16 +161,18 @@ export function LevelResultEntry({
         </div>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-body-sm text-muted-foreground" aria-live="polite">
-          {preview ? (
-            <span className="inline-flex items-center gap-2">
-              This result would be <LevelStatusBadge status={preview} />
-            </span>
-          ) : (
-            'Enter a value to see its status.'
-          )}
-        </p>
-        <BusyButton type="submit" busy={busy} busyLabel="Saving">
+        {previewStatus ? (
+          <p className="text-body-sm text-muted-foreground" aria-live="polite">
+            {preview ? (
+              <span className="inline-flex items-center gap-2">
+                This result would be <LevelStatusBadge status={preview} />
+              </span>
+            ) : (
+              'Enter a value to see its status.'
+            )}
+          </p>
+        ) : null}
+        <BusyButton type="submit" busy={busy} busyLabel="Saving" className="ml-auto">
           Save result
         </BusyButton>
       </div>
