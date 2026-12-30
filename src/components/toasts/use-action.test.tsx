@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeAll, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 
 import { RequestError } from '../../lib/api';
 import { BusyButton } from '../busy-button/busy-button';
@@ -18,6 +18,12 @@ beforeAll(() => {
       removeListener: () => {},
       dispatchEvent: () => false,
     }) as MediaQueryList;
+});
+
+// Sonner removes a closed toast 200 ms later. With real timers that could happen after the last test, when the page is
+// gone, and "window is not defined" then failed the whole run (#465). Fake timers that still wait are dropped.
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 
 afterEach(() => {
@@ -150,7 +156,6 @@ test('a second press while the action runs does nothing (#314)', async () => {
 });
 
 test('a slow action shows its pending message, which the result replaces (#314)', async () => {
-  vi.useFakeTimers({ shouldAdvanceTime: true });
   let finish!: () => void;
   render(
     <>
@@ -171,7 +176,6 @@ test('a slow action shows its pending message, which the result replaces (#314)'
 });
 
 test('a quick action never shows its pending message (#314)', async () => {
-  vi.useFakeTimers({ shouldAdvanceTime: true });
   render(
     <>
       <Toaster />
