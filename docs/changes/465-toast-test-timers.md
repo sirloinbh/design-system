@@ -10,6 +10,6 @@ Release: patch
 
 ## Verification
 
-- Before the fix, 9 runs of `toasts.test.tsx` with the normal config passed: the test process usually ends before the timer fires. With a temporary test environment that keeps the process alive for half a second after the page is gone, the error came in 3 of 3 runs. Vitest itself did not turn red there, so the errors were counted with a listener in that environment.
+- Before the fix, 6 full runs of `toasts.test.tsx` with the normal config passed: the test process usually ends before the timer fires. With a temporary test environment that keeps the process alive for half a second after the page is gone, the error came in 3 of 3 runs. Vitest itself did not turn red there, so the errors were counted with a listener in that environment.
 - After the fix `toasts.test.tsx` ran 50 times in a row with the normal config and 50 times with the slow one: all passed, and no late error.
 - `use-action.test.tsx` had the same error when its "Try again" test ran alone, and has none now. `sonner.test.tsx` showed none before either; it got the same guard because its cleanup closes toasts too.
