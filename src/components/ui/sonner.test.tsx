@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeAll, expect, test } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 
 import { toast, Toaster } from './sonner';
 
@@ -18,11 +18,18 @@ beforeAll(() => {
     }) as MediaQueryList;
 });
 
+// Sonner removes a closed toast 200 ms later. With real timers that could happen after the last test, when the page is
+// gone, and "window is not defined" then failed the whole run (#465). Fake timers that still wait are dropped.
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+});
+
 afterEach(() => {
   document.documentElement.className = '';
   act(() => {
     toast.dismiss();
   });
+  vi.useRealTimers();
 });
 
 test('a toast message appears in the notification region', async () => {
