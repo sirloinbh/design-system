@@ -47,6 +47,7 @@ App changes: none needed (minor).
 - Packages without known vulnerabilities (#457) (none; docs/changes/457-package-warnings.md)
 - Tab counts, an always-there More, and a leave guard for links and Back (#460) (minor; docs/changes/460-study-log-shared-parts.md)
 - One Delete button in a swipe row that has its own (#463) (minor; docs/changes/463-one-delete-per-swipe-row.md)
+- Release 1.13.0 (#468) (patch; docs/changes/468-release-1-13-0.md)
 
 ## 1.12.0
 
