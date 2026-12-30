@@ -89,6 +89,19 @@ export const Stacked: Story = {
   render: () => <StackedBarChart title="Spending by month" series={money} />,
 };
 
+export const StackedMonth: Story = {
+  render: () => (
+    <StackedBarChart
+      title="Finished per day, 30 days"
+      series={[
+        { name: 'Chapters', data: daily(30) },
+        { name: 'Sections', data: daily(30) },
+      ]}
+    />
+  ),
+  parameters: { phoneWidth: true },
+};
+
 export const Area: Story = {
   render: (args) => <AreaChart {...args} title="Net worth" />,
 };

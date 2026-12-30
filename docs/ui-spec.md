@@ -709,7 +709,7 @@ The message names the shared icon to import instead.
 ## UnsavedChangesDialog (with useUnsavedChanges)
 
 - Source: `src/components/unsaved-changes/unsaved-changes-dialog.tsx`, `use-unsaved-changes.ts`
-- Use: leave guard for a form with edits. While `dirty`, closing the tab or reloading shows the browser prompt, and `guard(leave)` opens the dialog instead of running `leave`. Keep editing comes first and has focus; Escape and a click outside keep editing. With `onSave` the dialog also offers Save. It knows no router: wrap the navigation in `guard`.
+- Use: leave guard for a form with edits. While `dirty`, closing the tab or reloading shows the browser prompt, and `guard(leave)` opens the dialog instead of running `leave`. Keep editing comes first and has focus; Escape and a click outside keep editing. With `onSave` the dialog also offers Save. With `navigate` it also asks on in-app link clicks and on Back; without it, wrap the navigation in `guard`.
 - Size: Dialog, no close button; buttons Button default (40 / 48)
 - Padding / gap: inherited from Dialog; footer `gap-2`
 - Radius / border: inherited
@@ -947,12 +947,12 @@ The message names the shared icon to import instead.
 ## BottomTabBar
 
 - Source: `src/components/layout/bottom-tab-bar.tsx`
-- Size: tab `min-h-14` 56px, width `flex-1`; at most 5 tabs (more: 4 and a "More" button)
+- Size: tab `min-h-14` 56px, width `flex-1`; at most 5 tabs (more, or `more.always`: up to 4 and a "More" button)
 - Padding / gap: tab `px-1`, icon over label `gap-1`; bar adds the bottom, left and right safe-area insets
 - Radius / border: bar `border-t`; no radius
-- Text: `text-caption`, label `truncate`
+- Text: `text-caption`, label `truncate`; count `text-caption text-destructive-foreground` on `bg-destructive`, `rounded-full min-w-5`, over the icon's corner
 - Icon size: `ICON_SIZE.menu` 16px
-- States: default `text-muted-foreground`; hover `text-foreground`; current `aria-current="page"` `font-medium text-primary`; focus `ring-[3px] ring-ring` inset; disabled/invalid/loading none
+- States: default `text-muted-foreground`; hover `text-foreground`; current `aria-current="page"` `font-medium text-primary`; "More" has the same look and `aria-current="true"` on a page without a tab or with `more.active`; focus `ring-[3px] ring-ring` inset; disabled/invalid/loading none
 - Differs from the spec: none. Tabs are 56px, above the 48px touch target.
 
 ## NavigationRail
@@ -2028,7 +2028,7 @@ The message names the shared icon to import instead.
 - Radius / border: none (the list draws the borders)
 - Text: button `text-body-sm font-medium text-destructive-foreground` on `bg-destructive`
 - Icon size: 16px
-- States: the row slides by up to 88px (`translateX`, no transition while dragging or with reduced motion); a drag past half keeps it open; focusing the button opens it; pointer cursor and an inset focus ring on the button; disabled/invalid/loading none
+- States: the row slides by up to 88px (`translateX`, no transition while dragging or with reduced motion); a drag past half keeps it open; focusing the button opens it; with `hasOwnDelete` (a row that shows its own Delete) the button is `inert` while the row is closed; pointer cursor and an inset focus ring on the button; disabled/invalid/loading none
 - Differs from the spec: none.
 
 ## PullToRefresh
